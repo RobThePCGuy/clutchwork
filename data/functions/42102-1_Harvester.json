@@ -1,0 +1,60 @@
+{
+  "set": "42102-1",
+  "model": "models/omr/42102-1_Harvester.mpd",
+  "title": "Harvester (B model)",
+  "books": {
+    "42102_X_Harvester": "Harvester, the B-model book"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "42102-1_Harvester/01",
+      "what": "Rolling the harvester forward on its front wheels spins the two round cutter discs at the front",
+      "kind": "gear train",
+      "where": {
+        "book": "42102_X_Harvester",
+        "page": 29,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "55982.dat",
+        "index": 104,
+        "at": [70.0, 0.0, 50.0],
+        "name": "front right wheel rim"
+      },
+      "must_move": [
+        {
+          "part": "32498.dat",
+          "index": 22,
+          "at": [60.0, 20.0, -50.0],
+          "name": "cutter disc, right"
+        },
+        {
+          "part": "32498.dat",
+          "index": 23,
+          "at": [-60.0, 20.0, -50.0],
+          "name": "cutter disc, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "42003.dat",
+          "index": 8,
+          "at": [0.0, 0.0, 70.0],
+          "name": "chassis cross block"
+        },
+        {
+          "part": "32524.dat",
+          "index": 18,
+          "at": [0.0, 0.0, -50.0],
+          "name": "red cutter beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-N",
+      "confirmed_by": "checker-KN",
+      "notes": "Page 29 is the back-cover demo: arrows on both discs and a forward arrow. Traced through steps 1-14 (pages 2-9): the axle 7 (index 6) with the wheels carries a 20 tooth bevel (5), meshing a 12 tooth bevel (4) on a shaft through a universal joint (3) to a 12 tooth double bevel (1), then the 12 tooth gear (24) between the two 36 tooth discs (22, 23). The roof knob (index 96) is built in step 39 (page 27) and runs down to a hub at the back; the book shows no arrow for it, so no row. checker-KN: Page 29 is the back cover demo with turning arrows on both discs and a forward arrow: confirmed. Drive checked in the listing: axle 6 (7 long, z 50) carries rims 102 and 104 and the 20 tooth bevel 5; 12 tooth bevel 4 (z 23) meshes it, through universal joint 3 and axle 0 to double bevel 1 (z -30), then double bevel 24 between the 36 tooth discs 22 and 23 (60 LDU either side). Rims 102 and 104 are the axle at z 50 nearest the discs. Cross block 8 and the red cutter beam 18 do not turn."
+    }
+  ]
+}

@@ -1,0 +1,278 @@
+{
+  "set": "42105-1",
+  "model": "models/omr/42105-1.mpd",
+  "title": "Catamaran",
+  "books": {
+    "6310474": "Catamaran, the only book for the main model (42105_X_Race Power Boat is the B-model book)"
+  },
+  "not_in_file": "Sails are printed stickers on rigid frames; the sail cloth is not a part in the file.",
+  "functions": [
+    {
+      "id": "42105-1/01",
+      "what": "Turning the handle on the right hull lowers and raises that hull's keel",
+      "kind": "rack",
+      "where": {
+        "book": "6310474",
+        "page": 96,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "42105 - 33299b.dat",
+        "index": 186,
+        "at": [
+          -160.0,
+          -270.0,
+          40.0
+        ],
+        "name": "right hull keel handle"
+      },
+      "must_move": [
+        {
+          "part": "64781.dat",
+          "index": 158,
+          "at": [
+            -220.0,
+            -270.0,
+            20.0
+          ],
+          "name": "right hull keel rack"
+        },
+        {
+          "part": "32348.dat",
+          "index": 211,
+          "at": [
+            -220.0,
+            -110.0,
+            20.0
+          ],
+          "name": "right keel liftarm"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64178.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -210.0,
+            0.0
+          ],
+          "name": "deck frame beam"
+        },
+        {
+          "part": "64781.dat",
+          "index": 234,
+          "at": [
+            220.0,
+            -270.0,
+            20.0
+          ],
+          "name": "left hull keel rack"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-O",
+      "confirmed_by": "checker-JO",
+      "notes": "Page 96 (function page) shows a handle turning on the hull and the keel dropping straight down. Traced through the build (pages 37 to 54 show the hull and its gears): the handle sits on the vertical axle of a worm gear (27938); the worm turns a 20 tooth bevel (18575) that shares an axle with a 12 tooth bevel, and that 12 tooth bevel meshes the long gear rack, whose lower end carries the bent liftarm that holds the keel. I matched the page 96 handle to this one by the shape (a short lever on top of a vertical axle) and position; the book does not number it. Left hull is the mirror, row 02. checker-JO: page 96 top right picture and inset show the black lever on the lime block turning and the keel dropping. Chain rechecked in the listing: lever 186 (black 3x0.5 liftarm with boss) on vertical axle 183 with worm 184; worm meshes the 20 tooth bevel 155 (40 LDU away, same z) on axle 154 with 12 tooth double bevel 156; 156 meshes rack 158 (20 in x); the rack ends at liftarm 211 and pin 209 at the keel."
+    },
+    {
+      "id": "42105-1/02",
+      "what": "Turning the handle on the left hull lowers and raises that hull's keel",
+      "kind": "rack",
+      "where": {
+        "book": "6310474",
+        "page": 96,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "42105 - 33299b.dat",
+        "index": 262,
+        "at": [
+          160.0,
+          -270.0,
+          40.0
+        ],
+        "name": "left hull keel handle"
+      },
+      "must_move": [
+        {
+          "part": "64781.dat",
+          "index": 234,
+          "at": [
+            220.0,
+            -270.0,
+            20.0
+          ],
+          "name": "left hull keel rack"
+        },
+        {
+          "part": "32348.dat",
+          "index": 287,
+          "at": [
+            220.0,
+            -110.0,
+            20.0
+          ],
+          "name": "left keel liftarm"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64178.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -210.0,
+            0.0
+          ],
+          "name": "deck frame beam"
+        },
+        {
+          "part": "64781.dat",
+          "index": 158,
+          "at": [
+            -220.0,
+            -270.0,
+            20.0
+          ],
+          "name": "right hull keel rack"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-O",
+      "confirmed_by": "checker-JO",
+      "notes": "Mirror of row 01 (same chain, left hull: worm 260, bevels 231 and 232). Page 96 shows the keel-lowering picture once; it applies to both hulls. checker-JO: exact mirror of row 01 in the listing (worm 260, bevels 231/232, rack 234, liftarm 287, lever 262 at x +160). The page shows the lever once, on one hull; the other hull is the same build mirrored."
+    },
+    {
+      "id": "42105-1/03",
+      "what": "Turning the lever at the foot of the mast swings the sail round",
+      "kind": "linkage",
+      "where": {
+        "book": "6310474",
+        "page": 96,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [
+        {
+          "part": "32278.dat",
+          "index": 347,
+          "at": [
+            0.0,
+            -370.0,
+            -80.0
+          ],
+          "name": "mast beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64178.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -210.0,
+            0.0
+          ],
+          "name": "deck frame beam"
+        },
+        {
+          "part": "64781.dat",
+          "index": 158,
+          "at": [
+            -220.0,
+            -270.0,
+            20.0
+          ],
+          "name": "right hull keel rack"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "drafter-O",
+      "confirmed_by": "",
+      "notes": "UNTRACEABLE: page 96 upper left inset shows a grey sleeve on a black lever. Mast axle 341 runs up the mast with no gear, axle 89 (liftarms 88 and 92, towball 93, link 94) stops at beams, and I could not match the inset's lever to either. (tracer-05, 2026-12-04) | Earlier notes: UNTRACEABLE: page 96 top left shows a lever with a ball end turning the sail. Candidates are the dirarm sub-model axle 89 (0,-212,-20) with steering link 94 and the mast sub-model (axle 341 at (0,-270,-60)), but I could not follow the link from the lever to the mast axle. Page 96 upper left picture and inset show a lever with a ball end swinging and the sail turning. Two steering links (94 and 133) are candidates and I could not trace from the lever to the mast axle in the step pictures, so the control is left null. checker-JO: left draft. Page 96 top left picture does show a lever with a ball end swinging the sail, but control and mast link were not traced."
+    },
+    {
+      "id": "42105-1/04",
+      "what": "Turning the gear at the back of the deck swings both rudders",
+      "kind": "steering",
+      "where": {
+        "book": "6310474",
+        "page": 96,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 59,
+        "at": [
+          0.0,
+          -210.0,
+          280.0
+        ],
+        "name": "12 tooth bevel gear at the back of the deck, rudder knob"
+      },
+      "must_move": [
+        {
+          "part": "99012.dat",
+          "index": 318,
+          "at": [
+            218.6,
+            -130.1,
+            340.5
+          ],
+          "name": "rudder blade, positive x side"
+        },
+        {
+          "part": "99012.dat",
+          "index": 295,
+          "at": [
+            -219.3,
+            -130.0,
+            340.0
+          ],
+          "name": "rudder blade, negative x side"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64178.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -210.0,
+            0.0
+          ],
+          "name": "deck frame beam"
+        },
+        {
+          "part": "32278.dat",
+          "index": 347,
+          "at": [
+            0.0,
+            -370.0,
+            -80.0
+          ],
+          "name": "mast beam"
+        },
+        {
+          "part": "32348.dat",
+          "index": 211,
+          "at": [
+            -220.0,
+            -110.0,
+            20.0
+          ],
+          "name": "keel liftarm"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-05",
+      "confirmed_by": "confirmer-06",
+      "notes": "confirmer-06 (2026-12-04): confirmed. Page 96 lower left viewed. Gear 59 and crank 57 on axle 56; crank pin in sleeve 58 between sleeves 63 and 64 moves tie beam 60; towballs and 9L links 338 and 339 (ball to ball length checked) to both rudder towballs. | Traced by tracer-05 (2026-12-04): gear 59, axle 56, crank 57 with pin sleeve 58 between sleeves 63 and 64 on tie beam 60, towballs 65 and 66, steering links 339 and 338 (ball to ball length matches) to rudder towballs 314 and 337. Past axle 56 this is read from positions, not from trace_drive. Page 96 lower left shows the two rear blades swinging, so the row's old wording (keels) and must_move were replaced. No selector. | Earlier notes: UNTRACEABLE: page 96 bottom left shows the centre gear with a turning arrow and curved arrows at the feet of the two REAR blades, which are the rightrudder and leftrudder sub-models (z 320 to 380), not the keel liftarms 211 and 287 listed in must_move (the knobs on rows 01 and 02 raise those). The row's wording and must_move are probably wrong. Likely route, not proven: gear 59 (0,-210,280) and crank 57 on axle 56, beam 60 with towballs 65 and 66, steering links 338 and 339 to the rudder towballs 337 and 314. Page 96 lower left picture shows a gear on the deck centre with a turning arrow and arrows at both keels. The only candidate gear (bevel 59 at the stern) could not be traced to the keels, and what the keels do in that picture (swing or rise) is not clear, so the control is null. checker-JO: left draft. Page 96 bottom left picture shows a centre gear with a turning arrow and curved arrows round the foot of each keel (they look like turning about a vertical axis, not swinging out). Candidate gear is 12 tooth double bevel 59 at the stern (z 280) but nothing was traced to the keels."
+    }
+  ]
+}

@@ -1,0 +1,301 @@
+{
+  "set": "8049-1",
+  "model": "models/omr/8049-1.mpd",
+  "title": "Tractor with Log Loader",
+  "books": {
+    "4585134": "Book 1 of 2",
+    "4587524": "Book 2 of 2"
+  },
+  "not_in_file": "The book shows the tractor and the trailer with the loader; every part appears in the file. Hoses are in the file only as hose sub-models. [checker-TU] Only the functions in the rows were checked against the books; the contact sheets of every page were not all re-read for extra functions.",
+  "functions": [
+    {
+      "id": "8049-1/01",
+      "what": "Turning the amber knob on the cab roof steers the front wheels",
+      "kind": "steering",
+      "where": {
+        "book": "4585134",
+        "page": 18,
+        "step": 18
+      },
+      "action": "turn",
+      "control": {
+        "part": "4032a.dat",
+        "index": 71,
+        "at": [-80.0, -25.6, 78.7],
+        "name": "roof knob (round plate on the steering column)"
+      },
+      "must_move": [
+        {
+          "part": "87761.dat",
+          "index": 34,
+          "at": [-80.0, 211.1, -159.4],
+          "name": "steering rack"
+        },
+        {
+          "part": "32069.dat",
+          "index": 22,
+          "at": [-50.0, 233.2, -198.4],
+          "name": "steering arm, left"
+        },
+        {
+          "part": "32069.dat",
+          "index": 23,
+          "at": [-110.0, 233.2, -198.4],
+          "name": "steering arm, right"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 4,
+          "at": [-120.0, 222.3, 11.4],
+          "name": "main frame beam"
+        },
+        {
+          "part": "41896.dat",
+          "index": 201,
+          "at": [30.0, 219.2, 71.4],
+          "name": "rear wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-T",
+      "confirmed_by": "checker-TU",
+      "notes": "No demo page and no arrow; page 18 step 18 shows the knob (yellow round brick and black dish) going on top of the column. Traced in the listing: dish 73, round brick 72 and plate 71 sit on axle 8 (idx 68) at x=-80, z about 78; it runs down through joiner 64, axle 3 (63), knob gear 62 meshing knob gear 56, joiner 48, axle 7 (49), joiner 50, axle 4 (53) to the 12 tooth bevel 52, which sits against rack 34. The small steering wheel (idx 135) is not on this path: page 29 step 11 shows it only tilting on a hinge. Gear mesh read from positions, not from the picture. [checker-TU] Page 18 step 18 shows the yellow round brick, black dish and plate going on the column top. Listing chain re-read: axle 8 (68) down through joiner 64, axle 3 (63), knob gear 62 against knob gear 56, axle 3 (57), joiner 48, axle 7 (49), joiner 50, axle 4 (53) to 12 tooth bevel 52 sitting on rack 34; steering arms 22 and 23 are the knuckles at the front. Gear mesh read from positions."
+    },
+    {
+      "id": "8049-1/02",
+      "what": "With the pump pushed in, moving the lower valve lever (the one at the back of the pair) raises and lowers the loader arm",
+      "kind": "pneumatics",
+      "where": {
+        "book": "4587524",
+        "page": 36,
+        "step": null
+      },
+      "action": "air",
+      "control": {
+        "part": "4695.dat",
+        "index": 300,
+        "at": [-1.0, 194.0, 271.3],
+        "name": "valve lever that works the lower cylinder (boom lift)"
+      },
+      "must_move": [
+        {
+          "part": "2796.dat",
+          "index": 424,
+          "at": [-80.0, -94.4, 298.0],
+          "name": "piston rod of the lower cylinder"
+        },
+        {
+          "part": "32278.dat",
+          "index": 426,
+          "at": [-80.0, -153.2, 321.3],
+          "name": "red boom beam"
+        },
+        {
+          "part": "32278.dat",
+          "index": 457,
+          "at": [-80.0, -236.7, 626.4],
+          "name": "long beam at the end of the arm"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 235,
+          "at": [-140.0, 234.0, 391.3],
+          "name": "trailer chassis beam"
+        },
+        {
+          "part": "56145.dat",
+          "index": 489,
+          "at": [50.0, 234.0, 431.3],
+          "name": "trailer wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-T",
+      "confirmed_by": "checker-TU",
+      "notes": "Page 36 is the demo: top row shows the two valve levers, middle row the pump knob pushed in, bottom row the arm. Picture 1 shows the arm raising with a small arrow on the vertical cylinder (rod 424 in the file, sub-model arm1). Which valve lever (idx 297 or 300) is the first one was not traced through the hoses, so the control is the pump knob and the lever position is left to the checker. [checker-TU] Control changed from the pump knob to the valve lever. Traced through the hoses: pneumaticHoseLQ-5 and LQ-6 start at the valve casing 298 (lever 300, z=271.3) and end at the base and cap of cylinder 422 (arm1, rod 424); LQ-1, LQ-2 and LQ-3 join both valves to the pump 220 to 225 through T-piece 333. Page 36 (PDF page) picture 1 shows the left lever up and the vertical cylinder arrow. The pump must be pushed in first."
+    },
+    {
+      "id": "8049-1/03",
+      "what": "With the pump pushed in, moving the other valve lever (the front one of the pair) swings the outer arm in and out",
+      "kind": "pneumatics",
+      "where": {
+        "book": "4587524",
+        "page": 36,
+        "step": null
+      },
+      "action": "air",
+      "control": {
+        "part": "4695.dat",
+        "index": 297,
+        "at": [-1.0, 194.0, 311.3],
+        "name": "valve lever that works the upper cylinder (outer arm)"
+      },
+      "must_move": [
+        {
+          "part": "2796.dat",
+          "index": 454,
+          "at": [-80.0, -391.0, 442.5],
+          "name": "piston rod of the upper cylinder"
+        },
+        {
+          "part": "32278.dat",
+          "index": 457,
+          "at": [-80.0, -236.7, 626.4],
+          "name": "long beam at the end of the arm"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "2796.dat",
+          "index": 424,
+          "at": [-80.0, -94.4, 298.0],
+          "name": "piston rod of the lower cylinder"
+        },
+        {
+          "part": "32278.dat",
+          "index": 235,
+          "at": [-140.0, 234.0, 391.3],
+          "name": "trailer chassis beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-T",
+      "confirmed_by": "checker-TU",
+      "notes": "Page 36 pictures 2 and 3: small arrow on the upper cylinder (rod 454, sub-model arm2) and the outer arm swinging down then up. Lever identity not traced (see 02). [checker-TU] Control changed from the pump knob to the valve lever. Traced through the hoses: LQ-4 and LQ-7 start at valve casing 295 (lever 297, z=311.3) and end at the base and cap of cylinder 452 (arm2, rod 454). Page 36 pictures 2 and 3 show the second lever moving and the outer arm swinging."
+    },
+    {
+      "id": "8049-1/04",
+      "what": "Turning the gear on the back end of the shaft swings the whole crane round on its turntable",
+      "kind": "turntable",
+      "where": {
+        "book": "4585134",
+        "page": 56,
+        "step": 12
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 275,
+        "at": [-80.0, 154.0, 761.3],
+        "name": "12 tooth bevel gear at the rear end of the long shaft"
+      },
+      "must_move": [
+        {
+          "part": "32009.dat",
+          "index": 419,
+          "at": [-100.0, 114.0, 231.3],
+          "name": "bent beam at the foot of the crane"
+        },
+        {
+          "part": "32278.dat",
+          "index": 426,
+          "at": [-80.0, -153.2, 321.3],
+          "name": "red boom beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 235,
+          "at": [-140.0, 234.0, 391.3],
+          "name": "trailer chassis beam"
+        },
+        {
+          "part": "56145.dat",
+          "index": 489,
+          "at": [50.0, 234.0, 431.3],
+          "name": "trailer wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-T",
+      "confirmed_by": "reader-W1-12",
+      "notes": "Page 56 step 12 shows the gear going on the end of the shaft with red turning arrows on it and on the 20 tooth gear at the front. Chain read from positions: gear 275, axle 4 (273), joiner 271, axle 12 (270), joiner 255, axle 4 (254), bevel 258 against tan bevel 251, 8 tooth gear 272 against the turntable (405/406). The bevel 258 to 251 distance looks long for the mesh, so this is the least certain link. [checker-TU] Left draft: the page (56 step 12) does show a turning arrow on the end gear and on the front gear, but the link from bevel 258 to tan bevel 251 and the 8 tooth gear to the turntable was not proven from the listing. reader-W1-12 checked: book 4585134 page 56 step 12 (viewed) puts the 12 tooth bevel 275 on the shaft end with turning arrows on it and on the gear at the front. Listing (axes read from the parts): shaft 273, 271, 270, 255, 254 and bevel 258 all lie on one line (x -80, y 154, along z); bevel 258 (30 LDU from the crossing point) meshes the 20 tooth double bevel 251 (20 LDU from it, the right spacing for a 12 tooth against a 20 tooth bevel at a right angle); 251 and the 8 tooth gear 272 share a vertical axle; gear 272 sits 80 LDU from the turntable 405/406 centre, which is the 10 plus 70 LDU radius of an 8 tooth gear on the 56 tooth ring. Crane parts 419 and 426 are above the turntable, trailer beam 235 and rim 489 are below."
+    },
+    {
+      "id": "8049-1/05",
+      "what": "Turning the red axle end at the right of the grab opens and closes the two jaws",
+      "kind": "gear train",
+      "where": {
+        "book": "4587524",
+        "page": 31,
+        "step": 11
+      },
+      "action": "turn",
+      "control": {
+        "part": "32062.dat",
+        "index": 478,
+        "at": [10.0, -53.9, 748.9],
+        "name": "red axle end beside the 12 tooth gear on the grab"
+      },
+      "must_move": [
+        {
+          "part": "32348.dat",
+          "index": 479,
+          "at": [-60.0, -73.9, 798.9],
+          "name": "jaw beam, left"
+        },
+        {
+          "part": "32348.dat",
+          "index": 481,
+          "at": [-100.0, -73.9, 798.9],
+          "name": "jaw beam, right"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 457,
+          "at": [-80.0, -236.7, 626.4],
+          "name": "long beam at the end of the arm"
+        },
+        {
+          "part": "32278.dat",
+          "index": 235,
+          "at": [-140.0, 234.0, 391.3],
+          "name": "trailer chassis beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-T",
+      "confirmed_by": "checker-TU",
+      "notes": "Page 31 steps 11 to 13 show the shaft turning (red circular arrow) and the jaws swinging. Path from positions: 12 tooth gear 477 and axle 478 on the shaft with worm gear 468, which drives 8 tooth gear 475 on the jaw axle, then 16 tooth gears 484 and 485 against each other. Page 33 step 30 shows the red axle being pushed into the end. [checker-TU] Page 31 steps 11 to 13 re-read: red turning arrow on the gear at the shaft end, jaws open and close with arrows. Chain from the listing: shaft axle 465 with worm 468, joiner 466, axle 478 and 12 tooth gear 477 on the same line; worm 468 meets 8 tooth gear 475 on axle 474, which carries 16 tooth gear 484 against 485 on axle 483; jaw beams 479 and 481 sit on those axles."
+    },
+    {
+      "id": "8049-1/06",
+      "what": "The small steering wheel in the cab tilts up and down on its hinge",
+      "kind": "other",
+      "where": {
+        "book": "4585134",
+        "page": 29,
+        "step": 11
+      },
+      "action": "press",
+      "control": null,
+      "must_move": [
+        {
+          "part": "2819.dat",
+          "index": 135,
+          "at": [-80.0, 95.7, -15.6],
+          "name": "small steering wheel"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 4,
+          "at": [-120.0, 222.3, 11.4],
+          "name": "main frame beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-T",
+      "confirmed_by": "checker-TU",
+      "notes": "Page 29 step 11 has a curved arrow on the wheel. It is a hinge, not a steering input. Control left null because nothing in the listing is a separate handle. [checker-TU] Page 29 step 11 shows the curved arrow tilting the small wheel on its hinge; no separate handle, so control stays null."
+    }
+  ]
+}

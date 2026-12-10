@@ -1,0 +1,360 @@
+{
+  "set": "42131-1",
+  "model": "models/omr/42131-1.mpd",
+  "title": "Cat D11 Bulldozer",
+  "books": {
+    "6403269": "Book 1 of 2 (page 15 is the function overview)",
+    "6403274": "Book 2 of 2"
+  },
+  "not_in_file": "The track links are not in the file (only sprockets and rollers). The Control+ hubs and cables are not usable. Lights, sounds and the on/off switch are app or wiring functions and not listed.",
+  "functions": [
+    {
+      "id": "42131-1/01",
+      "what": "One drive motor at the back turns the track on its side so the bulldozer drives or turns",
+      "kind": "chain or track",
+      "where": {
+        "book": "6403269",
+        "page": 33,
+        "step": 17
+      },
+      "action": "turn",
+      "control": {
+        "part": "32062.dat",
+        "index": 2696,
+        "at": [
+          -130.0,
+          -110.0,
+          340.0
+        ],
+        "name": "axle on the rear track motor, x -130 side"
+      },
+      "must_move": [
+        {
+          "part": "42529.dat",
+          "index": 3647,
+          "at": [
+            -230.0,
+            -110.0,
+            340.0
+          ],
+          "name": "track drive sprocket, x -230 side"
+        },
+        {
+          "part": "4519.dat",
+          "index": 3648,
+          "at": [
+            -240.0,
+            -110.0,
+            340.0
+          ],
+          "name": "axle of that sprocket"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "42529.dat",
+          "index": 3650,
+          "at": [
+            230.0,
+            -110.0,
+            340.0
+          ],
+          "name": "track drive sprocket on the other side"
+        },
+        {
+          "part": "64179.dat",
+          "index": 2749,
+          "at": [
+            -120.0,
+            -90.0,
+            180.0
+          ],
+          "name": "chassis beam 7 x 5, one side"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-S",
+      "confirmed_by": "checker-RS",
+      "notes": "Page 15 is the overview page: it shows the track drive icon, no step. Traced from the file: the large Powered Up motor (sub-model spikeprimemotorl-lq-1, motor shaft part u9363p02 at x -130) turns notched axle 2696, which goes into the planetary hub (2702 to 2705) at x -210..-180, which drives sprocket 3647 at x -230. The track links themselves are not in the file. Two motors, one per track, so two rows. LDraw x is not left or right of the driver; the sign is only the file's. Checker-RS: where repointed from the page 15 overview (which does show the track icon) to page 33 step 17, which shows the notched axle going into the joint on each rear motor's outer output; page 34 step 18 adds the planetary hubs. Checked in the file: the motor shaft part sits at the notched axle's position (x -130), the hubs 46434 are the wheel-hub part, the sprocket sits on the hub. The centre differential 62821 (0,-110,340) is not tied to the motors' outputs in the book (page 21 step 5: output hubs face outward, the differential axles end at the frame), so the other sprocket stays still."
+    },
+    {
+      "id": "42131-1/02",
+      "what": "The other drive motor at the back turns the track on the opposite side",
+      "kind": "chain or track",
+      "where": {
+        "book": "6403269",
+        "page": 33,
+        "step": 17
+      },
+      "action": "turn",
+      "control": {
+        "part": "32062.dat",
+        "index": 2698,
+        "at": [
+          130.0,
+          -110.0,
+          340.0
+        ],
+        "name": "axle on the rear track motor, x 130 side"
+      },
+      "must_move": [
+        {
+          "part": "42529.dat",
+          "index": 3650,
+          "at": [
+            230.0,
+            -110.0,
+            340.0
+          ],
+          "name": "track drive sprocket, x 230 side"
+        },
+        {
+          "part": "4519.dat",
+          "index": 3651,
+          "at": [
+            240.0,
+            -110.0,
+            340.0
+          ],
+          "name": "axle of that sprocket"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "42529.dat",
+          "index": 3647,
+          "at": [
+            -230.0,
+            -110.0,
+            340.0
+          ],
+          "name": "track drive sprocket on the other side"
+        },
+        {
+          "part": "64179.dat",
+          "index": 2749,
+          "at": [
+            -120.0,
+            -90.0,
+            180.0
+          ],
+          "name": "chassis beam 7 x 5, one side"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-S",
+      "confirmed_by": "checker-RS",
+      "notes": "Mirror of row 01, same trace on the x 130 side: motor 2 (spikeprimemotorl-lq-2, u9363p02 at x 130) turns axle 2698, then the planetary hub, then sprocket 3650. Page 15 track icon only. Checker-RS: where repointed from the page 15 overview (which does show the track icon) to page 33 step 17, which shows the notched axle going into the joint on each rear motor's outer output; page 34 step 18 adds the planetary hubs. Checked in the file: the motor shaft part sits at the notched axle's position (x 130), the hubs 46434 are the wheel-hub part, the sprocket sits on the hub. The centre differential 62821 (0,-110,340) is not tied to the motors' outputs in the book (page 21 step 5: output hubs face outward, the differential axles end at the frame), so the other sprocket stays still."
+    },
+    {
+      "id": "42131-1/03",
+      "what": "The blade at the front goes up and down",
+      "kind": "linear actuator",
+      "where": {
+        "book": "6403269",
+        "page": 15,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [
+        {
+          "part": "32525.dat",
+          "index": 6253,
+          "at": [
+            -127.0,
+            -250.0,
+            -578.0
+          ],
+          "name": "blade beam 11"
+        },
+        {
+          "part": "62275.dat",
+          "index": 4161,
+          "at": [
+            -206.3,
+            -205.7,
+            -462.5
+          ],
+          "name": "blade lift actuator piston, one side"
+        },
+        {
+          "part": "62275.dat",
+          "index": 4238,
+          "at": [
+            193.7,
+            -205.7,
+            -462.5
+          ],
+          "name": "blade lift actuator piston, other side"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 2749,
+          "at": [
+            -120.0,
+            -90.0,
+            180.0
+          ],
+          "name": "chassis beam 7 x 5, one side"
+        },
+        {
+          "part": "32524.dat",
+          "index": 5958,
+          "at": [
+            0.0,
+            -380.3,
+            519.4
+          ],
+          "name": "ripper beam 7"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "drafter-S",
+      "confirmed_by": "",
+      "notes": "UNTRACEABLE: tracer-07 (2026-12-04): chain stops before the gearbox outputs. Power motor 2902 turns axle 3200, joiners and axles 3337 to 3340, gear 3342 at (40,-150,240), where I found no meshing gear; gear 3341 on the same axle is a clutch gear with a round bore, so no drive is proven past it. Selector motor 3050 turns axle 3201 to the rotary catch 3328 (rings 3330 and 3359). trace_drive also does not know the custom joiner 42195 inside the rings. Earlier notes: motor-driven through a gearbox selector that two earlier readers could not follow to a motor gear (I did not retrace it); page 15 does show the arrow (blade at the bottom left, ripper at the right). Page 15: the curved arrow under the blade at the front. The blade is lifted by the two actuators in sub-models bladelift1 and bladelift2. Control left null: the two large Control+ motors (indexes 2902 and 3050, first gears 3323 at x 40 and 3240 at x -40) feed a gearbox with a transmission driving ring (3330, 3345) that picks between functions, and I could not follow which gearbox position and which shafts reach the blade actuators. Not guessed. Checker-RS (left draft): page 15 does show the arrow at the blade tip, so the page is right as a demo. Gearbox trace not completed: the two gearbox motors (2902 at x 40, 3050 at x -40) each carry 16 tooth clutch gears at z 80 to 100 (3323, 3240, 3241) that mesh a shared shaft at x 0 (3324 and 3209 on axle 3208), with driving rings 3330 and 3345 on that line, but the selector that moves the rings (changeover catch 3328 at (-40,-150,160)) was not followed to a motor, and the book step that builds the gearbox was not found. So no control is chosen."
+    },
+    {
+      "id": "42131-1/04",
+      "what": "The ripper at the back swings up and down",
+      "kind": "linear actuator",
+      "where": {
+        "book": "6403269",
+        "page": 15,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [
+        {
+          "part": "32524.dat",
+          "index": 5958,
+          "at": [
+            0.0,
+            -380.3,
+            519.4
+          ],
+          "name": "ripper beam 7"
+        },
+        {
+          "part": "62275.dat",
+          "index": 3434,
+          "at": [
+            140.0,
+            -190.0,
+            543.5
+          ],
+          "name": "ripper lift actuator piston, one side"
+        },
+        {
+          "part": "62275.dat",
+          "index": 3445,
+          "at": [
+            -140.0,
+            -190.0,
+            543.5
+          ],
+          "name": "ripper lift actuator piston, other side"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 2749,
+          "at": [
+            -120.0,
+            -90.0,
+            180.0
+          ],
+          "name": "chassis beam 7 x 5, one side"
+        },
+        {
+          "part": "32525.dat",
+          "index": 6253,
+          "at": [
+            -127.0,
+            -250.0,
+            -578.0
+          ],
+          "name": "blade beam 11"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "drafter-S",
+      "confirmed_by": "",
+      "notes": "UNTRACEABLE: tracer-07 (2026-12-04): chain stops before the gearbox outputs. Power motor 2902 turns axle 3200, joiners and axles 3337 to 3340, gear 3342 at (40,-150,240), where I found no meshing gear; gear 3341 on the same axle is a clutch gear with a round bore, so no drive is proven past it. Selector motor 3050 turns axle 3201 to the rotary catch 3328 (rings 3330 and 3359). From the ripper end, actuator inputs 3426/3437 were not followed back to a driven ring. Earlier notes: motor-driven through a gearbox selector that two earlier readers could not follow to a motor gear (I did not retrace it); page 15 does show the arrow (blade at the bottom left, ripper at the right). Page 15: the curved arrows at the rear (one at the ripper mount, one at the tip; shown here as one row because I could not tell them apart). The two rear actuators (sub-model gearbox, bases at x 140 and x -140, z 320) lift the ripper. Control null: same gearbox selector problem as row 03, not traced. Someone should split this into two rows if the book shows two separate ripper movements. Checker-RS (left draft): page 15 shows two curved arrows at the rear, so the row may need splitting. In the file the outer branches of the gearbox run out to x 140 and x -140 (gears 3260, 3259, 18575 at z 100, then axles to bevels 3426 and 3437 at z 287 into the ripper actuator bases 3431 and 3442), but the link from a gearbox motor through the rings was not proven. No control chosen."
+    },
+    {
+      "id": "42131-1/05",
+      "what": "The two long side actuators tilt the blade",
+      "kind": "linear actuator",
+      "where": {
+        "book": "6403269",
+        "page": 15,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [
+        {
+          "part": "62275.dat",
+          "index": 6053,
+          "at": [
+            -384.6,
+            -313.7,
+            -449.9
+          ],
+          "name": "blade tilt actuator piston, one side"
+        },
+        {
+          "part": "62275.dat",
+          "index": 6123,
+          "at": [
+            371.0,
+            -316.4,
+            -452.6
+          ],
+          "name": "blade tilt actuator piston, other side"
+        },
+        {
+          "part": "32524.dat",
+          "index": 6001,
+          "at": [
+            -387.8,
+            -170.0,
+            -456.2
+          ],
+          "name": "blade side-arm beam 7"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 2749,
+          "at": [
+            -120.0,
+            -90.0,
+            180.0
+          ],
+          "name": "chassis beam 7 x 5, one side"
+        },
+        {
+          "part": "32524.dat",
+          "index": 5958,
+          "at": [
+            0.0,
+            -380.3,
+            519.4
+          ],
+          "name": "ripper beam 7"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "drafter-S",
+      "confirmed_by": "",
+      "notes": "UNTRACEABLE: tracer-07 (2026-12-04): chain stops before the gearbox outputs. Power motor 2902 turns axle 3200, joiners and axles 3337 to 3340, gear 3342 at (40,-150,240), where I found no meshing gear; gear 3341 on the same axle is a clutch gear with a round bore, so no drive is proven past it. Selector motor 3050 turns axle 3201 to the rotary catch 3328 (rings 3330 and 3359). Backwards from the tilt side there is a partial route: universal joint 6045-6047, axle 6055, constant velocity joint 77590/52730 (4592), gears 4593/4589, axles 4588 to 3315, 3316, 3318, axle 3317, gear 3334, 3347, clutch gear 3346 (ring 3330 with extension 3345). The 77590 to 4592 and actuator joints are by position only. Earlier notes: page 15 shows the two long dark actuators on the blade but puts no arrow on them, and the gearbox route is untraced; if no reader finds a page that shows blade tilt as a function, delete this row. Present in the file (sub-models bladesupport1 and bladesupport2) and visible on page 15 as the long dark diagonal actuators from the blade to the frame, but page 15 puts no arrow on them, so it is not certain the set treats them as a moving function. Control null, not traced. Leave unconfirmed unless a reader finds the step that shows it. Checker-RS (left draft): no change, still not traced and page 15 still gives no arrow for it."
+    }
+  ]
+}

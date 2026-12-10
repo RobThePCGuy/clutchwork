@@ -1,0 +1,8 @@
+{
+  "set": "8022-1_Racecar",
+  "model": "models/omr/8022-1_Racecar.mpd",
+  "title": "Starter Set, Racecar",
+  "books": {},
+  "not_in_file": "No instruction book for set 8022 is in instructions/8022 (sources.json lists no files), so no function could be read from LEGO's own pages for this model.",
+  "functions": []
+}

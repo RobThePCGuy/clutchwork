@@ -1,0 +1,429 @@
+{
+  "set": "42077-1",
+  "model": "models/omr/42077-1.mpd",
+  "title": "Rally Car",
+  "books": {
+    "6261603": "Rally Car (main model book, 188 pages)",
+    "42077_X_Buggy": "Buggy (B-model book, not this file)"
+  },
+  "not_in_file": "The exhaust and cooling hoses are flexible parts the key does not score.",
+  "functions": [
+    {
+      "id": "42077-1/01",
+      "what": "Turning the knob on the roof steers the front wheels",
+      "kind": "steering",
+      "where": {
+        "book": "6261603",
+        "page": 180,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "18575.dat",
+        "index": 846,
+        "at": [
+          10.0,
+          -331.0,
+          -2.7
+        ],
+        "name": "roof steering knob gear"
+      },
+      "must_move": [
+        {
+          "part": "87761.dat",
+          "index": 565,
+          "at": [
+            3.9,
+            -85.6,
+            -318.6
+          ],
+          "name": "front steering rack"
+        },
+        {
+          "part": "15038.dat",
+          "index": 1085,
+          "at": [
+            -208.5,
+            -88.8,
+            -354.7
+          ],
+          "name": "front wheel rim, left"
+        },
+        {
+          "part": "15038.dat",
+          "index": 1089,
+          "at": [
+            214.9,
+            -88.8,
+            -362.7
+          ],
+          "name": "front wheel rim, right"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 0,
+          "at": [
+            90.8,
+            -171.7,
+            38.5
+          ],
+          "name": "body beam"
+        },
+        {
+          "part": "15038.dat",
+          "index": 1088,
+          "at": [
+            245.0,
+            -87.5,
+            277.1
+          ],
+          "name": "rear wheel rim, right"
+        },
+        {
+          "part": "15038.dat",
+          "index": 1084,
+          "at": [
+            -214.3,
+            -87.5,
+            285.9
+          ],
+          "name": "rear wheel rim, left"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-J",
+      "confirmed_by": "checker-JO",
+      "notes": "The spread on pages 180-181 has one marker on the roof gear linked to the inset with the arrow curving round the front wheel (page 180 top left). The roof gear is the 20 tooth double bevel at the top of the hoggear sub-model. In the file the column runs down through hoggear (axle joiners 351, 365, 12 tooth bevel 352, bevel 356) and the front end has the 12 tooth double bevel 608 sitting 20 LDU from the rack 565, so 608 meshes the rack. The stretch between the column bottom and 608 was not traced through the build steps. checker-JO: roof knob is the black 20 tooth double bevel on top of the car (page 181 left, callout from the top left inset on page 180 with the arrow round the front wheel). Column traced by position: 846, joiner 365, axle 364, joiner 351, axle 350, bevel 352 meshing bevel 356 on axle 355, joiner 366, 11 long axle 439, joiner 440, axle 607 with bevel 608, which sits 20 LDU from rack 565. Not run in the engine."
+    },
+    {
+      "id": "42077-1/02",
+      "what": "Rolling the car turns the V engine under the hood, so its pistons pump",
+      "kind": "piston engine",
+      "where": {
+        "book": "6261603",
+        "page": 22,
+        "step": 44
+      },
+      "action": "turn",
+      "control": {
+        "part": "15038.dat",
+        "index": 1088,
+        "at": [
+          245.0,
+          -87.5,
+          277.1
+        ],
+        "name": "rear wheel rim, right"
+      },
+      "must_move": [
+        {
+          "part": "2851.dat",
+          "index": 146,
+          "at": [
+            38.5,
+            -172.8,
+            169.5
+          ],
+          "name": "engine piston"
+        },
+        {
+          "part": "2851.dat",
+          "index": 147,
+          "at": [
+            -24.8,
+            -182.4,
+            170.6
+          ],
+          "name": "engine piston, other bank"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 0,
+          "at": [
+            90.8,
+            -171.7,
+            38.5
+          ],
+          "name": "body beam"
+        },
+        {
+          "part": "15038.dat",
+          "index": 1085,
+          "at": [
+            -208.5,
+            -88.8,
+            -354.7
+          ],
+          "name": "front wheel rim, left"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-J",
+      "confirmed_by": "reader-W1-12",
+      "notes": "Page 181 bottom right inset shows the engine seen through the body. Drive path read from the file: rear wheels drive the differential 59 (28 tooth bevel), whose 12 tooth bevel 61 sits on the same line as the 20 tooth double bevel 58 at z 321; 58 sits 40 LDU under the 12 tooth double bevel 178 of the engine sub-model, which is the crankshaft drive. The link 61 to 58 is read from positions. The book shows no turning arrow on the wheel, so there is no demo of the hand motion; the picture is the engine x-ray. checker-JO: left draft. Page 181 shows the engine only as a see-through picture with no arrow, so nothing on the page says rolling the wheel turns it, and I did not trace the drive from rim 1088 to the pistons. reader-W1-12 checked and changed the page from 181 to 22 step 44: that step drops the finished V engine, with the gear on its shaft, onto the rear axle where the tan differential gear shows (page 21 steps 42 and 43 add the crank gear). Page 181 only has an x-ray inset of the engine. Listing (axes read from the parts): rear rim 1088 is on the differential axle line; the 28 tooth differential 59 meets the 20 tooth double bevel 58 at a right angle with 58 sitting 40 LDU from the crossing point (the right spacing for 20 against 28); 58 meshes the 12 tooth double bevel 178 on parallel axles 40 LDU apart (20 plus 12 teeth); 178, axle 177, axle 175 and crankshaft 148 are one line. No hand-motion demo exists in the book."
+    },
+    {
+      "id": "42077-1/03",
+      "what": "Pushing down on the car compresses all four suspension springs",
+      "kind": "shock absorber",
+      "where": {
+        "book": "6261603",
+        "page": 181,
+        "step": null
+      },
+      "action": "press",
+      "control": {
+        "part": "41239.dat",
+        "index": 0,
+        "at": [
+          90.8,
+          -171.7,
+          38.5
+        ],
+        "name": "body beam"
+      },
+      "must_move": [
+        {
+          "part": "4255.dat",
+          "index": 583,
+          "at": [
+            -76.8,
+            -164.9,
+            -358.5
+          ],
+          "name": "front shock cylinder, left"
+        },
+        {
+          "part": "4255.dat",
+          "index": 586,
+          "at": [
+            83.2,
+            -164.9,
+            -361.5
+          ],
+          "name": "front shock cylinder, right"
+        },
+        {
+          "part": "4255.dat",
+          "index": 94,
+          "at": [
+            -104.7,
+            -215.8,
+            281.6
+          ],
+          "name": "rear shock cylinder, left"
+        },
+        {
+          "part": "4255.dat",
+          "index": 107,
+          "at": [
+            135.3,
+            -215.8,
+            277.0
+          ],
+          "name": "rear shock cylinder, right"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "15038.dat",
+          "index": 1085,
+          "at": [
+            -208.5,
+            -88.8,
+            -354.7
+          ],
+          "name": "front wheel rim, left"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-J",
+      "confirmed_by": "checker-JO",
+      "notes": "Page 181 top left inset shows up and down arrows on the wheels. Four spring shocks sit in the front and rear axle sub-models (cylinders high on the body, rods low at the wheels). The control is a body beam in the main car model, not a knob. checker-JO: page 181 top left inset has the up/down arrows on the wheels. Checked in the listing: cylinders sit high (y -165 front, -216 rear), piston rods low (y -72) at the front wheels. Lead 2026-12-03: shock halves removed from must_stay (they tilt on their pins as the suspension works; FORMAT.md press rule)."
+    },
+    {
+      "id": "42077-1/04",
+      "what": "The hood lifts open on its hinges",
+      "kind": "linkage",
+      "where": {
+        "book": "6261603",
+        "page": 180,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [
+        {
+          "part": "32525.dat",
+          "index": 788,
+          "at": [
+            -117.2,
+            -203.7,
+            -376.6
+          ],
+          "name": "hood beam, left"
+        },
+        {
+          "part": "32525.dat",
+          "index": 804,
+          "at": [
+            122.8,
+            -203.7,
+            -381.1
+          ],
+          "name": "hood beam, right"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 0,
+          "at": [
+            90.8,
+            -171.7,
+            38.5
+          ],
+          "name": "body beam"
+        },
+        {
+          "part": "15038.dat",
+          "index": 1085,
+          "at": [
+            -208.5,
+            -88.8,
+            -354.7
+          ],
+          "name": "front wheel rim, left"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-J",
+      "confirmed_by": "checker-JO",
+      "notes": "Page 180 bottom left inset shows the front hood swinging up with an arrow. By hand, no knob. Beams are the two 11 long beams of the hood1 and hood2 sub-models (the hood is built in two halves); a confirmer should check the halves open the way the picture shows. checker-JO: page 180 bottom left inset shows the hood lifting (white arrow). hood1 and hood2 are the hood sub-models; their 11 long beams (y -204, z -377/-381) are on the hood. Not traced against hinge steps."
+    },
+    {
+      "id": "42077-1/05",
+      "what": "The doors swing open",
+      "kind": "linkage",
+      "where": {
+        "book": "6261603",
+        "page": 180,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [
+        {
+          "part": "41239.dat",
+          "index": 887,
+          "at": [
+            208.5,
+            -109.6,
+            -82.8
+          ],
+          "name": "door beam, right"
+        },
+        {
+          "part": "41239.dat",
+          "index": 900,
+          "at": [
+            -191.5,
+            -109.6,
+            -75.2
+          ],
+          "name": "door beam, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 0,
+          "at": [
+            90.8,
+            -171.7,
+            38.5
+          ],
+          "name": "body beam"
+        },
+        {
+          "part": "15038.dat",
+          "index": 1085,
+          "at": [
+            -208.5,
+            -88.8,
+            -354.7
+          ],
+          "name": "front wheel rim, left"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-J",
+      "confirmed_by": "checker-JO",
+      "notes": "Page 180 bottom left inset shows the door swinging out with a curved arrow. By hand, no knob. Beams are 13 long beams from the door1 and door2 sub-models. checker-JO: page 180 bottom left inset shows a door swinging (curved arrow). door1 and door2 are sub-models named for the doors; 887 and 900 are their 13 long beams, one on each side."
+    },
+    {
+      "id": "42077-1/06",
+      "what": "The rear body section lifts up and open to show the engine and rear axle",
+      "kind": "linkage",
+      "where": {
+        "book": "6261603",
+        "page": 181,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [
+        {
+          "part": "32526.dat",
+          "index": 984,
+          "at": [
+            -103.9,
+            -196.4,
+            321.9
+          ],
+          "name": "rear section bent beam, left"
+        },
+        {
+          "part": "32526.dat",
+          "index": 985,
+          "at": [
+            136.1,
+            -196.4,
+            317.4
+          ],
+          "name": "rear section bent beam, right"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 0,
+          "at": [
+            90.8,
+            -171.7,
+            38.5
+          ],
+          "name": "body beam"
+        },
+        {
+          "part": "15038.dat",
+          "index": 1088,
+          "at": [
+            245.0,
+            -87.5,
+            277.1
+          ],
+          "name": "rear wheel rim, right"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-J",
+      "confirmed_by": "checker-JO",
+      "notes": "Page 181 top right inset shows the whole rear panel and roof rail swinging up with big arrows. By hand, no knob. The beams are from the back sub-model; the rear roof (rearroof sub-model) may move with it and I did not decide that. checker-JO: page 181 top right inset shows the rear body and roof rail swinging up. Beams 984 and 985 are in the back sub-model. Whether the rear roof also swings is not claimed."
+    }
+  ]
+}

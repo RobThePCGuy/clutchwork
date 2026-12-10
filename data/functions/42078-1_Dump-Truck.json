@@ -1,0 +1,357 @@
+{
+  "set": "42078-1",
+  "model": "models/omr/42078-1_Dump-Truck.mpd",
+  "title": "Mack LR (refuse truck, the B-model of the Mack Anthem set)",
+  "books": {
+    "42078_X_Mack": "42078_X_Mack LR book, 468 pages; the file name has a stray character after Mack"
+  },
+  "not_in_file": "The file has leftover 9V motor part names inside the lift arms; no motor is part of the real build.",
+  "functions": [
+    {
+      "id": "42078-1_Dump-Truck/01",
+      "what": "Turning the knob on the front of the cab roof steers the front wheels",
+      "kind": "steering",
+      "where": {
+        "book": "42078_X_Mack",
+        "page": 466,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "18575.dat",
+        "index": 773,
+        "at": [
+          60.0,
+          -280.0,
+          -670.0
+        ],
+        "name": "20 tooth double bevel at the top front of the cab"
+      },
+      "must_move": [
+        {
+          "part": "56145.dat",
+          "index": 478,
+          "at": [
+            120.0,
+            0.0,
+            -680.0
+          ],
+          "name": "front wheel rim, right"
+        },
+        {
+          "part": "56145.dat",
+          "index": 488,
+          "at": [
+            -120.0,
+            0.0,
+            -680.0
+          ],
+          "name": "front wheel rim, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "chassis beam"
+        },
+        {
+          "part": "56145.dat",
+          "index": 214,
+          "at": [
+            130.0,
+            0.0,
+            0.0
+          ],
+          "name": "rear wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-J",
+      "confirmed_by": "checker-JO",
+      "notes": "Page 466 top left inset shows a ring arrow on a knob at the top front of the cab and a curved arrow at the front wheel. The only gear that high at the cab front is 773; this was matched by position and the picture, and the path down to the front axle was not traced, so a confirmer must check it. checker-JO: page 466 top left inset confirmed (ring arrow on the front-cab-top knob, curved arrow at the front wheel). Traced: knob 773 on axle 770, then joiner 576, axle 573, joiner 466, axle 299, joiner 298, axle 297 down x 60 z -680 to the steering arm 296 (33299b, a liftarm on the front axle) at the wheel line; there is no rack in this model, the arm steers."
+    },
+    {
+      "id": "42078-1_Dump-Truck/02",
+      "what": "The front lifting arms raise the bin high over the cab",
+      "kind": "linear actuator",
+      "where": {
+        "book": "42078_X_Mack",
+        "page": 466,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "18575.dat",
+        "index": 1094,
+        "at": [
+          200.0,
+          -40.0,
+          -260.0
+        ],
+        "name": "side gear ahead of the rear wheels"
+      },
+      "must_move": [
+        {
+          "part": "40490.dat",
+          "index": 1097,
+          "at": [
+            140.0,
+            -236.0,
+            -608.0
+          ],
+          "name": "lift arm beam"
+        },
+        {
+          "part": "41239.dat",
+          "index": 1240,
+          "at": [
+            -160.0,
+            -201.5,
+            -904.2
+          ],
+          "name": "fork arm beam"
+        },
+        {
+          "part": "62274.dat",
+          "index": 1087,
+          "at": [
+            160.0,
+            -141.7,
+            -565.0
+          ],
+          "name": "lift actuator piston head"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 130,
+          "at": [
+            60.0,
+            0.0,
+            -300.0
+          ],
+          "name": "chassis beam"
+        },
+        {
+          "part": "56145.dat",
+          "index": 214,
+          "at": [
+            130.0,
+            0.0,
+            0.0
+          ],
+          "name": "rear wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-06",
+      "confirmed_by": "confirmer-04",
+      "notes": "confirmer-04 (2026-12-04): page 466 inset 2 ring arrow on the side gear with the arms swinging up. Gear 1094, axle 1093, bevels 1095 and 1092, axle 1091 into actuator 1084; shaft 1114, 1125 carries on to the other actuator (1127, 1124, 1123). | Earlier notes: Traced by tracer-06: page 466 inset 2 ring arrow on the side gear (inset 1 is the steering knob). Gear 1094, axle 1093, bevel 1095 to bevel 1092, axle 1091, into the lift actuator (1084); the same shaft crosses to gear 1126 and the other actuator. No selector. Earlier notes: UNTRACEABLE: page 466 shows two possible hand inputs for the arm swing: a black round knob on the cab roof (inset 1, ring arrow) and the rear wheel (inset 2, ring arrow). The page does not say which one lifts the arms, and in the file I traced neither to the lift1 and lift2 actuators. reader-W1-11 read pages 466 and 467 (2026-12-03). Earlier notes: Page 466 top right inset shows the arms swinging the bin up and back over the cab with a big arrow, and a ring arrow at the rear wheel. The arms are driven by linear actuators (lift1 and lift2 sub-models, 8x2x2 actuators with a gear train 1092, 1094, 1095). The hand control (the ring arrow at the rear, probably a gear at the side) was not identified, so control is null. checker-JO: left draft. Page 466 top right inset matches (arms swing the fork over the cab), but control is still null and I did not trace the lift parts."
+    },
+    {
+      "id": "42078-1_Dump-Truck/03",
+      "what": "The bin on the front fork tips over so its contents fall into the hopper",
+      "kind": "linkage",
+      "where": {
+        "book": "42078_X_Mack",
+        "page": 467,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [
+        {
+          "part": "40490.dat",
+          "index": 1212,
+          "at": [
+            -140.0,
+            -19.7,
+            -1104.4
+          ],
+          "name": "fork beam, left"
+        },
+        {
+          "part": "40490.dat",
+          "index": 1259,
+          "at": [
+            140.0,
+            -19.7,
+            -1104.4
+          ],
+          "name": "fork beam, right"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "chassis beam"
+        },
+        {
+          "part": "56145.dat",
+          "index": 214,
+          "at": [
+            130.0,
+            0.0,
+            0.0
+          ],
+          "name": "rear wheel rim"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "drafter-J",
+      "confirmed_by": "",
+      "notes": "UNTRACEABLE: tracer-06. Page 467 top left shows no knob; it follows the arm raise on page 466, so it is probably the linkage tipping the fork at the top of the stroke of gear 1094 (row 02), but trace_drive stops at the actuators and I could not follow the links to fork beams 1212 and 1259. Earlier notes: UNTRACEABLE: page 467 top left shows the bin tipping with curved arrows and no knob or wheel in that inset, so the hand input is not shown. The parts listed (fork beams) are the moving side only. reader-W1-11 read page 467 (2026-12-03). Earlier notes: Page 467 top left inset shows the fork with curved arrows tipping the bin and the hopper flap opening. The fork and bin are the frontfork and junkbin sub-models. The turning input was not identified, so control is null. checker-JO: left draft. Page 467 top left inset matches; control null and parts not traced."
+    },
+    {
+      "id": "42078-1_Dump-Truck/04",
+      "what": "The compactor plate inside the body slides back and forth to squash the load",
+      "kind": "rack",
+      "where": {
+        "book": "42078_X_Mack",
+        "page": 467,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "18575.dat",
+        "index": 537,
+        "at": [
+          -150.0,
+          0.0,
+          -400.0
+        ],
+        "name": "side gear under the body that drives the compactor"
+      },
+      "must_move": [
+        {
+          "part": "18942.dat",
+          "index": 1542,
+          "at": [
+            0.0,
+            -80.0,
+            -411.0
+          ],
+          "name": "compactor rack"
+        },
+        {
+          "part": "64782.dat",
+          "index": 1505,
+          "at": [
+            0.0,
+            -285.8,
+            -516.8
+          ],
+          "name": "compactor plate panel"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 130,
+          "at": [
+            60.0,
+            0.0,
+            -300.0
+          ],
+          "name": "chassis beam"
+        },
+        {
+          "part": "56145.dat",
+          "index": 214,
+          "at": [
+            130.0,
+            0.0,
+            0.0
+          ],
+          "name": "rear wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-06",
+      "confirmed_by": "confirmer-04",
+      "notes": "confirmer-04 (2026-12-04): page 467 middle inset. Gear 537, axle 524, 16 tooth 525, 535, 533 (40 LDU each), axle 531, joiner 1315, axle 1308, 12 tooth 1309 over rack 1542 (40 LDU below the gear axis in height) in the scissor compactor. | Earlier notes: Traced by tracer-06: page 467 middle inset ring arrow near the wheels. Gear 537, axle 524, gears 525, 535, 533, axles 531, 1315, 1308, 12 tooth 1309 on rack 1542 (rack link POSSIBLE in trace_drive, 15 LDU pitch). No selector. Earlier notes: UNTRACEABLE: page 467 middle inset (x-ray of the body) shows the compactor plate with a double arrow and a ring arrow near the rear wheels, so a wheel may be the input, but no part could be traced from it to the scissor rack. reader-W1-11 read page 467 (2026-12-03). Note: page 467 right also shows the tailgate swinging open with a ring arrow on a black knob at the top rear of the body; no row exists for it. Earlier notes: Page 467 middle inset (an x-ray of the body) shows a white double arrow on the plate and a ring arrow near the wheels. The plate rides on a scissor arrangement (scissorscomp sub-model) with a rack. The knob that drives it was not identified, so control is null. checker-JO: left draft. Page 467 middle inset (x-ray, white double arrow on the plate, ring arrow near the wheels) matches; control null and parts not traced."
+    },
+    {
+      "id": "42078-1_Dump-Truck/05",
+      "what": "Turning the knob on the top rear of the body opens and closes the tailgate",
+      "kind": "linear actuator",
+      "where": {
+        "book": "42078_X_Mack",
+        "page": 467,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 1770,
+        "at": [
+          0.0,
+          -410.0,
+          40.0
+        ],
+        "name": "12 tooth double bevel knob at the top of the rear body"
+      },
+      "must_move": [
+        {
+          "part": "92696.dat",
+          "index": 1762,
+          "at": [
+            0.0,
+            -280.0,
+            120.0
+          ],
+          "name": "tailgate actuator piston"
+        },
+        {
+          "part": "41239.dat",
+          "index": 1792,
+          "at": [
+            -100.0,
+            -241.3,
+            176.4
+          ],
+          "name": "tailgate beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "chassis beam"
+        },
+        {
+          "part": "56145.dat",
+          "index": 214,
+          "at": [
+            130.0,
+            0.0,
+            0.0
+          ],
+          "name": "rear wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-J",
+      "confirmed_by": "checker-JO",
+      "notes": "Page 467 right inset shows a ring arrow on the top knob and a big arrow swinging the tailgate. Read from positions: the knob 1770 sits above the 24 tooth gear 1739, which meshes the 8 tooth gear 1713 (40 LDU apart); the 12 tooth bevel 1714 then meshes the 20 tooth bevel 1764, which sits on the 4x1x1 linear actuator body (1759 to 1762) whose axle 1763 drives the piston. Whether 1770 and 1739 share an axle was not checked against the build steps. checker-JO: page 467 right inset shows the ring arrow on the top knob and the tailgate swinging. Chain checked by position: knob 1770 and 24 tooth 1739 are on the same vertical axle 1738 (axle 5); 1739 meshes 8 tooth 1713 (40 apart) on axle 1710 with bevel 1714, which meshes 20 tooth bevel 1764 on the horizontal axle 1767 through the actuator body 1759 (apex at 0,-320,0). Gear-level meshing not run in the engine."
+    }
+  ]
+}

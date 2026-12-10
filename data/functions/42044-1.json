@@ -1,0 +1,90 @@
+{
+  "set": "42044-1",
+  "model": "models/omr/42044-1.mpd",
+  "title": "Display Team Jet",
+  "books": {
+    "6143800": "Display Team Jet, the only book for this model (6150241 is the B-model book)"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "42044-1/01",
+      "what": "Turning the gear on the side of the body raises and lowers the landing gear (nose wheel and both main wheels move together)",
+      "kind": "linkage",
+      "where": {
+        "book": "6143800",
+        "page": 45,
+        "step": 42
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 97,
+        "at": [
+          -80.0,
+          -60.0,
+          60.0
+        ],
+        "name": "12 tooth bevel gear on the side of the body"
+      },
+      "must_move": [
+        {
+          "part": "42610.dat",
+          "index": 106,
+          "at": [
+            -20.0,
+            -23.1,
+            75.5
+          ],
+          "name": "nose wheel rim"
+        },
+        {
+          "part": "42610.dat",
+          "index": 104,
+          "at": [
+            -120.0,
+            -22.0,
+            247.6
+          ],
+          "name": "main wheel rim, one side"
+        },
+        {
+          "part": "42610.dat",
+          "index": 105,
+          "at": [
+            80.0,
+            -22.0,
+            247.6
+          ],
+          "name": "main wheel rim, other side"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 6,
+          "at": [
+            20.0,
+            -60.0,
+            140.0
+          ],
+          "name": "long beam of the body"
+        },
+        {
+          "part": "32525.dat",
+          "index": 44,
+          "at": [
+            0.0,
+            -87.5,
+            376.1
+          ],
+          "name": "beam in the tail"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-D",
+      "confirmed_by": "reader-W3-04",
+      "notes": "Checker-D left this draft. Verified: page 45 step 42 fits the wheels and shows the red turning arrow on this gear; it is the only gear in the file; the nose wheel hangs on liftarms driven by the axle chain from it. Not verified: that the same gear also swings the two main wheels (the link to them, steering link index 34, was read from positions only), and the book never calls it landing gear. Page 45 (last build step) shows a red turning arrow on this gear; there is no function demo page in the book. I read the gear as the landing gear drive from the part layout (axle chain from the gear to the bent liftarms holding the nose wheel, a steering link 9L to the rear legs) and from the wheels being built as swinging legs in steps 41 and 42. I did not see the book say 'landing gear' anywhere, so the purpose of the gear is inferred. Other possible motion (tail fin linked by a 13 beam to the cockpit, pages 22 to 24) has no arrow or demo, so I did not write a row for it. reader-W1-06 (checked, not confirmed): page 45 step 42 re-read, red turning arrow on the side gear, wheels on swing arms; the page is the last build step so it shows the arrow but no raised or lowered wheels. The listing agrees with the earlier note: gear 97 is the only gear (12 tooth double bevel on axle 96, x -60 to -80, z 60), then axle joiner 14 and axle 8 (z 60) to the bent 3 x 3 x 0.5 liftarms 9 and 10 that carry the nose wheel (pin 11, rim 106 at z 75.5); at z 260 the same pattern (axle 25, liftarms 26 and 27, axle 4 index 30) swings the main wheels, joined side to side by the 9L steering link 34 (x -102 to 58, y -22) and front to rear by what looks like the yellow Beam 15 (index 6, z -10 to 290). I could not see that beam tied to the two cranks in the listing, so the nose and main links are still inferred. Left draft. | reader-W2-04 (2026-12-03): not confirmed, left draft. Page 45 step 42 re-read: red turning arrow on the side gear, wheels fitted to swing arms. Traced from the parts listing (110 parts, whole file): gear 97 on axle 96 (x -60) to joiner 14, to axle-pin 8 (z 60) carrying the two bent liftarms 9 and 10, which hold pin 11 and the nose rim 106: nose chain holds. Main wheels: the same pattern at z 260 (axle 25, liftarms 26 and 27, joiner 28, axle 30, boss beams 102 and 103) with the 9L link 34 tying the two main legs together, but nothing shown ties the nose axle (z 60) to the main axle (z 260): yellow beam 15 (index 6, x 20) and its twin 62 have pins at z 120 to 240 but I could not show those pins grip the liftarms. Page 46 shows the finished jet with no raised-gear demo. The book never calls it landing gear. | reader-W3-04 (2026-12-04): confirmed. The missing link is there: steering link 34 runs from towball 12 on the nose liftarms (z 97) to towball 29 on the main liftarms (z 248), 8 studs apart, so gear 97 swings nose and main wheels together. Page 45 step 42 shows the arrow on the gear."
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "set": "42021-1",
+  "model": "models/omr/42021-1_Snow-Motorcycle.mpd",
+  "title": "Snow Motorcycle (B model)",
+  "books": {
+    "6073145": "Snow Motorcycle, the only book for this model (no demo page)"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "42021-1_Snow-Motorcycle/01",
+      "what": "Turning the handlebar steers the front ski on its shock absorber fork",
+      "kind": "steering",
+      "where": {
+        "book": "6073145",
+        "page": 34,
+        "step": 21
+      },
+      "action": "turn",
+      "control": {
+        "part": "3706.dat",
+        "index": 72,
+        "at": [
+          20.0,
+          -76.8,
+          -75.5
+        ],
+        "name": "handlebar axle (with the two grip teeth)"
+      },
+      "must_move": [
+        {
+          "part": "60483.dat",
+          "index": 84,
+          "at": [
+            0.0,
+            171.1,
+            -162.6
+          ],
+          "name": "ski fork beam"
+        },
+        {
+          "part": "4254.dat",
+          "index": 80,
+          "at": [
+            20.0,
+            171.2,
+            -162.5
+          ],
+          "name": "fork shock absorber rod"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32524.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "main frame beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-A",
+      "confirmed_by": "reader-W1-08",
+      "notes": "No demo page; page 39 shows the finished model. The handlebar-to-fork link was not checked in the build steps. Checker-A: Left draft: no function arrow in the book and the control-to-mover link was not traced; row 03 control is a body beam, not a hand control. Confirmed by reader-W1-08: no demo page. Fixed where from page 39 (finished model) to page 34 step 21 (the fork unit is pinned to the frame, circled). Traced in the parts listing: the handlebar crossbar (axle 6, index 72), the 13-beam fork (58), the fork shock (80, 81) and the ski (84) are all in one sub-model (sub 03, nested sub 07), built on pages 28 to 33 and joined to the main frame (index 0) at step 21, so turning the handlebar turns the whole fork and ski."
+    },
+    {
+      "id": "42021-1_Snow-Motorcycle/02",
+      "what": "Turning the track gears runs the rubber track around",
+      "kind": "chain or track",
+      "where": {
+        "book": "6073145",
+        "page": 19,
+        "step": 9
+      },
+      "action": "turn",
+      "control": {
+        "part": "87407.dat",
+        "index": 95,
+        "at": [
+          10.0,
+          184.1,
+          162.5
+        ],
+        "name": "front track gear"
+      },
+      "must_move": [
+        {
+          "part": "15379.dat",
+          "index": 105,
+          "at": [
+            20.0,
+            208.1,
+            167.5
+          ],
+          "name": "track tread"
+        },
+        {
+          "part": "15379.dat",
+          "index": 115,
+          "at": [
+            20.0,
+            138.1,
+            234.9
+          ],
+          "name": "track tread, top run"
+        },
+        {
+          "part": "87407.dat",
+          "index": 94,
+          "at": [
+            10.0,
+            184.1,
+            362.5
+          ],
+          "name": "rear track gear"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32524.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "main frame beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-A",
+      "confirmed_by": "reader-W1-08",
+      "notes": "No demo page, no arrow. The first two track gears pair at each end; which one is the hand control was not checked. Checker-A: Left draft: no function arrow in the book and the control-to-mover link was not traced; row 03 control is a body beam, not a hand control. Confirmed by reader-W1-08: where fixed from page 39 to page 19 step 9 (the finished track with its sprocket gears). The four 20-tooth bevel gears (94, 95, 96, 97) are the track sprockets, any of them drives the track; checked 95, 94 and the treads against the listing."
+    },
+    {
+      "id": "42021-1_Snow-Motorcycle/03",
+      "what": "Pushing down on the body compresses the rear shock absorber between the body and the track unit",
+      "kind": "shock absorber",
+      "where": {
+        "book": "6073145",
+        "page": 21,
+        "step": 15
+      },
+      "action": "press",
+      "control": {
+        "part": "41239.dat",
+        "index": 7,
+        "at": [
+          20.0,
+          -31.5,
+          136.4
+        ],
+        "name": "long body beam (the body being pressed)"
+      },
+      "must_move": [
+        {
+          "part": "4255.dat",
+          "index": 141,
+          "at": [
+            20.0,
+            47.9,
+            52.9
+          ],
+          "name": "rear shock absorber cylinder, body end"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "15379.dat",
+          "index": 105,
+          "at": [
+            20.0,
+            208.1,
+            167.5
+          ],
+          "name": "track tread on the ground"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W2-10",
+      "confirmed_by": "reader-W3-02",
+      "notes": "No demo page; the shock absorber is only visible in the finished model. Control guessed. Checker-A: Left draft: no function arrow in the book and the control-to-mover link was not traced; row 03 control is a body beam, not a hand control. reader-W1-08 changed: action was turn on a guessed body beam; now press, same convention as other press rows (body beam is the pushed part). The shock cylinder (141) is the end on the body and the piston rod (140) the end at the track unit, so the cylinder is the mover and the rod stays; the old row had them the other way round. Shock goes in at step 15 (page 21). No demo, no arrow, and there is no seat in this model. (first drafted by drafter-A). reader-W2-10 changed: press row: must_stay reordered so the track tread (ground side, idx 105) comes first, then the piston rod at the track unit. Checked against page 21 step 15: the grey cylinder end with the blue pin goes into the body frame, the black rod end goes down into the track unit frame, so cylinder moves with the body and rod stays with the track. Everything else holds; a second reader can confirm. Lead 2026-12-03: shock halves removed from must_stay (they tilt on their pins as the suspension works; FORMAT.md press rule). | reader-W3-02 (2026-12-04): confirmed. Page 21 step 15 viewed. The cylinder eye is on pin 27 through bent beams 28 and 29, rigid with the black frame (23, 18); that frame, beam 7's group and strut beams 52/53 form a triangle, so the body is one piece. The rod is on axle 149 in the track unit beams, which pivot on the frame at pins 22/144."
+    }
+  ]
+}

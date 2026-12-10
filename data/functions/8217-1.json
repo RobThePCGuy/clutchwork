@@ -1,0 +1,90 @@
+{
+  "set": "8217-1",
+  "model": "models/omr/8217-1.mpd",
+  "title": "Green helicopter (8217)",
+  "books": {
+    "4118047": "Single 16 page book for the main model"
+  },
+  "not_in_file": "The white tubes (skids and tail loop) are not in the file.",
+  "functions": [
+    {
+      "id": "8217-1/01",
+      "what": "Rolling the helicopter along on its wheels turns the main rotor through a pair of bevel gears",
+      "kind": "gear train",
+      "where": {
+        "book": "4118047",
+        "page": 16,
+        "step": 15
+      },
+      "action": "turn",
+      "control": {
+        "part": "4288.dat",
+        "index": 1,
+        "at": [
+          -57.0,
+          0.0,
+          0.0
+        ],
+        "name": "left rear wheel"
+      },
+      "must_move": [
+        {
+          "part": "3737.dat",
+          "index": 54,
+          "at": [
+            0.0,
+            -140.0,
+            -130.0
+          ],
+          "name": "main rotor blade axle, rear half"
+        },
+        {
+          "part": "3737.dat",
+          "index": 57,
+          "at": [
+            0.0,
+            -140.0,
+            130.0
+          ],
+          "name": "main rotor blade axle, front half"
+        },
+        {
+          "part": "3706.dat",
+          "index": 17,
+          "at": [
+            0.0,
+            -70.0,
+            0.0
+          ],
+          "name": "upright rotor shaft"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32009.dat",
+          "index": 24,
+          "at": [
+            30.0,
+            0.0,
+            40.0
+          ],
+          "name": "green frame beam, right side"
+        },
+        {
+          "part": "4079.dat",
+          "index": 26,
+          "at": [
+            0.0,
+            -18.0,
+            -40.0
+          ],
+          "name": "pilot seat"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-U",
+      "confirmed_by": "checker-TU",
+      "notes": "The book has no demo picture or arrow; page 16 step 15 shows the finished rotor. Traced through the build: page 4 step 3 puts a 12 tooth bevel on the wheel axle (index 0, wheels 1 and 25, bevel index 3), page 6 step 7 puts a second 12 tooth bevel at the foot of the upright shaft (index 18 on shaft 17), and the --near listing shows the two bevels mesh at the axle centre. The shaft reaches the rotor through connector index 20 and axle index 27 and the rotor blade axles (page 16 step 15). The tail loop and tail boom are not driven. [checker-TU] Checked all 16 pages: no demo, but step 3 (page 4) puts bevel 3 on the wheel axle, page 6 step 7 the second bevel at the foot of the upright shaft, page 16 step 15 the rotor axles. Listing: bevels 3 (-17,0,0) and 18 (0,-17,0) meet at the origin; shaft 17 and axle 27 are joined by connector 20; joiners 56 and 59 hold the rotor axles 54 and 57. The tail loop and tail boom are not driven."
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "set": "42023-1",
+  "model": "models/omr/42023-1_Dump-Truck.mpd",
+  "title": "Dump Truck (model 3 of 3 in set 42023)",
+  "books": {
+    "6079641": "Dump Truck book (76 pages)",
+    "6079643": "Wheel Loader book (60 pages)",
+    "6099637": "Excavator book (60 pages)",
+    "42023_X_42023 Scraper": "Scraper B-model book (no file for it in this task)"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "42023-1_Dump-Truck/01",
+      "what": "Turning the crosswise axle behind the cab tips the dump bed up and down through a bevel gear and a linear actuator",
+      "kind": "linear actuator",
+      "where": {
+        "book": "6079641",
+        "page": 66,
+        "step": 44
+      },
+      "action": "turn",
+      "control": {
+        "part": "59443.dat",
+        "index": 315,
+        "at": [
+          90.0,
+          0.0,
+          40.0
+        ],
+        "name": "black axle-end knob (with red bush) on the right end of the tipping axle, under the cab"
+      },
+      "must_move": [
+        {
+          "part": "64782.dat",
+          "index": 213,
+          "at": [
+            -80.0,
+            -60.0,
+            160.0
+          ],
+          "name": "dump bed panel, left"
+        },
+        {
+          "part": "64782.dat",
+          "index": 214,
+          "at": [
+            80.0,
+            -60.0,
+            160.0
+          ],
+          "name": "dump bed panel, right"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "40490.dat",
+          "index": 8,
+          "at": [
+            0.0,
+            0.0,
+            -100.0
+          ],
+          "name": "chassis beam 9"
+        },
+        {
+          "part": "32140.dat",
+          "index": 0,
+          "at": [
+            -20.0,
+            0.0,
+            0.0
+          ],
+          "name": "front chassis beam 2 x 4"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-B",
+      "confirmed_by": "checker-B",
+      "notes": "Checked by checker-B. Step 15 (page 61) adds the red bush and black joiner to the end of the crosswise axle; step 44 (page 66) shows a red curved arrow turning that knob while the bed is raised; demo page 75 shows the tipped bed. Control moved from the axle (index 313) to the knob that the hand actually turns (index 315, +x side, the side the page 75 photo shows; index 314 is the same knob on the other side). Gear path in the file: axle 313 carries the tan 20 tooth bevel (318) meshing the 12 tooth bevel (248) on the linear actuator (244 to 247). Bed panels 213/214 are the bed sides in sub06 and rise with the actuator. (id was 42023-1/01 until 2026-12-03)"
+    },
+    {
+      "id": "42023-1_Dump-Truck/02",
+      "what": "Turning the black knob on the cab roof steers the front wheels",
+      "kind": "steering",
+      "where": {
+        "book": "6079641",
+        "page": 75,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 23,
+        "at": [
+          0.0,
+          -152.0,
+          -60.0
+        ],
+        "name": "black knob (12 tooth double bevel) on the cab roof"
+      },
+      "must_move": [
+        {
+          "part": "55982.dat",
+          "index": 112,
+          "at": [
+            -70.0,
+            40.0,
+            -120.0
+          ],
+          "name": "front wheel rim, left"
+        },
+        {
+          "part": "55982.dat",
+          "index": 113,
+          "at": [
+            70.0,
+            40.0,
+            -120.0
+          ],
+          "name": "front wheel rim, right"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "55982.dat",
+          "index": 131,
+          "at": [
+            -70.0,
+            40.0,
+            240.0
+          ],
+          "name": "rear wheel rim"
+        },
+        {
+          "part": "40490.dat",
+          "index": 8,
+          "at": [
+            0.0,
+            0.0,
+            -100.0
+          ],
+          "name": "chassis beam 9"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-B",
+      "confirmed_by": "checker-B",
+      "notes": "Checked by checker-B. Demo page 75 has a curved arrow under the front wheel; the roof knob goes onto a vertical axle through the cab in step 36 (page 33). In the file the black 12 tooth double bevel (23) sits on axle 19, whose lower end carries the 180 degree angle connector (20) with a pin at each end (26, 27); those link through beams 178/179 to the angle connectors at the kingpins (195, 199) of the front wheels. The other control (the tipping knob) is shown separately on page 66, so this is the only unclaimed knob. I traced the lever chain in the parts list, not step by step through the book. Original drafter's note said 'unsure'; the control index is right. (id was 42023-1/02 until 2026-12-03)"
+    }
+  ]
+}

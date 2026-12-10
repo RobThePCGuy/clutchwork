@@ -1,0 +1,268 @@
+{
+  "set": "42114-1",
+  "model": "models/omr/42114-1.mpd",
+  "title": "6x6 Volvo Articulated Hauler",
+  "books": {
+    "6332383": "The only book, 456 pages. Page 441 is the app page"
+  },
+  "not_in_file": "The Control+ hub is in the file but not its battery wiring; the lights and horn are not shown as functions by the book.",
+  "functions": [
+    {
+      "id": "42114-1/01",
+      "what": "The big motor drives all six wheels so the hauler drives forwards and backwards",
+      "kind": "gear train",
+      "where": {
+        "book": "6332383",
+        "page": 441,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32062.dat",
+        "index": 608,
+        "at": [
+          40.0,
+          -60.0,
+          -530.0
+        ],
+        "name": "axle 2 in the XL motor output (first axle the motor turns)"
+      },
+      "must_move": [
+        {
+          "part": "15038.dat",
+          "index": 4654,
+          "at": [
+            -193.0,
+            -20.0,
+            -40.0
+          ],
+          "name": "rear left wheel rim"
+        },
+        {
+          "part": "15038.dat",
+          "index": 4660,
+          "at": [
+            193.0,
+            -20.0,
+            -40.0
+          ],
+          "name": "rear right wheel rim"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "main frame beam"
+        },
+        {
+          "part": "15458.dat",
+          "index": 4209,
+          "at": [
+            0.0,
+            -240.0,
+            -580.0
+          ],
+          "name": "dump body panel"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-P",
+      "confirmed_by": "reader-W3-06",
+      "notes": "Page 441 (app page, no arrows on the model; the multi-function screen and the left inset show the gearbox). The Control+ XL motor (index 439 at x=+40, z=-540) is the driver, I think, but I did not follow its axle through the gearbox (gearbox3 sub-model) so no control is named. Needs a motor. Control null. Checker-P: Filled control by the motor rule: XL motor 439 at x 40, its output axle 608 runs through joiner 415 into axle 11 (414) toward gearbox2. Treated as the drive motor; not traced to the wheels. Page 441 right picture has the drive arrows. Left draft. reader-W1-08 checked, left draft: page 441 is the app screen page and shows no arrow on the model, so the demo claim in this row is not backed by the page. The XL motor output axle (608) is real, but I did not follow it through the gearboxes to the wheels (4678 parts, gearbox sub-models unnamed beyond motors and gearbox2/3), so not confirmed. | reader-W2-04 (2026-12-03): not confirmed, left draft. Page 441 re-read: it is the Control+ app page. It shows the gearbox inset, the steering arrows and the tipping body; the only drive picture is the dump-body side view with a left and right arrow under it, none on the wheels or the XL motor. The chain from the XL motor output axle 608 (x 40, z -530) through gearbox2 and gearbox3 to the six wheel rims was not traced, so the must_move wheels are unproven. | reader-W3-06 (2026-12-04): confirmed, traced: XL output 608, 16T 80, selected clutch gear 52 on the axle at y -60, 16T 279, centre differential 281, axle 284, 28T casing gear 325 with pinions 293/227, axle line 72 to 75, 12T 81, rear differential 84/85, side axles and portal gears to rims 4654/4660. Page 441 right picture has the drive arrows. Earlier 'control null' remarks are out of date."
+    },
+    {
+      "id": "42114-1/02",
+      "what": "A motor changes the gearbox between its speeds and reverse (the app shows 1, 2, 3 and R)",
+      "kind": "gear shift",
+      "where": {
+        "book": "6332383",
+        "page": 441,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "3708.dat",
+        "index": 418,
+        "at": [
+          -40.0,
+          -60.0,
+          -430.0
+        ],
+        "name": "axle 12 in the L motor output (first axle the motor turns)"
+      },
+      "must_move": [
+        {
+          "part": "35188.dat",
+          "index": 135,
+          "at": [
+            -40.0,
+            -60.0,
+            -200.0
+          ],
+          "name": "changeover rotary catch in the gearbox"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 16,
+          "at": [
+            0.0,
+            -40.0,
+            -80.0
+          ],
+          "name": "gearbox frame"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-06",
+      "confirmed_by": "confirmer-07",
+      "notes": "Traced by tracer-06: L motor (615, bush 616), axle 418, joiners and axles 417, 416, 136, 129 to the rotary catch 135 (all measured axle fits). The catch sits between driving rings 126, 127 and 128 and is what selects 1, 2, 3 and R on page 441. How far each ring moves was not traced, and the earlier must_move wheel was replaced by the catch. Earlier notes: Page 441 left inset: a gearbox picture with a 1 2 3 R diagram and the app icon. Which motor shifts it (probably the Control+ L motor, index 615) and which part it moves was not traced. Needs a motor. Control null. Checker-P: Not filled. The L motor (615, x -40) turns axle 12 (418); that line reaches driving rings 126 and 128 but the same line also feeds gear 171 to 173 toward the tipping bevels, so one motor may do both. Not traced. UNTRACEABLE: reader-W1-08 did not trace this. The motors are in the file (sub-model motors), but the L motor line that reaches the driving rings is shared with the tipper line, so I could not say which first axle belongs to gear shifting alone. Page 441 left inset only shows the 1 2 3 R diagram. | confirmer-07 (2026-12-04): Page 441 left inset. L motor 615, axle 418 and the keyed joiners and axles to rotary catch 135 are all measured fits."
+    },
+    {
+      "id": "42114-1/03",
+      "what": "A motor swings the front half of the truck sideways against the rear half to steer (articulated steering)",
+      "kind": "steering",
+      "where": {
+        "book": "6332383",
+        "page": 441,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [
+        {
+          "part": "99010.dat",
+          "index": 1008,
+          "at": [
+            0.0,
+            -20.0,
+            -760.0
+          ],
+          "name": "turntable top of the steering joint, in the cab frame"
+        },
+        {
+          "part": "15038.dat",
+          "index": 4656,
+          "at": [
+            -193.0,
+            -20.0,
+            -880.0
+          ],
+          "name": "front left wheel rim"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "main frame beam"
+        },
+        {
+          "part": "15038.dat",
+          "index": 4654,
+          "at": [
+            -193.0,
+            -20.0,
+            -40.0
+          ],
+          "name": "rear left wheel rim"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "drafter-P",
+      "confirmed_by": "",
+      "notes": "UNTRACEABLE: tracer-06. The steering motor hub 1052 drives axle 2101, bevels 2102, 2131, 2129 and the small steering wheel 2318 and nothing else. Pins 2057 and 2058 beside the hub and the linkage toward beam 2103 by the turntable 1008 join no traceable shaft, so I cannot show which turning part swings the joint. Gear 930, named earlier as a candidate, is part of the engine drive (differential 2374), not steering. Earlier notes: Page 441 middle inset: the front of the truck seen from above with two curved arrows and the app icon. The large angular motor sits in the steermotor sub-model in the cab (parts 1047 to 1052). The turntable 1008 at z=-760 is the joint by position. The small steering wheel (index 2318) is in the cab; I do not know if the motor turns it. Needs a motor. Control null. Checker-P: Not filled. The large angular motor (steermotor sub-model, drive hub 1052) sits at z -960; the first gear it turns could be 2102 or 930 and I could not tell which. UNTRACEABLE: reader-W1-08 did not trace this. The angular motor (steermotor sub-model, around z -960) has two candidate first gears (2102 and 930) and I could not tell which one turns the articulation joint."
+    },
+    {
+      "id": "42114-1/04",
+      "what": "A motor raises the dump body to tip the load out at the back and lowers it again",
+      "kind": "linear actuator",
+      "where": {
+        "book": "6332383",
+        "page": 441,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32062.dat",
+        "index": 608,
+        "at": [
+          40.0,
+          -60.0,
+          -530.0
+        ],
+        "name": "axle 2 in the XL motor output (first axle the motor turns)"
+      },
+      "must_move": [
+        {
+          "part": "15458.dat",
+          "index": 4209,
+          "at": [
+            0.0,
+            -240.0,
+            -580.0
+          ],
+          "name": "dump body panel"
+        },
+        {
+          "part": "64782.dat",
+          "index": 4231,
+          "at": [
+            0.0,
+            -160.0,
+            -440.0
+          ],
+          "name": "dump body panel"
+        },
+        {
+          "part": "62274.dat",
+          "index": 4193,
+          "at": [
+            238.0,
+            -251.2,
+            -233.5
+          ],
+          "name": "actuator piston head, right"
+        },
+        {
+          "part": "62274.dat",
+          "index": 4202,
+          "at": [
+            -238.0,
+            -251.2,
+            -233.5
+          ],
+          "name": "actuator piston head, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 16,
+          "at": [
+            0.0,
+            -40.0,
+            -80.0
+          ],
+          "name": "gearbox frame"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-06",
+      "confirmed_by": "confirmer-07",
+      "notes": "Traced by tracer-06: XL motor, axle 608 down the drive line (415, 414, 413, 78), spur gears 79, 107, 114, 116, 113 to axle 100 and joiner 102. Selector position: driving ring 126 shifted back onto clutch gear 141 (it can instead take 101); then 141, 178, axle 176, 177, 171, 173, axle 172, joiner 185, axle 792, bevel 793, bevels 834 and 865, actuator axles and 12 tooth gears 820 and 851. trace_drive does not link ring 126 to gears 101 or 141, so that step is by position (same axis, within reach). The tipper is driven by the XL motor, not the L motor; the L motor sets the catch that moves the rings. Earlier notes: Page 441 right inset: the dump body tilts up with an arrow and the app icon. Two linear actuators sit at x=+-140 (indexes 4191 and 4200). Which motor drives them and the gears between were not traced. Needs a motor. Control null. Checker-P: Not filled. Tipping bevel pair 793 meets 834 and 865 on the two actuator axles, fed by axle 792; its source (L motor via gear 171 to 173 is likely) not traced. UNTRACEABLE: reader-W1-08 did not trace this. Two linear actuators at x +-140 are fed by a bevel pair (793 meeting 834 and 865); the motor that feeds axle 792 is not established, and the same motor line also feeds the gear shift. | confirmer-07 (2026-12-04): Page 441 right inset. XL motor line to ring 126 on joiner 102, clutch gear 141, then to bevel 793, 834/865 and gears 820/851. Also checked past 820: it meets 20 tooth bevel 825 and 12 tooth 827 on the actuator input (their axes cross at one point; 851 side is the mirror)."
+    }
+  ]
+}

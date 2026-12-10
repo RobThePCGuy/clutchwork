@@ -1,0 +1,161 @@
+{
+  "set": "42029-1",
+  "model": "models/omr/42029-1.mpd",
+  "title": "Customized Pick-Up Truck",
+  "books": {
+    "6120834": "Book 1 of 2 (chassis, drivetrain, steering)",
+    "6092217": "Book 2 of 2 (body, bed, function demo pages 65 and 78)",
+    "42029 Forest Skidder 1 of 3 / 2 of 3 / 3 of 3": "B-model books for the Forest Skidder (no file for it in this task)"
+  },
+  "not_in_file": "Power Functions motor and battery box shown on pages 66 to 77 and 78 are an optional add-on (set 8293), not in the file. Steering with the cab steering wheel, the V8 engine that moves with the wheels, the four shock absorbers and the front and rear differentials are built in the books but are not pointed out with arrows or a demo picture, so no rows are written for them.",
+  "functions": [
+    {
+      "id": "42029-1/01",
+      "what": "With the selector in position 1, turning the crank gear reels the winch cable in and out",
+      "kind": "winch",
+      "where": {
+        "book": "6092217",
+        "page": 65,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 155,
+        "at": [
+          -180.0,
+          17.3,
+          -84.9
+        ],
+        "name": "crank: 12 tooth double bevel gear on the left side behind the front wheel"
+      },
+      "must_move": [
+        {
+          "part": "3648b.dat",
+          "index": 842,
+          "at": [
+            -20.0,
+            73.6,
+            -462.8
+          ],
+          "name": "24 tooth winch drum gear"
+        },
+        {
+          "part": "4716.dat",
+          "index": 837,
+          "at": [
+            -20.0,
+            33.6,
+            -464.5
+          ],
+          "name": "worm gear on the winch"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            13.8,
+            -4.9
+          ],
+          "name": "chassis beam 15"
+        },
+        {
+          "part": "32278.dat",
+          "index": 85,
+          "at": [
+            0.0,
+            12.1,
+            35.0
+          ],
+          "name": "chassis beam 15, further back"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-B",
+      "confirmed_by": "checker-B",
+      "notes": "Demo page 65 of book 2 (6092217) shows the crank gear with a curved arrow and the yellow gear selector with positions 1 and 2; page 78 repeats it as the function summary. Position 1 is the winch, position 2 the bed tilt. The crank is matched by position (the only 12 tooth double bevel gear low on the left side behind the front wheel, next to the 20 tooth bevel at index 26). The checker tries every gear position, so no part of the other function is listed as must_stay. The winch drum gear and worm at the front (z about -460) are matched by type and position; the cable itself is a chain of tiny cylinders in the file and is not listed. Checked by checker-B: page 65 inset 1 (winch cable with a two-way arrow) and the selector in position 1; the crank inset (top left) shows a black gear with a curved arrow on a short axle on the vehicle's side under the cab. In the file index 155 is the only 12 tooth double bevel on a side axle (the others, 415, 433, 659, are on the centre line x=0); its axle (154) runs inward to the 20 tooth bevel (26) and 12 tooth bevel (21). At the front, worm gear 837 on axle 9 (673) meshes the 24 tooth gear 842 beside the cable (cylinders 861 to 866); both are where the page 65 winch picture puts the winch. I did not trace every gear between the crank and the worm; the page states the crank does this in selector position 1."
+    },
+    {
+      "id": "42029-1/02",
+      "what": "With the selector in position 2, turning the crank gear tilts the pickup bed up and down",
+      "kind": "linear actuator",
+      "where": {
+        "book": "6092217",
+        "page": 65,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 155,
+        "at": [
+          -180.0,
+          17.3,
+          -84.9
+        ],
+        "name": "crank: 12 tooth double bevel gear on the left side behind the front wheel"
+      },
+      "must_move": [
+        {
+          "part": "64782.dat",
+          "index": 1007,
+          "at": [
+            0.0,
+            -13.0,
+            154.0
+          ],
+          "name": "bed floor panel, front (sub 093)"
+        },
+        {
+          "part": "64782.dat",
+          "index": 1084,
+          "at": [
+            -140.0,
+            -63.3,
+            392.1
+          ],
+          "name": "bed side panel, left (sub 096)"
+        },
+        {
+          "part": "64782.dat",
+          "index": 1088,
+          "at": [
+            140.0,
+            -63.3,
+            392.1
+          ],
+          "name": "bed side panel, right (sub 096)"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            13.8,
+            -4.9
+          ],
+          "name": "chassis beam 15"
+        },
+        {
+          "part": "41239.dat",
+          "index": 65,
+          "at": [
+            0.0,
+            19.8,
+            -144.8
+          ],
+          "name": "chassis beam 13 at the front"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-B",
+      "confirmed_by": "checker-B",
+      "notes": "Demo page 65 of book 2 (6092217) shows the crank gear with a curved arrow and the yellow gear selector with positions 1 and 2; page 78 repeats it as the function summary. Position 1 is the winch, position 2 the bed tilt. The crank is matched by position (the only 12 tooth double bevel gear low on the left side behind the front wheel, next to the 20 tooth bevel at index 26). The checker tries every gear position, so no part of the other function is listed as must_stay. The linear actuator sits at the rear (indexes 598 to 601). The bed parts are matched by position and size only; I did not confirm that panel 1006 is the floor that tilts rather than a fixed one. Checked by checker-B: page 65 picture 2 shows the bed tipping up with a curved arrow in selector position 2. Bed parts replaced: the floor panels 1001, 1006, 1007 sit together in one bed sub-model (093) with the side panels in 096, so they are the bed and tilt together; I chose the FRONT floor panel (z=154) because it travels furthest, 1006 (z=354) sits near the rear hinge. Actuator 598 to 601 at the rear is the lifter. Gear train from the crank not traced; the page states it."
+    }
+  ]
+}

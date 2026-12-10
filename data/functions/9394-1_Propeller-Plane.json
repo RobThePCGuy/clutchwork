@@ -1,0 +1,88 @@
+{
+  "set": "9394-1",
+  "title": "Aerobatic Plane (9394 B-model, shown here as the Propeller Plane)",
+  "books": {
+    "6004008": "The only book for this model (same content as 9394_X_9394 Aerobatic Plane.pdf); it has no function page, only build steps"
+  },
+  "not_in_file": "Nothing needed is missing.",
+  "model": "models/omr/9394-1_Propeller-Plane.mpd",
+  "functions": [
+    {
+      "id": "9394-1_Propeller-Plane/01",
+      "what": "Turning the propeller at the nose spins its axle",
+      "kind": "gear train",
+      "where": {
+        "book": "6004008",
+        "page": 83,
+        "step": 64
+      },
+      "action": "turn",
+      "control": {
+        "part": "32278.dat",
+        "index": 582,
+        "at": [
+          0.0,
+          -40.0,
+          -460.0
+        ],
+        "name": "propeller, the 15 long beam at the nose"
+      },
+      "must_move": [
+        {
+          "part": "3737.dat",
+          "index": 242,
+          "at": [
+            0.0,
+            -40.0,
+            -270.0
+          ],
+          "name": "long axle behind the propeller"
+        },
+        {
+          "part": "3648b.dat",
+          "index": 227,
+          "at": [
+            0.0,
+            -40.0,
+            -120.0
+          ],
+          "name": "24 tooth gear on the propeller shaft"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 0,
+          "at": [
+            -20.0,
+            40.0,
+            -260.0
+          ],
+          "name": "nose side beam 11"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-AB",
+      "confirmed_by": "reader-W2-08",
+      "notes": "Step 64 (page 83) puts the propeller beam on the nose; the propeller is shown on the cover and in the final picture, there is no demo arrow. The shaft runs propeller 582, axle 4 (244), joiner 243, axle 10 (242), and the 24 tooth gear 227 sits on the same line at the cockpit end. What the other end of the gear drives (the wing and tail linkages) was not traced, so only the shaft itself is listed as moving. reader-W2-08: confirmed. Book 6004008 page 83 step 64 shows the 15 long beam going onto the nose axle on the finished plane. Parts listing: propeller beam 582 (z -460), axle 4 244 (-410), joiner 243 (-370), axle 10 242 (-270), joiner 226 (-170), axle 3 225 (-140) and 24 tooth gear 227 (-120) all sit on the x 0, y -40 line end to end, so turning the propeller turns the whole shaft and the gear. Beam 11 at the nose side (index 0, y 40) is frame. No demo arrow in this book, the propeller is shown on page 83 only. (id was 9394-1/01 until 2026-12-03)"
+    },
+    {
+      "id": "9394-1_Propeller-Plane/02",
+      "what": "Moving the joystick in the cockpit works the flaps on the wings and tail",
+      "kind": "linkage",
+      "where": {
+        "book": "6004008",
+        "page": 63,
+        "step": 47
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-AB",
+      "confirmed_by": "",
+      "notes": "UNTRACEABLE: joystick parts 101, 104, 105 are keyed on axle 103 and the shaft trace stops there. The rest is pinned linkage to the control surfaces, which was not followed. (tracer-05, 2026-12-04) | Earlier notes: UNTRACEABLE: Steps 47 to 53 (pages 63 to 69) show rotating arrows on the gear and lever groups that the blue joystick drives, but the book never says which surface each lever moves and the blue joystick liftarms (101 and 105) could not be tied to a specific wing or tail panel by the pictures. Left unscored. (id was 9394-1/02 until 2026-12-03)"
+    }
+  ]
+}

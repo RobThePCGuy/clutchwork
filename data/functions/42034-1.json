@@ -1,0 +1,29 @@
+{
+  "set": "42034-1",
+  "model": "models/omr/42034-1.mpd",
+  "title": "Quad Bike",
+  "books": {"6124828": "Quad Bike, the only book for this model (the separate 42033 + 42034 Extreme Off-Roader book is the B-model and is not covered)"},
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "42034-1/01",
+      "what": "Rolling the quad backwards winds up the pull-back motor, and letting go drives the rear wheels forward",
+      "kind": "other",
+      "where": {"book": "6124828", "page": 53, "step": null},
+      "action": "turn",
+      "control": {"part": "55976.dat", "index": 144, "at": [10.0, 0.0, 180.0], "name": "right rear tyre"},
+      "must_move": [
+        {"part": "55976.dat", "index": 146, "at": [-170.0, 0.0, 180.0], "name": "left rear tyre"},
+        {"part": "3708.dat", "index": 88, "at": [-80.0, 0.0, 180.0], "name": "rear axle through the pull-back motor"}
+      ],
+      "must_stay": [
+        {"part": "6629.dat", "index": 0, "at": [-40.0, 0.0, 0.0], "name": "bent beam of the chassis"},
+        {"part": "32524.dat", "index": 4, "at": [-60.0, 0.0, 20.0], "name": "7 long beam of the chassis"}
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-C",
+      "confirmed_by": "checker-C",
+      "notes": "Page 53 is the 'Pull Back' demo picture (no arrows; the quad is shown racing after release); the motor goes in over steps 1 to 21 and the rear wheels go on at steps 27 to 29. The only mechanism the book points out. The handlebars and front wheels are shown as plain building with no function arrow, and the front axle is a single straight axle in the file, so no steering row. The motor spring is not a separate part, so winding is not checkable. Checked by checker-C: page 53 is the Pull Back demo; both rear tyres and the 12 long axle through the pull-back motor casing are on the same line (z=180), chassis beams are the frame. Pull-back winding cannot be done in a geometry engine (the spring is not a part), so this row cannot be fully scored; kept as the set's one stated function."
+    }
+  ]
+}

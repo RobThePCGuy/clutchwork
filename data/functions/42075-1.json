@@ -1,0 +1,338 @@
+{
+  "set": "42075-1",
+  "model": "models/omr/42075-1.mpd",
+  "title": "First Responder",
+  "books": {
+    "6279792": "First Responder (main model book, 116 pages)",
+    "6230208": "Hot Rod (B-model book, not this file)"
+  },
+  "not_in_file": "The winch rope is a chain of small parts the key does not score. The roof warning lights and the lamp are plain parts with no movement.",
+  "functions": [
+    {
+      "id": "42075-1/01",
+      "what": "Turning the black knob on the cab roof steers the front wheels",
+      "kind": "steering",
+      "where": {
+        "book": "6279792",
+        "page": 113,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 50,
+        "at": [
+          0.0,
+          -279.4,
+          -13.9
+        ],
+        "name": "roof steering knob (double bevel gear)"
+      },
+      "must_move": [
+        {
+          "part": "87761.dat",
+          "index": 95,
+          "at": [
+            0.0,
+            -87.9,
+            -137.7
+          ],
+          "name": "steering rack on the front axle"
+        },
+        {
+          "part": "56145.dat",
+          "index": 705,
+          "at": [
+            130.0,
+            -62.8,
+            -195.7
+          ],
+          "name": "front wheel rim, right"
+        },
+        {
+          "part": "56145.dat",
+          "index": 709,
+          "at": [
+            -130.0,
+            -62.8,
+            -195.7
+          ],
+          "name": "front wheel rim, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64178.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -120.0,
+            0.0
+          ],
+          "name": "main chassis beam"
+        },
+        {
+          "part": "56145.dat",
+          "index": 707,
+          "at": [
+            130.0,
+            -60.8,
+            199.0
+          ],
+          "name": "rear wheel rim, right"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-J",
+      "confirmed_by": "checker-JO",
+      "notes": "Page 112 demo shows a turning arrow at the front wheel. Traced from the rack back: rack 95 meshes the 12 tooth double bevel 68 on the 8 long axle 65, which carries the 16 tooth gear 66; 66 meshes the 16 tooth clutch gear 19 (40 LDU apart), which meshes the 16 tooth gear 55 at the top of the column. The wheel itself (311, in the dashboarddoors sub-model, at x 60) shows no gear next to it in the file and I could not trace its axle to gear 55, so the control is null rather than a guess. A confirmer who can follow the column from the wheel to gear 55 can set the control (311 or 55). checker-JO: control filled in and confirmed. The insets are on book page 113, not 112: the top left inset ties the black knob on the roof (callout from the roof in page 112) to an arrow on the front wheel. The cab steering wheel 311 sits on a lone axle pin and drives nothing. Traced chain in the file: roof knob = 12 tooth double bevel 50 on the vertical axle 49/44, down to bevel 45, which meshes double bevel 40 on the 5 long axle 39, which also carries gear 55; 55 meshes clutch gear 19, which meshes gear 66 on axle 65; the bevel 68 on that axle meshes rack 95. Not run in the engine."
+    },
+    {
+      "id": "42075-1/02",
+      "what": "Turning the crank gear on the front bumper winds the winch and pulls the hook and rope in",
+      "kind": "winch",
+      "where": {
+        "book": "6279792",
+        "page": 113,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 330,
+        "at": [
+          60.0,
+          -74.0,
+          -297.1
+        ],
+        "name": "winch crank gear on the bumper"
+      },
+      "must_move": [
+        {
+          "part": "61510.dat",
+          "index": 325,
+          "at": [
+            0.0,
+            -74.0,
+            -297.1
+          ],
+          "name": "winch reel"
+        },
+        {
+          "part": "30395.dat",
+          "index": 332,
+          "at": [
+            0.0,
+            -62.3,
+            -351.8
+          ],
+          "name": "winch hook"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64178.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -120.0,
+            0.0
+          ],
+          "name": "main chassis beam"
+        },
+        {
+          "part": "56145.dat",
+          "index": 705,
+          "at": [
+            130.0,
+            -62.8,
+            -195.7
+          ],
+          "name": "front wheel rim, right"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-J",
+      "confirmed_by": "checker-JO",
+      "notes": "Page 112 lower right inset shows a turning arrow on the bumper gear and a double arrow on the rope. Traced: the 5 long axle 324 carries the reel 325 at x 0, a bush at 20 and the 12 tooth bevel 330 at x 60, all on one axle in the winch sub-model. The hook is on the rope (not scored as a rope); it only moves if the engine treats the rope parts as moving. checker-JO: insets are on book page 113 (bottom left inset: turn arrow on the bumper gear, double arrow on the rope). Axle 324 carries the reel 325 (x 0) and bevel 330 (x 60), checked in the parts listing."
+    },
+    {
+      "id": "42075-1/03",
+      "what": "Pushing down on the truck compresses the suspension springs and shock absorbers",
+      "kind": "shock absorber",
+      "where": {
+        "book": "6279792",
+        "page": 113,
+        "step": null
+      },
+      "action": "press",
+      "control": {
+        "part": "64178.dat",
+        "index": 0,
+        "at": [
+          0.0,
+          -120.0,
+          0.0
+        ],
+        "name": "main chassis beam (the body)"
+      },
+      "must_move": [
+        {
+          "part": "4255.dat",
+          "index": 162,
+          "at": [
+            0.0,
+            -188.4,
+            94.4
+          ],
+          "name": "rear shock absorber cylinder"
+        },
+        {
+          "part": "32140.dat",
+          "index": 16,
+          "at": [
+            -20.0,
+            -188.5,
+            94.4
+          ],
+          "name": "bent beam that holds the top of the rear shock"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "56145.dat",
+          "index": 707,
+          "at": [
+            130.0,
+            -60.8,
+            199.0
+          ],
+          "name": "rear wheel rim, right"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-J",
+      "confirmed_by": "checker-JO",
+      "notes": "Page 112 upper right inset shows arrows on the rear wheel for the suspension moving up and down. The control is the body (chassis beam 0), as in other press rows; no knob exists. Rear shock cylinder sits high on the body (y -188) and its rod low at the axle (y -110); the shock sub-model is named shock-06_5L-hard. Front suspension is not shown in the file (the front axle is a rigid beam), so only the rear is listed. checker-JO: arrows on the rear wheel are in the upper right inset of book page 113. Cylinder 162 and piston rod 163 are the same rear shock; cylinder rides high on the body, rod low at the axle. Lead 2026-12-03: shock halves removed from must_stay (they tilt on their pins as the suspension works; FORMAT.md press rule)."
+    },
+    {
+      "id": "42075-1/04",
+      "what": "The hood lifts up on its hinges to show the engine",
+      "kind": "linkage",
+      "where": {
+        "book": "6279792",
+        "page": 112,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32524.dat",
+        "index": 605,
+        "at": [
+          0.0,
+          -189.2,
+          -126.5
+        ],
+        "name": "rear edge beam of the hood"
+      },
+      "must_move": [
+        {
+          "part": "32524.dat",
+          "index": 605,
+          "at": [
+            0.0,
+            -189.2,
+            -126.5
+          ],
+          "name": "hood rear edge beam"
+        },
+        {
+          "part": "32524.dat",
+          "index": 599,
+          "at": [
+            40.0,
+            -182.3,
+            -206.2
+          ],
+          "name": "white hood beam"
+        },
+        {
+          "part": "64391.dat",
+          "index": 601,
+          "at": [
+            -60.0,
+            -187.5,
+            -146.4
+          ],
+          "name": "hood fairing panel"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64178.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -120.0,
+            0.0
+          ],
+          "name": "main chassis beam"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "tracer-07",
+      "confirmed_by": "",
+      "notes": "confirmer-06 (2026-12-04): kept draft. HAND MOVED: page 112 shows the hood only lifted by hand, and the control is also a must_move part. | tracer-07 (2026-12-04): matched page 112 inset to the bonnet sub-model: the white striped beams 599/600, red fairings 601/602 and beam 605 are the hood; it is lifted by hand at the windscreen end and hinges at the front (about z -284). The bonnet build steps were not read; confirmer should check the hinge. Earlier notes (before tracing): the hood lifting by hand is real (page 112 top left inset, arrow up at the front), and the hood parts are in the bonnet sub-model (576 to 605), but I cannot tell which of them swing and which are fixed. reader-W1-11 (2026-12-03) removed the earlier must_move parts: cross blocks 610 and 621 at x=+-77 carry the round headlight tiles on Pin 1/2 (611 to 613, 622 to 624) and are not the hood, as checker-JO suspected. Likely hood parts: red beams 7 (579, 580), white beams 7 (599, 600), bent beam 576 and fairing panels 601 and 602 near the windshield, hinged at the front on the axles 581 and 584 (z about -284), but the build steps for the bonnet were not read, so none is named. Earlier notes: Page 112 top left inset shows the hood swinging up with an arrow and the engine below. Moved by hand, no knob. The two blocks are in the bonnet sub-model and are a best guess for the hinged part; a confirmer must check them against the bonnet build steps. checker-JO: left draft. The hood inset is right (page 112), but the blocks 610 and 621 (cross blocks at x +-77, beside the headlight tiles) are not shown to be the lifting hood. The smooth fairing panels 601/602 (y -187, z -146) hinged near beam 605 look like the hood itself; needs the bonnet build steps to settle."
+    },
+    {
+      "id": "42075-1/05",
+      "what": "The roof lamp on its pole swings up from lying along the roof to standing upright",
+      "kind": "linkage",
+      "where": {
+        "book": "6279792",
+        "page": 113,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [
+        {
+          "part": "3737.dat",
+          "index": 187,
+          "at": [
+            0.0,
+            -234.4,
+            160.6
+          ],
+          "name": "lamp pole (axle 10)"
+        },
+        {
+          "part": "2654.dat",
+          "index": 191,
+          "at": [
+            0.0,
+            -250.7,
+            48.8
+          ],
+          "name": "lamp dish at the end of the pole"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64178.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -120.0,
+            0.0
+          ],
+          "name": "main chassis beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-J",
+      "confirmed_by": "checker-JO",
+      "notes": "Page 112 right inset shows a double arrow swinging the pole with the lamp up. The pole is a 10 long axle in the topbeam sub-model with the lamp dish at one end; the pivot end is at z about 290. Moved by hand, no knob, and I did not trace the pivot against a build step. checker-JO: the lamp inset is the lower right inset of book page 113 (pole swinging up from lying along the roof, double arrow). Pole is the black 10 long axle 187 and the lamp is the clear dish 191 at its end, both in the topbeam sub-model. No control because it is swung by hand."
+    }
+  ]
+}

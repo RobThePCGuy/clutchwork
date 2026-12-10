@@ -1,0 +1,80 @@
+{
+  "set": "42105-1",
+  "model": "models/omr/42105-1_Race-Power-Boat.mpd",
+  "title": "Race Power Boat (B model)",
+  "books": {
+    "42105_X_Race Power Boat": "Race Power Boat, the B-model book (59 pages)"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "42105-1_Race-Power-Boat/01",
+      "what": "Turning the gear at the back of the deck swings both outboard motors out and back",
+      "kind": "steering",
+      "where": {
+        "book": "42105_X_Race Power Boat",
+        "page": 59,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 12,
+        "at": [
+          0.0,
+          -194.0,
+          220.0
+        ],
+        "name": "12 tooth bevel gear at the back of the deck"
+      },
+      "must_move": [
+        {
+          "part": "27938.dat",
+          "index": 244,
+          "at": [
+            -120.0,
+            -174.0,
+            340.0
+          ],
+          "name": "left outboard motor worm gear"
+        },
+        {
+          "part": "27938.dat",
+          "index": 289,
+          "at": [
+            120.0,
+            -174.0,
+            340.0
+          ],
+          "name": "right outboard motor worm gear"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64178.dat",
+          "index": 13,
+          "at": [
+            0.0,
+            -114.0,
+            120.0
+          ],
+          "name": "hull frame beam"
+        },
+        {
+          "part": "32278.dat",
+          "index": 30,
+          "at": [
+            0.0,
+            -134.0,
+            60.0
+          ],
+          "name": "deck beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "confirmer-06",
+      "confirmed_by": "final-01",
+      "notes": "confirmer-06 (2026-12-04): fixed, needs a second reader. Kind was gear train; no gears mesh, it is a crank and tie beam steering the two motor units. Chain checked: book page 56 (step 107) shows the crank sleeve between the two sleeves under the tie beam, page 59 shows the swing. In the file the crank pin sits 20 LDU short of those sleeves. | Traced by tracer-05 (2026-12-04): gear 12 and crank 5 are keyed on upright axle 2 (trace_drive CERTAIN). The crank's pin 6 and sleeve 7 sit at the tie beam 291, with sleeves 294 and 295; pins 245 and 290 join the motor units to that beam. The crank to tie beam step is read from positions only and needs the confirmer's check. Page 59 top left inset. No selector. | Earlier notes: UNTRACEABLE: page 59 shows the centre gear turning and both outboard motors swinging; the 12 tooth bevel (index 12) is the likely control but the route to the motors was not traced. Page 59 (last page) shows the centre gear with a turning arrow and both outboard motors swung outward with arrows. The 12 tooth bevel (12) is the likely gear, but I could not trace it to the motors in the step pictures, so the control is null. No numbered step covers it. checker-JO: left draft. Page 59 top left picture matches (centre gear with a turning arrow, both outboard motors swung outward). Candidate is the black 12 tooth double bevel 12 at (0,-194,220); the outboard worm gears 244/289 sit at x +-120, z 340. Not traced. | final-01 (2026-12-04): confirmed. pp.55-56 show the crank sleeve going between the two sleeves of the tie beam, p.59 shows the swing."
+    }
+  ]
+}

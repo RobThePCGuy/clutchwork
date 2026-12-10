@@ -1,0 +1,443 @@
+{
+  "set": "42052-1",
+  "model": "models/omr/42052-1.mpd",
+  "title": "Heavy Lift Helicopter",
+  "books": {
+    "6205577": "Heavy Lift Helicopter, the only book for this model (the B model has its own book, 42052_X_Tandem Rotor Helicopter)"
+  },
+  "not_in_file": "The battery box and wiring are in the file as parts, but a motor cannot be driven by the file. The rear ramp and belly doors may also carry parts the file does not show moving.",
+  "functions": [
+    {
+      "id": "42052-1/01",
+      "what": "With the gearbox set to position A, the motor spins the two rotors on the roof in opposite directions",
+      "kind": "gear train",
+      "where": {
+        "book": "6205577",
+        "page": 191,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "15462.dat",
+        "index": 193,
+        "at": [
+          -60.0,
+          -530.0,
+          -180.0
+        ],
+        "name": "axle in the motor's output with a 12 tooth double bevel gear (first part the motor turns)"
+      },
+      "must_move": [
+        {
+          "part": "99013p01.dat",
+          "index": 1704,
+          "at": [
+            77.3,
+            -730.0,
+            -30.0
+          ],
+          "name": "blade of the lower rotor"
+        },
+        {
+          "part": "4185.dat",
+          "index": 1713,
+          "at": [
+            0.0,
+            -812.0,
+            -20.0
+          ],
+          "name": "hub of the upper rotor"
+        },
+        {
+          "part": "99013p01.dat",
+          "index": 1730,
+          "at": [
+            -10.0,
+            -818.0,
+            57.3
+          ],
+          "name": "blade of the upper rotor"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 30,
+          "at": [
+            -100.0,
+            -450.0,
+            -20.0
+          ],
+          "name": "15 long beam of the left body side"
+        },
+        {
+          "part": "32278.dat",
+          "index": 94,
+          "at": [
+            100.0,
+            -450.0,
+            -20.0
+          ],
+          "name": "15 long beam of the right body side"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-E",
+      "confirmed_by": "reader-W1-06",
+      "notes": "Demo picture A on page 191 shows the rotors turning with big arrows in both directions (the two arrows point opposite ways). The book drives it with the Power Functions motor and a selector lever (page 190). I use the lower rotor hub as the control, as if a hand turned it, and I have not traced the gearbox: the checker tries every gearbox position itself. checker-E: left draft because I changed the control to the first part the motor turns (axle 193 sits on the motor M output axis at z=-180, motor 58120 at z=-210; the old control was a rotor hub). Page 191 picture A (two opposite arrows on the rotors) checked. Rotor parts (indexes 1691, 1704, 1713, 1730) are in the rotor sub-model on the roof; beams 30 and 94 are body beams. Which of 1691 and 1713 belongs to which rotor was not checked, but all four turn together in position A. That the second rotor turns the opposite way is from the picture's two arrows, not from tracing the gears. Confirmed by reader-W1-06: page 191 re-read (A rotors with arrows in opposite directions, B ramp swinging up, C belly doors swinging apart, D hook with up and down arrows). Parts checked against the listing (names, colours, sub-models). The motor is the one Medium Motor (index 816, z -210) and axle 193 with the 12 tooth bevel gear sits on its output at z -180. Link from the gearbox to this function not traced gear by gear; the book names gearbox position A. Rotor parts 1704 and 1730 are 99013p01 blades in the rotor sub-model at two different heights (y -730 and -818), hub 4185 at y -812."
+    },
+    {
+      "id": "42052-1/02",
+      "what": "With the gearbox set to position B, the motor raises and lowers the rear cargo ramp",
+      "kind": "linkage",
+      "where": {
+        "book": "6205577",
+        "page": 191,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "15462.dat",
+        "index": 193,
+        "at": [
+          -60.0,
+          -530.0,
+          -180.0
+        ],
+        "name": "axle in the motor's output with a 12 tooth double bevel gear (first part the motor turns)"
+      },
+      "must_move": [
+        {
+          "part": "64782.dat",
+          "index": 1337,
+          "at": [
+            0.0,
+            -439.1,
+            298.2
+          ],
+          "name": "orange 5 x 11 panel of the rear ramp"
+        },
+        {
+          "part": "62531.dat",
+          "index": 1345,
+          "at": [
+            60.0,
+            -439.1,
+            298.2
+          ],
+          "name": "orange smooth panel of the rear ramp"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 30,
+          "at": [
+            -100.0,
+            -450.0,
+            -20.0
+          ],
+          "name": "15 long beam of the left body side"
+        },
+        {
+          "part": "32278.dat",
+          "index": 94,
+          "at": [
+            100.0,
+            -450.0,
+            -20.0
+          ],
+          "name": "15 long beam of the right body side"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-E",
+      "confirmed_by": "reader-W1-06",
+      "notes": "Demo picture B on page 191 shows the orange ramp at the back swinging up and down. The file has a 'hatch' sub-model near z=298 (panel 5 x 11 index 1337, smooth panels 1345 and 1346, beams 1354 and 1355) that I take to be this ramp, but I could not find the drive part that a hand would turn, and a hand cannot push the ramp itself because the motor drives it. checker-E added: control (motor axle, index 193, per the motor-driven rule), must_move (panels 1337 and 1345 of the orange hatch sub-model at the tail, matching picture B on page 191) and must_stay. Left draft because I wrote those parts myself and did not trace the link from the gearbox to the ramp. Confirmed by reader-W1-06: page 191 re-read (A rotors with arrows in opposite directions, B ramp swinging up, C belly doors swinging apart, D hook with up and down arrows). Parts checked against the listing (names, colours, sub-models). The motor is the one Medium Motor (index 816, z -210) and axle 193 with the 12 tooth bevel gear sits on its output at z -180. Link from the gearbox to this function not traced gear by gear; the book names gearbox position B. Ramp parts 1337 and 1345 are in the hatch sub-model, orange panels at the tail (z 298), the only orange 5 x 11 panel in the file."
+    },
+    {
+      "id": "42052-1/03",
+      "what": "With the gearbox set to position C, the motor swings the orange belly cargo doors open and closed",
+      "kind": "linkage",
+      "where": {
+        "book": "6205577",
+        "page": 191,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "15462.dat",
+        "index": 193,
+        "at": [
+          -60.0,
+          -530.0,
+          -180.0
+        ],
+        "name": "axle in the motor's output with a 12 tooth double bevel gear (first part the motor turns)"
+      },
+      "must_move": [
+        {
+          "part": "62531.dat",
+          "index": 1007,
+          "at": [
+            -120.0,
+            -410.0,
+            0.0
+          ],
+          "name": "orange belly door panel, left"
+        },
+        {
+          "part": "62531.dat",
+          "index": 1014,
+          "at": [
+            120.0,
+            -410.0,
+            0.0
+          ],
+          "name": "orange belly door panel, right"
+        },
+        {
+          "part": "15458.dat",
+          "index": 1013,
+          "at": [
+            -104.0,
+            -322.0,
+            0.0
+          ],
+          "name": "orange 3 x 11 panel of the left belly door"
+        },
+        {
+          "part": "15458.dat",
+          "index": 1020,
+          "at": [
+            104.0,
+            -322.0,
+            0.0
+          ],
+          "name": "orange 3 x 11 panel of the right belly door"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 30,
+          "at": [
+            -100.0,
+            -450.0,
+            -20.0
+          ],
+          "name": "15 long beam of the left body side"
+        },
+        {
+          "part": "32278.dat",
+          "index": 94,
+          "at": [
+            100.0,
+            -450.0,
+            -20.0
+          ],
+          "name": "15 long beam of the right body side"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W1-06",
+      "confirmed_by": "reader-W3-06",
+      "notes": "Demo picture C on page 191 shows two orange doors under the belly swinging apart. I believe the doors are the orange 11 x 2 x 3 panels at x=+-120 (indexes 1007, 1014 at z=0 and 40, 103 at z=-240) but I did not confirm which of these swing. checker-E: left draft with control null. The control would be the motor axle (index 193, as in rows 01 to 04) but a row needs parts that must move and the file has four orange 11 x 2 x 3 panels (1007, 1014 at z=0 and 40, 103 at z=-240, one of them inside the bodyside sub-model) I could not tell from the file which of them are the doors. reader-W1-06 changed it (first drafted by drafter-E): traced the doors by position. The pair at z -240 (indexes 40, 103) are body side panels inside the bodyside sub-model (index 103 is in it), so they are not the doors. The pair at z 0 (1007 and 1014, with the beams 1010 and 1017, the 3 x 11 panels 1013 and 1020 and pins at z -80, -60, 60, 80 beside them) are loose assemblies built after the body, centred where the winch hook hangs (z -5), which is what page 191 picture C and D show. Link from the gearbox (position C) to the doors not traced gear by gear. first drafted by drafter-E, traced by reader-W1-06 reader-W2-08: not confirmed. Page 191 picture C (two orange doors swinging apart) matches, and the door pieces at z 0 (1007, 1014, 1013, 1020) are plausibly the doors, but the gear path from motor axle 193 through the gearbox position C to the door hinges was not traced, so left draft. | reader-W3-06 (2026-12-04): confirmed, full path traced: motor axle 193, 12T 196, gearbox gears 718, 648, 668, 650, 661, 647, 682 (selected), 168, worm 167, 8T 153 on axle 148, crank liftarms 149/150 and pin axle 151, link 180, crosshead beam 698, side links 1002/1003 and 1005/1006, door panels 1007/1014 with 1013/1020. Page 191 picture C matches."
+    },
+    {
+      "id": "42052-1/04",
+      "what": "With the gearbox set to position D, the motor winds the winch so the hook under the helicopter goes up and down",
+      "kind": "winch",
+      "where": {
+        "book": "6205577",
+        "page": 191,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "15462.dat",
+        "index": 193,
+        "at": [
+          -60.0,
+          -530.0,
+          -180.0
+        ],
+        "name": "axle in the motor's output with a 12 tooth double bevel gear (first part the motor turns)"
+      },
+      "must_move": [
+        {
+          "part": "30395.dat",
+          "index": 622,
+          "at": [
+            13.0,
+            -103.0,
+            -5.0
+          ],
+          "name": "hook"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 30,
+          "at": [
+            -100.0,
+            -450.0,
+            -20.0
+          ],
+          "name": "15 long beam of the left body side"
+        },
+        {
+          "part": "32278.dat",
+          "index": 94,
+          "at": [
+            100.0,
+            -450.0,
+            -20.0
+          ],
+          "name": "15 long beam of the right body side"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-E",
+      "confirmed_by": "reader-W1-06",
+      "notes": "Demo picture D on page 191 shows the hook with up and down arrows. The reel is in the file (sub-model 'winch', worm gear index 207). The string is not a part in the file, so the hook may not move in the engine; the row is written for the real set. Page 191 is the demo; the winch is built much earlier in the book and I did not find the step. checker-E: left draft because I changed the control to the first part the motor turns (axle 193); the old control was the winch reel (index 213, still the thing that turns the hook). Page 191 picture D checked (hook with up and down arrows). Hook 30395 (index 622) and the reel are in the winch sub-model; body beams 30 and 94 stay. Confirmed by reader-W1-06: page 191 re-read (A rotors with arrows in opposite directions, B ramp swinging up, C belly doors swinging apart, D hook with up and down arrows). Parts checked against the listing (names, colours, sub-models). The motor is the one Medium Motor (index 816, z -210) and axle 193 with the 12 tooth bevel gear sits on its output at z -180. Link from the gearbox to this function not traced gear by gear; the book names gearbox position D. Hook 622 and reel 213 are in the winch sub-model, under the belly at z -5."
+    },
+    {
+      "id": "42052-1/05",
+      "what": "Sliding the red lever on the helicopter's right side (the pilot's right) selects between two of the four motor functions (A or B on one side, C or D on the other)",
+      "kind": "gear shift",
+      "where": {
+        "book": "6205577",
+        "page": 190,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "6641.dat",
+        "index": 129,
+        "at": [
+          -140.0,
+          -570.0,
+          -60.0
+        ],
+        "name": "red changeover catch on the left side"
+      },
+      "must_move": [
+        {
+          "part": "18947.dat",
+          "index": 679,
+          "at": [
+            -80.0,
+            -570.0,
+            -60.0
+          ],
+          "name": "left driving ring that slides between two gears"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 30,
+          "at": [
+            -100.0,
+            -450.0,
+            -20.0
+          ],
+          "name": "15 long beam of the left body side"
+        },
+        {
+          "part": "32278.dat",
+          "index": 94,
+          "at": [
+            100.0,
+            -450.0,
+            -20.0
+          ],
+          "name": "15 long beam of the right body side"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-E",
+      "confirmed_by": "checker-E",
+      "notes": "Page 190 shows the two selector areas on the side of the helicopter with the letters A and B on one lever and C and D on the other, each with a left right arrow. I match the red lever to the red changeover catch parts at x=+-140 and the ring next to it at x=+-80; which side holds A and B is not stated, so the left one is my guess from the file layout. checker-E: confirmed. The nose is at -z (dashboard at z=-480, tail at z=540), so x=-140 is the pilot's right side; picture A/B on page 190 shows the nose to the right, which is the starboard side, so A and B are on x=-140. In the gearbox the driving ring 679 (x=-80, z=-60) sits between two 16 tooth gears (z=-20 and z=-100) and the red catch 129 sits level with it at x=-140; the red block next to the black lever in the picture is that catch. The lever slides along the body (z), as the picture arrows show."
+    },
+    {
+      "id": "42052-1/06",
+      "what": "Sliding the red lever on the helicopter's left side (the pilot's left) selects between the other two of the four motor functions",
+      "kind": "gear shift",
+      "where": {
+        "book": "6205577",
+        "page": 190,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "6641.dat",
+        "index": 130,
+        "at": [
+          140.0,
+          -570.0,
+          -60.0
+        ],
+        "name": "red changeover catch on the right side"
+      },
+      "must_move": [
+        {
+          "part": "18947.dat",
+          "index": 678,
+          "at": [
+            80.0,
+            -570.0,
+            -60.0
+          ],
+          "name": "right driving ring that slides between two gears"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 30,
+          "at": [
+            -100.0,
+            -450.0,
+            -20.0
+          ],
+          "name": "15 long beam of the left body side"
+        },
+        {
+          "part": "32278.dat",
+          "index": 94,
+          "at": [
+            100.0,
+            -450.0,
+            -20.0
+          ],
+          "name": "15 long beam of the right body side"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-E",
+      "confirmed_by": "checker-E",
+      "notes": "Same page 190 picture as 42052-1/05, right side. It is a sliding move rather than a turn; 'turn' is the closest allowed action. checker-E: confirmed. Ring 678 (x=80) and catch 130 (x=140) mirror row 05; picture C/D on page 190 (nose to the left) is the port side. Letters C and D are on this lever."
+    },
+    {
+      "id": "42052-1/07",
+      "what": "Sliding the red switch on the battery box in the nose one way or the other makes the motor run forwards or backwards, and the middle position stops it",
+      "kind": "other",
+      "where": {
+        "book": "6205577",
+        "page": 190,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "checker-E",
+      "confirmed_by": "",
+      "notes": "MOTOR ONLY: page 190 top left shows the slider on the underside of the battery box. The file has the switch (part 920, index 989 at [-70, -380, -320]) but sliding it only decides which way the motor is wired; it moves no other part and the file has no motor drive, so there is nothing to check against. Earlier notes: Page 190, top left picture: the grey underside of the battery box with a red slider and a wide left right arrow. A switch that only decides the motor wiring, so control null. The file has a 9V battery box (case index 986, switch index 989 at [-70, -380, -320]); I did not match the picture to that part."
+    }
+  ]
+}

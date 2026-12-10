@@ -1,0 +1,51 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: python -m pip install -r requirements.txt
+
+      - name: Month
+        id: month
+        run: echo "month=$(date +%Y-%m)" >> "$GITHUB_OUTPUT"
+
+      - name: LDraw parts library (cached per month)
+        id: ldraw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/LDraw/ldraw
+          key: ldraw-${{ steps.month.outputs.month }}
+
+      - name: Download LDraw parts library
+        if: steps.ldraw-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/LDraw
+          curl -fsSL -o /tmp/complete.zip https://library.ldraw.org/library/updates/complete.zip
+          unzip -q /tmp/complete.zip -d ~/LDraw
+
+      - name: Code compiles
+        run: python -m compileall -q clutchwork tools packaging
+
+      - name: Answer key is well formed and points at real parts
+        run: python -m clutchwork.functions validate
+
+      - name: Every set loads and something in it moves
+        run: python -m clutchwork.diagnose models

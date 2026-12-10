@@ -1,0 +1,70 @@
+{
+  "set": "9396-1",
+  "title": "Twin-Rotor Helicopter (9396 B-model)",
+  "books": {
+    "9396_X_9396 Twin-Rotor Helicopter": "The only book for this model, 186 pages (steps 1 to 134)"
+  },
+  "not_in_file": "Any Power Functions motor is not in the file.",
+  "model": "models/omr/9396-1_Twin-Rotor-Helicopter.mpd",
+  "functions": [
+    {
+      "id": "9396-1_Twin-Rotor-Helicopter/01",
+      "what": "Turning the main rotor spins the tail rotor",
+      "kind": "gear train",
+      "where": {
+        "book": "9396_X_9396 Twin-Rotor Helicopter",
+        "page": 186,
+        "step": 134
+      },
+      "action": "turn",
+      "control": {
+        "part": "99013p01.dat",
+        "index": 885,
+        "at": [
+          57.7,
+          -370.0,
+          40.0
+        ],
+        "name": "main rotor blade"
+      },
+      "must_move": [
+        {
+          "part": "99012.dat",
+          "index": 867,
+          "at": [
+            60.0,
+            -100.0,
+            920.0
+          ],
+          "name": "tail rotor blade"
+        },
+        {
+          "part": "99012.dat",
+          "index": 868,
+          "at": [
+            -60.0,
+            -100.0,
+            920.0
+          ],
+          "name": "tail rotor blade"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32073.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            20.0,
+            -440.0
+          ],
+          "name": "axle 5 at the nose, frame"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-AB",
+      "confirmed_by": "reader-W3-06",
+      "notes": "No demo arrows. Page 186 (step 134) puts the four long blades on the main rotor and shows the finished helicopter; the 8 long blades of the tail rotor sit at z 920 (build steps 131 to 133, pages 181 to 185). The drive line between the main rotor and the tail rotor was not traced, and the 'twin' in the name is not clear from the pictures, so this row is a plain 'rotor turns' entry. [checker-AB] Checked: blades 883 to 886 (31L) and 867/868/878/882 (8L) are the only rotor blades, but 883 to 886 are not laid out as one four-blade rotor round a mast in the listing, so what turns with what was not settled; left draft. reader-W1-12: left draft, not confirmed. Looked at the last contact sheet (pages 181 to 186 of the Twin-Rotor book): the tail rotor (steps 1 to 9) has a large gear and four blades, matching blades 867, 868, 878, 882 at z 920 with gear 874; page 186 puts four long blades on the main rotor, matching 883 to 886. The drive line from main rotor to tail rotor was not traced, and blade 885 is not shown to be the hand-turned part. | reader-W2-06 (2026-12-03): left draft, not confirmed. I did not trace the drive between the main rotor and the tail rotor and did not open the book; nothing new beyond the earlier readers. (id was 9396-1/01 until 2026-12-03) | reader-W3-06 (2026-12-04): confirmed, drive traced: blade 885 on hub 553, mast axle 428, bevels 425/427, 484, 603, 485/486 (the other mast is geared off here), 636, 640, 638 with driving ring 628 toward it (z 220 side), axle 627, 12T 678, 20T 675, axles 676, 721, 722, 812 and joiners to 36T tail gear 874. Only that ring position links the rotors to the tail. Page 186 shows the finished helicopter; no demo arrows."
+    }
+  ]
+}

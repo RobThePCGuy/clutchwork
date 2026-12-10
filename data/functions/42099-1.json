@@ -1,0 +1,336 @@
+{
+  "set": "42099-1",
+  "model": "models/omr/42099-1.mpd",
+  "title": "4x4 X-treme Off-Roader",
+  "books": {
+    "6314520": "4x4 X-treme Off-Roader, the only book (a single book of 224 pages; no B-model)"
+  },
+  "not_in_file": "The Control+ hub and battery box are in the file only as small parts; the app, its buttons and the motor wiring are not modelled.",
+  "functions": [
+    {
+      "id": "42099-1/01",
+      "what": "Driving the front XL motor turns the two front wheels",
+      "kind": "gear train",
+      "where": {
+        "book": "6314520",
+        "page": 47,
+        "step": 82
+      },
+      "action": "turn",
+      "control": {
+        "part": "42099 - 18575.dat",
+        "index": 916,
+        "at": [
+          0.0,
+          -238.6,
+          -162.5
+        ],
+        "name": "20 tooth bevel gear on the front XL motor output"
+      },
+      "must_move": [
+        {
+          "part": "15038.dat",
+          "index": 1939,
+          "at": [
+            -230.8,
+            -134.5,
+            -320.3
+          ],
+          "name": "front left wheel rim"
+        },
+        {
+          "part": "15038.dat",
+          "index": 1943,
+          "at": [
+            230.8,
+            -134.5,
+            -320.3
+          ],
+          "name": "front right wheel rim"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 1238,
+          "at": [
+            -60.0,
+            -322.8,
+            35.8
+          ],
+          "name": "chassis beam 11, left"
+        },
+        {
+          "part": "32525.dat",
+          "index": 1259,
+          "at": [
+            60.0,
+            -322.8,
+            35.8
+          ],
+          "name": "chassis beam 11, right"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-N",
+      "confirmed_by": "reader-W3-01",
+      "notes": "Control+ app only, no hand control. Page 218 is the Control+ app page (drive and steer on the phone); it shows the car but no arrows on the drivetrain. Motor sits in the frontaxle sub-model (frontaxle > frontmotor). Gear path to the wheels not traced step by step, so the wheel list rests on the sub-model layout. Front axle is at z -320, rear at z +240. Both front rims move with this motor. checker-KN: Control replaced by checker-KN: the motor itself is fixed, the first part it turns is the gear 916 on axle 915 (z -162.5, just ahead of the output at z -152.5). The 12 tooth double bevel 907 sits 40 LDU below it (radius 25 plus 15, right to mesh). The route from there to the front rims is still not traced. Page still the app page: repointing needs the front axle build step, which I did not find. reader-W1-06 (checked, not confirmed): page 218 picture 4 shows the car driven from the phone with arrows along its length, which supports the function. Gear 916 (20 tooth bevel on axle 915, z -162.5) sits 10 LDU ahead of the front XL motor output (index 656, z -152.5) and is the only gear there; a 12 tooth double bevel (907) sits 40 LDU away, the right distance to mesh it, on the 10 long axle 902 that runs forward toward the front differential (index 511, z -320.8). I could not follow the shaft from 907 to the differential's input bevel (514 at y -155.6, while 902 is at y -197.6; the connecting parts are not clear in the listing), so the route to the rims is still not traced. Left draft. reader-W2-02 (not confirmed, left draft): extended the trace in the listing. Motor output 656 (z -152.5) turns 20 tooth double bevel 916 on axle 915; 12 tooth double bevel 907 (z -161.7, 40 LDU below, 15 + 25) sits on Axle 10 (902, centre z -211.7, so it spans z -111.7 to -311.7) which ends inside axle joiner 534 (z -321.7, above the front differential 511 at y -155.3 and z -320.8); Axle 5 (533, z -331.7 to -431.7) carries on out of the joiner to 20 tooth double bevel 535 (z -401.7, y -193.6); 12 tooth double bevel 490 (z -400.8, y -153.6, 40 below) meshes it on Axle 4 (488, along z), which carries 20 tooth double bevel 489 (z -360.8, y -154.4). Still missing: that 489 meshes the differential's 28 tooth bevel at z -320.8 (the 12 tooth bevel 514 at z -303.8 sits behind the differential and I could not say what it is), and the page: no step page was found that shows this drive. | reader-W3-01 (2026-12-04): CONFIRMED. Page repointed 218 to 47 step 82: the first axle built (red 10 long axle, second motor with steering later) is the FRONT one, so earlier notes calling page 47 the rear were wrong. Traced by hole axes: motor 656, gear 916, 12 tooth 907, axle 902, joiner 534, axle 533, gear 535, 12 tooth 490, axle 488, pinion 489, differential 511, then driveshaft joints to both planetary hubs. Page 218 shows the car driven from the app."
+    },
+    {
+      "id": "42099-1/02",
+      "what": "Driving the rear XL motor turns the two rear wheels",
+      "kind": "gear train",
+      "where": {
+        "book": "6314520",
+        "page": 103,
+        "step": 176
+      },
+      "action": "turn",
+      "control": {
+        "part": "42099 - 18575.dat",
+        "index": 384,
+        "at": [
+          0.0,
+          -246.2,
+          197.5
+        ],
+        "name": "20 tooth bevel gear on the rear XL motor output"
+      },
+      "must_move": [
+        {
+          "part": "15038.dat",
+          "index": 1941,
+          "at": [
+            -226.1,
+            -134.6,
+            239.8
+          ],
+          "name": "rear left wheel rim"
+        },
+        {
+          "part": "15038.dat",
+          "index": 1945,
+          "at": [
+            226.1,
+            -134.6,
+            239.8
+          ],
+          "name": "rear right wheel rim"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 1238,
+          "at": [
+            -60.0,
+            -322.8,
+            35.8
+          ],
+          "name": "chassis beam 11, left"
+        },
+        {
+          "part": "32525.dat",
+          "index": 1259,
+          "at": [
+            60.0,
+            -322.8,
+            35.8
+          ],
+          "name": "chassis beam 11, right"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-N",
+      "confirmed_by": "reader-W3-01",
+      "notes": "Control+ app only, no hand control. Same page and caveats as the front drive row. Motor sits in rearaxle > rearmotor, next to a differential (index 43) at z 239. checker-KN: Control replaced by checker-KN: gear 384 on axle 383 (z 197.5), the first part the rear motor output (z 187.5) turns; 12 tooth double bevel 83 sits 40 LDU away. Page repointed to 47 step 82, which adds the tan 20 tooth gear to the motor output of the first axle built (that is the rear axle, first in the file); I saw the motor with that gear in the picture. Route to the rear rims not traced, so the row stays draft. reader-W1-06 (checked, not confirmed): page 47 step 82 shows the motor gear on the first axle built; picture and rearmotor sub-model agree. Gear 384 (20 tooth bevel, axle 383) is the first gear after the rear XL motor output (index 148); the 12 tooth double bevel 83 on axle 82 is the right distance away; the rear differential (index 43, z 239) sits behind it. The shaft from 83 to the differential input (index 44) was not followed. Left draft. reader-W2-02: no new evidence, route from gear 384 / 83 to the rear differential still not traced, left draft. | reader-W3-01 (2026-12-04): CONFIRMED. Page repointed 47 to 103 step 176 (rear motor gear; the second axle built is the rear). Traced: motor 148, gear 384, 83, axle 82, joiner 58, axle 57, gear 59, 20, axle 18, pinion 19, differential 43, driveshafts to both rear hubs."
+    },
+    {
+      "id": "42099-1/03",
+      "what": "Driving the steering motor slides the steering rack so the front wheels turn left and right",
+      "kind": "steering",
+      "where": {
+        "book": "6314520",
+        "page": 35,
+        "step": 59
+      },
+      "action": "turn",
+      "control": {
+        "part": "32073.dat",
+        "index": 1152,
+        "at": [
+          0.0,
+          -254.0,
+          -382.9
+        ],
+        "name": "axle on the steering motor output"
+      },
+      "must_move": [
+        {
+          "part": "87761.dat",
+          "index": 618,
+          "at": [
+            0.0,
+            -234.4,
+            -362.1
+          ],
+          "name": "steering gear rack"
+        },
+        {
+          "part": "15038.dat",
+          "index": 1939,
+          "at": [
+            -230.8,
+            -134.5,
+            -320.3
+          ],
+          "name": "front left wheel rim"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 1238,
+          "at": [
+            -60.0,
+            -322.8,
+            35.8
+          ],
+          "name": "chassis beam 11, left"
+        },
+        {
+          "part": "32525.dat",
+          "index": 1259,
+          "at": [
+            60.0,
+            -322.8,
+            35.8
+          ],
+          "name": "chassis beam 11, right"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-N",
+      "confirmed_by": "reader-W3-01",
+      "notes": "Control+ app only, no hand control. Page 218 picture 4 shows the steering arrows on the phone and car. Traced from the model file: steering motor output, an axle and a 12 tooth double bevel gear (index 1153) that sits over the 1x7 gear rack (index 618) in the steerrack sub-model, which pushes the tie rods to the steering hubs. Not checked against a book step picture, because the step page was not found in 224 pages. checker-KN: Control replaced by checker-KN: axle 1152 (axle 5 along z) runs through the motor output at z -352.9 and carries the 12 tooth double bevel 1153 (z -363) that meshes the rack 618. Page and rack link as before, not checked against a step picture. reader-W1-06 (traced, not confirmed): motor L (index 933, output plug 937 at z -352.9) runs axle 1152 through its output; 12 tooth double bevel 1153 on it is 20 LDU above the 1 x 7 rack 618 (steerrack sub-model, beam 615 carries it along x), whose towball axles 621 and 622 at x -60 and 60 carry steering links 625 and 626 out to the front hubs. The chain from motor to rack is sound. Left draft only because page 218 shows the app, not steering: no page I found shows the steering mechanism itself. reader-W2-02: no new evidence. The chain from the steering motor to the rack is as the earlier reader traced it, but no page was found that shows the steering rack or its motor gear being built (checked book pages 55 to 63, 118 to 144 as contact sheets; they show the chassis, shocks, turntable ring and battery box). Left draft: the page evidence is missing. | reader-W3-01 (2026-12-04): CONFIRMED. Page repointed 218 to 35 step 59, which fits the rack and its two links to the front axle; page 52 step 90 builds the steering motor with its yellow axle and gear. Motor 933, axle 1152, gear 1153, rack 618, links 625 and 626 checked in the listing."
+    },
+    {
+      "id": "42099-1/04",
+      "what": "Pushing down on the front of the body compresses the two front spring shock absorbers",
+      "kind": "shock absorber",
+      "where": {
+        "book": "6314520",
+        "page": 50,
+        "step": 87
+      },
+      "action": "press",
+      "control": {
+        "part": "32525.dat",
+        "index": 1238,
+        "at": [
+          -60.0,
+          -322.8,
+          35.8
+        ],
+        "name": "chassis beam 11, left"
+      },
+      "must_move": [
+        {
+          "part": "4255.dat",
+          "index": 925,
+          "at": [
+            100.0,
+            -295.3,
+            -323.8
+          ],
+          "name": "front shock cylinder, right"
+        },
+        {
+          "part": "4255.dat",
+          "index": 930,
+          "at": [
+            -100.0,
+            -295.3,
+            -323.8
+          ],
+          "name": "front shock cylinder, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "23798.dat",
+          "index": 1944,
+          "at": [
+            227.8,
+            -134.5,
+            -320.3
+          ],
+          "name": "front right tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W2-02",
+      "confirmed_by": "reader-W3-01",
+      "notes": "No demo page. Page 118 step 193 shows the front axle shocks going in (the red spring shocks, with yellow arrows); I could not read that page closely enough to be sure it is the front axle, so treat the page as unconfirmed. Shocks are 6.5L with extra stiff springs. checker-KN: checker-KN: page 118 step 193 does show the red spring shocks going onto an axle with its motor, but I cannot tell front from rear in that picture, and the file puts shocks in both axle sub-models (front rods 924 and 929 at z -321, rear rods 107 and 129 at z 239). Same open question as the bike rows in 42063: which end of the shock moves when the frame is pressed. reader-W1-06 changed it (first drafted by drafter-N): the old row had it backwards. The piston rods (indexes 924, 929, y -187) sit at the height of the suspension arms and the front axle, so they go with the wheels; the cylinders (925, 930, y -295) sit up at the chassis beams (y -322), so they go down with the body when it is pressed. So the cylinders must move and the rods stay. Page: 118 step 193 builds the second axle (the front one in the file order, rear first on page 50) with a spring shock swung into place; I cannot read front from rear in that picture, so the page is still not firm. reader-W2-02 fixed the must_stay order only and left it draft: it now starts with the front right tyre (ground side, index 1944), then the shock piston rod, as press rows require (before it began with the rod and listed the rim). Page 50 step 87 and page 118 step 193 (both viewed) each show two spring shocks being fitted to an axle that carries a motor, so the step is real, but nothing in either picture says which axle is front. The only evidence that page 50 is the rear is the file order (rearaxle parts come first, and the first axle built is the smaller one, 87 steps against 113 or more). Also not traced: that shock cylinder tops are pinned to the sprung body (front cylinder 925 top pin 927 at x 100 goes through Beam 11 1197 of the front axle's top frame; the link from there to chassis beam 1238 was not followed). Not confirmed. Lead 2026-12-03: shock halves removed from must_stay (they tilt on their pins as the suspension works; FORMAT.md press rule). | reader-W3-01 (2026-12-04): CONFIRMED. Page repointed 118 to 50 step 87: it is the front axle (the one that gets the steering motor). The book swings the red cylinder tops up onto the axle frame (steps 107 to 118) and pin 927 holds cylinder 925 in Beam 11 1197."
+    },
+    {
+      "id": "42099-1/05",
+      "what": "Pushing down on the rear of the body compresses the two rear spring shock absorbers",
+      "kind": "shock absorber",
+      "where": {
+        "book": "6314520",
+        "page": 118,
+        "step": 193
+      },
+      "action": "press",
+      "control": {
+        "part": "32525.dat",
+        "index": 1238,
+        "at": [
+          -60.0,
+          -322.8,
+          35.8
+        ],
+        "name": "chassis beam 11, left"
+      },
+      "must_move": [
+        {
+          "part": "4255.dat",
+          "index": 108,
+          "at": [
+            -100.0,
+            -287.0,
+            236.6
+          ],
+          "name": "rear shock cylinder, left"
+        },
+        {
+          "part": "4255.dat",
+          "index": 130,
+          "at": [
+            100.0,
+            -287.0,
+            236.6
+          ],
+          "name": "rear shock cylinder, right"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "23798.dat",
+          "index": 1946,
+          "at": [
+            223.1,
+            -134.6,
+            239.8
+          ],
+          "name": "rear right tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W2-02",
+      "confirmed_by": "reader-W3-01",
+      "notes": "No demo page. Page 50 step 87 adds two red spring shocks to the first axle built, which the parts order suggests is the rear axle (rearaxle parts come first in the file). Page unconfirmed. checker-KN: checker-KN: page 50 step 87 shows the red shocks being added to the axle with the differential and motor (the rear axle, matching rods 107 and 129 at z 239 in the rearaxle sub-model): page confirmed. Left draft for the same shock question as row 04. reader-W1-06 changed it (first drafted by drafter-N): same correction as row 04. Rear piston rods (107, 129, y -183) sit at axle height and stay with the wheels; the rear cylinders (108, 130, y -287) are up at the chassis and move with the body. Page 50 step 87 puts the two red spring shocks onto the first axle built, the one with the motor and differential, which matches the rear sub-model (rearaxle). reader-W2-02 fixed the must_stay order only and left it draft: it now starts with the rear right tyre (ground side, index 1946), then the shock piston rod, as press rows require (before it began with the rod and listed the rim). Page 50 step 87 and page 118 step 193 (both viewed) each show two spring shocks being fitted to an axle that carries a motor, so the step is real, but nothing in either picture says which axle is front. The only evidence that page 50 is the rear is the file order (rearaxle parts come first, and the first axle built is the smaller one, 87 steps against 113 or more). Also not traced: that shock cylinder tops are pinned to the sprung body (front cylinder 925 top pin 927 at x 100 goes through Beam 11 1197 of the front axle's top frame; the link from there to chassis beam 1238 was not followed). Not confirmed. Lead 2026-12-03: shock halves removed from must_stay (they tilt on their pins as the suspension works; FORMAT.md press rule). | reader-W3-01 (2026-12-04): CONFIRMED. Page repointed 50 to 118 step 193: the second axle built (no steering motor) is the rear one. Cylinders are the upper, frame end; rods the axle end."
+    }
+  ]
+}

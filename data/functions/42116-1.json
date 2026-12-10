@@ -1,0 +1,149 @@
+{
+  "set": "42116-1",
+  "model": "models/omr/42116-1.mpd",
+  "title": "Skid Steer Loader",
+  "books": {
+    "6368257": "The only book for the main model (42116_01_Build_Alt is the Hot Rod B-model book)"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "42116-1/01",
+      "what": "Turning the gear on top of the cab raises and lowers the lift arm with the bucket",
+      "kind": "gear train",
+      "where": {
+        "book": "6368257",
+        "page": 64,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 98,
+        "at": [
+          0.0,
+          -218.0,
+          40.0
+        ],
+        "name": "top gear with yellow cross axle"
+      },
+      "must_move": [
+        {
+          "part": "41239.dat",
+          "index": 65,
+          "at": [
+            -60.0,
+            -138.0,
+            0.0
+          ],
+          "name": "lift arm lower beam"
+        },
+        {
+          "part": "41239.dat",
+          "index": 73,
+          "at": [
+            -60.0,
+            -178.0,
+            0.0
+          ],
+          "name": "lift arm upper beam"
+        },
+        {
+          "part": "18943.dat",
+          "index": 139,
+          "at": [
+            0.0,
+            -138.0,
+            -140.0
+          ],
+          "name": "bucket"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32526.dat",
+          "index": 5,
+          "at": [
+            0.0,
+            -38.0,
+            20.0
+          ],
+          "name": "chassis beam"
+        },
+        {
+          "part": "92402.dat",
+          "index": 122,
+          "at": [
+            50.0,
+            -38.0,
+            -60.0
+          ],
+          "name": "tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-Q",
+      "confirmed_by": "checker-Q",
+      "notes": "Page 64 inset (left) shows the arm rising with a circular arrow round the top gear. Traced in the file: top 12 tooth gear 98 on axle 97, joiner 27 and axle 25 drive 12 tooth gear 26, which meshes the 20 tooth tan gear 35; 35 shares a vertical axle with worm gear 34, the worm turns 20 tooth tan gear 63 on axle 61 at the rear. How 63 reaches the arm beams was not followed part by part. The arm sits on the left side only in the file. No hand-turned wheel does this; the top gear is the knob. checker-Q: Page 64 (left inset) shows the arm rising with a ring round the gear on top of the roll cage; the only gear at that height and centre is 98 (y -218). Beams 65 and 73 are the stacked 13 beams of the left-side arm; bucket 139 moves with it; tyre and chassis beam stay."
+    },
+    {
+      "id": "42116-1/02",
+      "what": "Turning the gear at the back right tips the bucket up and down",
+      "kind": "linkage",
+      "where": {
+        "book": "6368257",
+        "page": 64,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 87,
+        "at": [
+          60.0,
+          -138.0,
+          120.0
+        ],
+        "name": "rear right gear with yellow cross axle"
+      },
+      "must_move": [
+        {
+          "part": "18943.dat",
+          "index": 139,
+          "at": [
+            0.0,
+            -138.0,
+            -140.0
+          ],
+          "name": "bucket"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 65,
+          "at": [
+            -60.0,
+            -138.0,
+            0.0
+          ],
+          "name": "lift arm lower beam"
+        },
+        {
+          "part": "32526.dat",
+          "index": 5,
+          "at": [
+            0.0,
+            -38.0,
+            20.0
+          ],
+          "name": "chassis beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-Q",
+      "confirmed_by": "checker-Q",
+      "notes": "Page 64 inset (right) shows the bucket tipping with a circular arrow round the rear gear. The gear sits on axle 86 and axle 64 with joiner 68, a horizontal shaft at the rear with no gear meshing it, so it is a crank knob; the rod to the bucket (the long dark axle steps 48 to 54) was not traced part by part. checker-Q: Page 64 (right inset) shows the bucket tipping with a ring round the gear at the rear right; gear 87 (60,-138,120) sits there and meshes nothing, so it is a crank knob. Lift beam 65 and chassis stay put."
+    }
+  ]
+}

@@ -1,0 +1,416 @@
+{
+  "set": "42064-1",
+  "model": "models/omr/42064-1.mpd",
+  "title": "Ocean Explorer (research ship with helicopter and submersible)",
+  "books": {
+    "6195824": "Ocean Explorer, main model (208 pages)",
+    "42064_X_42064 Push Boat and Barge": "Alternate model (push boat and barge), not in the file"
+  },
+  "not_in_file": "The Push Boat and Barge book is for the alternate model, which is not in this LDraw file, and was not used.",
+  "functions": [
+    {
+      "id": "42064-1/01",
+      "what": "Turning knob A on the roof of the ship raises and lowers the crane boom",
+      "kind": "gear train",
+      "where": {
+        "book": "6195824",
+        "page": 203,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 1000,
+        "at": [
+          60.0,
+          -410.0,
+          -260.0
+        ],
+        "name": "roof knob A, boom"
+      },
+      "must_move": [
+        {
+          "part": "59807.dat",
+          "index": 1114,
+          "at": [
+            -63.1,
+            -224.4,
+            126.1
+          ],
+          "name": "crane boom arm"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 253,
+          "at": [
+            0.0,
+            -50.0,
+            40.0
+          ],
+          "name": "crane base beam"
+        },
+        {
+          "part": "99773.dat",
+          "index": 208,
+          "at": [
+            -30.7,
+            -190.0,
+            63.2
+          ],
+          "name": "upper crane frame, which does not tilt"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-02",
+      "confirmed_by": "confirmer-03",
+      "notes": "tracer-02: pages 202 (knobs A, B, C) and 203 (boom tipping, marked A). trace_drive from 1000: universal joints 691/692 and 694/695 to bevel 412, bevel 414, spur 415 through idlers 347 and 359 to 350, axles to bevel 248 on the crane base, bevel 242, then axle up the middle of the turntable (241, 231, 211) to worm 214, 24 tooth gear 218 and boom axle 217. Which of 999 and 1000 is A follows from the mechanism (1000 ends in the boom worm, 999 at the turntable). Earlier notes: UNTRACEABLE: reader-W1-02 by position. Three candidate roof knobs: 999 (12 tooth, x -60, y -410) and 1000 (x +60) on the cabin top, and 869 (20 tooth, x 0, y -250, z -40) lower down. 999 runs through universal joints (idx 697 to 702) to anglegear2 (axle idx 398 at x -40, y -90) and on to gear 255 in the crane base. 1000 runs to anglegear1 (idx 411 to 415), a 16 tooth train (415, 347, 359, 350) and the shaft at x -40, y -50 to gear 248 in the crane base. 869 drives a shaft along x 0, y -50 toward z 530. Which knob raises the boom and which swings it was not settled, and the picture does not say which roof knob is A or B. Earlier notes: Demo pages 202 and 203 (roof picture with knobs A, B and C; large arrow on the crane marked A). The two roof knobs are probably the tops of the two angled gear stacks at x=-40 and x=40, z=-260 (indexes 396 and 411, axle 2 notched at y=-200), but I cannot tell which one is A and which is B from the pictures, so no parts are named. The boom angle mechanism is the craneanglegear sub-model near z=-40. checker-G: still null. Page 202 top-right picture marks three roof knobs: A and B are two black gears side by side at the top, C is a third, lower and further aft. The file has only two roof 12 tooth gears on the ship, 999 (x=-60, y=-410, z=-260) and 1000 (x=60, same place); the file roof has no clear third knob match for C. Because the picture is oblique I could not say which of 999 or 1000 is A. Do not name a part. | confirmer-03 (2026-12-04): confirmed. Pages 202 and 203 viewed. trace_drive.py from 1000 reaches worm 214, gear 218 and boom axle 217; liftarm 1111 is keyed on 217 and carries boom 1114. Which roof part is knob A follows from the mechanism, not the picture."
+    },
+    {
+      "id": "42064-1/02",
+      "what": "Turning knob B on the roof of the ship swings the crane left and right",
+      "kind": "turntable",
+      "where": {
+        "book": "6195824",
+        "page": 203,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 999,
+        "at": [
+          -60.0,
+          -410.0,
+          -260.0
+        ],
+        "name": "roof knob B, crane swing"
+      },
+      "must_move": [
+        {
+          "part": "59807.dat",
+          "index": 1114,
+          "at": [
+            -63.1,
+            -224.4,
+            126.1
+          ],
+          "name": "crane boom arm"
+        },
+        {
+          "part": "99773.dat",
+          "index": 208,
+          "at": [
+            -30.7,
+            -190.0,
+            63.2
+          ],
+          "name": "upper crane frame"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 253,
+          "at": [
+            0.0,
+            -50.0,
+            40.0
+          ],
+          "name": "crane base beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-02",
+      "confirmed_by": "confirmer-03",
+      "notes": "tracer-02: pages 202 and 203 (marked B). trace_drive from 999: universal joints 700/701 and 697/698 to bevel 397, bevel 399, axles 398, 295, 294, 293, 254 to 12 tooth bevel 255 on the crane base. trace_drive stops there (no turntable mesh). Checked by hand: 255's axis points at the turntable axis, 40 LDU out and 20 below the toothed ring of 28 tooth turntable half 224 (outer radius 36.8 at y -110), so it drives the turntable. Earlier notes: UNTRACEABLE: reader-W1-02 by position. Three candidate roof knobs: 999 (12 tooth, x -60, y -410) and 1000 (x +60) on the cabin top, and 869 (20 tooth, x 0, y -250, z -40) lower down. 999 runs through universal joints (idx 697 to 702) to anglegear2 (axle idx 398 at x -40, y -90) and on to gear 255 in the crane base. 1000 runs to anglegear1 (idx 411 to 415), a 16 tooth train (415, 347, 359, 350) and the shaft at x -40, y -50 to gear 248 in the crane base. 869 drives a shaft along x 0, y -50 toward z 530. Which knob raises the boom and which swings it was not settled, and the picture does not say which roof knob is A or B. Earlier notes: Demo page 203 (small picture marked B, crane swinging sideways). The swing is the turntable in the cranelower sub-model (indexes 224 and 225, at x=-40, y=-110, z=40). Which roof knob drives it is the same open question as row 01. checker-G: still null. Page 203 top-left picture marked B shows the crane swinging sideways; page 202 marks B as the second roof knob. Same A versus B question as row 01. | confirmer-03 (2026-12-04): confirmed. Pages 202 and 203 viewed. trace_drive.py from 999 reaches bevel 255; its teeth overlap the toothed ring of turntable top 224 (y -100 to -106), the half that carries the upper frame."
+    },
+    {
+      "id": "42064-1/03",
+      "what": "Turning knob C on the ship swings the two rudders at the stern to steer",
+      "kind": "steering",
+      "where": {
+        "book": "6195824",
+        "page": 202,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32269.dat",
+        "index": 869,
+        "at": [
+          0.0,
+          -250.0,
+          -40.0
+        ],
+        "name": "knob C, lower aft of the cabin"
+      },
+      "must_move": [
+        {
+          "part": "11947.dat",
+          "index": 18,
+          "at": [
+            60.0,
+            -10.0,
+            490.0
+          ],
+          "name": "rudder"
+        },
+        {
+          "part": "11946.dat",
+          "index": 17,
+          "at": [
+            -60.0,
+            -10.0,
+            490.0
+          ],
+          "name": "rudder"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 253,
+          "at": [
+            0.0,
+            -50.0,
+            40.0
+          ],
+          "name": "crane base beam"
+        },
+        {
+          "part": "32526.dat",
+          "index": 51,
+          "at": [
+            -20.0,
+            -50.0,
+            360.0
+          ],
+          "name": "stern hull frame beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-02",
+      "confirmed_by": "confirmer-03",
+      "notes": "tracer-02: page 202 (knob C top picture; lower picture with three fanned arrows). The arrows are read as steering, not propellers: the ship has no propeller part. trace_drive from 869: bevel 327 to bevel 330, then axles aft (329, 137, 136, 138, 47, 46, 19) to crank blocks 48 (z 340) and 22 (z 440). Beyond the cranks trace_drive does not follow linkages; by position only, pin 23 on crank 22 works the tie bar (beam 9) to the rudder arms 0 and 5 that carry panels 17 and 18. The stern road wheels (201, 202) look linked to crank 48 too but were not followed, so they are listed in neither set. The linkage and the reading of the picture need a checker's eye. Earlier notes: UNTRACEABLE: the ship has no propeller part in the file (the only propellers are the submersible's 1170 and 1171 and the helicopter tail 1324). The knob 869 shaft (x 0, y -50, joiners idx 137, 138, 46, 25) ends at an axle pin (idx 26) at z 530 with nothing on it. It may be NO PART, but I could not match picture C's arrows to a part or a roof knob. Read by reader-W1-02. Earlier notes: Demo page 202 (small picture marked C, arrows streaming from the stern). The drive probably runs through the shipgears sub-model near z=-180 to -240, but I could not match the roof knob or any propeller part to the pictures, so no parts are named. checker-G: still null. Page 202 lower-left picture marked C shows the ship with streaming arrows (propellers); C is the third roof knob. No matching part found for C or for the ship propellers in the listing (the only propellers are the two submersible ones, 1170 and 1171, and the helicopter tail one, 1324). | confirmer-03 (2026-12-04): confirmed. Page 202 viewed (knob C, fanned arrows at the stern). Chain 869 to crank 22; pin 23 and beam 1 24 sit between spacers 12 and 13 on tie bar 9, which is pinned to both rudder cross blocks; those pivot on fixed beam 4. Checked from part extents."
+    },
+    {
+      "id": "42064-1/04",
+      "what": "Turning the gear at the bottom of the helicopter spins its rotor",
+      "kind": "gear train",
+      "where": {
+        "book": "6195824",
+        "page": 202,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "10928.dat",
+        "index": 1295,
+        "at": [
+          -10.0,
+          -332.0,
+          -587.3
+        ],
+        "name": "8 tooth gear under the helicopter"
+      },
+      "must_move": [
+        {
+          "part": "57585.dat",
+          "index": 1293,
+          "at": [
+            -10.0,
+            -462.0,
+            -587.3
+          ],
+          "name": "rotor hub"
+        },
+        {
+          "part": "55013.dat",
+          "index": 1288,
+          "at": [
+            -10.0,
+            -404.0,
+            -587.3
+          ],
+          "name": "rotor drive axle"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "6536.dat",
+          "index": 1250,
+          "at": [
+            -43.3,
+            -352.0,
+            -545.0
+          ],
+          "name": "helicopter body cross block"
+        },
+        {
+          "part": "6536.dat",
+          "index": 1262,
+          "at": [
+            0.0,
+            -352.0,
+            -570.0
+          ],
+          "name": "helicopter body cross block"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-G",
+      "confirmed_by": "checker-G",
+      "notes": "Demo page 202 (helicopter picture with a curved arrow at the bottom and blurred rotor blades). I picked the 8 tooth gear because it is the lowest turnable part of the drive stack under the rotor; the book does not label it as the knob. checker-G: page 202 left picture shows the helicopter with blurred rotor blades and a white curved arrow around the gray round part at the bottom between the floats. Gear 1295 (8 tooth, dark gray, y=-332) is the lowest gear on the rotor mast: axle 8 (1288) runs up through 12 tooth gear 1290 to the rotor hub 1293 (Bush with Three Axles, y=-462) carrying the three 99012 blades. Cross blocks 1250 and 1262 are helicopter body parts."
+    },
+    {
+      "id": "42064-1/05",
+      "what": "Turning the knob on top of the submersible opens and closes its two claws",
+      "kind": "gear train",
+      "where": {
+        "book": "6195824",
+        "page": 203,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 1184,
+        "at": [
+          -104.7,
+          -273.7,
+          283.6
+        ],
+        "name": "top gear of the submersible claw drive"
+      },
+      "must_move": [
+        {
+          "part": "30552.dat",
+          "index": 1233,
+          "at": [
+            -197.7,
+            -213.7,
+            247.1
+          ],
+          "name": "claw hinge arm, one side"
+        },
+        {
+          "part": "30552.dat",
+          "index": 1227,
+          "at": [
+            -6.5,
+            -213.7,
+            302.0
+          ],
+          "name": "claw hinge arm, other side"
+        },
+        {
+          "part": "3705.dat",
+          "index": 1235,
+          "at": [
+            -171.4,
+            -213.7,
+            199.2
+          ],
+          "name": "claw arm axle, one side"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "11946.dat",
+          "index": 1219,
+          "at": [
+            -143.2,
+            -173.7,
+            272.6
+          ],
+          "name": "submersible body panel"
+        },
+        {
+          "part": "42003.dat",
+          "index": 1202,
+          "at": [
+            -67.7,
+            -173.7,
+            335.9
+          ],
+          "name": "submersible body cross block"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-G",
+      "confirmed_by": "reader-W1-02",
+      "notes": "Demo page 203 (upper right picture, curved arrows on the claws and on the top gear). The two top gears of the submersible are index 1184 (above a worm gear) and 1169; I gave the claws to 1184 and the propellers to 1169 because 1184 sits in the subarmsgears sub-model and 1169 above the propeller drive. Not checked against build steps. checker-G: left draft, possible swap with row 06. The sub-model names back the drafter (1184 sits in subarmsgears), but the demo pictures on page 203 point the other way: in the top picture (claws) the gear sits a long way behind the claws, in the lower picture (propellers) it sits about as far ahead of the props as 1184 is (z=284 against props at z=490 to 510), and 1169 (z=380) is the nearer to the props. Pictures are oblique, so I cannot settle it. reader-W1-02: CONFIRMED against page 203 (upper right picture) and the listing. 1169 is proved to drive the propellers (see row 06), leaving 1184, the other top gear. 1184 sits on axle 1178 with worm gear 1180 (subarmsgears), which meshes 24 tooth gear 1187 and the knob gears 1186 and 1203 on the way to claw hinge arms 1227 and 1233 (z 247 and 230, x -197 and -6, either side of the body). The last mesh into the hinge arms was not followed part by part."
+    },
+    {
+      "id": "42064-1/06",
+      "what": "Turning the other knob on top of the submersible spins its two propellers",
+      "kind": "gear train",
+      "where": {
+        "book": "6195824",
+        "page": 203,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 1169,
+        "at": [
+          -132.3,
+          -273.7,
+          379.7
+        ],
+        "name": "top gear of the submersible propeller drive"
+      },
+      "must_move": [
+        {
+          "part": "6041.dat",
+          "index": 1170,
+          "at": [
+            -204.7,
+            -213.7,
+            486.9
+          ],
+          "name": "submersible propeller, one side"
+        },
+        {
+          "part": "6041.dat",
+          "index": 1171,
+          "at": [
+            -127.8,
+            -213.7,
+            509.0
+          ],
+          "name": "submersible propeller, other side"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "11946.dat",
+          "index": 1219,
+          "at": [
+            -143.2,
+            -173.7,
+            272.6
+          ],
+          "name": "submersible body panel"
+        },
+        {
+          "part": "11947.dat",
+          "index": 1220,
+          "at": [
+            -66.3,
+            -173.7,
+            294.7
+          ],
+          "name": "submersible body panel, other side"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-G",
+      "confirmed_by": "reader-W1-02",
+      "notes": "Demo page 203 (lower right picture: gear with a curved arrow above the propellers). See row 05 about which top gear does which job. checker-G: left draft for the same swap question as row 05. Propeller parts 1170 and 1171 match the listing (6041 propellers at z=487 and 509). reader-W1-02: CONFIRMED against page 203 (lower right picture) and the listing. Traced by position: 1169 (top of axle idx 1147) meshes bevel 1145 (idx 1144 axle) to 20 tooth bevel 1146, which meshes the 12 tooth double bevels 1164 and 1167 on axles 1163 and 1168, which end in propellers 1171 and 1170. So 1169 is the propeller knob, which settles the swap question in rows 05 and 06."
+    }
+  ]
+}

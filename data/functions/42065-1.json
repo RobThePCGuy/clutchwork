@@ -1,0 +1,204 @@
+{
+  "set": "42065-1",
+  "model": "models/omr/42065-1.mpd",
+  "title": "RC Tracked Racer",
+  "books": {
+    "6188050": "RC Tracked Racer, main model (72 pages)",
+    "42065_X_RC Off-Road Truck": "Alternate model (RC off-road truck), not in the file"
+  },
+  "not_in_file": "The remote control handset is not in the file; the two Power Functions motors, the battery box and the IR receiver are. The RC Off-Road Truck book is for the alternate model and was not used.",
+  "functions": [
+    {
+      "id": "42065-1/01",
+      "what": "Pushing both remote levers forward or back drives both tracks together and the racer drives forward or in reverse",
+      "kind": "other",
+      "where": {
+        "book": "6188050",
+        "page": 69,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-G",
+      "confirmed_by": "",
+      "notes": "MOTOR ONLY: radio controlled by two Power Functions medium motors (indexes 133 and 290), one per track, and this function needs both at once; a row has one control, so none is chosen. Demo spread on pages 68 and 69 (top left orange picture: racer with up and down arrows and the remote levers). Radio-controlled: each track has its own Power Functions motor, so nothing is turned by hand. No control is named because the handset is not in the file and the book shows no hand-turned part for this. checker-G: page 69 top-left picture matches the text. Needs both motors at once, and a row has one control, so it stays without a control. The two motors are 133 (x=110, z=170, axle 287 to sprocket 524 at x=160) and 290 (x=-110, z=-230, axle 289 to sprocket 527 at x=-160)."
+    },
+    {
+      "id": "42065-1/02",
+      "what": "Pushing one remote lever forward and the other back drives the tracks in opposite directions and the racer spins on the spot",
+      "kind": "other",
+      "where": {
+        "book": "6188050",
+        "page": 69,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-G",
+      "confirmed_by": "",
+      "notes": "MOTOR ONLY: radio controlled by two Power Functions medium motors (indexes 133 and 290), one per track, and this function needs both at once; a row has one control, so none is chosen. Demo page 69 (top right orange picture: racer with a circular arrow and opposite lever directions). Radio-controlled, same note as row 01. checker-G: page 69 top-right picture matches the text (levers opposite, racer spins). Both motors again, so no single control."
+    },
+    {
+      "id": "42065-1/03",
+      "what": "Driving only the right track makes the racer turn left",
+      "kind": "other",
+      "where": {
+        "book": "6188050",
+        "page": 69,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32209.dat",
+        "index": 289,
+        "at": [
+          -147.0,
+          -100.0,
+          -230.0
+        ],
+        "name": "axle the front-left-side motor turns, carries the sprocket"
+      },
+      "must_move": [
+        {
+          "part": "57519.dat",
+          "index": 527,
+          "at": [
+            -160.0,
+            -100.0,
+            -230.0
+          ],
+          "name": "track drive sprocket, motor 290 side"
+        },
+        {
+          "part": "57518.dat",
+          "index": 668,
+          "at": [
+            -160.0,
+            -100.0,
+            -280.0
+          ],
+          "name": "track link, motor 290 side"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "57519.dat",
+          "index": 524,
+          "at": [
+            160.0,
+            -80.0,
+            170.0
+          ],
+          "name": "track drive sprocket, motor 133 side"
+        },
+        {
+          "part": "919.dat",
+          "index": 400,
+          "at": [
+            0.0,
+            -100.0,
+            -10.0
+          ],
+          "name": "battery box case"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-G",
+      "confirmed_by": "reader-W1-03",
+      "notes": "Demo page 69 (bottom left orange picture: curved arrow to the left, one lever pushed). Radio-controlled, same note as row 01. Which lever maps to which track is shown only by the small handset picture, which I read as the right lever driving the right track. checker-G: page 69 shows this picture. Motor rule applied: the control is the first axle the motor turns (the axle carries the track sprocket directly). Handedness is my inference: the nose is at -z (the front sub-model is at z=-270), so I read the vehicle's right side as -x, which makes the right track the motor 290 side; if that reading of the file's axes is wrong, rows 03 and 04 swap. The radio cannot be driven in the viewer by hand; kept as ground truth. Stays draft because the control was filled in by the checker. [reader-W1-03] Confirmed. Page 69 bottom left picture: one lever pushed forward, curved arrow to the left. Checked in the listing: motor 290 (x -110, z -230) turns axle 289 (x -147) that carries sprocket 527 (x -160); track link 668 is on that track; sprocket 524 and battery case 400 are the other side and the centre. Handedness checked: the nose is at -z (lime hood panels at z -194, sub-model named front at z -270, white cockpit panels at z +7, IR receiver at z +140), and with the nose at -z the vehicle's right side is -x, so the right track is the motor 290 side as the row says."
+    },
+    {
+      "id": "42065-1/04",
+      "what": "Driving only the left track makes the racer turn right",
+      "kind": "other",
+      "where": {
+        "book": "6188050",
+        "page": 69,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32209.dat",
+        "index": 287,
+        "at": [
+          147.0,
+          -80.0,
+          170.0
+        ],
+        "name": "axle the rear motor turns, carries the sprocket"
+      },
+      "must_move": [
+        {
+          "part": "57519.dat",
+          "index": 524,
+          "at": [
+            160.0,
+            -80.0,
+            170.0
+          ],
+          "name": "track drive sprocket, motor 133 side"
+        },
+        {
+          "part": "57518.dat",
+          "index": 647,
+          "at": [
+            160.0,
+            -129.7,
+            175.6
+          ],
+          "name": "track link, motor 133 side"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "57519.dat",
+          "index": 527,
+          "at": [
+            -160.0,
+            -100.0,
+            -230.0
+          ],
+          "name": "track drive sprocket, motor 290 side"
+        },
+        {
+          "part": "919.dat",
+          "index": 400,
+          "at": [
+            0.0,
+            -100.0,
+            -10.0
+          ],
+          "name": "battery box case"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-G",
+      "confirmed_by": "reader-W1-03",
+      "notes": "Demo page 69 (bottom right orange picture: curved arrow to the right, other lever pushed). Radio-controlled, same note as rows 01 and 03. checker-G: page 69 shows this picture. Motor rule applied: the control is the first axle the motor turns (the axle carries the track sprocket directly). Handedness is my inference: the nose is at -z (the front sub-model is at z=-270), so I read the vehicle's right side as -x, which makes the right track the motor 290 side; if that reading of the file's axes is wrong, rows 03 and 04 swap. The radio cannot be driven in the viewer by hand; kept as ground truth. Stays draft because the control was filled in by the checker. [reader-W1-03] Confirmed. Page 69 bottom right picture: other lever pushed, curved arrow to the right. Checked in the listing: motor 133 (x 110, z 170) turns axle 287 (x 147) that carries sprocket 524 (x 160); track link 647 is on that track; sprocket 527 and battery case 400 stay. Handedness as in row 03 (nose at -z, so +x is the left side)."
+    },
+    {
+      "id": "42065-1/05",
+      "what": "The rear canopy lifts up on a hinge to reach the battery box and switch",
+      "kind": "other",
+      "where": {
+        "book": "6188050",
+        "page": 68,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-G",
+      "confirmed_by": "",
+      "notes": "UNTRACEABLE: page 68 inset shows the canopy lifted by hand. There is no control separate from the canopy, and its hinge parts were not told apart from the body panels. (tracer-05, 2026-12-04) | Earlier notes: UNTRACEABLE: page 68 inset shows the rear canopy lifted on a hinge over the battery box, but I found no hinge part in the file that I could tell from the body panels. Demo page 68 (small inset at the top left shows the canopy opened over the battery box). It is a hand-lifted hatch the book points out with a picture. I did not try to name the canopy parts, and the file has no hinge I could confidently tell apart from the body panels. checker-G: page 68 inset shows the canopy lifted on a hinge over the battery box and an arrow; function is real, but I found no hinge part I could tell from the body panels, so it stays without a control."
+    }
+  ]
+}

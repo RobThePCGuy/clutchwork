@@ -1,0 +1,484 @@
+{
+  "set": "42111-1",
+  "model": "models/omr/42111-1.mpd",
+  "title": "Dom's Dodge Charger",
+  "books": {
+    "6324428": "The only book, 236 pages. Demo pages are 228 and 229."
+  },
+  "not_in_file": "Nothing the book shows is missing; lights and the trunk fittings are plain bricks.",
+  "functions": [
+    {
+      "id": "42111-1/01",
+      "what": "Turning the black gear on the rear deck behind the cab steers the two front wheels",
+      "kind": "steering",
+      "where": {
+        "book": "6324428",
+        "page": 228,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "18575.dat",
+        "index": 138,
+        "at": [
+          0.0,
+          -150.0,
+          100.0
+        ],
+        "name": "black steering gear on the rear deck behind the cab"
+      },
+      "must_move": [
+        {
+          "part": "87761.dat",
+          "index": 290,
+          "at": [
+            0.0,
+            -20.0,
+            -420.0
+          ],
+          "name": "steering rack at the front"
+        },
+        {
+          "part": "15460.dat",
+          "index": 299,
+          "at": [
+            -120.0,
+            -20.0,
+            -480.0
+          ],
+          "name": "steering arm, right front wheel"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32316.dat",
+          "index": 899,
+          "at": [
+            0.0,
+            -200.0,
+            0.0
+          ],
+          "name": "roof beam, body"
+        },
+        {
+          "part": "56908.dat",
+          "index": 475,
+          "at": [
+            150.0,
+            0.0,
+            100.0
+          ],
+          "name": "rear right wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-P",
+      "confirmed_by": "checker-P",
+      "notes": "Page 228 bottom left picture: a turn arrow round the steering wheel and the front wheel swinging. The steering-linkage sub-model (gears 204 and 206 at x=0, z=-100) leads to gear 317 on the rack 290; I followed it by position, not step by step. Checker-P: Changed control. Page 228 bottom-left picture puts the turn arrow on a black gear at the back of the cab and an arrow on the front wheel; the steering wheel in the cab has no arrow. Chain in the listing: gear 138 on vertical axle 130, bevels 131 and 135, axle 133, joiner 136, axle 205, gears 206 and 204, axles 201, 213, 214, 218 to the front steering gear 317 and rack 290."
+    },
+    {
+      "id": "42111-1/02",
+      "what": "Rolling the car along turns the eight engine pistons and the red supercharger pulley on the front of the engine",
+      "kind": "piston engine",
+      "where": {
+        "book": "6324428",
+        "page": 84,
+        "step": 127
+      },
+      "action": "turn",
+      "control": {
+        "part": "56908.dat",
+        "index": 475,
+        "at": [
+          150.0,
+          0.0,
+          100.0
+        ],
+        "name": "rear right wheel rim"
+      },
+      "must_move": [
+        {
+          "part": "2851.dat",
+          "index": 404,
+          "at": [
+            25.2,
+            -98.9,
+            -390.0
+          ],
+          "name": "engine piston"
+        },
+        {
+          "part": "2851.dat",
+          "index": 405,
+          "at": [
+            -38.0,
+            -108.5,
+            -390.0
+          ],
+          "name": "engine piston"
+        },
+        {
+          "part": "18946.dat",
+          "index": 447,
+          "at": [
+            0.0,
+            -140.0,
+            -560.0
+          ],
+          "name": "red supercharger pulley gear at the front"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "2741.dat",
+          "index": 673,
+          "at": [
+            100.0,
+            -120.0,
+            -218.0
+          ],
+          "name": "steering wheel"
+        },
+        {
+          "part": "32316.dat",
+          "index": 899,
+          "at": [
+            0.0,
+            -200.0,
+            0.0
+          ],
+          "name": "roof beam, body"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W3-03",
+      "confirmed_by": "reader-W4-03",
+      "notes": "reader-W4-03 (2026-12-04): confirmed. Page 84 step 127 builds the crankshaft and pistons (no demo arrow for the engine). Wheel 475, differential 8, gear 7, universal joint, axle line, gears 212, 219, 388, crankshaft; front gear 449 and chain to red gear 447. Naming only: with the front at -z, the +x wheel is the car's own rear left. | Page 228 big picture shows the engine with the red pulley and the cover picture shows the pistons; there is no arrow. Chain 450 to 465 runs round gears 447 and 449 at the front. Drive path: rear differential (index 8), a shaft forward, gears 212, 219 and 388 at z=-320 up to the crankshaft: placed by position in the listing, not traced step by step. Checker-P: Page 228 has no arrow on the engine or pulley (the red pulley is only visible in the large picture), so the page does not show this function. Not confirmed. Drive path wheel to engine not traced. reader-W1-08 checked pages 228, 229 and 230, left draft: none of them has an arrow on the engine or pulley (page 228 bottom left has one arrow at a rear wheel and one on the steering gear), so the book does not show this function; the wheel-to-crankshaft path is also not traced (listing only: differential 8, gears 212, 219, 388 at z -320, crankshaft sub-model). reader-W2-07: not confirmed. Page 228 bottom left has a rolling arrow at the rear wheel and a turning arrow around the grey gear on the engine top, not around the red pulley, so the page does not clearly show the pistons and pulley turning; the wheel-to-crankshaft path is still untraced. | reader-W3-03 (2026-12-04): Traced: rear wheel, differential 8, gear 7, axle, universal joint, axles and joiners to gear 212, 219, 388, crankshaft, pistons; front of crankshaft gear 449 to the chain round pulley gear 447. Page repointed from 228 (does not show the pistons) to page 84 step 127, where the crankshaft and pistons are built. No demo arrow for the engine."
+    },
+    {
+      "id": "42111-1/03",
+      "what": "Pushing down on the car compresses the front shock absorbers",
+      "kind": "shock absorber",
+      "where": {
+        "book": "6324428",
+        "page": 228,
+        "step": null
+      },
+      "action": "press",
+      "control": {
+        "part": "32316.dat",
+        "index": 899,
+        "at": [
+          0.0,
+          -200.0,
+          0.0
+        ],
+        "name": "roof beam, body"
+      },
+      "must_move": [
+        {
+          "part": "4255.dat",
+          "index": 432,
+          "at": [
+            -80.0,
+            -100.0,
+            -500.0
+          ],
+          "name": "front shock cylinder, left"
+        },
+        {
+          "part": "4255.dat",
+          "index": 439,
+          "at": [
+            80.0,
+            -100.0,
+            -500.0
+          ],
+          "name": "front shock cylinder, right"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41897.dat",
+          "index": 478,
+          "at": [
+            -150.0,
+            -20.0,
+            -480.0
+          ],
+          "name": "front left tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-P",
+      "confirmed_by": "checker-P",
+      "notes": "Page 228 top left picture: a two way arrow on a front shock absorber. The control is a body beam chosen by position, as in the other press rows. Checker-P: Page 228 top-left picture shows an up and down arrow on the front shock. Cylinders sit above their rods at the front; front-left tyre 478 stays with the axle. Lead 2026-12-03: shock halves removed from must_stay (they tilt on their pins as the suspension works; FORMAT.md press rule)."
+    },
+    {
+      "id": "42111-1/04",
+      "what": "Pushing down on the car compresses the rear shock absorbers",
+      "kind": "shock absorber",
+      "where": {
+        "book": "6324428",
+        "page": 22,
+        "step": 34
+      },
+      "action": "press",
+      "control": {
+        "part": "32316.dat",
+        "index": 899,
+        "at": [
+          0.0,
+          -200.0,
+          0.0
+        ],
+        "name": "roof beam, body"
+      },
+      "must_move": [
+        {
+          "part": "4254.dat",
+          "index": 102,
+          "at": [
+            -80.0,
+            -50.2,
+            20.1
+          ],
+          "name": "rear shock piston rod, left, frame end"
+        },
+        {
+          "part": "4254.dat",
+          "index": 107,
+          "at": [
+            80.0,
+            -50.2,
+            20.1
+          ],
+          "name": "rear shock piston rod, right, frame end"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41897.dat",
+          "index": 476,
+          "at": [
+            -150.0,
+            0.0,
+            100.0
+          ],
+          "name": "rear left tyre (ground side)"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W2-07",
+      "confirmed_by": "reader-W3-03",
+      "notes": "No demo for the rear pair; the rear shocks sit in the rear-shock sub-model. Page 228 shows the front pair only, so this row rests on the finished model being symmetrical. Draft. Checker-P: Page 228 shows only the front shock, not the rear. Also the rear shocks are listed with the cylinder low and the rod high (y 30 and -50, slanted), so the cylinders may stay with the axle and the rods move with the body; must_move would then be the rods. Not confirmed. reader-W1-08 changed: moved the mover and the stay: in the listing the rear shock cylinders (101, 106) sit low at y 30 by the axle and the piston rods (102, 107) high at y -50 by the frame, so pressing the body moves the rods and the cylinders stay with the axle; the old row had it the other way round (as checker-P suspected). Where fixed from page 228 (front shock only) to page 22 step 34, which shows the two yellow shock absorbers being fitted to the rear axle frame. Still no demo arrow for the rear pair. (first drafted by drafter-P). reader-W2-07: press-row order fixed (the tyre is now first in must_stay, then the axle-end halves). Listing check: each cylinder (101, 106) has its end block at (+-80, 30, 80) sitting on the rear axle carrier (axle joiner 15 and rim hub at z 100), and each rod (102, 107) has its end block at (+-80, -50, 20) in the rear frame area, so rods go down with the body. Still draft: the roof beam 899 (sub-model roof) was not traced down to the frame, and page 22 step 34 shows the shocks being fitted while the only demo arrow (page 228) is for the front pair. Lead 2026-12-03: shock halves removed from must_stay (they tilt on their pins as the suspension works; FORMAT.md press rule). | reader-W3-03 (2026-12-04): confirmed as a press row. Rod ends (102, 107) are held high in the rear frame; cylinder ends (101, 106) sit on connectors by the rear axle, which hangs behind a ball joint at z 0. Page 22 step 34 (viewed, model shown turned over) fits these two shocks. No demo arrow for the rear pair."
+    },
+    {
+      "id": "42111-1/05",
+      "what": "Lifting the long hood swings it up on its hinge to show the engine",
+      "kind": "other",
+      "where": {
+        "book": "6324428",
+        "page": 229,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "41239.dat",
+        "index": 712,
+        "at": [
+          0.0,
+          -140.0,
+          -600.0
+        ],
+        "name": "hood centre beam"
+      },
+      "must_move": [
+        {
+          "part": "15458.dat",
+          "index": 725,
+          "at": [
+            -100.0,
+            -140.0,
+            -440.0
+          ],
+          "name": "hood panel, left"
+        },
+        {
+          "part": "15458.dat",
+          "index": 726,
+          "at": [
+            100.0,
+            -140.0,
+            -440.0
+          ],
+          "name": "hood panel, right"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32316.dat",
+          "index": 899,
+          "at": [
+            0.0,
+            -200.0,
+            0.0
+          ],
+          "name": "roof beam, body"
+        },
+        {
+          "part": "2741.dat",
+          "index": 673,
+          "at": [
+            100.0,
+            -120.0,
+            -218.0
+          ],
+          "name": "steering wheel"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-P",
+      "confirmed_by": "checker-P",
+      "notes": "Page 229 top picture: the big hood panel rising with an arrow. Hand lifted. Hinge not identified. Checker-P: Page 229 top-right picture: the big black frame (two 3x11 panels with the supercharger between them) lifts on an arrow. Hood sub-model parts match."
+    },
+    {
+      "id": "42111-1/06",
+      "what": "Lifting the boot lid swings it up on its hinge",
+      "kind": "other",
+      "where": {
+        "book": "6324428",
+        "page": 229,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "64782.dat",
+        "index": 963,
+        "at": [
+          0.0,
+          -120.0,
+          260.0
+        ],
+        "name": "boot lid panel"
+      },
+      "must_move": [
+        {
+          "part": "41239.dat",
+          "index": 984,
+          "at": [
+            -140.0,
+            -120.0,
+            200.0
+          ],
+          "name": "boot lid side beam"
+        },
+        {
+          "part": "32524.dat",
+          "index": 982,
+          "at": [
+            -120.0,
+            -120.0,
+            260.0
+          ],
+          "name": "boot lid beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32316.dat",
+          "index": 899,
+          "at": [
+            0.0,
+            -200.0,
+            0.0
+          ],
+          "name": "roof beam, body"
+        },
+        {
+          "part": "2741.dat",
+          "index": 673,
+          "at": [
+            100.0,
+            -120.0,
+            -218.0
+          ],
+          "name": "steering wheel"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-P",
+      "confirmed_by": "checker-P",
+      "notes": "Page 229 top picture: arrow on the rear lid. Hand lifted. Hinge not identified. Checker-P: Page 229 top-right picture: the small rear lid with an arrow at the far right. Trunk sub-model parts match."
+    },
+    {
+      "id": "42111-1/07",
+      "what": "Pulling the bar under the car swings it down, like a stand with small wheels",
+      "kind": "linkage",
+      "where": {
+        "book": "6324428",
+        "page": 229,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32525.dat",
+        "index": 169,
+        "at": [
+          -60.0,
+          8.7,
+          -179.6
+        ],
+        "name": "underside bar, left beam"
+      },
+      "must_move": [
+        {
+          "part": "32525.dat",
+          "index": 173,
+          "at": [
+            60.0,
+            8.7,
+            -179.6
+          ],
+          "name": "underside bar, right beam"
+        },
+        {
+          "part": "42610.dat",
+          "index": 171,
+          "at": [
+            -40.0,
+            17.4,
+            -279.2
+          ],
+          "name": "small wheel on the bar"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32316.dat",
+          "index": 899,
+          "at": [
+            0.0,
+            -200.0,
+            0.0
+          ],
+          "name": "roof beam, body"
+        },
+        {
+          "part": "56908.dat",
+          "index": 475,
+          "at": [
+            150.0,
+            0.0,
+            100.0
+          ],
+          "name": "rear right wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-P",
+      "confirmed_by": "checker-P",
+      "notes": "Page 229 bottom picture: a bar with small wheels swings down under the car (arrow), next to the red tank. I matched it to the underside-bar sub-model by shape and position, not from a step. Checker-P: Page 229 bottom-right picture: the bar under the car swings down on an arrow; parts are the underside-bar sub-model."
+    }
+  ]
+}

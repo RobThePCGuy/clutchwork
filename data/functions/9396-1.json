@@ -1,0 +1,136 @@
+{
+  "set": "9396-1",
+  "title": "Rescue Helicopter",
+  "books": {
+    "6015589": "Book 1 of 3 (steps 1 to 96)",
+    "6053059": "Book 2 of 3 (steps 97 to 110, rear ramp and tail boom)",
+    "6015592": "Book 3 of 3 (steps 111 on; Power Functions motor steps 9 to 11 on pages 55 to 57, rotor mast page 7)"
+  },
+  "not_in_file": "The Power Functions motor and battery box (book 3 pages 55 to 57) are not in the LDraw file.",
+  "model": "models/omr/9396-1.mpd",
+  "functions": [
+    {
+      "id": "9396-1/01",
+      "what": "Turning the main rotor spins the tail rotor",
+      "kind": "gear train",
+      "where": {
+        "book": "6015592",
+        "page": 7,
+        "step": 115
+      },
+      "action": "turn",
+      "control": {
+        "part": "99013p01.dat",
+        "index": 1512,
+        "at": [0.0, -360.0, 18.8],
+        "name": "main rotor blade"
+      },
+      "must_move": [
+        {
+          "part": "99012.dat",
+          "index": 1508,
+          "at": [120.0, -358.5, 1093.2],
+          "name": "tail rotor blade"
+        },
+        {
+          "part": "99012.dat",
+          "index": 1509,
+          "at": [120.0, -273.6, 1008.4],
+          "name": "tail rotor blade"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32140.dat",
+          "index": 0,
+          "at": [60.0, 20.0, -181.2],
+          "name": "nose beam 2 x 4 bent liftarm"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-AB",
+      "confirmed_by": "checker-AB",
+      "notes": "Page 7 (step 115) shows the rotor mast with a rotating arrow around the main rotor and a second arrow at the tail end of the boom. The tail rotor blades 1508 to 1511 sit at the end of the tail boom (z 1000 to 1090); the shaft running down the boom (book 3 steps 111 to 116, pages 2 to 9) was not followed gear by gear. Page 57 (step 11) shows the motor turning both rotors; the motor itself is not in the file, so a hand turn of the blade stands in for it. [checker-AB] Checked: book 3 page 7 (step 115) shows a rotating arrow round the main rotor mast and a second at the tail gear, so the book itself shows the two turning together; page 57 (step 11) shows the motor doing it. The four 31L blades (1512 to 1515, 99013p01) are the only main-rotor blades in the file and the four 8L blades 1508 to 1511 (99012) the only tail blades, at the boom end. A bevel and gear train runs from the mast (turntable 462/463, gears 1063 to 1103) along the boom (axles 1240, 1278, 1324, bevels 1325 to 1340) to the tail hub. Nose liftarm index 0 is fixed body. Motor not in the file, so a hand turn of the rotor stands in."
+    },
+    {
+      "id": "9396-1/02",
+      "what": "The rear ramp opens and closes",
+      "kind": "other",
+      "where": {
+        "book": "6015592",
+        "page": 45,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32269.dat",
+        "index": 367,
+        "at": [150.0, -160.0, 78.8],
+        "name": "black 20 tooth gear on the side of the body (gearbox input knob)"
+      },
+      "must_move": [
+        {
+          "part": "64782.dat",
+          "index": 1258,
+          "at": [0.0, -29.8, 565.5],
+          "name": "rear ramp panel"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 568,
+          "at": [-60.0, -200.0, -41.2],
+          "name": "cabin frame beam"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "tracer-06",
+      "confirmed_by": "",
+      "notes": "confirmer-06 (2026-12-04): kept draft. Page 45 viewed: the ramp is shown, and by elimination (the other output of ring 1052 is the winch reel) actuator 438 is the ramp. Missing: the linkage from piston 439 to ramp panel 1258 was not traced. | Traced by tracer-06: page 45 of book 3 shows the side knob with a two way lever working the ramp. Knob 367, axle 360, bevels 361 and 359, shaft to gears 1073, 1072, 1075, 1074, 1058, joiner 1050. Selector position: driving ring 1052 pushed toward the tail onto clutch gear 1049 (other position drives the winch); then 442, axle 433, bevels 441 and 440, linear actuator 438 and piston 439. The links from piston 439 back to the ramp were not followed; ramp panel 1258 is the only grey 5 x 11 panel there. That actuator 438 is the ramp and not a wheel leg rests on the lever pairing on page 45. The page also draws a knob beside the starboard lever, but the file has only this one side knob. The same knob also turns the port gearbox (rotors or wheels). Changed where (was: {\"book\": \"6053059\", \"page\": 53, \"step\": 104}). Earlier notes: UNTRACEABLE: reader-W1-12 did not find a hand part for the ramp in the listing. The book (book 2) shows the ramp built in steps 101 to 105 with swing arrows; it is probably swung by hand with no control part. Earlier notes: Steps 101 to 105 (pages 50 to 54) build the grey ramp and the red frame at the back with arrows showing it swinging. The book does not say whether a hand or a mechanism works it, and the file offers no single part that is clearly the handle. Left unscored."
+    },
+    {
+      "id": "9396-1/03",
+      "what": "The winch hook is lowered and raised",
+      "kind": "winch",
+      "where": {
+        "book": "6015592",
+        "page": 45,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32269.dat",
+        "index": 367,
+        "at": [150.0, -160.0, 78.8],
+        "name": "black 20 tooth gear on the side of the body (gearbox input knob)"
+      },
+      "must_move": [
+        {
+          "part": "32012.dat",
+          "index": 574,
+          "at": [-40.0, -200.0, 8.8],
+          "name": "winch reel"
+        },
+        {
+          "part": "30395.dat",
+          "index": 577,
+          "at": [-196.0, -98.0, -1.0],
+          "name": "winch hook"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 568,
+          "at": [-60.0, -200.0, -41.2],
+          "name": "cabin frame beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-06",
+      "confirmed_by": "confirmer-06",
+      "notes": "confirmer-06 (2026-12-04): confirmed. Page 45 viewed. 367, 361, 359, shaft to 1073, 1072, 1075, 1074, 1058, ring 1052 via extension 1051 on clutch gear 1069 (ring toward the nose), 1067, axle 1064, joiner 576, axle 572, reel 574. The one knob turns both gearboxes. The hook hangs on a string. | Traced by tracer-06: page 45 of book 3 shows the knob with the lever set to the hook picture and up and down arrows at the hook. Knob 367, axle 360, bevels 361 and 359, shaft to gears 1073, 1072, 1075, 1074, 1058, joiner 1050. Selector position: driving ring 1052 pushed toward the nose through extension 1051 onto clutch gear 1069; then gear 1067, axle 1064, joiner 576, axle 572, reel 574. The hook hangs on a string, so it moves only if the string is modelled. The page also draws a knob beside this lever, but the file has only the one side knob 367. Changed where (was: {\"book\": \"6015589\", \"page\": 1, \"step\": null}). Earlier notes: UNTRACEABLE: reader-W1-12: the winch reel 574 sits on axle 572 at x -40, y -200 with joiner 576 behind it at z 68.8. The nearest gear is the 20 tooth bevel 361 at (23,-160,78.8), 63 LDU from the joiner, but no hand crank or gear train from the reel to a hand part could be matched, and the winch build steps were not found. Earlier notes: The file has a hook 577 on the side of the cabin and the cover shows the winch cable, but the winch crank was not found in the pages read (book 1 steps 1 to 14 only). Left unscored."
+    }
+  ]
+}

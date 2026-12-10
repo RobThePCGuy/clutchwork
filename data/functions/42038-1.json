@@ -1,0 +1,427 @@
+{
+  "set": "42038-1",
+  "model": "models/omr/42038-1.mpd",
+  "title": "Arctic Truck",
+  "books": {
+    "6112236": "Book 1 of 2",
+    "6112278": "Book 2 of 2",
+    "42038_X_42038 Tracked Pickup Truck": "B-model book (Tracked Pickup Truck), not this model"
+  },
+  "not_in_file": "Power Functions motors, battery box and lights (book 2 pages 68 and 72 to 75) are not in the file. The tracks are driven by the PF motor only.",
+  "functions": [
+    {
+      "id": "42038-1/01",
+      "what": "With the selector on the tipper setting, turning the knob raises and lowers the tipper bed",
+      "kind": "linear actuator",
+      "where": {
+        "book": "6112278",
+        "page": 66,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "59443.dat",
+        "index": 193,
+        "at": [
+          40.0,
+          -70.0,
+          -100.0
+        ],
+        "name": "top end of the hand knob shaft (the black knob head itself is not in the file)"
+      },
+      "must_move": [
+        {
+          "part": "92696.dat",
+          "index": 112,
+          "at": [
+            0.0,
+            40.0,
+            300.0
+          ],
+          "name": "tipper linear actuator piston"
+        },
+        {
+          "part": "64782.dat",
+          "index": 328,
+          "at": [
+            0.0,
+            -20.0,
+            300.0
+          ],
+          "name": "tipper floor panel"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32526.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -40.0,
+            0.0
+          ],
+          "name": "main frame beam"
+        },
+        {
+          "part": "41239.dat",
+          "index": 651,
+          "at": [
+            -152.0,
+            225.7,
+            308.4
+          ],
+          "name": "rear left track beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-Z",
+      "confirmed_by": "checker-Z",
+      "notes": "Demo pages: book 2 page 66 (knob with curved arrow, selector with positions 1 and 2) and page 67 picture 1 (bed tipping). Traced from the file: vertical shaft at x 40 (joiner 193 at the top, axle 183, bevels 184/185) meets bevel 73 in the selector sub-model, driving ring 69 locks either gear 71 or gear 67 to the knob; gear 67 meshes clutch gear 7 meshes gear 6, axle 4, universal joint 109 to 111, actuator body 114, piston 112 at the tipper floor axle. Which selector position gives the tipper was read from the icons on page 66 (position 1 shows the tipper icon), not from the picture of the ring; the checker tries every position. The knob head is not in the LDraw file, so the control is the top end of its shaft. Checked by checker-Z: book 2 page 66 shows the black knob turning (curved arrow) beside a two-position selector, and page 67 picture 1 shows the bed tipping. Traced in the file: shaft top 193 down to bevel 73 through the selector shaft (axles 70, 65 and joiner 68 carry the driving ring 69), ring picks gear 67 which meshes 7 then 6 then axle 4, joiner 16, universal joint 109 to 111, actuator 114, piston 112 at the tipper floor 328. Gear and part positions fit (16 tooth to 16 tooth at 40 LDU). Control, piston and floor panel, frame beam and track beam all match their names. The knob head is only on page 114 (step before the demo); the control is the real top end of its shaft."
+    },
+    {
+      "id": "42038-1/02",
+      "what": "With the selector on the crane setting, turning the knob raises and lowers the crane arm",
+      "kind": "linear actuator",
+      "where": {
+        "book": "6112278",
+        "page": 67,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "59443.dat",
+        "index": 193,
+        "at": [
+          40.0,
+          -70.0,
+          -100.0
+        ],
+        "name": "top end of the hand knob shaft (the black knob head itself is not in the file)"
+      },
+      "must_move": [
+        {
+          "part": "92696.dat",
+          "index": 872,
+          "at": [
+            -40.0,
+            -245.5,
+            170.9
+          ],
+          "name": "crane lift actuator piston"
+        },
+        {
+          "part": "40490.dat",
+          "index": 883,
+          "at": [
+            -40.0,
+            -296.6,
+            393.3
+          ],
+          "name": "crane arm beam"
+        },
+        {
+          "part": "41239.dat",
+          "index": 894,
+          "at": [
+            -60.0,
+            -233.2,
+            155.1
+          ],
+          "name": "crane arm beam, rear"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32526.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -40.0,
+            0.0
+          ],
+          "name": "main frame beam"
+        },
+        {
+          "part": "99009.dat",
+          "index": 160,
+          "at": [
+            -40.0,
+            -40.0,
+            100.0
+          ],
+          "name": "turntable base"
+        },
+        {
+          "part": "41239.dat",
+          "index": 651,
+          "at": [
+            -152.0,
+            225.7,
+            308.4
+          ],
+          "name": "rear left track beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-Z",
+      "confirmed_by": "checker-Z",
+      "notes": "Demo: book 2 page 67 picture 2 (double arrow up and down along the arm). Traced: gear 71 (the other ring position) meshes double bevel gear 47 meshes gear 33, axle 32, bevel 46 meshes bevel 107 on the vertical axle 108 up through the turntable centre to universal joint 866 to 868, actuator body 869 and piston 872 on the arm. Position of the selector for this one is not certain (see row 1). Checked by checker-Z: page 67 picture 2 shows the double arrow along the arm. Traced independently: ring on the other side picks gear 71, which meshes double bevel 47 then gear 33 (16 tooth gear 71 to double bevel 47 is 44.7 LDU, 47 to gear 33 is 44.7 LDU, a normal spur mesh distance), axle 32, bevel 46 meshing bevel 107 on vertical axle 108 up through the turntable centre to the lift actuator piston 872 and arm. Which ring side gives the crane is not provable from the file; the page 66 icons put the tipper at position 1 and the crane at 2, matching the two pictures on page 67."
+    },
+    {
+      "id": "42038-1/03",
+      "what": "Turning the crane by hand swings the whole crane round on its turntable",
+      "kind": "turntable",
+      "where": {
+        "book": "6112278",
+        "page": 67,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "99010.dat",
+        "index": 161,
+        "at": [
+          -40.0,
+          -40.0,
+          100.0
+        ],
+        "name": "crane turntable, top ring"
+      },
+      "must_move": [
+        {
+          "part": "40490.dat",
+          "index": 883,
+          "at": [
+            -40.0,
+            -296.6,
+            393.3
+          ],
+          "name": "crane arm beam"
+        },
+        {
+          "part": "92694.dat",
+          "index": 869,
+          "at": [
+            -40.0,
+            -80.0,
+            100.0
+          ],
+          "name": "crane lift actuator body"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "99009.dat",
+          "index": 160,
+          "at": [
+            -40.0,
+            -40.0,
+            100.0
+          ],
+          "name": "turntable base"
+        },
+        {
+          "part": "32526.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -40.0,
+            0.0
+          ],
+          "name": "main frame beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-Z",
+      "confirmed_by": "checker-Z",
+      "notes": "Demo: book 2 page 67 picture 2, curved arrow round the crane base. The 28 tooth turntable (160 bottom, 161 top) sits at x -40, z 100; the page does not say whether the knob or a hand on the arm turns it. The crane arm sub-model is above the turntable, so it turns with it. Control chosen as the turntable top ring because the hand turns the crane itself. Checked by checker-Z: page 67 picture 2 has a curved arrow round the crane base, so turning the crane by hand is a function the book points out. Turntable parts 160 and 161 are the only turntable in the file and sit under the crane sub-model."
+    },
+    {
+      "id": "42038-1/04",
+      "what": "The crane winch lets the hook with its weight go up and down",
+      "kind": "winch",
+      "where": {
+        "book": "6112278",
+        "page": 66,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 1118,
+        "at": [
+          -2.0,
+          -184.4,
+          91.7
+        ],
+        "name": "black 12 tooth gear on the winch axle in the crane arm"
+      },
+      "must_move": [
+        {
+          "part": "61510.dat",
+          "index": 899,
+          "at": [
+            -40.0,
+            -184.4,
+            91.7
+          ],
+          "name": "winch reel"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32526.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -40.0,
+            0.0
+          ],
+          "name": "main frame beam"
+        },
+        {
+          "part": "40490.dat",
+          "index": 883,
+          "at": [
+            -40.0,
+            -296.6,
+            393.3
+          ],
+          "name": "crane arm part"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-01",
+      "confirmed_by": "confirmer-02",
+      "notes": "Page 67 shows the weight on the hook with an up arrow. The model has a reel (part 899, Technic Reel 2 x 1, sub-model canearm) and an 8 tooth gear 898, but what drives the reel by hand was not traced, so the control is left null. checker-Z left this draft: the reel 899 on axle 897 is geared to 8 tooth gear 896 (20 LDU apart, they mesh), but page 67 only shows the weight with an up arrow, not what the hand turns, so no control can be named. reader-W1-07: UNTRACEABLE: page 67 (viewed) shows only the weight rising with an up arrow; no picture shows what a hand turns to wind the reel. Reel 899 on axle 897 with 8 tooth gear 898 meshes 8 tooth gear 896 (on axle pin 895), but gear 896 is at the end of the arm and I could not say what drives it. Control stays null. | tracer-01: Page 66 (right edge, same spread as page 67) shows a rotate arrow round a black gear with a dark tan axle centre on the crane arm; page 67 shows the weight rising. trace_drive.py: 12T 1118, Axle 5 897 (dark tan), 8T 898 meshing idler 896. The reel 899 shares that axle's position (tool does not report the reel fit; judged from position). Choosing 1118 over 898 rests on its colour and tooth look in the page picture; both are on axle 897. Gear selector does not apply. | confirmer-02: checked page 66 (rotate arrow on the black gear): 1118 and reel 899 share axle 897."
+    },
+    {
+      "id": "42038-1/05",
+      "what": "Pushing down on the rear of the truck compresses the rear shock absorbers",
+      "kind": "shock absorber",
+      "where": {
+        "book": "6112236",
+        "page": 54,
+        "step": 51
+      },
+      "action": "press",
+      "control": {
+        "part": "32526.dat",
+        "index": 0,
+        "at": [
+          0.0,
+          -40.0,
+          0.0
+        ],
+        "name": "main frame beam"
+      },
+      "must_move": [
+        {
+          "part": "4255.dat",
+          "index": 139,
+          "at": [
+            -60.0,
+            22.3,
+            217.9
+          ],
+          "name": "rear shock cylinder, left"
+        },
+        {
+          "part": "4255.dat",
+          "index": 142,
+          "at": [
+            60.0,
+            22.3,
+            217.9
+          ],
+          "name": "rear shock cylinder, right"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "57520.dat",
+          "index": 656,
+          "at": [
+            -172.0,
+            225.7,
+            428.4
+          ],
+          "name": "rear left track sprocket (ground side)"
+        },
+        {
+          "part": "41239.dat",
+          "index": 651,
+          "at": [
+            -152.0,
+            225.7,
+            308.4
+          ],
+          "name": "rear left track beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-Z",
+      "confirmed_by": "reader-W1-07",
+      "notes": "No demo page; finished truck on book 2 page 70 (step 2). Cylinders are high (y 22) and rods low (y 123) next to the track bogies (y 225), so the cylinders ride with the body and the rods stay with the axle. checker-Z left this draft: page 70 step 2 adds small parts and does not show the shock absorbers; the shocks first show in book 1 around pages 46 to 54 (step 51 on page 54 shows the front ones). The part positions look right (cylinders high, rods low) but I could not find a page that shows the rear shocks being built. reader-W1-07: fixed where from book 6112278 page 70 (shows no shocks) to book 6112236 page 54 step 51 (viewed: the finished frame with the shock absorbers standing between the frame and the axles at both ends; page 67 of book 2, left picture, also shows one). Checked in the parts listing: cylinders 4255 sit high (y 22) with the frame, piston rods 4254 low (y 120) with the axle, and the track beams are lower still (y 226); control 32526 index 0 is the main frame beam. I could not tell from the images which axle is which, so I rely on the part z positions for rear (z +218) and front (z -240). Codex audit 2026-12-03 (read-only, LDraw geometry): the first must_stay part was a shock half, not the ground side; reordered so a tyre or sprocket comes first (press rule). Positions checked by the lead. Lead 2026-12-03: shock halves removed from must_stay (they tilt on their pins as the suspension works; FORMAT.md press rule)."
+    },
+    {
+      "id": "42038-1/06",
+      "what": "Pushing down on the front of the truck compresses the front shock absorbers",
+      "kind": "shock absorber",
+      "where": {
+        "book": "6112236",
+        "page": 54,
+        "step": 51
+      },
+      "action": "press",
+      "control": {
+        "part": "32526.dat",
+        "index": 0,
+        "at": [
+          0.0,
+          -40.0,
+          0.0
+        ],
+        "name": "main frame beam"
+      },
+      "must_move": [
+        {
+          "part": "4255.dat",
+          "index": 204,
+          "at": [
+            60.0,
+            22.4,
+            -239.7
+          ],
+          "name": "front shock cylinder, right"
+        },
+        {
+          "part": "4255.dat",
+          "index": 318,
+          "at": [
+            -60.0,
+            22.4,
+            -239.7
+          ],
+          "name": "front shock cylinder, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "57520.dat",
+          "index": 732,
+          "at": [
+            168.0,
+            227.8,
+            -131.3
+          ],
+          "name": "front right track sprocket (ground side)"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-Z",
+      "confirmed_by": "reader-W1-07",
+      "notes": "No demo page; same finished page as the rear shocks. Cylinders at y 22 on the frame side, rods at y 120 down at the axle, front track bogie beam 676 at y 228. checker-Z left this draft: same page problem as row 05: page 70 does not show the shocks. Front shocks are visible on book 1 page 54 (step 51), not checked step by step. reader-W1-07: fixed where from book 6112278 page 70 (shows no shocks) to book 6112236 page 54 step 51 (viewed: the finished frame with the shock absorbers standing between the frame and the axles at both ends; page 67 of book 2, left picture, also shows one). Checked in the parts listing: cylinders 4255 sit high (y 22) with the frame, piston rods 4254 low (y 120) with the axle, and the track beams are lower still (y 226); control 32526 index 0 is the main frame beam. I could not tell from the images which axle is which, so I rely on the part z positions for rear (z +218) and front (z -240). Codex audit 2026-12-03 (read-only, LDraw geometry): the first must_stay part was a shock half, not the ground side; reordered so a tyre or sprocket comes first (press rule). Positions checked by the lead. Lead 2026-12-03: shock halves removed from must_stay (they tilt on their pins as the suspension works; FORMAT.md press rule)."
+    }
+  ]
+}

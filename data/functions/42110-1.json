@@ -1,0 +1,778 @@
+{
+  "set": "42110-1",
+  "model": "models/omr/42110-1.mpd",
+  "title": "Land Rover Defender",
+  "books": {
+    "6323003": "The only book, 496 pages. Demo pages are 490 and 491 at the back."
+  },
+  "not_in_file": "The roof rack, bonnet, doors and tailgate are plain hand-moved parts.",
+  "functions": [
+    {
+      "id": "42110-1/01",
+      "what": "Turning the steering wheel in the cab steers the two front wheels",
+      "kind": "steering",
+      "where": {
+        "book": "6323003",
+        "page": 491,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "2741.dat",
+        "index": 865,
+        "at": [
+          100.0,
+          -331.8,
+          -87.8
+        ],
+        "name": "steering wheel in the cab"
+      },
+      "must_move": [
+        {
+          "part": "87761.dat",
+          "index": 179,
+          "at": [
+            0.0,
+            -144.9,
+            -239.8
+          ],
+          "name": "steering rack on the front axle"
+        },
+        {
+          "part": "32494.dat",
+          "index": 83,
+          "at": [
+            177.8,
+            -104.2,
+            -299.9
+          ],
+          "name": "front wheel spindle, right"
+        },
+        {
+          "part": "32494.dat",
+          "index": 88,
+          "at": [
+            -177.8,
+            -104.2,
+            -299.9
+          ],
+          "name": "front wheel spindle, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 835,
+          "at": [
+            -80.0,
+            -124.1,
+            0.1
+          ],
+          "name": "chassis beam"
+        },
+        {
+          "part": "32494.dat",
+          "index": 521,
+          "at": [
+            177.8,
+            -102.5,
+            280.1
+          ],
+          "name": "rear wheel spindle"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-P",
+      "confirmed_by": "checker-P",
+      "notes": "Demo page 491 (top left picture) shows the front wheel swinging. The wheel is built on the steering column in the step range 80-110 of the book; the gear at index 202 meshes the rack 179. I did not follow every shaft between the wheel and that gear. The same picture also has a turn arrow on a gear on the roof, which I could not match to a part. Checker-P: Page 491 top-left picture shows turn arrows on the cab steering wheel and the front wheel swinging; steering wheel is the only one in the file; rack 179 and gear 202 (20 LDU apart) and the front spindles are where stated. Column from wheel to gear not traced part by part."
+    },
+    {
+      "id": "42110-1/02",
+      "what": "Pushing the car along turns the six pistons of the engine under the bonnet up and down",
+      "kind": "piston engine",
+      "where": {
+        "book": "6323003",
+        "page": 491,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "42110 - 49294.dat",
+        "index": 3019,
+        "at": [
+          203.8,
+          -102.5,
+          280.1
+        ],
+        "name": "rear wheel rim (any road wheel)"
+      },
+      "must_move": [
+        {
+          "part": "3708.dat",
+          "index": 250,
+          "at": [
+            0.0,
+            -244.9,
+            -269.5
+          ],
+          "name": "engine camshaft, 12 long axle"
+        },
+        {
+          "part": "4519.dat",
+          "index": 222,
+          "at": [
+            0.0,
+            -295.1,
+            -319.4
+          ],
+          "name": "engine piston stem, cylinder 5 (axle 3 with caps)"
+        },
+        {
+          "part": "4519.dat",
+          "index": 225,
+          "at": [
+            0.0,
+            -295.0,
+            -299.4
+          ],
+          "name": "engine piston stem, cylinder 4"
+        },
+        {
+          "part": "4519.dat",
+          "index": 228,
+          "at": [
+            0.0,
+            -295.0,
+            -279.4
+          ],
+          "name": "engine piston stem, cylinder 3"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 835,
+          "at": [
+            -80.0,
+            -124.1,
+            0.1
+          ],
+          "name": "chassis beam"
+        },
+        {
+          "part": "2741.dat",
+          "index": 865,
+          "at": [
+            100.0,
+            -331.8,
+            -87.8
+          ],
+          "name": "steering wheel"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-P",
+      "confirmed_by": "checker-P",
+      "notes": "Demo page 491 (top, second picture) shows the pistons going up and down. The engine sub-model is engine.ldr inside the front axle sub-model. The drive from the wheels to the crankshaft goes through the gearboxes (the checker tries gear positions) and I did not trace it gear by gear. The two custom parts 39793 are my best guess for the pistons. Checker-P: Page 491 top-middle picture shows the pistons going up and down. Changed must_move: the two 39793 parts are the fixed 3x3 connector blocks the piston axles pass through (they do not move); the pistons are the six axle 3 stems with bushes in the engine sub-model (indexes 219,222,225,228,231,234). Cam stack gears 266, 302, 294 (16 tooth, 40 LDU apart) link the camshaft to the front gearbox. Road wheel to gearbox shaft not traced."
+    },
+    {
+      "id": "42110-1/03",
+      "what": "Pushing down on the body compresses the front and rear shock absorbers (four wheel suspension)",
+      "kind": "shock absorber",
+      "where": {
+        "book": "6323003",
+        "page": 491,
+        "step": null
+      },
+      "action": "press",
+      "control": {
+        "part": "32525.dat",
+        "index": 835,
+        "at": [
+          -80.0,
+          -124.1,
+          0.1
+        ],
+        "name": "chassis beam, body side"
+      },
+      "must_move": [
+        {
+          "part": "4255.dat",
+          "index": 101,
+          "at": [
+            -100.0,
+            -265.0,
+            -299.5
+          ],
+          "name": "front shock cylinder"
+        },
+        {
+          "part": "4255.dat",
+          "index": 752,
+          "at": [
+            100.0,
+            -263.3,
+            280.5
+          ],
+          "name": "rear shock cylinder"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "56907.dat",
+          "index": 3018,
+          "at": [
+            207.8,
+            -102.2,
+            -299.9
+          ],
+          "name": "front right tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-P",
+      "confirmed_by": "checker-P",
+      "notes": "Demo page 491 (middle row) shows arrows on all four wheels. No step page was cited. The cylinders move with the body; the control beam was picked as the body, same as the earlier press rows. Not traced further. Checker-P: Page 491 middle picture has up and down arrows on all four wheels. Front cylinder sits above its rod, rear likewise; tyre and rod are the parts that stay with the wheels. Lead 2026-12-03: shock halves removed from must_stay (they tilt on their pins as the suspension works; FORMAT.md press rule)."
+    },
+    {
+      "id": "42110-1/04",
+      "what": "Turning the winch gear in the engine bay winds the winch reel at the front, so the hook goes in and out",
+      "kind": "winch",
+      "where": {
+        "book": "6323003",
+        "page": 491,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 912,
+        "at": [
+          -100.0,
+          -305.2,
+          -359.3
+        ],
+        "name": "winch gear on top, in the engine bay"
+      },
+      "must_move": [
+        {
+          "part": "32012.dat",
+          "index": 974,
+          "at": [
+            0.0,
+            -205.5,
+            -439.6
+          ],
+          "name": "winch reel"
+        },
+        {
+          "part": "30395.dat",
+          "index": 975,
+          "at": [
+            1.0,
+            -171.7,
+            -518.7
+          ],
+          "name": "winch hook"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 835,
+          "at": [
+            -80.0,
+            -124.1,
+            0.1
+          ],
+          "name": "chassis beam"
+        },
+        {
+          "part": "56907.dat",
+          "index": 3018,
+          "at": [
+            207.8,
+            -102.2,
+            -299.9
+          ],
+          "name": "front right tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-P",
+      "confirmed_by": "checker-P",
+      "notes": "Demo page 491 (bottom right pictures 1 and 2): 1 pulls the hook out, 2 turns the engine bay gear to wind it back. Traced by position in the listing: gear 912 sits on a vertical axle (891), meshes the bevel 892 to 896, the axle 895 carries 901, which meshes bevel 971 on the reel axle 970 beside the reel 974. The winchgears sub-model holds the middle of the chain. Checker-P: Traced in the listing: gear 912 on vertical axle 891, bevel 892 meets bevel 896, axle 895 to double bevel 901, which meets bevel 971 on the reel axle 970 beside reel 974. Page 491 bottom-right picture 2 shows the turn arrow on the engine bay gear and picture 1 the hook pulled out."
+    },
+    {
+      "id": "42110-1/05",
+      "what": "Lifting the lid of the roof box swings it up on its hinge",
+      "kind": "other",
+      "where": {
+        "book": "6323003",
+        "page": 491,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "6134.dat",
+        "index": 3002,
+        "at": [
+          -140.0,
+          -573.1,
+          331.5
+        ],
+        "name": "roof box lid hinge top"
+      },
+      "must_move": [
+        {
+          "part": "52031.dat",
+          "index": 2999,
+          "at": [
+            -90.0,
+            -589.1,
+            341.5
+          ],
+          "name": "roof box lid slope"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 835,
+          "at": [
+            -80.0,
+            -124.1,
+            0.1
+          ],
+          "name": "chassis beam"
+        },
+        {
+          "part": "64782.dat",
+          "index": 3015,
+          "at": [
+            80.0,
+            -543.2,
+            321.4
+          ],
+          "name": "roof rack panel"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-P",
+      "confirmed_by": "checker-P",
+      "notes": "Demo page 491 (middle left picture) shows the lid of the box on the roof rack opening with an arrow. Hand-opened. The same picture shows the side case on the left of the rack opening too; not matched to a part, see next row. Checker-P: Page 491 middle-left picture shows the roof box lid opening. The lid sub-model (rooftrunklid) holds both Hinge 2x2 Tops, hinge bases sit on the box; the other roof panel and the chassis stay."
+    },
+    {
+      "id": "42110-1/06",
+      "what": "Opening the lid of the side case on the roof rack",
+      "kind": "other",
+      "where": {
+        "book": "6323003",
+        "page": 491,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "18980.dat",
+        "index": 2887,
+        "at": [
+          -238.0,
+          -413.4,
+          251.0
+        ],
+        "name": "side case lid plate (sidecaselid sub-model)"
+      },
+      "must_move": [
+        {
+          "part": "18980.dat",
+          "index": 2888,
+          "at": [
+            -238.0,
+            -413.1,
+            351.0
+          ],
+          "name": "side case lid plate"
+        },
+        {
+          "part": "26603.dat",
+          "index": 2891,
+          "at": [
+            -254.0,
+            -413.2,
+            301.0
+          ],
+          "name": "side case lid tile"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 835,
+          "at": [
+            -80.0,
+            -124.1,
+            0.1
+          ],
+          "name": "chassis beam"
+        },
+        {
+          "part": "64179.dat",
+          "index": 2869,
+          "at": [
+            -200.0,
+            -403.2,
+            301.0
+          ],
+          "name": "side case frame, Technic beam 7 x 5"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-P",
+      "confirmed_by": "reader-W1-06",
+      "notes": "Demo page 491 middle left picture arrow on the grey side box. The lid is in the sidecaselid sub-model under roofrack but I did not pick a hinge part. No control. Checker-P: Filled control by the sub-model name: the lid parts are in sidecaselid.ldr inside sidecase1.ldr (left side of the rack, x -238). Hinge axis not checked, so left draft. Confirmed by reader-W1-06: page 491 middle-left picture shows the grey side case on the left of the rack opening with an arrow. The lid sub-model (sidecaselid) is the only part group that carries the two Pin with Friction and Slots at x -220, y -463, z 251 and 351; from the placement matrices in the file both pins point along the car's length axis and lie on one line, a hinge along the top edge, and they pass into the two 2-hole beams of the case frame at x -200. The Beam 7 x 5 frame (index 2869) is part of the case, not the lid, so it stays."
+    },
+    {
+      "id": "42110-1/07",
+      "what": "Turning the spare wheel on the back turns the latch crank behind it, before the carrier is swung open by hand",
+      "kind": "other",
+      "where": {
+        "book": "6323003",
+        "page": 491,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "42110 - 49294.dat",
+        "index": 3025,
+        "at": [
+          0.0,
+          -322.6,
+          498.7
+        ],
+        "name": "spare wheel rim on the back door"
+      },
+      "must_move": [
+        {
+          "part": "32184.dat",
+          "index": 1922,
+          "at": [
+            0.0,
+            -302.9,
+            400.7
+          ],
+          "name": "latch cross block on the spare wheel axle"
+        },
+        {
+          "part": "32270.dat",
+          "index": 3027,
+          "at": [
+            0.0,
+            -322.5,
+            538.7
+          ],
+          "name": "gear at the spare wheel hub"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 835,
+          "at": [
+            -80.0,
+            -124.1,
+            0.1
+          ],
+          "name": "chassis beam, body side"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "confirmer-07",
+      "confirmed_by": "",
+      "notes": "HAND MOVED: confirmer-07 (2026-12-04): the carrier swing in page 491 picture 2 is a separate pull by hand. Sentence narrowed to what the control does: rim 3025, axle 1923, gear 3027 and crank cross block 1922 are keyed together. What the latch catches on is still unchecked. | tracer-07 (2026-12-04): traced the turn only: rim 3025 is keyed with axle 8 (1923), which also carries gear 3027 and cross block 1922 (backdoorlatch). The carrier swinging open afterwards is a separate pull by hand and is not covered by this control. What 1922 catches on was not checked. Earlier notes (before tracing): traced as far as the spare wheel rim 3025 and tyre 3026 sit on Axle 8 with Stop index 1923 (backdoorlatch sub-model, x 0, z 468.7) with bushes 1943 and 1944 beside it, so turning the wheel turns that axle and the latch parts in backdoorlatch. I could not tell which latch part is the catch, nor what hinge the carrier swings on (the hinge pins sit at x -140 to -180 in the backdoor sub-model but I did not follow them to the frame), and the turn only releases the latch, the swing is a separate hand pull, so one control and one must_move would not describe it. Earlier notes: Demo page 491 (bottom left, pictures 1 and 2). The spare wheel (rim 3025, tyre 3026) turns to release the catch (gear 3027 sits at the hub) and then swings. I could not tell which part is the hinge. No control. Checker-P: Not filled. The spare wheel (rim 3025, tyre 3026, gear 3027) sits top level in the listing while the carrier is the backdoor sub-model (x -170 to 170, z 440); which part is the hinge and what the turn releases is not clear."
+    },
+    {
+      "id": "42110-1/08",
+      "what": "Lifting the bonnet swings it up",
+      "kind": "other",
+      "where": {
+        "book": "6323003",
+        "page": 491,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "64782.dat",
+        "index": 2586,
+        "at": [
+          0.0,
+          -345.1,
+          -319.2
+        ],
+        "name": "bonnet panel 5 x 11 (bonnet sub-model)"
+      },
+      "must_move": [
+        {
+          "part": "3036.dat",
+          "index": 2632,
+          "at": [
+            0.0,
+            -363.1,
+            -319.2
+          ],
+          "name": "bonnet top plate 6 x 8"
+        },
+        {
+          "part": "62531.dat",
+          "index": 2614,
+          "at": [
+            0.0,
+            -345.5,
+            -439.2
+          ],
+          "name": "bonnet front panel"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 835,
+          "at": [
+            -80.0,
+            -124.1,
+            0.1
+          ],
+          "name": "chassis beam"
+        },
+        {
+          "part": "2741.dat",
+          "index": 865,
+          "at": [
+            100.0,
+            -331.8,
+            -87.8
+          ],
+          "name": "steering wheel"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W1-06",
+      "confirmed_by": "reader-W3-05",
+      "notes": "Demo page 491 (bottom right, third picture and the first pair): the bonnet lifts and the doors swing open. The bonnet and door sub-models exist (bonnet.ldr, door1.ldr, door2.ldr) but I did not choose a hinge part. No control. Checker-P: Page 491 right-hand picture shows the bonnet lifting (and a door swinging). The front latch in the old text is wrong: pictures 1 and 2 beside it are the winch (hook pulled out, gear turned). Control filled from the bonnet sub-model; hinge not checked, so left draft. The door swing in the same picture has no row yet. reader-W1-06 changed it (first drafted by drafter-P): The old text said 'releasing it by the front latch'. No latch is shown on page 491: the first two pictures of the bottom-right group are the winch (hook pulled out, then the gear turned). The page shows only the bonnet lifting (last picture, up arrow). Hinge parts not traced, so left draft. The door swinging open in the same picture still has no row. | reader-W2-06 (2026-12-03): left draft. Viewed page 491 (picture bottom right, last one: bonnet raised with an up arrow, and a door swung out) and the build pages around it: the bonnet is already fitted by step 737 (page 424) so the hinge is built earlier than any page I opened (pages 316 to 324, 379 to 387, 424 to 450). Listing: bonnet sub-model beam 1 (index 2623 at x -100, z -199.2) and pins 2611/2622 at z -219/-199 sit above chassis bent beam 1403 (z -199.3), so the hinge looks like the windscreen end, but I did not see the hinge step, so the hinge parts and the claim that 3036 and 62531 lift with the control are not confirmed. | reader-W3-05 (2026-12-04): found the hinge: pins 1443 and 1444 (on chassis beams 1441/1442, axis across the truck at y -345, z -199) pass into bonnet beams 2624 and 2594. Parts 2624 to 2631 sit in chassis.ldr but belong to the bonnet. Page 491 viewed: bonnet raised with an up arrow."
+    },
+    {
+      "id": "42110-1/09",
+      "what": "Lifting the whole roof rack off the roof",
+      "kind": "other",
+      "where": {
+        "book": "6323003",
+        "page": 491,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-P",
+      "confirmed_by": "",
+      "notes": "page 491 shows the whole roof rack lifted straight off with one big up arrow; it is a removable assembly with no hinge or path to check. The row should be deleted. Earlier notes: Demo page 491 (large picture, up arrow). A hand lift with no mechanism. No control. | reader-W2-06 (2026-12-03): tag removed, I do not agree. Page 491 (viewed) points this out: the big picture on the right has a large up arrow lifting the whole roof rack (with the jerrycan box and the side box) clear of the roof. That is a demo with an arrow, not a caption or assembly hint. It stays a null-control row because the rack is a removable assembly with no hinge or path to score; the lead can decide whether a lift-off belongs in the key. Left draft."
+    },
+    {
+      "id": "42110-1/10",
+      "what": "Moving the gear selector chooses Drive, Neutral or Reverse",
+      "kind": "gear shift",
+      "where": {
+        "book": "6323003",
+        "page": 490,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "6536.dat",
+        "index": 390,
+        "at": [
+          20.0,
+          -304.4,
+          -79.3
+        ],
+        "name": "grey handle of the D N R lever"
+      },
+      "must_move": [
+        {
+          "part": "6641.dat",
+          "index": 385,
+          "at": [
+            20.0,
+            -264.4,
+            -79.5
+          ],
+          "name": "red changeover catch under the grey handle"
+        },
+        {
+          "part": "18947.dat",
+          "index": 338,
+          "at": [
+            20.0,
+            -204.4,
+            -79.6
+          ],
+          "name": "driving ring under that catch"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "6641.dat",
+          "index": 376,
+          "at": [
+            -20.0,
+            -264.4,
+            -79.5
+          ],
+          "name": "the other changeover catch"
+        },
+        {
+          "part": "32525.dat",
+          "index": 835,
+          "at": [
+            -80.0,
+            -124.1,
+            0.1
+          ],
+          "name": "chassis beam, body side"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-07",
+      "confirmed_by": "confirmer-07",
+      "notes": "tracer-07 (2026-12-04): traced from the labelled close-ups on page 490 and the shiftplate sub-model: the D N R lever is the one with the grey handle (cross block 390, axle 389, catch 385 at x +20), above driving ring 338. Selector positions D, N, R. Earlier notes (before tracing): page 490 shows the D, N, R lever as red levers with black bevel gears on top, but the file has several red catches and black bevel gears across the front and rear gearboxes (shiftplate 6641 at x -20 and 20, reargearboxlever, Gear 4 Knob), and the page diagram does not say which red lever is which closely enough to pick one with confidence. Earlier notes: Back page 490 inset: D, N, R icons with a lever tilting. The front gearbox has changeover catches 6641 (indexes 376 and 385 at x -20 and +20) but I cannot say which lever moves which. No control. Checker-P: Left with no control: the selector levers are not separate parts I could identify. | confirmer-07 (2026-12-04): Page 490 first inset: arrows on the grey handle. Lever 390, axle 389, catch 385, which pivots on cross axle 370; its fork sits over driving ring 338."
+    },
+    {
+      "id": "42110-1/11",
+      "what": "Moving the second lever chooses low or high range (LO, HI)",
+      "kind": "gear shift",
+      "where": {
+        "book": "6323003",
+        "page": 490,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 392,
+        "at": [
+          -20.0,
+          -284.4,
+          -79.4
+        ],
+        "name": "black knob on the LO HI lever"
+      },
+      "must_move": [
+        {
+          "part": "6641.dat",
+          "index": 376,
+          "at": [
+            -20.0,
+            -264.4,
+            -79.5
+          ],
+          "name": "red changeover catch under the black knob"
+        },
+        {
+          "part": "18947.dat",
+          "index": 339,
+          "at": [
+            -20.0,
+            -204.4,
+            -79.6
+          ],
+          "name": "driving ring under that catch"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "6641.dat",
+          "index": 385,
+          "at": [
+            20.0,
+            -264.4,
+            -79.5
+          ],
+          "name": "the other changeover catch"
+        },
+        {
+          "part": "32525.dat",
+          "index": 835,
+          "at": [
+            -80.0,
+            -124.1,
+            0.1
+          ],
+          "name": "chassis beam, body side"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-07",
+      "confirmed_by": "confirmer-07",
+      "notes": "tracer-07 (2026-12-04): traced from the labelled close-ups on page 490 and the shiftplate sub-model: the LO HI lever carries the black 12 tooth gear 392 (axle 391, catch 376 at x -20), above driving ring 339. Selector positions LO, HI. Earlier notes (before tracing): page 490 shows the LO, HI lever as red levers with black bevel gears on top, but the file has several red catches and black bevel gears across the front and rear gearboxes (shiftplate 6641 at x -20 and 20, reargearboxlever, Gear 4 Knob), and the page diagram does not say which red lever is which closely enough to pick one with confidence. Earlier notes: Back page 490 inset: LO and HI icons with a lever. The two 'Gear 4 Knob' parts in the rear gearbox (indexes 723 and 731) are candidates for the gear change at the rear axle. Not traced. No control. Checker-P: Left with no control: the selector levers are not separate parts I could identify. | confirmer-07 (2026-12-04): Page 490 second inset: LO/HI lever with the black gear. Gear 392, axle 391, catch 376, which pivots on cross axle 371; over driving ring 339."
+    },
+    {
+      "id": "42110-1/12",
+      "what": "The + and - paddles at the top step through the four sequential gears",
+      "kind": "gear shift",
+      "where": {
+        "book": "6323003",
+        "page": 490,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "92947.dat",
+        "index": 395,
+        "at": [
+          0.0,
+          -244.3,
+          -41.5
+        ],
+        "name": "black ribbed drum between + and -"
+      },
+      "must_move": [
+        {
+          "part": "32072.dat",
+          "index": 731,
+          "at": [
+            0.0,
+            -243.7,
+            160.5
+          ],
+          "name": "4 knob wheel of the sequential gearbox"
+        },
+        {
+          "part": "32034.dat",
+          "index": 732,
+          "at": [
+            0.0,
+            -243.9,
+            80.5
+          ],
+          "name": "angle connector on the drum axle"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 835,
+          "at": [
+            -80.0,
+            -124.1,
+            0.1
+          ],
+          "name": "chassis beam, body side"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-07",
+      "confirmed_by": "confirmer-07",
+      "notes": "tracer-07 (2026-12-04): traced from the labelled close-ups on page 490 and the shiftplate sub-model: the part under the + and - arrows is the black grille brick 395 on axle 393; trace_drive CERTAIN: 393, connector 732, axle 730, knob wheel 731 in the rear gearbox. The steps from 731 on to the four ratios were not traced. Earlier notes (before tracing): page 490 shows the + and - paddles as red levers with black bevel gears on top, but the file has several red catches and black bevel gears across the front and rear gearboxes (shiftplate 6641 at x -20 and 20, reargearboxlever, Gear 4 Knob), and the page diagram does not say which red lever is which closely enough to pick one with confidence. Earlier notes: Back page 490 inset: + and - buttons with a two way arrow. 4 speed sequential gearbox. Not matched to a part. No control. Checker-P: Left with no control: the selector levers are not separate parts I could identify. | confirmer-07 (2026-12-04): Page 490 third inset. Drum 395 is stud-stacked with plate 394 keyed on axle 393; 393, connector 732, axle 730, knob wheel 731. \"Paddles\" in the sentence means this +/- drum. The ratios beyond 731 were not traced and no must_move part depends on them."
+    }
+  ]
+}

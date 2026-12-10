@@ -1,0 +1,8 @@
+{
+  "set": "8208-1",
+  "model": "models/omr/8208-1.mpd",
+  "title": "Green chopper motorcycle (8208)",
+  "books": {"4117952": "Single 16 page book for the main model"},
+  "not_in_file": "The book names no function for the model: all 16 pages were read, the only extra pictures are the 'fit the gear loosely' build tip on page 2, and no page has a function arrow or demo. The file has four cam pieces on the engine axle but nothing the book says is driven or turned, so no function row is written.",
+  "functions": []
+}

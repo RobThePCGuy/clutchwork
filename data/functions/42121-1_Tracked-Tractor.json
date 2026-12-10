@@ -1,0 +1,167 @@
+{
+  "set": "42121-1",
+  "model": "models/omr/42121-1_Tracked-Tractor.mpd",
+  "title": "Tracked Tractor (B-model of 42121)",
+  "books": {
+    "42121_01_Build_Alt": "The Tracked Tractor book"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "42121-1_Tracked-Tractor/01",
+      "what": "Turning the gear in the cab swings the backhoe arm up and down",
+      "kind": "linear actuator",
+      "where": {
+        "book": "42121_01_Build_Alt",
+        "page": 127,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 113,
+        "at": [
+          0.0,
+          -207.0,
+          44.2
+        ],
+        "name": "cab gear above the seat"
+      },
+      "must_move": [
+        {
+          "part": "24120.dat",
+          "index": 346,
+          "at": [
+            0.0,
+            -141.8,
+            449.0
+          ],
+          "name": "bucket"
+        },
+        {
+          "part": "92696.dat",
+          "index": 102,
+          "at": [
+            0.0,
+            -37.3,
+            135.1
+          ],
+          "name": "arm base actuator piston"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 25,
+          "at": [
+            -40.0,
+            -72.7,
+            -179.5
+          ],
+          "name": "chassis beam 15"
+        },
+        {
+          "part": "94925.dat",
+          "index": 367,
+          "at": [
+            -100.0,
+            -30.6,
+            -100.5
+          ],
+          "name": "track drive gear"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W2-08",
+      "confirmed_by": "reader-W3-04",
+      "notes": "Page 127 shows three insets with ring arrows on gears; the middle inset has the ring at the cab. Gear 113 sits at the top of the cab above the seat, in line with the arm base actuator 99 to 102 and its universal joint 103 to 105 at z 42. The chain from 113 down to the universal joint was not followed part by part. checker-Q: Page 127 does show three insets (blade, arm, arm). Checked: gear 113 -> axle 112 -> joint 103-105 -> actuator 99 to 102 touch in the file. Left draft: actuator body 99 may be the fixed end (piston 102 is pinned at the chassis), so it is not a safe must_move, and which inset belongs to which gear is not settled. reader-W1-09: not confirmed. Page 127 re-read: the left inset has a panel tipping with an up and down arrow, the middle inset has a ring on a gear at the top of the cab with the arm swinging down, the right inset has a ring on a lower gear with the arm and bucket lifting. The top-of-cab gear (113) fits the middle inset and the low gear (343) fits the right inset, but the pictures do not say which inset is boom and which is stick, so the two 'what' sentences could be swapped. Needs the build steps for the two actuators to settle. reader-W2-08: changed must_move: the actuator body (index 99) sits at the cab end, pinned between the chassis beams 79/116 by pins 80/115, so it only turns on its pin and is not a safe mover; swapped it for the piston (index 102, same line as the body, ends on the arm pin at z 135). Traced: gear 113 -> axle 112 -> universal joint 103-105 -> actuator 99, all at x 0, y -207 to -147, z 42 to 44. Page 127 middle inset (ring on the gear at the cab, arm swinging) matches. Still draft because I changed it; someone else confirms. (id was 42121-1/01 until 2026-12-03) | reader-W3-04 (2026-12-04): confirmed. Gear 113, axle 112, universal joint 103 to 105, actuator screw, piston 102, which is on axle 96 keyed into boom beams 94 and 106; the actuator body only rocks on trunnion pins 80 and 115. The other cab gear 343 sits on the stick actuator (row 02), so page 127 middle inset is this one."
+    },
+    {
+      "id": "42121-1_Tracked-Tractor/02",
+      "what": "Turning the gear low at the rear of the cab extends the stick and bucket",
+      "kind": "linear actuator",
+      "where": {
+        "book": "42121_01_Build_Alt",
+        "page": 127,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 343,
+        "at": [
+          0.0,
+          -161.0,
+          164.3
+        ],
+        "name": "gear on the second actuator at the arm base"
+      },
+      "must_move": [
+        {
+          "part": "24120.dat",
+          "index": 346,
+          "at": [
+            0.0,
+            -141.8,
+            449.0
+          ],
+          "name": "bucket"
+        },
+        {
+          "part": "92696.dat",
+          "index": 339,
+          "at": [
+            0.0,
+            -280.1,
+            299.2
+          ],
+          "name": "stick actuator rod end"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 25,
+          "at": [
+            -40.0,
+            -72.7,
+            -179.5
+          ],
+          "name": "chassis beam 15"
+        },
+        {
+          "part": "94925.dat",
+          "index": 367,
+          "at": [
+            -100.0,
+            -30.6,
+            -100.5
+          ],
+          "name": "track drive gear"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-Q",
+      "confirmed_by": "reader-W2-08",
+      "notes": "Page 127 right inset shows the arm lifting with a ring arrow on a lower gear. Gear 343 sits at the base of the second actuator (sub-model linac, parts 336 to 339). Which inset belongs to 113 and which to 343 is a reading of the ring positions. checker-Q: Checked: gear 343 on axle 341, joiner 340 into actuator 336 to 339 touch. Left draft for the same inset-matching reason. reader-W1-09: not confirmed. Page 127 re-read: the left inset has a panel tipping with an up and down arrow, the middle inset has a ring on a gear at the top of the cab with the arm swinging down, the right inset has a ring on a lower gear with the arm and bucket lifting. The top-of-cab gear (113) fits the middle inset and the low gear (343) fits the right inset, but the pictures do not say which inset is boom and which is stick, so the two 'what' sentences could be swapped. Needs the build steps for the two actuators to settle. reader-W2-08: confirmed. Page 127 right inset: ring on a lower gear, arm and bucket lifting. Chain traced in the listing: gear 343 (0,-161,164) -> axle 341 -> joiner 340 -> actuator 336-339, all on one line with the actuator axis (steps of about 13 up and 15 forward). This is the second actuator, separate from the one gear 113 drives, so the inset-to-gear pairing is settled by which actuator each gear touches, not by the pictures. Piston 339 ends on pin 334 at the stick top; chassis beam 25 and the track gear 367 stay. (id was 42121-1/02 until 2026-12-03)"
+    },
+    {
+      "id": "42121-1_Tracked-Tractor/03",
+      "what": "Turning the gear at the front of the chassis lifts the front blade",
+      "kind": "linear actuator",
+      "where": {
+        "book": "42121_01_Build_Alt",
+        "page": 127,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-Q",
+      "confirmed_by": "",
+      "notes": "UNTRACEABLE: tracer-07 (2026-12-04): page 127 left inset shows a yellow panel lifting and an up/down arrow on a chassis part, with no turning arrow. The front chain is 12 tooth 48 to 20 tooth 54 on axle 53, and 48 to 50 to side gears 367/496; actuator bracket 42 has no actuator on it. I could not tie any of these to the panel. Earlier notes: re-read by reader-W1-09. Page 127 left inset shows a panel at the end of the machine tipping up with a curved arrow, a circle on a chassis gear and an up and down arrow icon. The earlier candidate (12 tooth gear 48 and 20 tooth gear 54 at the front) was not tied to the panel, and I could not tell which sub-model the panel is. (Earlier notes: Page 127 left inset shows a panel lifting with an up and down arrow. The file has a gear 48 and a linear actuator bracket 42 in the transmission sub-model at the front of the chassis, but which part the actuator moves (blade, ramp or arm) could not be told apart, so no control or moving part is named. checker-Q: Candidate seen: 12 tooth gear 48 meshes 20 tooth gear 54 (40 LDU apart) feeding axle 53 along the front; what that lifts is not identified, so control stays null.) (id was 42121-1/03 until 2026-12-03)"
+    }
+  ]
+}

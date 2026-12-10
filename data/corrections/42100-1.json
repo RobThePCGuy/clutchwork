@@ -1,0 +1,71 @@
+{
+ "model": "models/omr/42100-1.mpd",
+ "corrections": [
+  {
+   "what": "Technic Cross Block 1 x 3 (Axle/Pin/Pin) sits 5.2 LDU off the line of Technic Axle 2 Notched, which real parts cannot do, so the two do not join",
+   "parts": [
+    {
+     "part": "42003.dat",
+     "index": 924,
+     "at": [
+      160.0,
+      -80.0,
+      120.0
+     ]
+    }
+   ],
+   "move": [
+    0.0,
+    -0.68,
+    -5.18
+   ],
+   "joins": {
+    "part": "32062.dat",
+    "index": 925,
+    "at": [
+     170.0,
+     -100.0,
+     120.0
+    ]
+   },
+   "found_by": "tools/find_corrections.py",
+   "status": "proposed",
+   "confirmed_by": "",
+   "where": null,
+   "notes": "Left proposed. Step not found in books 6324103 / 6324716, nothing seen on a page. In the file the cross block (160,-80,120) and axle (170,-100,120) both sit on whole 10 LDU grid points, so a 5.2 LDU move would take the block off the grid; this looks like a near coincidence (the axle passing beside the block) rather than a real join."
+  },
+  {
+   "what": "Technic Axle 4 sits 5.7 LDU off the line of Technic Connector Toggle Joint Double with Axle and Pin Holes, which real parts cannot do, so the two do not join",
+   "parts": [
+    {
+     "part": "3705.dat",
+     "index": 3539,
+     "at": [
+      0.0,
+      -827.6,
+      -374.2
+     ]
+    }
+   ],
+   "move": [
+    -0.0,
+    -5.66,
+    -0.0
+   ],
+   "joins": {
+    "part": "87408.dat",
+    "index": 3536,
+    "at": [
+     0.0,
+     -834.7,
+     -374.7
+    ]
+   },
+   "found_by": "tools/find_corrections.py",
+   "status": "proposed",
+   "confirmed_by": "",
+   "where": null,
+   "notes": "Left proposed. Step (arm3b, steps 1-2) not found in books 6324103 / 6324716, nothing seen on a page. The toggle joint and axle sit in a tilted arm pose, so the 5.7 LDU gap may be posing; the move direction (along the axle's own line) is plausible but not verified."
+  }
+ ]
+}

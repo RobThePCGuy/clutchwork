@@ -1,0 +1,91 @@
+{
+  "set": "42032-1",
+  "model": "models/omr/42032-1.mpd",
+  "title": "Compact Tracked Loader",
+  "books": {
+    "6112177": "Compact Tracked Loader, the only book for this model (52 pages)",
+    "6106800": "Snow Groomer B-model book (not this file)"
+  },
+  "not_in_file": "The book's last page (52) shows two more arrow directions than the file lets me match to a part: a second curved arrow near the top post of the cab. I could not tell from the picture or the parts list whether it is a bucket tilt or a second turning point, so no row is written for it.",
+  "functions": [
+    {
+      "id": "42032-1/01",
+      "what": "Turning the black gear at the back of the loader runs a worm gear that raises and lowers the lift arms and the bucket",
+      "kind": "gear train",
+      "where": {
+        "book": "6112177",
+        "page": 52,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 10,
+        "at": [
+          0.0,
+          -133.0,
+          180.0
+        ],
+        "name": "black 12 tooth bevel gear at the rear end of the worm axle"
+      },
+      "must_move": [
+        {
+          "part": "32278.dat",
+          "index": 97,
+          "at": [
+            -70.0,
+            -131.6,
+            14.2
+          ],
+          "name": "lift arm beam, left"
+        },
+        {
+          "part": "32278.dat",
+          "index": 120,
+          "at": [
+            70.0,
+            -131.6,
+            14.2
+          ],
+          "name": "lift arm beam, right"
+        },
+        {
+          "part": "2951.dat",
+          "index": 117,
+          "at": [
+            0.0,
+            -61.5,
+            -129.6
+          ],
+          "name": "bucket"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32316.dat",
+          "index": 3,
+          "at": [
+            -20.0,
+            -33.0,
+            -20.0
+          ],
+          "name": "chassis side beam, left"
+        },
+        {
+          "part": "32316.dat",
+          "index": 42,
+          "at": [
+            20.0,
+            -33.0,
+            -20.0
+          ],
+          "name": "chassis side beam, right"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-B",
+      "confirmed_by": "checker-B",
+      "notes": "Page 52 is a demo page with red arrows on the lift arms (swing arrows on the arms, and a circular arrow on the rear arch). The control part is matched by shape: the book builds the worm gear and black end gear in steps 3 to 8 (pages 6 to 8) and the file has exactly one 12 tooth bevel gear, at the rear. I did not confirm from a picture that this gear is what the arrows on page 52 point at. Whether the bucket stays level while the arms rise is not shown in the book, so the bucket is listed as moving only because it is carried by the arms. Checked by checker-B: page 52 demo (6112177) shows red curved arrows on the lift arms in the left picture and a circular arrow at the rear arch in the right picture, which is where the black gear (index 10, z=180, rear) sits at the end of the worm axle; worm 15 (z=100) sits under the 24 tooth gear 28 at the arm pivot, arms are the two beam 15 (97, 120) and the bucket 117 is at the front (z=-130). The two arrows in the left picture are the left and right arm, one function."
+    }
+  ]
+}

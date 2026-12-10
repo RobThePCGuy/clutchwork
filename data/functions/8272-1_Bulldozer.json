@@ -1,0 +1,108 @@
+{
+  "set": "8272-1",
+  "model": "models/omr/8272-1_Bulldozer.mpd",
+  "title": "Bulldozer (B model)",
+  "books": {
+    "4506663": "B model book (48 pages)"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "8272-1_Bulldozer/01",
+      "what": "Lifting and lowering the blade by hand swings it on its arms against the two yellow shock absorbers",
+      "kind": "shock absorber",
+      "where": {
+        "book": "4506663",
+        "page": 2,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "44352.dat",
+        "index": 267,
+        "at": [
+          -140.0,
+          -45.4,
+          -229.8
+        ],
+        "name": "blade panel, left"
+      },
+      "must_move": [
+        {
+          "part": "44353.dat",
+          "index": 260,
+          "at": [
+            140.0,
+            -45.4,
+            -229.8
+          ],
+          "name": "blade panel, right"
+        },
+        {
+          "part": "40490.dat",
+          "index": 275,
+          "at": [
+            -170.0,
+            -36.4,
+            -159.8
+          ],
+          "name": "upright beam of the blade, left"
+        },
+        {
+          "part": "4254.dat",
+          "index": 168,
+          "at": [
+            -110.0,
+            3.4,
+            -150.0
+          ],
+          "name": "shock piston rod, left (blade arm end)"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32063.dat",
+          "index": 244,
+          "at": [
+            0.0,
+            -20.0,
+            -45.0
+          ],
+          "name": "small beam in the body"
+        },
+        {
+          "part": "57520.dat",
+          "index": 187,
+          "at": [
+            90.0,
+            0.0,
+            150.0
+          ],
+          "name": "right track sprocket wheel"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W3-01",
+      "confirmed_by": "reader-W4-02",
+      "notes": "Page 2 cover demo shows the two yellow shocks beside the blade arms but with no arrow of their own, so the page shows the part, not the movement. Cylinders sit high on the body (y -68) and the rods low at the blade end (y 3.4, z -150). Control is a body beam picked by position, as in 42036-1. Checker-W: page 2 checked, the yellow shocks are shown with no arrow and no demo, so the page does not show the function. Left draft. reader-W1-01 re-read page 2 (the cover): the two yellow shocks are shown at the blade arms but there is no arrow or demo for them, so the page shows the part and not the movement; no other page of this 48 page B-model book was searched for a shock demo. Not confirmed. reader-W2-07: press-row order fixed (a track wheel now comes first in must_stay: this set stands on tracks, so the sprocket stands in for the tyre; then the blade-end rods). Still draft: page 2 shows the shocks with no arrow and I found no other page that shows them compressing. Lead 2026-12-03: shock halves removed from must_stay (they tilt on their pins as the suspension works; FORMAT.md press rule). | reader-W3-01 (2026-12-04): Row rewritten: page 2 bottom left drawing has a two-headed curved arrow at the blade, so the demo is the blade moving by hand, not the body being pressed (the body and track frames are rigid, so pressing the body compresses nothing). | reader-W4-02 (2026-12-04): confirmed. Page 2 bottom drawing has a two-headed arrow at the blade. Blade parts and shock rod 168 (pinned to blade arm beam 258) checked in the geometry. The small inset on that callout (two arrows squeezing a ring, leader ending at the rear ripper arm) was not understood; no part joining the ripper arm to the blade was found."
+    },
+    {
+      "id": "8272-1_Bulldozer/02",
+      "what": "Turning the white knob on top of the body lowers and raises the ripper claws at the back",
+      "kind": "gear train",
+      "where": {
+        "book": "4506663",
+        "page": 2,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-W",
+      "confirmed_by": "",
+      "notes": "UNTRACEABLE: tracer-03: the likely white knob is the half bushes 129/130 on notched axle 128, a lever on axle 122 with liftarms 119/120, which looks like a catch releasing the ripper to drop (page 2 push arrow). No drive chain runs from it to the ripper arms. Worm 19 on axles 14/46 drives cranks 166/171 at the front, not the ripper. Earlier notes: UNTRACEABLE: the cover page 2 confirms a hand-turned control (lower-left inset: turn arrows on a round knob, with the ripper arrow below it; top-left inset: a second knob with an arrow), but the model has no white knob I could find: no white (colour 15) part exists in the file at all (it is drawn in light grey, colour 71). The only gear train near the ripper is Axle 8 (index 46, [0,-20,220]) and Axle 5 (145, [0,-100,270]) at the back, with the worm 19 and 8 tooth gear 52 far forward at z 0, and the ripper towballs 148 and 153 at [+-87.7,-100,281.5]. The link from knob to ripper was not worked out. Page 2 shows the ripper with big down arrows and two small insets (a knob with a push or turn arrow at the top, a turn arrow beside a side diagram). In the file the nearest drive parts are the worm gear 19 at [0,-20,0] and the 8 tooth gear 52 at [0,-40,-10] (20 LDU apart, meshing), with the ripper teeth 84 and 136 at the rear (z 230) and 157 and 163 further back. I could not trace from the knob through the build steps to the ripper arms, so no control is given. Checker-W: page 2 checked, top-left inset shows a knob with an arrow and the lower inset a turn arrow with the ripper arrow, so the function is real. Worm 19 on the z axle (axle 14) meshes 8 tooth 52 on x axle 51, but the knob and the path to the ripper teeth are not traced; control left null."
+    }
+  ]
+}

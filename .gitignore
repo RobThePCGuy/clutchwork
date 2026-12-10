@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.venv-build/
+build/
+dist/
+MUJOCO_LOG.TXT
+
+# LEGO building-instruction PDFs fetched by tools/fetch_instructions.py: research material, never committed
+instructions/
+
+# your own test models
+models/mine/

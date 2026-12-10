@@ -1,0 +1,328 @@
+{
+  "set": "42094-1",
+  "model": "models/omr/42094-1.mpd",
+  "title": "Tracked Loader",
+  "books": {
+    "6268336": "Tracked Loader, the only book for the main model (42094_X_Tracked Dumper is the B-model book)"
+  },
+  "not_in_file": "The winch rope is a flexible part (the 395 small cylinders in the rope sub-model); the cab hoses are flexible too.",
+  "functions": [
+    {
+      "id": "42094-1/01",
+      "what": "The grabber at the front opens and closes its jaws on the logs",
+      "kind": "linear actuator",
+      "where": {
+        "book": "6268336",
+        "page": 136,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [
+        {
+          "part": "92696.dat",
+          "index": 12,
+          "at": [
+            0.0,
+            -272.1,
+            -294.1
+          ],
+          "name": "linear actuator piston"
+        },
+        {
+          "part": "32271.dat",
+          "index": 1433,
+          "at": [
+            -160.0,
+            -315.9,
+            -498.0
+          ],
+          "name": "grabber jaw beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64178.dat",
+          "index": 39,
+          "at": [
+            0.0,
+            -165.0,
+            -100.0
+          ],
+          "name": "main chassis beam"
+        },
+        {
+          "part": "41239.dat",
+          "index": 1538,
+          "at": [
+            -140.0,
+            -45.0,
+            -100.0
+          ],
+          "name": "track frame beam"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "drafter-M",
+      "confirmed_by": "",
+      "notes": "UNTRACEABLE: tracer-04: the jaw gears 1460 (12 tooth) and 1467 (20 tooth) mesh each other (40 LDU) but no shaft leads from them to any knob on the body: trace_drive from either stops at the claw beams 1458/1459, 1466/1468 and outer pins 1440/1479. The chain stops inside the claw sub-model. The jaws may be moved directly by hand, but which part pivots was not established. Page 136 top right. | Earlier notes: UNTRACEABLE: the hand drive of the jaws was not found. Warning on must_move: the front linear actuator (idx 9 to 12) is fed from the top knob idx 80 (x 0, y -315, z 120) by axle 31, joiner 50, axle 49 through the turntable centre, then bevels 51 and 53, and its piston tip (idx 1502 pin) is pinned to the claw sub-model arm beams 1495 and 1503. By geometry that actuator moves the arm (see row 05), so piston idx 12 probably does not belong under the jaws. The jaw gears (claw sub-model idx 1460, 1467) were not connected to any knob. Read by reader-W1-02. Earlier notes: Page 135 step 221 shows the finished grabber holding logs; the book has no demo picture with arrows in the pages I read. Hand drive not traced: by position a gear train runs from the 20 tooth bevel (61, rear, y -145) through 34 and the long axle (31) to 51 and 53 at the front linear actuator (index 9 to 11), but I could not see which gear is the hand input, so the control is null. checker-LM: left draft. Page repointed: page 135 is the finished model; page 136 is the demo page and its top right picture shows the grabber jaws and tilt with arrows. Hand gear still not traced."
+    },
+    {
+      "id": "42094-1/02",
+      "what": "The winch at the back winds the rope so the hook goes up and down",
+      "kind": "winch",
+      "where": {
+        "book": "6268336",
+        "page": 136,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 604,
+        "at": [
+          -120.0,
+          -205.0,
+          200.0
+        ],
+        "name": "side gear at the rear, the winch input"
+      },
+      "must_move": [
+        {
+          "part": "32012.dat",
+          "index": 105,
+          "at": [
+            0.0,
+            -165.0,
+            240.0
+          ],
+          "name": "winch reel"
+        },
+        {
+          "part": "30395.dat",
+          "index": 106,
+          "at": [
+            0.0,
+            -130.0,
+            321.0
+          ],
+          "name": "hook on the rope"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64178.dat",
+          "index": 39,
+          "at": [
+            0.0,
+            -165.0,
+            -100.0
+          ],
+          "name": "main chassis beam"
+        },
+        {
+          "part": "41239.dat",
+          "index": 1538,
+          "at": [
+            -140.0,
+            -45.0,
+            -100.0
+          ],
+          "name": "track frame beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-04",
+      "confirmed_by": "confirmer-01",
+      "notes": "confirmer-01: checked page 136 bottom right and the trace: gear 604, ring 529 toward clutch gear 569, 16T 510 and 508, axle 103, reel 105. The hook hangs on a flexible rope. | TRACED (tracer-04): page 136 bottom right (arrow on a side gear, red selector). Gear 604, axle 568, ridged joiner 528, driving ring 529 SELECTED toward clutch gear 569 (x=-40), 16 tooth 510 and 508, axle 103, reel 105. Selector catch is 545. The rope is flexible parts, so the hook (106) may not be tied to the reel in the file. | Earlier notes: UNTRACEABLE: the winch reel (idx 105) sits on the chassis3 assembly next to a driving ring (529) and clutch gear (569), so a hand gear and a selector are involved. Page 136 bottom right shows a turning arrow on a side gear and a red selector. I could not tell which gear is the winch input. Read by reader-W1-02. Earlier notes: Pages 20 to 22 (steps 31 to 40) build the reel, rope and hook. A transmission driving ring (529, 3 long, in chassis4) sits on the same chassis3 assembly, so one hand gear may switch between this and another function; not traced, so the control is null. checker-LM: left draft. Page repointed to the demo page 136: the bottom right picture shows the rope and hook with an in and out arrow and a turning arrow on a gear at the rear. Hand gear still not traced."
+    },
+    {
+      "id": "42094-1/03",
+      "what": "The whole cab turns round on the tracks",
+      "kind": "turntable",
+      "where": {
+        "book": "6268336",
+        "page": 137,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 81,
+        "at": [
+          0.0,
+          -315.0,
+          60.0
+        ],
+        "name": "top knob (12 tooth double bevel) on the engine cover, the one nearer the cab"
+      },
+      "must_move": [
+        {
+          "part": "18938.dat",
+          "index": 43,
+          "at": [
+            0.0,
+            -185.0,
+            -100.0
+          ],
+          "name": "turntable top ring"
+        },
+        {
+          "part": "11946.dat",
+          "index": 680,
+          "at": [
+            20.0,
+            -281.0,
+            -46.7
+          ],
+          "name": "seat panel in the cab"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "18939.dat",
+          "index": 42,
+          "at": [
+            0.0,
+            -185.0,
+            -100.0
+          ],
+          "name": "turntable bottom ring"
+        },
+        {
+          "part": "41239.dat",
+          "index": 1538,
+          "at": [
+            -140.0,
+            -45.0,
+            -100.0
+          ],
+          "name": "track frame beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W1-02",
+      "confirmed_by": "reader-W2-03",
+      "notes": "Page 83 step 145 sets the cab onto the turntable. I did not trace which gear or knob turns it, and did not confirm the book intends it as a hand function (no demo picture), so the control is null. checker-LM: left draft. Page repointed: page 137 (second half of the demo spread) carries the 360 degree turntable picture. Hand gear still not traced. reader-W1-02: first drafted by drafter-M, traced by reader-W1-02. Trace by position: knob 81 and the vertical shaft below it (axle 77, bush 78, joiner 75, axle 72, joiner 23, axle 21) end in bevel 22, which meshes bevel 19 on axle 18, whose front end carries 12 tooth double bevel 20 at z -20, 80 LDU from the 60 tooth turntable (idx 42, 43) centre at z -100. The rotating part is the cabin (seat, cabin sub-model, z -47 to -108); the engine cover, knobs, winch and the arm actuator all sit behind or below it on the chassis. Page 137 top left (360 degree picture with a turning arrow) shows the function. Not confirmed: the last mesh into the turntable teeth is by position (nothing else is near gear 20), and which ring carries the cab was not read from a build step. [reader-W2-03] confirmed. Page 137 top left (360 degree picture): the turning arrow circles the knob of the pair nearer the cab, which is knob 81 (z 60). Chain checked by axis lines: column 77, 75, 72, 23, 21 all at x 0, z 60; bevel 22 (axis vertical) and bevel 19 (axis along z) have axes crossing at (0,-165,60), 17 LDU from each; axle 18 (centre z 2, 100 long) carries 19 and the double bevel 20 at z -20; 20 sits 80 LDU from the turntable centre, next to the teeth. The teeth belong to the Top ring (part 18938 is built from '5 Teeth' sub-parts, the Bottom ring 18939 has none), the Top ring is the rotating one under the seat and cab, the Bottom ring sits on chassis beam 39."
+    },
+    {
+      "id": "42094-1/04",
+      "what": "The two cab doors swing open by hand",
+      "kind": "linkage",
+      "where": {
+        "book": "6268336",
+        "page": 136,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [
+        {
+          "part": "11946.dat",
+          "index": 1344,
+          "at": [
+            -80.0,
+            -288.2,
+            -107.6
+          ],
+          "name": "left door panel"
+        },
+        {
+          "part": "11947.dat",
+          "index": 1375,
+          "at": [
+            80.0,
+            -288.2,
+            -107.6
+          ],
+          "name": "right door panel"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64178.dat",
+          "index": 39,
+          "at": [
+            0.0,
+            -165.0,
+            -100.0
+          ],
+          "name": "main chassis beam"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "drafter-M",
+      "confirmed_by": "",
+      "notes": "UNTRACEABLE: tracer-04: page 136 top left has one swing arrow in the cab; which of door1 (1329-1359) or door2 (1360-1390) it shows, and the hinge joining either to the cab, were not established. | Earlier notes: UNTRACEABLE: page 136 top left shows a double arrow low in the cab between the cage and the grey arm; it could be a door swing or something else, and the book never names doors. The file has door1 and door2 sub-models (idx 1344, 1375 at x -80 and 80). A hand-swung door has no turn control; the lead should decide whether hand-swung parts are scored. Read by reader-W1-02. Earlier notes: Doors are the door1 and door2 sub-models of the cabin. The page that builds the hinges was not located and the book has no demo picture, so the page is the finished model only. Control null: a hand swing. checker-LM: left draft. Page repointed to the demo page 136 whose top left picture has a swing arrow in the cab; not certain it is the doors. Control null."
+    },
+    {
+      "id": "42094-1/05",
+      "what": "Turning the rear top knob on the engine cover works the linear actuator at the base of the loader arm, which raises and lowers the arm",
+      "kind": "linear actuator",
+      "where": {
+        "book": "6268336",
+        "page": 136,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 80,
+        "at": [
+          0.0,
+          -315.0,
+          120.0
+        ],
+        "name": "rear top knob (12 tooth double bevel) on the engine cover"
+      },
+      "must_move": [
+        {
+          "part": "92696.dat",
+          "index": 12,
+          "at": [
+            0.0,
+            -272.1,
+            -294.1
+          ],
+          "name": "linear actuator piston"
+        },
+        {
+          "part": "40490.dat",
+          "index": 1503,
+          "at": [
+            20.0,
+            -258.7,
+            -279.3
+          ],
+          "name": "arm beam pinned to the piston tip"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64178.dat",
+          "index": 39,
+          "at": [
+            0.0,
+            -165.0,
+            -100.0
+          ],
+          "name": "main chassis beam"
+        },
+        {
+          "part": "41239.dat",
+          "index": 1538,
+          "at": [
+            -140.0,
+            -45.0,
+            -100.0
+          ],
+          "name": "track frame beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W1-02",
+      "confirmed_by": "reader-W2-03",
+      "notes": "Added by reader-W1-02. Page 136 bottom left picture shows the arm swinging up and down with a turning arrow on a top knob. Trace by position: knob 80, then the vertical shaft below it (axle 76, joiner 74, axle 73, joiner 60, axle 59) to 20 tooth bevel 61, which meshes bevel 34 on axle 31, then joiner 50 and axle 49 (through the turntable centre, below it, so the cab can turn without cutting the drive), bevels 51 and 53, into the actuator axle (idx 11) at z -216. Piston idx 12 is pinned (idx 1502) to arm beams 1495 and 1503 of the claw sub-model. UNSURE whether this lifts the whole arm or only tilts the grabber head; one actuator exists in the file. Not checked against a build step. [reader-W2-03] confirmed. Page 136 bottom left: the big arm arc with the turning arrow circling the rear knob of the pair (the one further from the cab), which is knob 80 (z 120). Chain checked by axis lines: column 73, 76, 74, 60, 59 at x 0, z 120 down to 20 tooth bevel 61; its axis crosses bevel 34 (12 tooth, axis along z) at (0,-125,120), 20 and 27 LDU from the two gears; axle 31 (Axle 8, centre z 70) spans -10 to 150 and carries 34, joiner 50 at its end z -10, axle 49 (Axle 9, centre z -100) spans -190 to -10 and carries bevel 51 at z -173; 51 meets 20 tooth bevel 55 (axis along x) with axes crossing at (0,-125,-200) (27 and 20 LDU), and 55 meets bevel 53, which sits on the actuator input axle 11 (axes cross at the same point, 27 and 20 LDU). Piston 12 ends at pin 1502, which passes through arm beams 1495 and 1503 at the piston tip. The page does not say whether the arc is the whole arm or its head, but the file has one actuator and the arc on the page is the whole arm at the front."
+    }
+  ]
+}

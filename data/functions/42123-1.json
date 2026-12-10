@@ -1,0 +1,288 @@
+{
+  "set": "42123-1",
+  "model": "models/omr/42123-1.mpd",
+  "title": "McLaren Senna GTR",
+  "books": {
+    "6366687": "The only book (148 pages, three bags)"
+  },
+  "not_in_file": "The roof steering knob built in step 220 (12 tooth gear, 5 long axle with stop, two bushes).",
+  "functions": [
+    {
+      "id": "42123-1/01",
+      "what": "Turning the knob on top of the roof steers the front wheels",
+      "kind": "steering",
+      "where": {
+        "book": "6366687",
+        "page": 139,
+        "step": 220
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [
+        {
+          "part": "87761.dat",
+          "index": 110,
+          "at": [
+            0.0,
+            -55.1,
+            -230.5
+          ],
+          "name": "front steering rack"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 381,
+          "at": [
+            -20.0,
+            -175.7,
+            42.5
+          ],
+          "name": "roof beam of the frame"
+        },
+        {
+          "part": "44309.dat",
+          "index": 2612,
+          "at": [
+            120.0,
+            -53.8,
+            211.1
+          ],
+          "name": "rear tyre"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "reader-W3-04",
+      "confirmed_by": "",
+      "notes": "reader-W3-04 (2026-12-04): fixed, needs a second reader. Book step 220 (page 139) builds the steering knob: a 12 tooth double bevel gear on a 5 long axle with stop and two bushes, pushed down through the roof. Those parts are not in the LDraw file, and custom part 71682 (index 393) is not that knob (it sits on a level pin; the same part is also on the spoiler). Control set to null. The first part of the column that is in the file is joiner 51, if the lead wants a substitute control. | Earlier notes: Page 144 picture 3 shows a turning arrow on a knob at the top of the roof. The knob part is the only round custom part at the roof centre (x 0, y -207). Steps 160 and 161 (page 95-96) push long axles in at an angle from the roof down to the hog support sub-model, which holds two meshing bevel gears (index 42 and 50); its axle 6 (index 84) runs forward to the double bevel gear (index 120) that meshes the rack. I did not follow every joint of that chain, so the roof knob to rack link is likely but not fully traced. The small steering wheel in the cockpit (index 1267) sits on a short axle in the dashboard sub-model and looks decorative (no link to the steering chain found). Checker-RS (left draft, and the drafter's trace is wrong in one place): pages 95-96 steps 160 and 161 do not build a steering link. They add a yellow 7 long axle and a black 6 long axle that the file places sideways across the roof (indexes 1276 and 1279 lie along x, bushes beside them), which look like door hinge axles. Verified the front end of the chain: hogsupport bevels 42 and 50, axle 6 (84), joiner 85, axle 4 (119), 12 tooth double bevel 120, 20 LDU from rack 110, so that part is real. But no axle, joint or gear in the file links the roof knob (0,-207,107) to the top of that column (joiner 51 / pin 44874 at (0,-131..-161, 7)): nothing within 45 LDU sideways between them. The page 144 picture 3 arrow on the roof knob is real. A reader should find the book steps that join knob to column before this row is confirmed. reader-W1-10: not re-traced; checker-RS's gap between roof knob and column stands, left draft. reader-W2-08: not confirmed. Page 144 bottom right does show a rotating arrow on a roof knob, and the front of the chain (hog support bevels, axle 6 index 84, double bevel 120 on rack 110) is real. In the file the knob axle 6 (index 1279, z 122) and the tilted yellow axle 7 (index 1276) sit in the roof but I could not show them joined to joiner 51 at [0,-131,8]; the gap noted by checker-RS still stands. Left draft."
+    },
+    {
+      "id": "42123-1/02",
+      "what": "Rolling the car moves the engine pistons up and down in the V8",
+      "kind": "piston engine",
+      "where": {
+        "book": "6366687",
+        "page": 144,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "44309.dat",
+        "index": 2612,
+        "at": [
+          120.0,
+          -53.8,
+          211.1
+        ],
+        "name": "rear tyre on the x 120 side"
+      },
+      "must_move": [
+        {
+          "part": "24316.dat",
+          "index": 252,
+          "at": [
+            -23.2,
+            -109.8,
+            74.4
+          ],
+          "name": "piston, left bank, first"
+        },
+        {
+          "part": "24316.dat",
+          "index": 255,
+          "at": [
+            -23.2,
+            -108.5,
+            94.3
+          ],
+          "name": "piston, left bank, second"
+        },
+        {
+          "part": "24316.dat",
+          "index": 263,
+          "at": [
+            23.2,
+            -109.8,
+            74.4
+          ],
+          "name": "piston, right bank, first"
+        },
+        {
+          "part": "24316.dat",
+          "index": 266,
+          "at": [
+            23.2,
+            -108.5,
+            94.3
+          ],
+          "name": "piston, right bank, second"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 381,
+          "at": [
+            -20.0,
+            -175.7,
+            42.5
+          ],
+          "name": "roof beam of the frame"
+        },
+        {
+          "part": "56904.dat",
+          "index": 2610,
+          "at": [
+            130.0,
+            -55.6,
+            -210.5
+          ],
+          "name": "front wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-R",
+      "confirmed_by": "checker-RS",
+      "notes": "Page 144 picture 2 shows the open engine bay with an up-down arrow beside the yellow pistons. The engine sub-model has two banks of four short brown axle pieces (24316) in V positions, and the rear axle (z 211) carries a bevel gear (index 207) that meshes another (index 205) on the crankshaft line, so turning the rear wheels turns the engine. The tyre index 2612 is the tyre at x 120; the book picture 3 arrow (car rolling back) is the driving action. Piston picks are the first two of each bank; the book does not label them. Checker-RS: page 144 picture 2 (up-down arrow by the pistons) and picture 3 (arrow back along the wheel) checked. Traced in the file: the rear axle line (y -53.8, z 211.1) carries the 12 tooth bevel 207, which meshes bevel 205 at (0,-54.9,194.1) 17 LDU away on each axis; 205 sits on the end of the 8 long crankshaft axle 162 (z 41 to 201) which carries the four crank pieces (163 to 166); the piston rods 24316 sit on the throws. Tyre renamed from 'left' (x 120 was not checked against the car's left)."
+    },
+    {
+      "id": "42123-1/03",
+      "what": "One door swings up and forward when lifted by hand",
+      "kind": "linkage",
+      "where": {
+        "book": "6366687",
+        "page": 144,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32524.dat",
+        "index": 1462,
+        "at": [
+          100.0,
+          -121.8,
+          -34.3
+        ],
+        "name": "door frame beam, x 100 side"
+      },
+      "must_move": [
+        {
+          "part": "11946.dat",
+          "index": 1466,
+          "at": [
+            100.0,
+            -100.7,
+            -73.8
+          ],
+          "name": "right door panel, front"
+        },
+        {
+          "part": "11947.dat",
+          "index": 1467,
+          "at": [
+            100.0,
+            -62.3,
+            -12.7
+          ],
+          "name": "right door panel, lower"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 381,
+          "at": [
+            -20.0,
+            -175.7,
+            42.5
+          ],
+          "name": "roof beam of the frame"
+        },
+        {
+          "part": "32524.dat",
+          "index": 1484,
+          "at": [
+            -100.0,
+            -121.8,
+            -34.3
+          ],
+          "name": "left door frame beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-R",
+      "confirmed_by": "checker-RS",
+      "notes": "Page 144 main picture and picture 1 show both doors open upward. Door building is steps 199 to 217 (pages 127 to 135). The door is hand lifted, no control part exists; the beam is picked as the door frame handle. Which door parts the file poses as one rigid door was not checked beyond the doorlow1 sub-model listing. Checker-RS: page 144 main picture and picture 1 show the doors raised (demo pictures, no arrow). The door is one 22-part sub-model (doorlow1) with beam, both panels and its hinge axles together, so they move as one; roof beam and the other door stay. Sides renamed to the file's x sign because left/right was not checked against the car."
+    },
+    {
+      "id": "42123-1/04",
+      "what": "The opposite door swings up and forward when lifted by hand",
+      "kind": "linkage",
+      "where": {
+        "book": "6366687",
+        "page": 144,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32524.dat",
+        "index": 1484,
+        "at": [
+          -100.0,
+          -121.8,
+          -34.3
+        ],
+        "name": "door frame beam, x -100 side"
+      },
+      "must_move": [
+        {
+          "part": "11947.dat",
+          "index": 1488,
+          "at": [
+            -100.0,
+            -100.7,
+            -73.8
+          ],
+          "name": "left door panel, front"
+        },
+        {
+          "part": "11946.dat",
+          "index": 1489,
+          "at": [
+            -100.0,
+            -62.3,
+            -12.7
+          ],
+          "name": "left door panel, lower"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 381,
+          "at": [
+            -20.0,
+            -175.7,
+            42.5
+          ],
+          "name": "roof beam of the frame"
+        },
+        {
+          "part": "32524.dat",
+          "index": 1462,
+          "at": [
+            100.0,
+            -121.8,
+            -34.3
+          ],
+          "name": "right door frame beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-R",
+      "confirmed_by": "checker-RS",
+      "notes": "Mirror of the right door; same page 144 pictures. Checker-RS: page 144 main picture and picture 1 show the doors raised (demo pictures, no arrow). The door is one 22-part sub-model (doorlow2) with beam, both panels and its hinge axles together, so they move as one; roof beam and the other door stay. Sides renamed to the file's x sign because left/right was not checked against the car."
+    }
+  ]
+}

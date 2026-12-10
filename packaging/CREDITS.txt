@@ -1,0 +1,17 @@
+Clutchwork is free. It runs on your own computer and sends nothing about you or your models anywhere.
+
+LEGO parts shapes
+  The LDraw parts library, by the LDraw community (library.ldraw.org), shared under the Creative Commons
+  Attribution 4.0 licence. Clutchwork downloads it once, the first time it starts, after asking you.
+  LDraw is a trademark of the Estate of James Jessiman.
+
+The sets that come with Clutchwork (the models folder)
+  From the LDraw Official Model Repository. Each file names its author at its top and keeps its licence:
+  Redistributable under CCAL version 2.0 (Creative Commons Attribution 2.0), and some files add
+  "Free for non-commercial use", which Clutchwork, a free app, meets.
+
+3D drawing in the page: three.js r160 (MIT licence, copyright 2010-2023 three.js authors), included with the app
+  in web/vendor/three with its licence text beside it.
+Mechanism geometry: MuJoCo (Apache 2.0 licence), by Google DeepMind. Python and NumPy under their own licences.
+
+LEGO is a trademark of the LEGO Group, which does not sponsor, authorise or endorse this app.

@@ -1,0 +1,71 @@
+{
+ "model": "models/omr/8855-1_Space-Shuttle.mpd",
+ "corrections": [
+  {
+   "what": "Technic Brick 1 x 16 with Holes sits 4.8 LDU off the line of Technic Axle 4, which real parts cannot do, so the two do not join",
+   "parts": [
+    {
+     "part": "3703.dat",
+     "index": 333,
+     "at": [
+      0.0,
+      -146.7,
+      200.3
+     ]
+    }
+   ],
+   "move": [
+    0.0,
+    -4.84,
+    0.07
+   ],
+   "joins": {
+    "part": "3705.dat",
+    "index": 322,
+    "at": [
+     50.0,
+     -140.5,
+     240.1
+    ]
+   },
+   "found_by": "tools/find_corrections.py",
+   "status": "proposed",
+   "confirmed_by": "",
+   "where": null,
+   "notes": "Left proposed by checker-corrections: no LEGO instruction book for this set is on disk (instructions/8855 has no PDFs, the LEGO page listed none), so the join could not be seen on a page."
+  },
+  {
+   "what": "Technic Brick 1 x 16 with Holes sits 4.8 LDU off the line of Technic Axle 4, which real parts cannot do, so the two do not join",
+   "parts": [
+    {
+     "part": "3703.dat",
+     "index": 343,
+     "at": [
+      100.0,
+      -146.7,
+      200.3
+     ]
+    }
+   ],
+   "move": [
+    0.0,
+    -4.84,
+    0.07
+   ],
+   "joins": {
+    "part": "3705.dat",
+    "index": 322,
+    "at": [
+     50.0,
+     -140.5,
+     240.1
+    ]
+   },
+   "found_by": "tools/find_corrections.py",
+   "status": "proposed",
+   "confirmed_by": "",
+   "where": null,
+   "notes": "Left proposed by checker-corrections: no LEGO instruction book for this set is on disk (instructions/8855 has no PDFs, the LEGO page listed none), so the join could not be seen on a page."
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+  "set": "42046-1",
+  "model": "models/omr/42046-1.mpd",
+  "title": "Getaway Racer",
+  "books": {"6190353": "Getaway Racer, the only book for this model (42046_X_Extreme Police Racer is a combined build with 42047, not this file)"},
+  "not_in_file": "The pull-back motor is a modified part in the file (it has no inner spring or gears the engine can use).",
+  "functions": [
+    {
+      "id": "42046-1/01",
+      "what": "Pulling the car back winds the pull-back motor through the rear axle; letting go drives the rear wheels forward",
+      "kind": "other",
+      "where": {"book": "6190353", "page": 31, "step": 33},
+      "action": "turn",
+      "control": {"part": "55978.dat", "index": 170, "at": [-70.0, -47.0, 220.0], "name": "rear tyre, left"},
+      "must_move": [
+        {"part": "3708.dat", "index": 99, "at": [20.0, -47.0, 220.0], "name": "rear axle through the pull-back motor"},
+        {"part": "55978.dat", "index": 164, "at": [110.0, -47.0, 220.0], "name": "rear tyre, right"}
+      ],
+      "must_stay": [
+        {"part": "32278.dat", "index": 0, "at": [0.0, -27.0, 0.0], "name": "long chassis beam"},
+        {"part": "32278.dat", "index": 42, "at": [40.0, -27.0, 0.0], "name": "long chassis beam, other side"}
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-D",
+      "confirmed_by": "checker-D",
+      "notes": "Checker-D: page 31 step 33 shows the 12 long axle (index 99) pushed through the pull-back motor (index 20 to 22), with the two rear tyres on its ends. KEEP THIS ROW, BUT a pull-back motor winds up under load (a ratchet, a spring and a clutch) and cannot be worked by turning a wheel in a geometry engine, so the engine may never pass it; the row records what the real set does. No function demo page; the book never names the pull-back motor's action. Page 31 (step 33) shows the rear axle going through the motor, page 8 (step 6) shows the motor itself. The motor's wind-up and release cannot be shown by rolling the wheel geometrically; the row only asserts the two rear wheels and their axle turn together. Front wheels sit on a plain axle (no function). The two door sub-models in the file are fixed panels in the book (no arrows), so no door rows."
+    }
+  ]
+}

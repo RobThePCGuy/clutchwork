@@ -1,0 +1,60 @@
+{
+  "set": "42101-1",
+  "model": "models/omr/42101-1_Race-Car.mpd",
+  "title": "Race Car",
+  "books": {
+    "42101_X_Race Car": "Race Car, the B-model book"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "42101-1_Race-Car/01",
+      "what": "Turning the gear knob on top steers the front wheels",
+      "kind": "steering",
+      "where": {
+        "book": "42101_X_Race Car",
+        "page": 16,
+        "step": 24
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 71,
+        "at": [0.0, -80.0, 40.0],
+        "name": "steering knob gear"
+      },
+      "must_move": [
+        {
+          "part": "55982.dat",
+          "index": 37,
+          "at": [70.0, 20.0, -80.0],
+          "name": "front right wheel rim"
+        },
+        {
+          "part": "55982.dat",
+          "index": 44,
+          "at": [-70.0, 20.0, -80.0],
+          "name": "front left wheel rim"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32316.dat",
+          "index": 1,
+          "at": [-20.0, 0.0, 40.0],
+          "name": "frame beam 5, left"
+        },
+        {
+          "part": "32140.dat",
+          "index": 22,
+          "at": [40.0, 0.0, 60.0],
+          "name": "frame bent beam, right"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-N",
+      "confirmed_by": "checker-KN",
+      "notes": "No demo page. Gear added in step 24 (page 16) on an upright axle (index 70); an axle joiner (index 10) joins it to the upright axle 3 (index 8) with a 2L beam crank (index 7) at the bottom (step 4, page 3). The crank drives a bent beam (step 18, page 12) and lever (step 19, page 13) pushing the tie rod beam 5 (index 50) between the two front knuckles (steps 15-17, pages 10-11). Link from the crank to the lever is read from small pictures, so moderately sure. checker-KN: Page 16 step 24 adds the 12 tooth double bevel gear (idx 71) on the upright axle: confirmed. Traced in the listing: axle 70, joiner 10 (z 40), axle 8 into crank 7 (holes at z 40 and 60); lever 51 (z 0 to 60, axle pin 52 at z 60, pivot axle 53 at z 0) to bent beam 47, pin 48 at z -60 into the tie rod beam 50, whose axle pins 34 and 41 hold the front knuckle blocks 33 and 40 that carry the front rims. Frame beams 1 and 22 are frame. Page 12 step 18 and page 13 step 19 show the lever steps."
+    }
+  ]
+}

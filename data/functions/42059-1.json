@@ -1,0 +1,29 @@
+{
+  "set": "42059-1",
+  "model": "models/omr/42059-1.mpd",
+  "title": "Stunt Truck",
+  "books": {"6191980": "Stunt Truck, the main book (52 pages)"},
+  "not_in_file": "The book 42058_X_42058 of 42059 Power Racer is for a different alternate model and was not used.",
+  "functions": [
+    {
+      "id": "42059-1/01",
+      "what": "Pushing the truck backward on the floor winds up the pull-back motor, and letting go sends it racing forward",
+      "kind": "other",
+      "where": {"book": "6191980", "page": 47, "step": 56},
+      "action": "turn",
+      "control": {"part": "56145.dat", "index": 132, "at": [90.0, -54.5, 150.9], "name": "wheel rim on the pull-back motor axle, right side"},
+      "must_move": [
+        {"part": "56145.dat", "index": 134, "at": [-90.0, -54.5, 150.9], "name": "wheel rim on the pull-back motor axle, left side"},
+        {"part": "3708.dat", "index": 36, "at": [0.0, -54.5, 150.9], "name": "axle through the pull-back motor"}
+      ],
+      "must_stay": [
+        {"part": "32525.dat", "index": 102, "at": [60.0, -181.3, 132.6], "name": "long beam of the truck body"},
+        {"part": "3708.dat", "index": 33, "at": [0.0, -57.2, -109.6], "name": "axle of the other wheel pair"}
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-G",
+      "confirmed_by": "checker-G",
+      "notes": "Page 47 shows a hand pulling the truck back with a red arrow (demo picture). Which axle the pull-back motor drives: the file puts the motor at z=150.9 with its own axle there, so the wheels on that axle are the control; I did not see the book say which end is the front. The other wheel pair is not geared to the motor, so it is listed as staying put. checker-G: page 47 step 56 shows the pull-back arrows; parts checked against the listing (pull-back motor u9029/12787/12782 sits at z=150.9 on axle 3708 index 36 with rims 132 and 134; the other axle 3708 index 33 at z=-109.6 has its own free wheels). A pull-back motor cannot be wound in a geometry engine, so this row cannot be driven in the viewer; kept as ground truth."
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+ "model": "models/omr/42077-1.mpd",
+ "corrections": [
+  {
+   "what": "Plate 2 x 2 with Holes sits 3.8 LDU off the line of Technic Pin Long with Friction and Slot, which real parts cannot do, so the two do not join",
+   "parts": [
+    {
+     "part": "2817.dat",
+     "index": 972,
+     "at": [
+      207.3,
+      -227.2,
+      378.1
+     ]
+    }
+   ],
+   "move": [
+    0.07,
+    1.61,
+    3.46
+   ],
+   "joins": {
+    "part": "6558.dat",
+    "index": 973,
+    "at": [
+     237.2,
+     -217.5,
+     375.1
+    ]
+   },
+   "found_by": "tools/find_corrections.py",
+   "status": "proposed",
+   "confirmed_by": "",
+   "where": null,
+   "notes": "Left proposed. Looked at book 6261603 pages 118-153 (front body steps 188-256); could not find the step with the 2x2 plate with holes, tile and long pin (car.ldr step 52). Not seen on a page, so not confirmed. Odd in the file: the tile on top of the plate sits 12.8 LDU off the plate's stud grid, so the move may not be the whole story."
+  },
+  {
+   "what": "Plate 2 x 2 with Holes sits 3.8 LDU off the line of Technic Pin Long with Friction and Slot, which real parts cannot do, so the two do not join",
+   "parts": [
+    {
+     "part": "2817.dat",
+     "index": 1031,
+     "at": [
+      -172.7,
+      -227.2,
+      385.4
+     ]
+    }
+   ],
+   "move": [
+    0.07,
+    1.61,
+    3.46
+   ],
+   "joins": {
+    "part": "6558.dat",
+    "index": 1032,
+    "at": [
+     -202.8,
+     -217.5,
+     383.5
+    ]
+   },
+   "found_by": "tools/find_corrections.py",
+   "status": "proposed",
+   "confirmed_by": "",
+   "where": null,
+   "notes": "Left proposed, same reason as index 972 (mirror part on the other side): step not located in book 6261603, nothing seen on a page."
+  }
+ ]
+}

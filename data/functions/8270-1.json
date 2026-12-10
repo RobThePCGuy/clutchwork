@@ -1,0 +1,159 @@
+{
+  "set": "8270-1",
+  "model": "models/omr/8270-1.mpd",
+  "title": "Rough Terrain Crane",
+  "books": {
+    "4533046": "Book 1 of 2",
+    "4533051": "Book 2 of 2"
+  },
+  "not_in_file": "The crane's string is only drawn as short cylinders, so the hook hangs from a fixed point in the file.",
+  "functions": [
+    {
+      "id": "8270-1/01",
+      "what": "Turning the small gear on the right side of the crane winds the string on the reel and raises or lowers the hook",
+      "kind": "winch",
+      "where": {
+        "book": "4533046",
+        "page": 2,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "3647.dat",
+        "index": 44,
+        "at": [50.0, -92.0, 56.0],
+        "name": "winch hand gear on the blue pin, right side"
+      },
+      "must_move": [
+        {
+          "part": "2585.dat",
+          "index": 34,
+          "at": [0.0, -104.0, 72.0],
+          "name": "hose reel (winch drum)"
+        },
+        {
+          "part": "3647.dat",
+          "index": 38,
+          "at": [50.0, -104.0, 72.0],
+          "name": "8 tooth gear on the reel axle"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32316.dat",
+          "index": 68,
+          "at": [0.0, 27.8, -98.6],
+          "name": "chassis beam"
+        },
+        {
+          "part": "30391.dat",
+          "index": 97,
+          "at": [-70.0, 40.0, -79.0],
+          "name": "tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-W",
+      "confirmed_by": "checker-W",
+      "notes": "Page 2 is the cover demo: vertical arrow beside the hook. Step 14 (book 4533051 page 9) adds the blue pin with this 8 tooth gear on the side of the right arm. Traced by position: gear 44 at [50,-92,56] sits 20 LDU from gear 38 at [50,-104,72] (two 8 tooth gears mesh at 20), and 38 shares one axis (y -104, z 72) with the reel 34 and the 12 tooth bevel 33 at x -50. Checker-W: cover page 2 arrow and step 14 (page 9) checked; gear 44 meshes gear 38 on the reel axle by position, so turning it turns the reel. The twin gear in the B-model book (step 12 page 16, drum-end gear) carries the hand arrow, so either gear is a valid hand point."
+    },
+    {
+      "id": "8270-1/02",
+      "what": "Turning the gear at the back of the crane raises and lowers the boom",
+      "kind": "gear train",
+      "where": {
+        "book": "4533046",
+        "page": 2,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 39,
+        "at": [0.0, -40.0, 172.0],
+        "name": "12 tooth bevel at the back end of the long axle to the worm"
+      },
+      "must_move": [
+        {
+          "part": "57779.dat",
+          "index": 30,
+          "at": [0.0, -108.7, -98.2],
+          "name": "boom (yellow arm)"
+        },
+        {
+          "part": "32278.dat",
+          "index": 55,
+          "at": [0.0, -101.5, -239.2],
+          "name": "boom extension beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32316.dat",
+          "index": 68,
+          "at": [0.0, 27.8, -98.6],
+          "name": "chassis beam"
+        },
+        {
+          "part": "30391.dat",
+          "index": 97,
+          "at": [-70.0, 40.0, -79.0],
+          "name": "tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-W",
+      "confirmed_by": "reader-W1-12",
+      "notes": "Cover demo page 2 shows the curved boom arrow. Book 4533051 page 7 step 12 puts a turning arrow on the 12 tooth bevel at the back (index 39 at [0,-40,172]); that gear turns the worm 14 (the axle line 39, 22, 11, 10 runs straight at y -40) and the worm meshes the 8 tooth gear 24 at [0,-60,0]. I could not trace from gear 24 to the part that actually swings the boom, so no control is given. Checker-W: book 4533051 page 7 step 12 shows the turning arrow on this rear bevel; axle line bevel 39, axle 22, joiner 11, axle 10 to worm 14 is continuous. Control and boom parts filled by checker-W; the link from the worm gear to the boom lift was not traced, so left draft. reader-W1-12 checked: cover demo page 2 (book 4533046) shows the boom swinging up and down; book 4533051 page 7 step 12 shows the turning arrow on the rear 12 tooth bevel. Listing: bevel 39, axle 22, joiner 11, axle 10 and worm 14 all sit on x 0, y -40; worm 14 meshes 8 tooth gear 24 (20 LDU above); gear 24 sits in the boom lift sub-model (tilted like the boom), whose beams 25 and 27 carry the pivot axle 26 into the boom arm. The last link (gear 24 group to boom) is read from the step 12 picture and the shared tilt, not from a separate demo."
+    },
+    {
+      "id": "8270-1/03",
+      "what": "Turning the whole upper crane round by hand on the chassis",
+      "kind": "turntable",
+      "where": {
+        "book": "4533046",
+        "page": 2,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "2905.dat",
+        "index": 40,
+        "at": [45.0, -20.0, 0.0],
+        "name": "upper crane frame beam, pushed round by hand"
+      },
+      "must_move": [
+        {
+          "part": "57779.dat",
+          "index": 30,
+          "at": [0.0, -108.7, -98.2],
+          "name": "crane boom"
+        },
+        {
+          "part": "2905.dat",
+          "index": 0,
+          "at": [-45.0, -20.0, 0.0],
+          "name": "upper crane frame beam, other side"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32316.dat",
+          "index": 69,
+          "at": [0.0, 27.8, 100.6],
+          "name": "chassis beam"
+        },
+        {
+          "part": "30391.dat",
+          "index": 97,
+          "at": [-70.0, 40.0, -79.0],
+          "name": "wheel tyre"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "tracer-02",
+      "confirmed_by": "",
+      "notes": "HAND MOVED: confirmer-04 (2026-12-04): page 2 inset shows arrows round the upper crane; 36 tooth gear 60 has no meshing gear. Stays draft. | Earlier notes: tracer-02: page 2 inset shows a curved arrow round the upper crane. It is swung by hand, like a door: 36 tooth gear 60 at the origin has no other gear meshing it, so no knob drives it. Upper parts sit above y 0 (frame 0, 40, boom 30); chassis parts below. The arrows at the sides of the inset point at something else (apparently the fold-out legs). Earlier notes: Cover demo page 2 inset shows curved arrows around the crane and arrows at both sides. The 36 tooth bevel 60 at [0,0,0] is the turntable gear, but I could not trace which gear turns it from the step pictures, so no control is given. Checker-W: book 1 (4533046) builds only the chassis then the upper crane; no knobs at the sides are visible in steps, the cover inset arrows look like turning the crane by hand. Control not found, left draft. reader-W1-12: UNTRACEABLE: page 2 inset (book 4533046) shows a circular arrow round the crane with arrows at its sides, but no step builds a knob, handle or gear train for it. The only turntable part in the file is the 36 tooth double bevel gear 60 at the origin, with no other gear meshing it, so the crane is most likely swung by hand as a whole and has no single control part. The earlier wording 'knobs at the sides' is not supported by the book. Left null."
+    }
+  ]
+}

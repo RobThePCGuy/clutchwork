@@ -1,0 +1,257 @@
+{
+  "set": "42079-1",
+  "model": "models/omr/42079-1.mpd",
+  "title": "Heavy Duty Forklift",
+  "books": {
+    "6245451": "Heavy Duty Forklift, the book for the main model with the function demo on page 118 (6245453 is the B-model book and has no file here)"
+  },
+  "not_in_file": "The orange beacon is only a dish and round brick; the string over the mast top is drawn as short cylinders the checker cannot score.",
+  "functions": [
+    {
+      "id": "42079-1/01",
+      "what": "Turning the orange beacon on the cab roof raises and lowers the fork on the mast",
+      "kind": "rack",
+      "where": {
+        "book": "6245451",
+        "page": 118,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "3941.dat",
+        "index": 448,
+        "at": [
+          0.0,
+          -182.0,
+          160.0
+        ],
+        "name": "round brick of the beacon on the cab roof"
+      },
+      "must_move": [
+        {
+          "part": "64179.dat",
+          "index": 516,
+          "at": [
+            0.1,
+            -45.0,
+            -136.1
+          ],
+          "name": "fork carriage beam"
+        },
+        {
+          "part": "40490.dat",
+          "index": 549,
+          "at": [
+            -100.1,
+            9.5,
+            -252.2
+          ],
+          "name": "fork tine beam, right"
+        },
+        {
+          "part": "40490.dat",
+          "index": 556,
+          "at": [
+            100.3,
+            9.5,
+            -252.2
+          ],
+          "name": "fork tine beam, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64178.dat",
+          "index": 68,
+          "at": [
+            0.0,
+            80.0,
+            340.0
+          ],
+          "name": "chassis frame beam at the rear"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-K",
+      "confirmed_by": "checker-KN",
+      "notes": "Page 118 top left inset: arrow up and down on the fork and a turning arrow round the beacon. The beacon sits on a vertical axle (446) that carries the drive down the cab; the mast has rack and worm parts (470, 471, 491) that do the lifting, but I did not trace each link in the build steps, so the chain from the beacon axle to the rack is not checked. checker-KN: Page 118 (the demo spread) shows the turning arrow on the beacon and the up and down arrow on the fork: confirmed. Drive traced in the listing: beacon brick 448 sits on axle 446 (y -170); axle 446, joiners 284 and 283 and axle 282 run down the cab in one line to axle 144; double bevel 145 meshes bevel 147; axle 148, joiner 149 and axle 152 carry the 8 tooth gear 153 into 8 tooth gear 26 (20 LDU apart); axle 25 goes into the double universal joint (15 to 21) and the axle chain 22, 24, 27, 28, 29 up the mast to axle 488 and the worm 491 at the top, which sits on the rack 471. Carriage 516 and tines 549 and 556 are the fork; rear frame beam 68 is frame. I did not verify the tooth contact between worm 491 and rack 471 to the millimetre, the demo picture is the evidence for the fork rising."
+    },
+    {
+      "id": "42079-1/02",
+      "what": "Turning the handle on the side of the body tilts the mast and fork forward and back",
+      "kind": "linkage",
+      "where": {
+        "book": "6245451",
+        "page": 118,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "6553.dat",
+        "index": 334,
+        "at": [
+          -111.0,
+          0.0,
+          100.0
+        ],
+        "name": "tilt handle end on the left side"
+      },
+      "must_move": [
+        {
+          "part": "32278.dat",
+          "index": 511,
+          "at": [
+            -60.0,
+            -79.3,
+            -107.3
+          ],
+          "name": "mast side beam 15, left"
+        },
+        {
+          "part": "32278.dat",
+          "index": 515,
+          "at": [
+            60.0,
+            -79.3,
+            -107.3
+          ],
+          "name": "mast side beam 15, right"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64178.dat",
+          "index": 68,
+          "at": [
+            0.0,
+            80.0,
+            340.0
+          ],
+          "name": "chassis frame beam at the rear"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-K",
+      "confirmed_by": "reader-W3-05",
+      "notes": "Page 118 bottom left inset: curved arrow on the mast and a turning arrow at a point low on the body side. The file has a sub-model called ForkTiltHandle with a connector on each side (334 left, 398 right at x +111); I took the left end as the control and did not check how it reaches the mast. checker-KN: Page 118 bottom left inset confirmed (curved arrow on the mast, turning arrow low on the body side). Left draft: I looked for what the handle 334 (and 398 on the right, joined at x +-95 by bushes 329 and 396) turns and could not find a continuous axle to the mast pivot axle 472 (y -75, z -88) or its 2 beams 475 and 477. Control and mast side beams are plausible by name only. reader-W1-07 left this draft: page 118 (viewed, whole demo spread on the sheet) shows the curved arrow on the mast and a turning arrow low on the yellow body side, so the function is real. The forktilthandle sub-model is only connector 334 and joiner 335 (and 398, 399 on the other side) near (+/-111, 0 to 22, 100 to 145); I looked at everything within 45 LDU of it and found no axle or gear leading to the mast pivot axle 472, so what the handle turns is still untraced. reader-W2-02: no new evidence, left draft; I could not find a shaft from the tilt handle (334 / 398 and joiners 335 / 399) to the mast pivot either. | reader-W3-05 (2026-12-04): traced: handle 334 turns axle 184, whose cranks 182/183 carry axle 180; link beam 181 (rigid with beams 187/188) runs to pins 209/210 on the mast's bracket beams 43/44; the mast assembly pivots on axle pins 14/31 on the frame. Page 118 matches (earlier readers viewed it)."
+    },
+    {
+      "id": "42079-1/03",
+      "what": "Turning the grey post at the back of the body steers the rear wheels",
+      "kind": "steering",
+      "where": {
+        "book": "6245451",
+        "page": 118,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "3706.dat",
+        "index": 609,
+        "at": [
+          0.0,
+          -46.5,
+          400.0
+        ],
+        "name": "axle of the grey post at the rear"
+      },
+      "must_move": [
+        {
+          "part": "42079 - 33299b.dat",
+          "index": 88,
+          "at": [
+            0.0,
+            40.0,
+            400.0
+          ],
+          "name": "steering drop arm at the rear axle"
+        },
+        {
+          "part": "86652.dat",
+          "index": 454,
+          "at": [
+            -110.0,
+            80.0,
+            400.0
+          ],
+          "name": "rear left wheel rim"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64178.dat",
+          "index": 68,
+          "at": [
+            0.0,
+            80.0,
+            340.0
+          ],
+          "name": "chassis frame beam at the rear"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-K",
+      "confirmed_by": "reader-W3-05",
+      "notes": "Page 118 lower right inset: turning arrow on the grey post and wheel arrows. The post is the Muffler sub-model (axle 609, joiner 610). The file's steering module is at the rear axle (z 400). The control and the drop arm are matched by name and position, not traced through the steps. Whether the small steering wheel in the cab (idx 286) also steers is not shown on the demo page. checker-KN: Page 118 right inset confirmed (turning arrow on the grey post at the back, wheels turning). Traced: the post is axle 609 (axle 6, vertical at z 400) which goes through joiner 90 into axle pin 89 and the drop arm 88 (all at x 0, z 400): control and arm are right. Left draft: I did not trace the link from the drop arm to the steering knuckle pins 91 and 92 at x +-60, so I cannot say the rear left rim 454 is the part it moves; the rim steers if that link is there. reader-W1-07 left this draft: re-checked the page 118 inset (turning arrow on the grey post at the rear, wheels turning) and the post to drop arm 88 link. The drop arm 88 (x 0, z 400, y 40) and triangles 93, 95, 98, 99 (x +/-20, z 415 to 425) and knuckle pins 91, 92 (x +/-60, z 400) are the right neighbourhood, but I could not tell which pin joins the arm to the triangles, so the arm to wheel link is not proven. reader-W2-02: re-read the steering module listing (parts 68 to 100). Triangles 93 and 95 (x +20, z 415 and 425) and 98 and 99 (x -20) are pinned by pins 96 and 100 (x +-60, z 410) next to the knuckle pins 91 and 92 (x +-60, z 400), but nothing in the listing shows how drop arm 88 (x 0, z 400) joins the triangles, so the arm to wheel link is still not proven. Left draft. | reader-W3-05 (2026-12-04): traced the arm to wheel link: drop arm 88's built-in pin enters tie beam 87 (not the triangles), and tie beam 87 joins the two knuckle blocks 76/77, which pivot on beams 86 and 75 and carry the wheel axles."
+    },
+    {
+      "id": "42079-1/04",
+      "what": "Pushing the forklift along turns the engine and the two pistons move up and down under the hood",
+      "kind": "piston engine",
+      "where": {
+        "book": "6245451",
+        "page": 118,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "86652.dat",
+        "index": 458,
+        "at": [
+          -120.0,
+          80.0,
+          0.0
+        ],
+        "name": "front left wheel rim"
+      },
+      "must_move": [
+        {
+          "part": "2851.dat",
+          "index": 250,
+          "at": [
+            0.0,
+            -38.7,
+            290.0
+          ],
+          "name": "engine piston"
+        },
+        {
+          "part": "2851.dat",
+          "index": 251,
+          "at": [
+            0.0,
+            -38.7,
+            250.0
+          ],
+          "name": "engine piston, second"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64178.dat",
+          "index": 68,
+          "at": [
+            0.0,
+            80.0,
+            340.0
+          ],
+          "name": "chassis frame beam at the rear"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-K",
+      "confirmed_by": "reader-W1-07",
+      "notes": "Page 118 top right inset shows the pistons moving under the hood with an up and down arrow. The book does not say which wheels or gears drive them, and I did not trace the drive line from the wheels (the file has a differential unit), so no control is named. checker-KN: Control filled in by checker-KN: the front wheels (z 0) sit on axles 58 and 59 either side of the differential (idx 54); its 20 tooth double bevel 53 (z 40) goes through axle 51, joiner 50, axle 49 and axle 69 (one line along z, x 0, y 80) to 16 tooth gear 71 (z 340), which meshes 73 and then 260 (40 LDU steps) on axle 252 at the engine. I did not trace the crank from 260 to the two pistons, and the book only shows the pistons with arrows (page 118 top right inset), so the row stays draft. reader-W1-07 checked checker-KN's chain and followed it on to the pistons: front wheels on axles 58/59 into differential 54 (z 0); 20 tooth 53 (z 40) on axles 51, 49, joiner 50 and axle 69 (axle 9 at z 340) to 16 tooth 71 (y 80), which meshes 16 tooth 73 (y 40, 40 LDU) which meshes 16 tooth 260 (y 0, 40 LDU) at the end of crankshaft 248 (axle end reaches about z 345), which turns rods 247 and 249 and pistons 250 and 251 (y -39, under heads 232). The engine sub-model is called motor. Page 118 top right inset shows the pistons moving under the hood."
+    }
+  ]
+}

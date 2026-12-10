@@ -1,0 +1,129 @@
+{
+  "set": "42022-1",
+  "model": "models/omr/42022-1.mpd",
+  "title": "Hot Rod",
+  "books": {
+    "6094193": "Hot Rod, the only book for this model (the other book, 6094195, builds the Rally Racer)"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "42022-1/01",
+      "what": "Turning a rear wheel by hand spins the V6 engine, so the six pistons pump",
+      "kind": "piston engine",
+      "where": {
+        "book": "6094193",
+        "page": 79,
+        "step": 57
+      },
+      "action": "turn",
+      "control": {
+        "part": "15413.dat",
+        "index": 137,
+        "at": [-80.0, 0.0, 20.0],
+        "name": "rear left tyre"
+      },
+      "must_move": [
+        {
+          "part": "2851.dat",
+          "index": 314,
+          "at": [43.6, -79.8, -390.0],
+          "name": "engine piston"
+        },
+        {
+          "part": "2851.dat",
+          "index": 328,
+          "at": [106.0, -87.0, -350.0],
+          "name": "engine piston, other bank"
+        },
+        {
+          "part": "2854.dat",
+          "index": 293,
+          "at": [70.0, -60.0, -370.0],
+          "name": "crankshaft centre"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 3,
+          "at": [10.0, 0.0, -100.0],
+          "name": "main frame beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-A",
+      "confirmed_by": "reader-W1-12",
+      "notes": "No demo arrow for the engine. Page 79 (step 57) shows the finished car; the engine and a long drive axle to the back appear in steps 55 and 56 (pages 77 and 78). I did not trace the gears from the wheel to the crankshaft. Checker-A: Left draft. Page 79 of the book is the finished car only. The listing has a plausible chain (rear axle bevels, 12T bevel at 70,-40,-40, two 8T gears at z=-240, crankshaft at z -310 to -390) but I could not confirm the bevel meshes from positions alone. reader-W1-12 checked: page 79 step 57 (viewed) is the finished car, no arrow; the book has no demo of this function, and the engine with its shaft is on pages 77 and 78. Listing (axes read from the parts): 12 tooth double bevel 133 belongs to the rear left wheel sub-model (same sub-model as rim 136 and tyre 137, on the rear axle line y 0, z 20); 133 meshes 20 tooth double bevel 24 on a parallel axle 40 LDU away (12 plus 20 teeth); 24 meshes 12 tooth double bevel 231 (40 LDU); 231 meets 12 tooth double bevel 344 at a right angle, both 20 LDU from the crossing point; 344, axle 339 and 8 tooth gear 340 are one line; 340 meshes 8 tooth gear 297 (20 LDU); 297, axle 296 and crankshaft 293 are one line. Not checked: whether the right rear wheel also turns the engine."
+    },
+    {
+      "id": "42022-1/02",
+      "what": "Turning the steering wheel in the cockpit steers the front wheels",
+      "kind": "steering",
+      "where": {
+        "book": "6094193",
+        "page": 76,
+        "step": 54
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [
+        {
+          "part": "56145.dat",
+          "index": 213,
+          "at": [200.0, -20.0, -500.0],
+          "name": "front right wheel rim"
+        },
+        {
+          "part": "56145.dat",
+          "index": 214,
+          "at": [-60.0, -20.0, -500.0],
+          "name": "front left wheel rim"
+        },
+        {
+          "part": "32293.dat",
+          "index": 61,
+          "at": [108.0, -20.0, -500.0],
+          "name": "steering link"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 3,
+          "at": [10.0, 0.0, -100.0],
+          "name": "main frame beam"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "reader-W2-07",
+      "confirmed_by": "",
+      "notes": "No demo arrow. Step 54 on page 76 places the steering wheel; the link to the front wheels was not checked in the build steps. Checker-A: Left draft: page 76 step 54 places the steering wheel on a beam and step 55 adds a long axle, but the link to the front steering link (index 61) was not traced. reader-W1-12: left draft, not confirmed. Steering wheel 126 sits on friction pin 125 in 9 beam 124 and I found no axle or gear leading from it to the front steering link 61, so the link is still untraced. reader-W2-07: control set to null, still draft. Page 76 step 54 detail 2 shows the wheel only pinned onto the 9 beam with one blue pin, and I found no axle, gear or link leaving the wheel in the book or in the parts around it (indexes 124 to 131 and the front link 61 are not joined to it by anything in the listing). The wheel may be decoration; no page shows an arrow for steering. If nobody finds a link, delete the row."
+    },
+    {
+      "id": "42022-1/03",
+      "what": "Swinging the two bonnet side panels up opens the hot rod's hood to show the engine",
+      "kind": "other",
+      "where": {
+        "book": "6094193",
+        "page": 80,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 3,
+          "at": [10.0, 0.0, -100.0],
+          "name": "main frame beam"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "drafter-A",
+      "confirmed_by": "",
+      "notes": "UNTRACEABLE: tracer-07 (2026-12-04): page 80 does not show bonnet side panels: its left inset shows the rear deck lid and a black middle piece lifting, with a turning arrow on the side of the body, so the wording of this row looks wrong. A side knob 396 turns axle 394 to 390 with crank liftarms 380 to 383 and links 368 to 371, but I could not connect those links to the lid (sub 21a, 399 to 402). Needs the build steps. Earlier notes: reader-W1-12 checked page 75 (steps 1 and 2) and page 80 (viewed): red arrows show the long side panels and the black centre piece swinging up. The wide long fairing panels 115 and 120 (z -280) are the likely side panels but the listing cannot show which parts hinge, so no control or parts are named. A hand-swung part has no hand-turn control anyway. Earlier notes: Page 80 demo: arrows show the side panels swinging up on both sides (page 75 step 1 and 2 shows the same). I could not match the panels to parts in the file, so no control and no parts. Counted only. Checker-A: Page 80 checked: shows the side panels and hood swinging up (arrows). Control stays null."
+    }
+  ]
+}

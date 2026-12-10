@@ -1,0 +1,169 @@
+{
+  "set": "8289-2",
+  "model": "models/omr/8289-1_Tow-Truck.mpd",
+  "title": "Tow Truck (8289 model B)",
+  "books": {
+    "4503243": "Book 1 of 2 (cover 8289-2, 1/2): page 2 is the function demo",
+    "4503246": "Book 2 of 2",
+    "4503234": "Fire Truck books (the main model, own file)"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "8289-1_Tow-Truck/01",
+      "what": "Turning the gear knob on the cab roof steers the front wheels",
+      "kind": "steering",
+      "where": {
+        "book": "4503243",
+        "page": 2,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32269.dat",
+        "index": 381,
+        "at": [
+          0.0,
+          -200.0,
+          340.0
+        ],
+        "name": "20 tooth bevel gear knob on the cab roof"
+      },
+      "must_move": [
+        {
+          "part": "3743.dat",
+          "index": 24,
+          "at": [
+            0.0,
+            34.0,
+            100.0
+          ],
+          "name": "front steering rack"
+        },
+        {
+          "part": "55976.dat",
+          "index": 642,
+          "at": [
+            110.0,
+            80.0,
+            60.0
+          ],
+          "name": "front tyre"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "55976.dat",
+          "index": 648,
+          "at": [
+            110.0,
+            80.0,
+            560.0
+          ],
+          "name": "rear tyre"
+        },
+        {
+          "part": "41239.dat",
+          "index": 171,
+          "at": [
+            0.0,
+            20.0,
+            420.0
+          ],
+          "name": "chassis beam 13"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-X",
+      "confirmed_by": "checker-X",
+      "notes": "Page 2: the roof gear with a ring arrow, a line round the left side to the front wheel with a big turning arrow. Traced by position: roof gear 381 and knob wheel 390 share the vertical shaft at x 0, z 340 (sub-model 045), knob wheel 181 on the chassis meets 390, and the shaft runs forward to the 8 tooth gears 47 and 48 on the steering rack 24 at z 100. The link from 181 to 47 was not followed piece by piece. checker-X: page 2 shows the roof gear with a turn arrow and a big turn arrow at the front wheel. Checked in the listing: 20T bevel 381 (y -200) and knob wheel 390 (y 0) share the vertical shaft at z 340; knob wheel 181 (z 320, y 20) meshes 390 and its shaft runs forward along y 20 to 8-tooth gears 47/48 (z 100/80) on rack 24 (y 34), with the front tyres at z 60. (id was 8289-2/01 until 2026-12-03)"
+    },
+    {
+      "id": "8289-1_Tow-Truck/02",
+      "what": "Turning the side knob raises the tow arm at the back, and turning it the other way lowers it",
+      "kind": "linear actuator",
+      "where": {
+        "book": "4503243",
+        "page": 2,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 497,
+        "at": [
+          -140.0,
+          -40.0,
+          440.0
+        ],
+        "name": "12 tooth bevel gear knob on the left side of the truck"
+      },
+      "must_move": [
+        {
+          "part": "6629.dat",
+          "index": 440,
+          "at": [
+            -20.0,
+            -147.3,
+            493.8
+          ],
+          "name": "lift arm beam 4 x 6"
+        },
+        {
+          "part": "32271.dat",
+          "index": 626,
+          "at": [
+            60.0,
+            47.6,
+            874.0
+          ],
+          "name": "rear arm beam 3 x 7"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 171,
+          "at": [
+            0.0,
+            20.0,
+            420.0
+          ],
+          "name": "chassis beam 13"
+        },
+        {
+          "part": "55976.dat",
+          "index": 648,
+          "at": [
+            110.0,
+            80.0,
+            560.0
+          ],
+          "name": "rear tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-X",
+      "confirmed_by": "checker-X",
+      "notes": "Page 2: the side gear with a curved arrow, a line to the big arrows lifting the rear arm. Traced by position: bevel 497 (x -140) and the matching bevel 500 (x 140) sit on one cross axle at y -40, z 440; knob wheel 459 on it meshes knob wheel 424 on the vertical shaft at x 0, z 440, which ends in worm 425 driving 24 tooth gear 444 (z 480) and the arm beams 440 and 445. Which beams are the lifted part (626 is the rear-most) was chosen from position, so check them. checker-X: page 2 shows the side 12T bevel with a turn arrow and large arrows swinging the rear fork up and over. Checked in the listing: bevels 497/500 and knob wheel 459 on one cross axle (y -40, z 440) meshing knob wheel 424 on the vertical shaft, worm 425 meshing 24T gear 444 (z 480) with lift beams 440/445 above it; rear fork beams 614/626 sit low at z 874 and are part of the fork that the arrows show lifting. Which of the two side gears is the knob is not important, they share the axle. (id was 8289-2/02 until 2026-12-03)"
+    },
+    {
+      "id": "8289-1_Tow-Truck/03",
+      "what": "The small inset on page 2 shows two curved arrows on the front hood and the rear arm",
+      "kind": "other",
+      "where": {
+        "book": "4503243",
+        "page": 2,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-X",
+      "confirmed_by": "",
+      "notes": "UNTRACEABLE: page 2 bottom left inset shows the bonnet lifting and a side door swinging, both by hand (not the tow arm, as an earlier note guessed). No control separate from the moving part, and the hinge parts were not identified. Real functions. (tracer-05, 2026-12-04) | Earlier notes: Bottom left inset of page 2 (a second photo of the truck with an arrow at the front and one at the rear). The picture is too small to say which part is turned or what the front arrow shows. The inset is probably the same two functions seen from the front, but that is not proven. Control left null. checker-X: left draft. The bottom-left inset of page 2 shows a curved arrow at the front and one at the rear; the inset is too small to name a part, and I could not tell it apart from the two functions already listed, so nothing was added. UNTRACEABLE: reader-W1-08 enlarged page 2. The bottom-left inset shows the truck from the front left with a big curved arrow rising over the front hood and a second arrow over the rear arm, in the same style as the main picture's arm-lift arrows. It looks like the lift function (row 02) seen from another side, but the picture is too small to prove it. Recommend deleting this row as a likely duplicate unless someone shows a separate front function. (id was 8289-2/03 until 2026-12-03)"
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "set": "8281-1",
+  "model": "models/omr/8281-1.mpd",
+  "title": "Mini Tractor",
+  "books": {
+    "4504609": "The only book for the main model; 4504615 is the B model"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "8281-1/01",
+      "what": "Pushing the tractor along spins the three round saw gears on the rear mower",
+      "kind": "gear train",
+      "where": {
+        "book": "4504609",
+        "page": 2,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "2696.dat",
+        "index": 84,
+        "at": [
+          60.0,
+          0.0,
+          20.0
+        ],
+        "name": "big rear tyre, right"
+      },
+      "must_move": [
+        {
+          "part": "3650c.dat",
+          "index": 120,
+          "at": [
+            0.0,
+            19.3,
+            178.4
+          ],
+          "name": "middle crown gear of the mower"
+        },
+        {
+          "part": "3650c.dat",
+          "index": 118,
+          "at": [
+            -60.0,
+            15.3,
+            178.3
+          ],
+          "name": "crown gear of the mower, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32271.dat",
+          "index": 5,
+          "at": [
+            0.0,
+            0.3,
+            0.0
+          ],
+          "name": "frame beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-W",
+      "confirmed_by": "checker-W",
+      "notes": "Page 2 shows the mower insets with curved arrows on the gears and a row of arrows for the tractor driving along. Parts chain by position: belt wheel 83 and bevel 28 on the rear axle, bevel 20, joiner 97 and 16 tooth gear 95 along the middle, then crown gears 120, 118 and 119 at z 178 (crown gears 60 LDU apart mesh). I did not read the build steps for these gears one by one. Checker-W: page 2 top insets show the driving arrows and curved arrows on the three saw gears. Traced the chain: both rear rims (80, 85) sit on one axle 27 (8 long, y 0, z 20) that carries 20 tooth bevel 28, meshing 12 tooth bevel 20 at z 47; axle 21, joiner 97 (z 98), axle 94 (z 128), 16 tooth gear 95 at z 146 on one line (y -0.4 to -2.1); gear 95 meets the middle crown gear 120 (z 178) and crowns 118 and 119 are 60 LDU either side. The front tyre was removed from must_stay because front wheels roll when the tractor is pushed."
+    },
+    {
+      "id": "8281-1/03",
+      "what": "Pushing the red knob on the side toward the front raises the rear mower arm",
+      "kind": "linkage",
+      "where": {
+        "book": "4504609",
+        "page": 2,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32054.dat",
+        "index": 26,
+        "at": [
+          0.0,
+          -18.3,
+          -80.3
+        ],
+        "name": "red long pin knob through the side"
+      },
+      "must_move": [
+        {
+          "part": "32524.dat",
+          "index": 96,
+          "at": [
+            0.0,
+            -1.8,
+            128.0
+          ],
+          "name": "rear mower beam 7"
+        },
+        {
+          "part": "32056.dat",
+          "index": 15,
+          "at": [
+            -25.0,
+            20.0,
+            20.3
+          ],
+          "name": "rear arm lever beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32250.dat",
+          "index": 62,
+          "at": [
+            -35.0,
+            -40.0,
+            19.3
+          ],
+          "name": "side frame quarter ellipse"
+        },
+        {
+          "part": "2696.dat",
+          "index": 84,
+          "at": [
+            60.0,
+            0.0,
+            20.0
+          ],
+          "name": "rear right tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "confirmer-03",
+      "confirmed_by": "final-02",
+      "notes": "TRACED (tracer-04): the red stop-bush pin 26 spans x -30 to 30, so it does show at the side (page 2, just behind the front wheel). It hangs on lever beam 9 (pivot pin 8) and carries the two 6L links 24/25; their rear ends join pin 23 on the sub08 arm lever above its pivot axle 27, which carries the mower (axle 21, joiner 97). trace_drive finds nothing here (pins only); traced from part extents. | Earlier notes: UNTRACEABLE: the only red part that could be a knob is the long red pin idx 26 (x 0, y -18, z -80, in sub08 beside bevel 20 and cross block 18), but that is at the front, not on the side as page 2 shows. Not matched. Read by reader-W1-02. Earlier notes: Page 2 shows a red knob with a left arrow and an arrow lifting the rear arm in a side diagram. The knob was not traced. Checker-W: page 2 shows the red knob and the lift arrow in the side diagram; no red knob part found on the cab side of the file (red parts are the mower at z 107 to 178 and a red long pin 26 at [0,-18.3,-80.3]); control left null. | confirmer-03 (2026-12-04): sentence and kind fixed, left draft for a second reader: it is a plain linkage, there is no linear actuator. Chain checked from part extents and holds: pin 26 on pivot beam 9, links 24/25, pin 23, lever 15 about axle 27, axle 16, blocks 18/97 to mower beam 96; moving 26 toward -z lifts the mower. Page 2 viewed. | final-02 confirmed: Page 2 viewed; pin 26, lever 9, links 24/25, pin 23, lever 15 about axle 27 checked by hole positions; pushing toward -z raises the mower."
+    }
+  ]
+}

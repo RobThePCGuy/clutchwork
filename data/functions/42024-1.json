@@ -1,0 +1,279 @@
+{
+  "set": "42024-1",
+  "model": "models/omr/42024-1.mpd",
+  "title": "Container Truck",
+  "books": {
+    "6088815": "Book 1 of 2 (chassis and drivetrain, steps 1 to 67 on the pages seen)",
+    "6079770": "Book 2 of 2 (container, finished truck page 69, function demo page 70, Power Functions advert page 71)",
+    "42024 Road Grader 1 of 4 / 2 of 4 / 3 of 4 / 4 of 4": "B-model books for the Road Grader (no file for it in this task)"
+  },
+  "not_in_file": "The linear actuators in sub-model sub14 (indexes 609 to 648) are what lift the arm; the Power Functions motorising shown after the demo page is an optional add-on. The cab steering wheel and the six-wheel drivetrain are not shown with arrows.",
+  "functions": [
+    {
+      "id": "42024-1/01",
+      "what": "With the selector set one way, turning the black gear on the side of the chassis swings the red arm that lifts the blue container up and over the back of the truck",
+      "kind": "linkage",
+      "where": {
+        "book": "6079770",
+        "page": 70,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 472,
+        "at": [
+          -140.0,
+          0.0,
+          220.0
+        ],
+        "name": "black 12 tooth gear on the left side of the chassis behind the cab (the hand crank)"
+      },
+      "must_move": [
+        {
+          "part": "32524.dat",
+          "index": 833,
+          "at": [
+            120.0,
+            -214.4,
+            607.3
+          ],
+          "name": "red lifting arm beam 7 (left)"
+        },
+        {
+          "part": "32278.dat",
+          "index": 876,
+          "at": [
+            90.0,
+            -280.0,
+            515.0
+          ],
+          "name": "blue container beam 15"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "40490.dat",
+          "index": 34,
+          "at": [
+            0.0,
+            20.0,
+            100.0
+          ],
+          "name": "red chassis beam 9"
+        },
+        {
+          "part": "56145.dat",
+          "index": 233,
+          "at": [
+            130.0,
+            0.0,
+            520.0
+          ],
+          "name": "rear wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W3-03",
+      "confirmed_by": "reader-W4-02",
+      "notes": "checker-B added control and parts, left draft. Page 70 of book 6079770: the top-left inset shows the black gear on the cab roof with a curved arrow; the file's only gear on the cab roof is the black 20 tooth double bevel at index 468 (y=-320, top of its vertical axle 463 with a 4 tooth knob gear 462 at the bottom), so the crank is certain. The arm (red, sub26) and container (blue, sub31) are matched by colour, size and position at the back of the file; I did NOT follow the gear train from the knob gear through the selector to the arm or legs, so a third reader must confirm that the crank really runs the arm in one selector position. The two grey cylinders in the page 70 photo (linear actuators, sub14 indexes 610 to 643) are visible in the finished model, so they look like part of the set and not only of an add-on, which also contradicts the not_in_file remark. The checker tries every gear position itself, so no must_stay is taken from the legs. reader-W1-06 (checked, not confirmed): page 70 re-read, top-left inset shows the curved arrow on the black cab roof gear and the photo shows the container tipped on the red arm. Parts check out against the listing: gear 468 is the only cab roof gear (axle 463 down to Gear 4 Knob 462, which meets the second Gear 4 Knob 439 at right angles at (0,-40,180)); arm beam 833 is red (colour 4) in sub26 and container beam 876 is blue (colour 1) in sub31, both at the back. Not confirmed because I could not follow the shaft from knob gear 439 through the selector gearbox (sub05, clutch gears 546 and 547) to the arm, and the page photo also shows two grey linear actuators beside the lift that the not_in_file note calls an add-on. reader-W2-08: not confirmed. Re-read page 70 (top-left inset: curved arrow on the black cab roof gear; the selector inset is at bottom left). Parts exist as named, but the shaft from knob gear 439 through the selector gearbox (sub05) to the arm or to the legs is still not traced; left draft. | reader-W3-03 (2026-12-04): Control was wrong in earlier drafts: page 70's top inset points at the chassis side behind the cab, not the roof gear. The roof gear (468) drives knob gears and axle to gear 436 on the steering rack. Traced: side gear 472, axle 469, gears 471, 580, 579, bevel 555, long axle to 554, 562, axle 558 with driving ring 561. Ring to clutch 547: gears 566, 570, 603/607, 602/606, 592/597, universal joints, the two large linear actuators (610 to 643), which move the arm. Which ring side the yellow knob picks was not traced (the checker tries both). | reader-W4-02 (2026-12-04): confirmed. Page 70 top inset points at the chassis side behind the cab (gear 472 is black, left side). tools/trace_drive.py and gear spacing agree: 472, 469, 471/580, 579/555, long axle, 554/562, axle 558 with driving ring 561, clutch 547, gears, universal joints, the two large actuators that carry the red arm. This replaces the older roof-gear reading above."
+    },
+    {
+      "id": "42024-1/02",
+      "what": "With the selector set the other way, turning the black gear on the side of the chassis swings the red support legs at the back of the truck down to the ground",
+      "kind": "linkage",
+      "where": {
+        "book": "6079770",
+        "page": 70,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 472,
+        "at": [
+          -140.0,
+          0.0,
+          220.0
+        ],
+        "name": "black 12 tooth gear on the left side of the chassis behind the cab (the hand crank)"
+      },
+      "must_move": [
+        {
+          "part": "6629.dat",
+          "index": 674,
+          "at": [
+            -100.0,
+            0.0,
+            780.0
+          ],
+          "name": "red rear support leg, left (bent beam 4 x 6)"
+        },
+        {
+          "part": "6629.dat",
+          "index": 677,
+          "at": [
+            100.0,
+            0.0,
+            780.0
+          ],
+          "name": "red rear support leg, right (bent beam 4 x 6)"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "40490.dat",
+          "index": 34,
+          "at": [
+            0.0,
+            20.0,
+            100.0
+          ],
+          "name": "red chassis beam 9"
+        },
+        {
+          "part": "56145.dat",
+          "index": 233,
+          "at": [
+            130.0,
+            0.0,
+            520.0
+          ],
+          "name": "rear wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W3-03",
+      "confirmed_by": "reader-W4-02",
+      "notes": "checker-B corrected and filled this row, left draft. The drafter wrote that turning the yellow knob swings the legs. Page 70 (bottom-left inset) shows the yellow knob next to two stickers with arrows (a two-position gear selector), turned a quarter way, so the yellow knob chooses what the crank does and is not the thing that drives the legs; the crank is the black gear on the cab roof (index 468). The yellow knob in the file is most likely the yellow connector at index 50 (right side, x=140, z=240, between the cab and the first rear axle), which fits the inset. The legs are matched by colour and position (red bent beams at the rear, y=0, indexes 674 and 677); the gear train from the crank to the legs was not traced, so a third reader must confirm. reader-W1-06 (checked, not confirmed): legs 674 and 677 are red (colour 4) bent beams 4 x 6 in sub19a and sub19b at the back, as the page 70 photo shows them (down to the ground). Same untraced gearbox path as row 01. Left draft. reader-W2-08: not confirmed. Re-read page 70 (top-left inset: curved arrow on the black cab roof gear; the selector inset is at bottom left). Parts exist as named, but the shaft from knob gear 439 through the selector gearbox (sub05) to the arm or to the legs is still not traced; left draft. | reader-W3-03 (2026-12-04): Control was wrong in earlier drafts: page 70's top inset points at the chassis side behind the cab, not the roof gear. The roof gear (468) drives knob gears and axle to gear 436 on the steering rack. Traced: side gear 472, axle 469, gears 471, 580, 579, bevel 555, long axle to 554, 562, axle 558 with driving ring 561. Ring to clutch 546: gears 584, axle 582, universal joint, small linear actuator (658 to 661), piston 660 to the leg links and legs 674/677. | reader-W4-02 (2026-12-04): confirmed. Same traced input as row 01; ring to clutch 546, gear 584, axle 582, universal joint, small actuator 661/660 beside legs 674 and 677. Page 70 photo shows the legs down."
+    },
+    {
+      "id": "42024-1/03",
+      "what": "Turning the yellow knob on the side of the chassis switches the roof crank between lifting the container and swinging the support legs",
+      "kind": "gear shift",
+      "where": {
+        "book": "6079770",
+        "page": 70,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32039.dat",
+        "index": 50,
+        "at": [
+          140.0,
+          0.0,
+          240.0
+        ],
+        "name": "yellow selector knob"
+      },
+      "must_move": [
+        {
+          "part": "40490.dat",
+          "index": 648,
+          "at": [
+            80.0,
+            -32.1,
+            296.6
+          ],
+          "name": "selector link beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 3,
+          "at": [
+            60.0,
+            0.0,
+            400.0
+          ],
+          "name": "chassis frame beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-02",
+      "confirmed_by": "confirmer-02",
+      "notes": "tracer-02: page 70 bottom left inset (yellow knob, two positions). By trace_drive and positions: knob 50 is on axle 657 with joiner 652 and pin 655, all on one line at y 0, z 220; liftarms 653/654 on the joiner form a crank with pin 656 at about [90,-40,217], which is the near end of link beam 648 running back toward the gearbox (sub15) and the changeover catch 509 and driving ring 561 at z 440. trace_drive does not follow links; the last step from the link to catch 509 was not checked part by part, so the catch is not listed as must_move. Earlier notes: UNTRACEABLE: the yellow knob is probably index 50 (yellow Connector (Axle/Bush) at x 140, z 240, the only yellow part on the chassis side). The selector gears sit at z 260 to 280 in sub05 (20 tooth double bevels 592 and 597 at x -100 and 100, 12 tooth bevels 602 and 606, 24 tooth gears 603 and 607), which is next to the knob, but I could not tell which of them slides when the knob turns, so there is no must_move to name. Earlier notes: Added by checker-B, left draft. Page 70 (bottom-left inset) shows the knob with a two-position selector sticker. Control left null because nothing can be scored without a must_move part. The candidate knob is index 50 (yellow Technic Connector, right side, x=140, y=0, z=240), matched by colour and place (yellow, right side between cab and first rear axle), not by a followed gear train. must_move is empty because I could not find which gear or clutch slides when it turns (candidates: the two 16 tooth clutch gears at indexes 546 and 547 in sub05). A third reader must name it and the scoring needs one before this row can be confirmed. | confirmer-02: checked page 70 and the whole chain: knob, axle 657, crank 653/654, pin 656, link 648/649, pin 414, crank 413/411, cam 510, axle 508, changeover catch 509."
+    },
+    {
+      "id": "42024-1/04",
+      "what": "Turning the black gear on the cab roof steers the front wheels",
+      "kind": "steering",
+      "where": {
+        "book": "6079770",
+        "page": 70,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32269.dat",
+        "index": 468,
+        "at": [
+          0.0,
+          -320.0,
+          160.0
+        ],
+        "name": "black 20 tooth gear on the cab roof"
+      },
+      "must_move": [
+        {
+          "part": "87761.dat",
+          "index": 249,
+          "at": [
+            0.0,
+            -20.0,
+            40.0
+          ],
+          "name": "steering rack"
+        },
+        {
+          "part": "56145.dat",
+          "index": 226,
+          "at": [
+            130.0,
+            0.0,
+            100.0
+          ],
+          "name": "front wheel rim, right"
+        },
+        {
+          "part": "56145.dat",
+          "index": 243,
+          "at": [
+            -130.0,
+            0.0,
+            100.0
+          ],
+          "name": "front wheel rim, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "40490.dat",
+          "index": 34,
+          "at": [
+            0.0,
+            20.0,
+            100.0
+          ],
+          "name": "red chassis beam 9"
+        },
+        {
+          "part": "56145.dat",
+          "index": 233,
+          "at": [
+            130.0,
+            0.0,
+            520.0
+          ],
+          "name": "middle wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W3-03",
+      "confirmed_by": "reader-W4-02",
+      "notes": "reader-W3-03 (2026-12-04): added. Traced: roof gear 468, axle 463, knob gear 462 meshing knob 439, axle line forward to gear 436 on rack 249. Page 70 photo shows the roof gear but no steering arrow. Rack to wheel hubs not traced part by part. | reader-W4-02 (2026-12-04): confirmed. No steering arrow in the book; page 70 shows the finished truck with the roof gear. Traced: 468 down axle 463 to knob gears 462/439, axle to 12 tooth 436 on rack 249; rack axle 248 holds cross block 245, whose hole takes a pin of knuckle block 223 that carries front wheel axle 225."
+    }
+  ]
+}

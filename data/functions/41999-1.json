@@ -1,0 +1,219 @@
+{
+  "set": "41999-1",
+  "model": "models/omr/41999-1.mpd",
+  "title": "4x4 Crawler Exclusive Edition",
+  "books": {
+    "6064360": "Book 1 of 4",
+    "6064367": "Book 2 of 4",
+    "6064368": "Book 3 of 4",
+    "6066063": "Book 4 of 4"
+  },
+  "not_in_file": "The Power Functions motors, the remote control receiver, the front lights and the winch cable are not in the LDraw file (only the battery box is). The cab steering wheel is in the file but the book does not point it out as a control.",
+  "functions": [
+    {
+      "id": "41999-1/01",
+      "what": "Turning a road wheel by hand (or the remote driving the motor) turns all four wheels and drives the truck along",
+      "kind": "gear train",
+      "where": {
+        "book": "6066063",
+        "page": 64,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "54120.dat",
+        "index": 1553,
+        "at": [
+          210.0,
+          101.4,
+          -289.0
+        ],
+        "name": "front right tyre"
+      },
+      "must_move": [
+        {
+          "part": "54120.dat",
+          "index": 1555,
+          "at": [
+            -210.0,
+            101.4,
+            -289.0
+          ],
+          "name": "front left tyre"
+        },
+        {
+          "part": "54120.dat",
+          "index": 1557,
+          "at": [
+            210.0,
+            101.4,
+            289.0
+          ],
+          "name": "rear right tyre"
+        },
+        {
+          "part": "54120.dat",
+          "index": 1559,
+          "at": [
+            -210.0,
+            101.4,
+            289.0
+          ],
+          "name": "rear left tyre"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 61,
+          "at": [
+            100.0,
+            -80.0,
+            0.0
+          ],
+          "name": "red frame beam, right side"
+        },
+        {
+          "part": "32278.dat",
+          "index": 64,
+          "at": [
+            -100.0,
+            -80.0,
+            0.0
+          ],
+          "name": "red frame beam, left side"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-A",
+      "confirmed_by": "checker-A",
+      "notes": "Page 64 shows the truck driving forward and back with circular arrows on all four wheels (remote drive motor demo). The motor is not in the file, so the hand-turned wheel stands in for it. Each axle has a differential, so wheels on one axle can turn opposite ways when only one is driven. Checker-A: Page 64 checked: curved arrows on all four tyres. Tyre positions match the four 54120 tyres. The file has no motor and each axle has a differential, so by hand without the motor wheels on one axle may turn opposite ways; in the real set the drivetrain turns all four."
+    },
+    {
+      "id": "41999-1/02",
+      "what": "Turning the remote's steering wheel steers the front wheels (and the rear ones, the file has a steering rack at each end)",
+      "kind": "steering",
+      "where": {
+        "book": "6066063",
+        "page": 64,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 316,
+        "at": [
+          0.0,
+          7.3,
+          -179.6
+        ],
+        "name": "steering pinion gear on the front rack (the motor's side is not in the file)"
+      },
+      "must_move": [
+        {
+          "part": "87761.dat",
+          "index": 307,
+          "at": [
+            0.0,
+            27.2,
+            -177.1
+          ],
+          "name": "front steering rack"
+        },
+        {
+          "part": "92909.dat",
+          "index": 155,
+          "at": [
+            -190.0,
+            101.4,
+            -289.0
+          ],
+          "name": "front left wheel hub"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 61,
+          "at": [
+            100.0,
+            -80.0,
+            0.0
+          ],
+          "name": "red frame beam, right side"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W1-08",
+      "confirmed_by": "confirmer-06",
+      "notes": "confirmer-06 (2026-12-04): confirmed. Page 64 viewed. Book 6064360 pages 59 (step 32) and step 36 show the 12 tooth gears pushed onto the two tan axles that the centre motor drives through universal joints, over the front and rear racks (steps 30 and 34): 316 is the first gear that motor turns at the front, and the rear steers too. In the file 316 sits about 7 LDU off axle 73. | Page 64 shows the wheels turned left and right by the remote's steering wheel; no steering motor is in the file, so there is no part a hand turns and the control is left null. Whether the rear axle also steers was not read from the book; the file has racks at z=-177 and z=+177 (index 307 and 324). Checker-A: Page 64 checked: steering arrow shown; control still null, left draft. reader-W1-08 changed: filled in the control as the 12-tooth double bevel gear (index 316) that sits on the front steering rack (index 307, 20 LDU apart, nothing else beside it), because the steering is worked by a motor from the remote's wheel (page 64) and the motor is not in the file; this gear is the part the motor would turn. Placed by position only, not traced through a build step; the matching gear 333 sits on the rear rack 324 and I did not establish whether the rear steers with the front. (first drafted by drafter-A). reader-W2-08: not confirmed. Page 64 re-read: the remote wheel arrow and the front wheels turning are shown, so the function is real. But no motor is in the file and I could not show from the build pages that the 12 tooth bevel 316 is the first gear the motor turns (it sits on rack 307, by position only; axle 10 at index 109 and the axle 4 at index 73 beside it were not tied to the motor side). Rear rack 324 / gear 333 not checked. Left draft."
+    },
+    {
+      "id": "41999-1/04",
+      "what": "Turning the red switch knob in the cab runs the winch motor, which pays the cable out and winds it back in at the front bumper",
+      "kind": "winch",
+      "where": {
+        "book": "6066063",
+        "page": 65,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "99008.dat",
+        "index": 664,
+        "at": [
+          50.0,
+          -140.0,
+          -340.0
+        ],
+        "name": "tan output axle of the winch motor, the first axle it turns"
+      },
+      "must_move": [
+        {
+          "part": "32012.dat",
+          "index": 731,
+          "at": [
+            0.0,
+            -130.0,
+            -420.0
+          ],
+          "name": "winch reel"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 61,
+          "at": [
+            100.0,
+            -80.0,
+            0.0
+          ],
+          "name": "red frame beam, right side"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "confirmer-06",
+      "confirmed_by": "final-03",
+      "notes": "final-03 (2026-12-04): confirmed. Page 65 viewed. Book 6064367 page 58 step 2 puts tan axle 664 straight into the winch motor, page 61 step 7 puts gear 684 on it; 685, worm 674, clutch gear 733/734, axle 680, reel 731 checked. | Earlier notes: confirmer-06 (2026-12-04): fixed, needs a second reader. The knob on page 65 is on a switch in the cab, not on the motor, so the sentence was corrected. The control is right: book 6064367 page 58 step 2 pushes the tan axle (664) into the winch motor and page 61 step 7 puts the tan 20 tooth gear (684) on it; 684, 685, worm 674, clutch gear 733, axle 680, reel 731 checked. | Page 65: curved arrow on the knob, double arrow on the cable. The motor and its knob are not in the file. The reel (32012) at the front sits with a worm gear (index 674) and a clutch gear (index 733), which I take to be the winch; I did not check them against the build step. UNTRACEABLE: reader-W1-08 checked page 65: the red knob is on the Power Functions winch motor, which is not in the file. The reel (731), worm gear (674) and clutch gear (733 to 735) are at the front at z -380 to -420, but the worm sits in line with the clutch gear's centre along z, so I could not tell which one the motor's output turns or whether they mesh. Left null. | tracer-01: Traced with trace_drive.py backwards from the reel: reel 731, axle 680, clutch gear 733/734, worm 674 (POSSIBLE), Axle 9 672, 16T 685, 20T 684 (POSSIBLE, centre distance matches), Axle 4 664. The chain ends at 664, so it is taken as the first axle the winch motor turns; the motor and its red knob are not in the file. The checker should weigh that: nothing in the file shows what couples to 664. No selector."
+    },
+    {
+      "id": "41999-1/05",
+      "what": "The front headlights switch on",
+      "kind": "other",
+      "where": {
+        "book": "6066063",
+        "page": 64,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-A",
+      "confirmed_by": "",
+      "notes": "Page 64 shows a close-up of the lit headlights. No lights are in the file. Counted only. NO PART: reader-W1-08 checked the parts listing: no lamp or light brick exists in the file (the only electric part is the battery box switch, index 615). Page 64 does show the headlights lit, so the function is real in the set."
+    }
+  ]
+}

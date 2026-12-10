@@ -1,0 +1,90 @@
+{
+  "set": "8204-1",
+  "model": "models/omr/8204-1.mpd",
+  "title": "Red propeller plane (8204)",
+  "books": {
+    "4118040": "Single 2 page leaflet for the main model"
+  },
+  "not_in_file": "The rubber band that links the wheel axle to the propeller drive axle (page 1 step 8) is not in the file, so the file cannot carry this drive.",
+  "functions": [
+    {
+      "id": "8204-1/01",
+      "what": "Rolling the plane along on its wheels spins the propeller",
+      "kind": "gear train",
+      "where": {
+        "book": "4118040",
+        "page": 1,
+        "step": 8
+      },
+      "action": "turn",
+      "control": {
+        "part": "3139.dat",
+        "index": 16,
+        "at": [
+          -36.0,
+          40.0,
+          -40.0
+        ],
+        "name": "left tyre of the main wheels"
+      },
+      "must_move": [
+        {
+          "part": "32125.dat",
+          "index": 35,
+          "at": [
+            0.0,
+            -20.0,
+            -98.0
+          ],
+          "name": "propeller"
+        },
+        {
+          "part": "6589.dat",
+          "index": 25,
+          "at": [
+            0.0,
+            -20.0,
+            -57.0
+          ],
+          "name": "12 tooth bevel gear on the propeller axle"
+        },
+        {
+          "part": "4519.dat",
+          "index": 23,
+          "at": [
+            0.0,
+            -20.0,
+            -80.0
+          ],
+          "name": "propeller axle"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "6629.dat",
+          "index": 5,
+          "at": [
+            0.0,
+            0.0,
+            40.0
+          ],
+          "name": "red body beam"
+        },
+        {
+          "part": "2905.dat",
+          "index": 6,
+          "at": [
+            -25.0,
+            0.0,
+            -40.0
+          ],
+          "name": "red triangle beam of the nose frame"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-U",
+      "confirmed_by": "checker-TU",
+      "notes": "No demo picture and no arrow in the leaflet. Traced through the steps: page 1 step 8 puts a rubber band from the wheel axle (axle 5 long, index 12, with the tyres) up to the bevel gear axle (index 8, 12 tooth bevel index 10); page 2 steps 9 to 10 add the second bevel (index 25) on the propeller axle (index 23) that meshes it; the blue propeller is on the finished plane on page 2 step 13. Band is missing from the file, so the engine may not be able to carry this; it is still the model's only moving function. The two leaflet pictures on page 1 are only a gear fit tip. [checker-TU] Checked pages 1 and 2 of the leaflet: step 8 shows the rubber band from the wheel axle to the bevel axle, page 2 step 9 the second bevel on the propeller axle, step 13 the finished plane. Parts listing: tyre 16 and bush 15 sit on axle 12 (the band's wheel axle with bushes 13 and 14), bevels 10 and 25 are 17 LDU off the shared corner so they mesh, propeller 35 sits on axle 23. The band is not in the file."
+    }
+  ]
+}

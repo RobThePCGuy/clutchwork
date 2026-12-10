@@ -1,0 +1,309 @@
+{
+  "set": "42083-1",
+  "model": "models/omr/42083-1.mpd",
+  "title": "Bugatti Chiron",
+  "books": {
+    "6257443": "Book One (build boxes 1 and 2: engine, gearbox, chassis)",
+    "6257444": "Book Two (build boxes 3 to 6: bodywork, interior, rims and tyres)"
+  },
+  "not_in_file": "The books have no function demo pages with arrows; every row cites the page that builds or shows the mechanism. The sticker sheet and the loose key (startkey) sit beside the car in the file.",
+  "functions": [
+    {
+      "id": "42083-1/01",
+      "what": "Turning the steering wheel steers the front wheels",
+      "kind": "steering",
+      "where": {
+        "book": "6257444",
+        "page": 173,
+        "step": 749
+      },
+      "action": "turn",
+      "control": {
+        "part": "2741.dat",
+        "index": 2752,
+        "at": [
+          140.0,
+          -183.0,
+          -238.0
+        ],
+        "name": "steering wheel"
+      },
+      "must_move": [
+        {
+          "part": "64781.dat",
+          "index": 1129,
+          "at": [
+            0.0,
+            -83.0,
+            -560.0
+          ],
+          "name": "front steering rack"
+        },
+        {
+          "part": "2739a.dat",
+          "index": 1137,
+          "at": [
+            140.0,
+            -102.0,
+            -540.0
+          ],
+          "name": "steering link, right front"
+        },
+        {
+          "part": "23799.dat",
+          "index": 3527,
+          "at": [
+            263.0,
+            -103.0,
+            -500.0
+          ],
+          "name": "front right tyre"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64178.dat",
+          "index": 5,
+          "at": [
+            0.0,
+            -23.0,
+            80.0
+          ],
+          "name": "main chassis beam"
+        },
+        {
+          "part": "23799.dat",
+          "index": 3533,
+          "at": [
+            -263.0,
+            -103.0,
+            320.0
+          ],
+          "name": "rear left tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-L",
+      "confirmed_by": "checker-LM",
+      "notes": "Page 173 step 749 fits the wheel on its axle (turn-view icon, not a function arrow). Traced by position: wheel axle 4 and 3L joiner (index 2749, z -320) run forward to a 12 tooth bevel (1432) at z -443, then through three 12 tooth double bevels (1430, 1424, 1420) in the chassisfront6 sub-model, and on to a pinion beside the rack (1165 at z -560); the steering links 1137/1138 end in towball pins in the front wheel supports. The last pinion-to-rack mesh is placed by position only (rack sits 20 LDU above the pinion), not seen in a step picture. checker-LM: confirmed. Page 173 step 749 fits the steering wheel with the turn icon. The file has one large steering wheel and one front rack; rack, link and front tyre sit in the front axle assembly. The gear run from wheel to rack was checked by position only, not walked step by step."
+    },
+    {
+      "id": "42083-1/02",
+      "what": "Pushing the car along turns the W16 engine so its pistons move up and down",
+      "kind": "piston engine",
+      "where": {
+        "book": "6257443",
+        "page": 137,
+        "step": 199
+      },
+      "action": "turn",
+      "control": {
+        "part": "23799.dat",
+        "index": 3533,
+        "at": [
+          -263.0,
+          -103.0,
+          320.0
+        ],
+        "name": "rear left tyre"
+      },
+      "must_move": [
+        {
+          "part": "2851.dat",
+          "index": 613,
+          "at": [
+            -39.3,
+            -212.5,
+            190.0
+          ],
+          "name": "engine piston, left bank"
+        },
+        {
+          "part": "2851.dat",
+          "index": 614,
+          "at": [
+            26.4,
+            -202.8,
+            190.0
+          ],
+          "name": "engine piston, middle bank"
+        },
+        {
+          "part": "2851.dat",
+          "index": 686,
+          "at": [
+            -60.0,
+            -153.0,
+            290.0
+          ],
+          "name": "engine piston, lower left bank"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64178.dat",
+          "index": 5,
+          "at": [
+            0.0,
+            -23.0,
+            80.0
+          ],
+          "name": "main chassis beam"
+        },
+        {
+          "part": "64781.dat",
+          "index": 1129,
+          "at": [
+            0.0,
+            -83.0,
+            -560.0
+          ],
+          "name": "front steering rack"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-L",
+      "confirmed_by": "checker-LM",
+      "notes": "Page 137 step 199 shows engine and gearbox joined as one rear unit. The wheel is the input (no motor in the file). Path by position: rear wheel driver (149/201) to universal joint to the rear differential (222, 28 tooth), 20 tooth bevel (312) at z 280, 8 tooth (311) at z 220 meshing the gearbox output 24 tooth (399), through the gearbox, up to the engine input bevels (654, 655 at z 100) and the crank. The gearbox part of that path was not traced gear by gear, and a gear must be engaged; the checker tries every position. checker-LM: confirmed. Page 137 step 199 joins the engine and gearbox into the rear unit (turn icon); there is no demo picture. Pistons 613, 614 and 686 are real round engine pistons in the engine sub-models. The gearbox gear path was not walked gear by gear."
+    },
+    {
+      "id": "42083-1/03",
+      "what": "The paddle shifters behind the steering wheel step the sequential gearbox up and down through its gears",
+      "kind": "gear shift",
+      "where": {
+        "book": "6257443",
+        "page": 20,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [
+        {
+          "part": "32072.dat",
+          "index": 441,
+          "at": [
+            0.0,
+            -103.0,
+            -40.0
+          ],
+          "name": "gearbox selector knob gear"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64178.dat",
+          "index": 5,
+          "at": [
+            0.0,
+            -23.0,
+            80.0
+          ],
+          "name": "main chassis beam"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "drafter-L",
+      "confirmed_by": "",
+      "notes": "UNTRACEABLE: tracer-01: trace_drive.py from the stepper output 24T 1355: axle 1353, knob 1354 (POSSIBLE), knobs 1301, 1302, 846, axle 10 875, joiner 506, axle 465 to gearbox knob 466; so the stepper drives the gearbox. The chain stops short on the hand side: nothing at the steering wheel (2752) matches a paddle, and I could not establish which stepper part (for example beam 2 liftarms 1376, 1377) is the paddle or links to one. No page with a demo was found. | Page 20 is the section opener that names the sequential paddle-shift gearbox; no demo arrow. The paddles are pushed, not turned, and I could not match them to one part, so control is null. Candidate chain by position only: the stepper sub-model (x 140, z -240 to -448, with a 24 tooth gear and 4-knob gear) and ball-joint links to the gearbox knob gears (441, 466, 505). Not traced. checker-LM: left draft. Page 20 is a podcast opener with no mechanism shown; I found no step in the pages I read that shows the paddles or the stepper. Control still null. UNTRACEABLE: reader-W1-08 did not find a page that shows the paddle shifters or the stepper (page 20 is a section opener with no mechanism), so no row-level evidence and no part can be named. Left null."
+    },
+    {
+      "id": "42083-1/04",
+      "what": "The rear spoiler raises and lowers",
+      "kind": "linkage",
+      "where": {
+        "book": "6257444",
+        "page": 4,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [
+        {
+          "part": "15458.dat",
+          "index": 1949,
+          "at": [
+            0.0,
+            -268.6,
+            509.7
+          ],
+          "name": "spoiler panel"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64178.dat",
+          "index": 5,
+          "at": [
+            0.0,
+            -23.0,
+            80.0
+          ],
+          "name": "main chassis beam"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "drafter-L",
+      "confirmed_by": "",
+      "notes": "UNTRACEABLE: tracer-01: trace_drive.py from spoiler panel 1949 and towball 1961 finds no shaft, gear or coupling; the spoiler sub-model sits at z 400 to 510 and I found no drive into it from a hand part. The cited page is text only. | Page 4 text says the rear wing adapts its position and angle and the designers made it function. I did not find the step that links the spoiler to a control and the loose key (startkey) is not attached to the car in the file, so I could not trace what drives it. Control null. checker-LM: left draft. Page 4 of book 2 is a podcast opener about the rear wing with no mechanism shown, so the page does not show the function. Control and driving step still untraced. UNTRACEABLE: reader-W1-08 checked book 2 page 4: it is text only about the adaptive rear wing, no mechanism shown, so the cited page does not show the function. In the file the spoiler panel (1949) exists but no control (lever, key or gear) was traced to it."
+    },
+    {
+      "id": "42083-1/05",
+      "what": "Pressing the body down compresses the front and rear suspension on its shock absorbers",
+      "kind": "shock absorber",
+      "where": {
+        "book": "6257443",
+        "page": 137,
+        "step": 199
+      },
+      "action": "press",
+      "control": {
+        "part": "64178.dat",
+        "index": 5,
+        "at": [
+          0.0,
+          -23.0,
+          80.0
+        ],
+        "name": "main chassis beam of the rear chassis (the body being pressed)"
+      },
+      "must_move": [
+        {
+          "part": "4255.dat",
+          "index": 162,
+          "at": [
+            152.0,
+            -227.0,
+            300.0
+          ],
+          "name": "rear shock absorber cylinder, body end, right"
+        },
+        {
+          "part": "4255.dat",
+          "index": 1107,
+          "at": [
+            180.0,
+            -163.0,
+            -480.0
+          ],
+          "name": "front shock absorber cylinder, body end, right"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "23799.dat",
+          "index": 3533,
+          "at": [
+            -263.0,
+            -103.0,
+            320.0
+          ],
+          "name": "rear left tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W2-08",
+      "confirmed_by": "reader-W3-01",
+      "notes": "Four hard 6.5L shocks front and four rear are in the file (rearwheelsupport and frontaxle sub-models). No demo picture; page 137 shows the rear unit with shocks fitted. Control left null: press needs a body part chosen and I did not confirm which one the book treats as the pressed body. checker-LM: left draft. Page 137 step 199 does not clearly show shock absorbers or a press; no page found that shows them. Control still null. reader-W1-08 changed: control was null; now the main chassis beam of the rear chassis (index 5), as in other press rows. Page 137 step 199 does show the yellow rear shock absorbers fitted (checked on the page). In the listing the rear shock cylinders (162, 166, 214, 218) are in the same sub-model as beam 5 at y -227 (body end) and the piston rods (163 etc.) sit lower at y -143 next to the wheel carriers, so the cylinders move with the body and the rods stay with the wheels; the old row had the rod as the mover. Front shocks are in the front chassis sub-model (cylinders at y -163, rods at y -63); I assumed it is rigidly joined to the rear chassis and did not check it. No demo picture or arrow in the book. (first drafted by drafter-L). reader-W2-08: changed must_stay order only: press rows need a tyre first (the checker judges movement from the first must_stay part), it was the piston rod. Page 137 step 199 shows the rear shocks fitted (yellow). Not confirmed: the cylinder 162 sits on axle 87083 at [152,-227,310]; the only chassis part I could see near its end is T-beam 547 at z 240, so I could not show the cylinder top is fixed to the beam 5 frame, and the front axle shock 1107 (frontaxle sub-model) was not tied to the rear chassis either. Left draft. Lead 2026-12-03: shock halves removed from must_stay (they tilt on their pins as the suspension works; FORMAT.md press rule). | reader-W3-01 (2026-12-04): CONFIRMED. Cylinder tops traced to the sprung frame without passing through arms or links: rear via beam 125 and axle 165 (and 177/217) to panels pinned to beam 5; front cylinder 1107 via frontaxle beam 992 and the front chassis frames to the same. Page 137 shows the rear shocks. No demo."
+    }
+  ]
+}

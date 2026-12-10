@@ -1,0 +1,386 @@
+{
+  "set": "42096-1",
+  "model": "models/omr/42096-1.mpd",
+  "title": "Porsche 911 RSR",
+  "books": {
+    "6314566": "Porsche 911 RSR, the only book (296 pages)"
+  },
+  "not_in_file": "Nothing noted.",
+  "functions": [
+    {
+      "id": "42096-1/01",
+      "what": "Turning the steering wheel in the cabin steers the two front wheels",
+      "kind": "steering",
+      "where": {
+        "book": "6314566",
+        "page": 290,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "2741.dat",
+        "index": 486,
+        "at": [
+          80.0,
+          -165.1,
+          -399.8
+        ],
+        "name": "steering wheel"
+      },
+      "must_move": [
+        {
+          "part": "15038.dat",
+          "index": 1686,
+          "at": [
+            212.3,
+            -85.6,
+            -639.6
+          ],
+          "name": "front wheel rim, right"
+        },
+        {
+          "part": "15038.dat",
+          "index": 1690,
+          "at": [
+            -212.3,
+            -85.6,
+            -639.6
+          ],
+          "name": "front wheel rim, left"
+        },
+        {
+          "part": "87761.dat",
+          "index": 184,
+          "at": [
+            0.0,
+            -79.0,
+            -599.4
+          ],
+          "name": "steering rack"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -117.0,
+            0.0
+          ],
+          "name": "main frame beam"
+        },
+        {
+          "part": "15038.dat",
+          "index": 1688,
+          "at": [
+            208.1,
+            -86.1,
+            0.9
+          ],
+          "name": "rear wheel rim, right"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-M",
+      "confirmed_by": "checker-LM",
+      "notes": "Page 290 (the back page photo) has an arrow on the front wheel for steering. The steering wheel is the dashboard part 2741. Between it and the rack there is a run of axles and gears around z -520 to -600 (16 tooth 268 and 488, 20 tooth 266, 12 tooth 262, bevel 194 on the rack); I followed the positions, not the step pictures, so a checker should confirm which of these is the one linking wheel to rack. checker-LM: confirmed. Page 290 bottom left picture has the arrow on the front wheel (and a curved arrow in the cab). One large steering wheel (486) and one rack (184) in the file; rims 1686 and 1690 are the fronts. Axle run between them not walked step by step."
+    },
+    {
+      "id": "42096-1/02",
+      "what": "Pushing the car along turns the rear wheels, which drive the six cylinder boxer engine so its pistons move",
+      "kind": "piston engine",
+      "where": {
+        "book": "6314566",
+        "page": 291,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "15038.dat",
+        "index": 1688,
+        "at": [
+          208.1,
+          -86.1,
+          0.9
+        ],
+        "name": "rear wheel rim, right"
+      },
+      "must_move": [
+        {
+          "part": "2851.dat",
+          "index": 403,
+          "at": [
+            -38.7,
+            -154.3,
+            -91.2
+          ],
+          "name": "engine piston, rear left"
+        },
+        {
+          "part": "2851.dat",
+          "index": 399,
+          "at": [
+            -38.7,
+            -151.9,
+            -171.2
+          ],
+          "name": "engine piston, front left"
+        },
+        {
+          "part": "2851.dat",
+          "index": 402,
+          "at": [
+            38.7,
+            -153.1,
+            -131.2
+          ],
+          "name": "engine piston, right middle"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -117.0,
+            0.0
+          ],
+          "name": "main frame beam"
+        },
+        {
+          "part": "64178.dat",
+          "index": 103,
+          "at": [
+            0.0,
+            -38.4,
+            -618.2
+          ],
+          "name": "front chassis beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-M",
+      "confirmed_by": "checker-LM",
+      "notes": "Page 290 bottom right photo shows the engine. In the file the rear differential (index 6, z 0) turns bevels 7, 8, 9 and the 20 tooth bevel 2 at z -40, and the engine sub-model starts with the 12 tooth double bevel 406 at z -41; the six pistons are the 2851 parts (399 to 404). The gear link between 2 and 406 (40 LDU apart vertically) was not traced step by step. Page 163 step 277 shows the engine fitted in the chassis. checker-LM: confirmed. Demo page is 291 (second half of the spread), bottom right picture is the engine; page 290 has no engine. Crankshaft swapped for a third piston since it only spins in place. Six pistons 399 to 404; gear 406 on the engine sits 40 LDU above the 20 tooth bevel 2, drive from the rear differential checked by position only."
+    },
+    {
+      "id": "42096-1/03",
+      "what": "The left door (driver side) swings open by hand",
+      "kind": "linkage",
+      "where": {
+        "book": "6314566",
+        "page": 290,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "62531.dat",
+        "index": 857,
+        "at": [
+          200.0,
+          -166.5,
+          -351.8
+        ],
+        "name": "left door panel"
+      },
+      "must_move": [
+        {
+          "part": "41239.dat",
+          "index": 876,
+          "at": [
+            160.0,
+            -205.9,
+            -373.0
+          ],
+          "name": "left door frame beam"
+        },
+        {
+          "part": "64682.dat",
+          "index": 853,
+          "at": [
+            200.0,
+            -143.5,
+            -451.2
+          ],
+          "name": "left door skin panel"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -117.0,
+            0.0
+          ],
+          "name": "main frame beam"
+        },
+        {
+          "part": "62531.dat",
+          "index": 1019,
+          "at": [
+            -200.0,
+            -166.5,
+            -351.8
+          ],
+          "name": "right door panel"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W2-04",
+      "confirmed_by": "reader-W3-06",
+      "notes": "Page 290 top left photo shows both doors open with arrows. Doors are the door1 and door2 sub-models. A hand swing has no single turned part, so the control is null. checker-LM: left draft. Page 290 top left picture does show both doors swinging with arrows; control null because a hand swing has no single turned part. first drafted by drafter-M (control null), traced by reader-W1-10: page 290 top left picture shows both doors swinging with arrows. The door1 sub-model (x +200) is the right door and door2 (x -200) the left, same naming as row 01. A door has no turned part, so the control is the door's big panel that a hand pushes. Parts picked by sub-model name and position only; the hinge was not traced step by step. Left door is row 06. | reader-W2-04 (2026-12-03): Side fix by reader-W2-04: door1.ldr sits at x +200 and door2.ldr at x -200. The car's front is -z, so with LDraw axes (y down) the car's left is +x. Two independent cues agree: seat1.ldr (the only seat, left-hand drive) is at x +60 to +120, and the same convention puts the Ducati's chain (left side of that bike) at x +66. So door1 is the LEFT door and door2 the RIGHT door; the earlier labels were swapped. Page 290 top left picture shows both doors swinging with curved arrows (confirmed). Door is one rigid module: steps 327 to 331 (pages 190 to 192) build the 13 beam, the long fairing and the big white panel into one door, then it is fitted to the body at step 332. The hinge into the body was not traced step by step. Kept draft because I changed the labels. | reader-W3-06 (2026-12-04): confirmed. Page 290 top left shows both doors swinging. Front is -z (front axle z -640), driver's wheel at x +80, so +x is the left. Hinge traced: vertical connectors and axles at x +-180, z -500 (1018/1039 above, 1024/1040 into chassis frame 276 on the door at x -180, mirrored on the other). Door parts match steps 329 to 331."
+    },
+    {
+      "id": "42096-1/05",
+      "what": "Pressing the body down compresses the suspension, and it springs back up",
+      "kind": "shock absorber",
+      "where": {
+        "book": "6314566",
+        "page": 291,
+        "step": null
+      },
+      "action": "press",
+      "control": {
+        "part": "64179.dat",
+        "index": 0,
+        "at": [
+          0.0,
+          -117.0,
+          0.0
+        ],
+        "name": "main frame beam"
+      },
+      "must_move": [
+        {
+          "part": "4255.dat",
+          "index": 59,
+          "at": [
+            -120.0,
+            -217.0,
+            -3.0
+          ],
+          "name": "rear shock cylinder, left"
+        },
+        {
+          "part": "4255.dat",
+          "index": 62,
+          "at": [
+            120.0,
+            -217.0,
+            -3.0
+          ],
+          "name": "rear shock cylinder, right"
+        },
+        {
+          "part": "40490.dat",
+          "index": 345,
+          "at": [
+            0.0,
+            -177.0,
+            -1.8
+          ],
+          "name": "shock support beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "15038.dat",
+          "index": 1688,
+          "at": [
+            208.1,
+            -86.1,
+            0.9
+          ],
+          "name": "rear wheel rim, right"
+        },
+        {
+          "part": "15038.dat",
+          "index": 1686,
+          "at": [
+            212.3,
+            -85.6,
+            -639.6
+          ],
+          "name": "front wheel rim, right"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-02",
+      "confirmed_by": "confirmer-02",
+      "notes": "tracer-02: page 291 arrow. Not a trace_drive path; checked by pin holes. Cylinder 59 is pinned (pin 358) to the shock support beams 350/360; rod 60 is pinned (pin 58) to the wheel's suspension links 50/51/68/69, whose inner pins (20, 56) sit in chassis beam 75 beside main frame 0. So the cylinders go down with the body and the rods go with the wheels (the earlier must_move had the rods). Front cylinders 242 and rods 241/244 are not listed. Earlier notes: Page 290 top right photo has an up and down arrow on the rear wheel. The file has four shock absorbers (rear 60 and 63, front 241 and 244). Control left null because the push is on the whole body, not one part. checker-LM: left draft. Page repointed to 291: its top right picture has the up and down arrow on the rear wheel (page 290 does not). Control still null (which part is the pressed body is not settled). UNTRACEABLE: reader-W1-10: the page 291 top right arrow is real. In the file the rear shock cylinders (59, 62) sit high on the shock support (y -217) and the rods (60, 63) sit low at the axle pins (y -112), so the rods go with the wheels and the existing must_move (rods) is probably the wrong side. Which beam is the pressed body, and whether main frame beam 0 is sprung or part of the rear axle assembly, cannot be told: the main model has no sub-model names for it. | confirmer-02: checked page 291 arrow and pin holes: cylinder pinned to the shock support, rod pinned between the wheel links."
+    },
+    {
+      "id": "42096-1/06",
+      "what": "The right door swings open by hand",
+      "kind": "linkage",
+      "where": {
+        "book": "6314566",
+        "page": 290,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "62531.dat",
+        "index": 1019,
+        "at": [
+          -200.0,
+          -166.5,
+          -351.8
+        ],
+        "name": "right door panel"
+      },
+      "must_move": [
+        {
+          "part": "41239.dat",
+          "index": 1038,
+          "at": [
+            -160.0,
+            -205.9,
+            -373.0
+          ],
+          "name": "right door frame beam"
+        },
+        {
+          "part": "64392.dat",
+          "index": 1015,
+          "at": [
+            -200.0,
+            -143.5,
+            -451.2
+          ],
+          "name": "right door skin panel"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -117.0,
+            0.0
+          ],
+          "name": "main frame beam"
+        },
+        {
+          "part": "62531.dat",
+          "index": 857,
+          "at": [
+            200.0,
+            -166.5,
+            -351.8
+          ],
+          "name": "left door panel"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W2-04",
+      "confirmed_by": "reader-W3-06",
+      "notes": "Added by reader-W1-10 as the second door of row 03 (one row per door). Page 290 top left picture, both doors with arrows. door2 sub-model, x -200. Parts picked by sub-model name and position only; hinge not traced. | reader-W2-04 (2026-12-03): Side fix by reader-W2-04: door1.ldr sits at x +200 and door2.ldr at x -200. The car's front is -z, so with LDraw axes (y down) the car's left is +x. Two independent cues agree: seat1.ldr (the only seat, left-hand drive) is at x +60 to +120, and the same convention puts the Ducati's chain (left side of that bike) at x +66. So door1 is the LEFT door and door2 the RIGHT door; the earlier labels were swapped. Same page 290 picture and same door build (pages 190 to 192) as row 03, mirrored. Kept draft because I changed the labels. | reader-W3-06 (2026-12-04): confirmed. Page 290 top left shows both doors swinging. Front is -z (front axle z -640), driver's wheel at x +80, so +x is the left. Hinge traced: vertical connectors and axles at x +-180, z -500 (1018/1039 above, 1024/1040 into chassis frame 276 on the door at x -180, mirrored on the other). Door parts match steps 329 to 331."
+    }
+  ]
+}

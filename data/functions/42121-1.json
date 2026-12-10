@@ -1,0 +1,218 @@
+{
+  "set": "42121-1",
+  "model": "models/omr/42121-1.mpd",
+  "title": "Heavy Duty Excavator",
+  "books": {
+    "6359728": "The only book for the main model (42121_01_Build_Alt is the Tracked Tractor B-model book)"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "42121-1/01",
+      "what": "Turning the gear at the back of the cab raises and lowers the main boom",
+      "kind": "linear actuator",
+      "where": {
+        "book": "6359728",
+        "page": 115,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 190,
+        "at": [
+          0.0,
+          -130.0,
+          240.0
+        ],
+        "name": "rear gear on the cab (outer one)"
+      },
+      "must_move": [
+        {
+          "part": "24120.dat",
+          "index": 149,
+          "at": [
+            0.0,
+            -286.3,
+            -459.4
+          ],
+          "name": "bucket"
+        },
+        {
+          "part": "92696.dat",
+          "index": 47,
+          "at": [
+            0.0,
+            -309.1,
+            -107.5
+          ],
+          "name": "boom cylinder rod end"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "18939.dat",
+          "index": 282,
+          "at": [
+            0.0,
+            -70.0,
+            -10.0
+          ],
+          "name": "turntable bottom ring"
+        },
+        {
+          "part": "32316.dat",
+          "index": 304,
+          "at": [
+            -70.0,
+            -50.0,
+            -10.0
+          ],
+          "name": "track frame beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-Q",
+      "confirmed_by": "checker-Q",
+      "notes": "Page 115 demo (inset with the arm swinging, ring arrow round a low gear at the rear). Traced in the file: gear 192 on axle 191, joiner 10, axle 9, bush 11, universal joint 12 to 14, axle 33, universal joint 34 to 36 into the big boom linear actuator 44 to 47. Which of the two rear gears the insets mean (the low one 192 or the high one 190) is read from the ring positions on the picture and should be checked by the confirmer. checker-Q: Gear matching: in the rear sub-model the 12 tooth gear 192 (y -90) meshes the 20 tooth gear 188 (y -130, 40 LDU apart), and 188 shares axle 187 with the 12 tooth gear 190 at the very back. So 190 and 192 are one drive, not two functions: 190 is the exposed knob and is now the control. 192 runs through axle 191, joiner 10, axle 9, joints 12-14 and 34-36 into the boom actuator 44 to 47 (all links touch). Page 115 bottom inset shows the arm lifting with a ring on the rear gear. The old row 04 (high gear, a second movement) was this same drive and is removed."
+    },
+    {
+      "id": "42121-1/02",
+      "what": "Turning the gear on the left side of the cab swings the stick and bucket in and out",
+      "kind": "linear actuator",
+      "where": {
+        "book": "6359728",
+        "page": 115,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 536,
+        "at": [
+          -150.0,
+          -130.0,
+          -10.0
+        ],
+        "name": "side gear on the cab"
+      },
+      "must_move": [
+        {
+          "part": "24120.dat",
+          "index": 149,
+          "at": [
+            0.0,
+            -286.3,
+            -459.4
+          ],
+          "name": "bucket"
+        },
+        {
+          "part": "92696.dat",
+          "index": 114,
+          "at": [
+            0.0,
+            -493.7,
+            -280.3
+          ],
+          "name": "stick cylinder rod end"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "18939.dat",
+          "index": 282,
+          "at": [
+            0.0,
+            -70.0,
+            -10.0
+          ],
+          "name": "turntable bottom ring"
+        },
+        {
+          "part": "32316.dat",
+          "index": 304,
+          "at": [
+            -70.0,
+            -50.0,
+            -10.0
+          ],
+          "name": "track frame beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-Q",
+      "confirmed_by": "checker-Q",
+      "notes": "Page 115 demo shows the stick and bucket moving. Traced in the file: gear 536 on axle 534 and joiner 161 along the side to axle 52 and 20 tooth bevel 53, which meshes 12 tooth bevel 50 on axle 49 up through joiner 51 and axles 54 and 55 to linear actuator bracket 48, then axle 80, universal joints 81 to 83, axle 84, axle 118 and universal joint 115 to 117 into the stick actuator 111 to 114. The page 115 insets do not clearly show a side gear, so which inset this belongs to is a reading. checker-Q: Side gear 536 (x -150) through axles 534/52, bevels 53 and 50, axles 49 to 80, joints 81-83 and 115-117 into the stick actuator 111 to 114 (links touch, positions run in order up the arm). Page 115 middle inset shows the arm moving with a ring on a gear at the cab side."
+    },
+    {
+      "id": "42121-1/03",
+      "what": "The whole cab and arm turn 360 degrees on the turntable",
+      "kind": "turntable",
+      "where": {
+        "book": "6359728",
+        "page": 115,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "18939.dat",
+        "index": 282,
+        "at": [
+          0.0,
+          -70.0,
+          -10.0
+        ],
+        "name": "turntable ring fixed to the upper body (turned by hand)"
+      },
+      "must_move": [
+        {
+          "part": "24120.dat",
+          "index": 149,
+          "at": [
+            0.0,
+            -286.3,
+            -459.4
+          ],
+          "name": "bucket"
+        },
+        {
+          "part": "32270.dat",
+          "index": 536,
+          "at": [
+            -150.0,
+            -130.0,
+            -10.0
+          ],
+          "name": "side gear on the cab"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "18938.dat",
+          "index": 281,
+          "at": [
+            0.0,
+            -70.0,
+            -10.0
+          ],
+          "name": "turntable ring fixed to the tracks"
+        },
+        {
+          "part": "32316.dat",
+          "index": 304,
+          "at": [
+            -70.0,
+            -50.0,
+            -10.0
+          ],
+          "name": "track frame beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W3-04",
+      "confirmed_by": "reader-W4-02",
+      "notes": "reader-W3-04 (2026-12-04): fixed, needs a second reader. The turntable is mounted upside down: part 281 (library name Top) is pinned to the track frame by long pins 283 to 286, and part 282 is pinned to the upper body. So the hand turns the upper body with ring 282, and ring 281 stays. Page 115 shows the 360 degree arrow. | Earlier notes: Page 115 top inset shows the 360 degree arrow. No gear meshes the 60 tooth turntable in the file, so it is turned by hand by pushing the cab; there is no knob to name as the control. checker-Q filled the control: top ring 281 is what the cab turns on; the cab side gear 536 and the bucket go round with it, ring 282 and track beam 304 stay. Left draft because the completed row is mine, not the drafter's alone. reader-W1-09: page 115 top right inset shows the whole upper body inside a 360 degree ring arrow. Listing: 18938 is 'Turntable 60 Tooth Top' and 18939 is 'Turntable 60 Tooth Bottom' at the same centre [0,-70,-10]; the track frame beam 304 sits below it (y -50), the bucket 149 and cab side gear 536 above it (y -286 and -130), so they turn with the top and the beam stays. Hand turned, no gear drives it. Codex audit 2026-12-03 (read-only, LDraw geometry): the turntable is mounted upside down: ring 281 (library 'Top') is pinned to the tracks, ring 282 to the cab. Turn the cab; 281 and 304 should stay. Demoted to draft by the lead; a new reader must confirm. | reader-W4-02 (2026-12-04): confirmed. Page 115 shows the 360 degree arrow. In the geometry ring 281's holes are the lower ones (y -50, taking the track frame's long pins) and ring 282's are the upper ones (y -90, cab side)."
+    }
+  ]
+}

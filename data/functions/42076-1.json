@@ -1,0 +1,387 @@
+{
+  "set": "42076-1",
+  "model": "models/omr/42076-1.mpd",
+  "title": "Hovercraft",
+  "books": {
+    "6225298": "Hovercraft (main model book)",
+    "42076_X_Jet Boat": "Jet Boat (B-model book, not this file)"
+  },
+  "not_in_file": "The white hoses on the propeller rings are flexible parts the key does not score. The propeller spin is not listed as its own row because the pictured arrows did not show a hand control.",
+  "functions": [
+    {
+      "id": "42076-1/01",
+      "what": "Turning the knob gear on the gantry crane raises and lowers the crane's vertical arm",
+      "kind": "rack",
+      "where": {
+        "book": "6225298",
+        "page": 150,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 707,
+        "at": [
+          80.0,
+          -420.0,
+          230.0
+        ],
+        "name": "crane hoist gear at the top of the gantry"
+      },
+      "must_move": [
+        {
+          "part": "64781.dat",
+          "index": 699,
+          "at": [
+            60.0,
+            -360.0,
+            170.0
+          ],
+          "name": "crane rack (the vertical arm)"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 0,
+          "at": [
+            -120.0,
+            -20.0,
+            -30.0
+          ],
+          "name": "hull deck beam"
+        },
+        {
+          "part": "32278.dat",
+          "index": 210,
+          "at": [
+            0.0,
+            -100.0,
+            -330.0
+          ],
+          "name": "front deck beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-J",
+      "confirmed_by": "checker-JO",
+      "notes": "Page 150 top left inset shows a ring arrow at the gantry top and a vertical double arrow on the arm. Traced in the crane sub-model: 707 and the 8 tooth gear 706 sit 20 LDU apart on one line; 706 meshes the 8 tooth gear 704 (20 LDU apart); 704 is on the 4 long axle 701 which also carries the 12 tooth gear 702, and 702 meshes the rack 699 (20 LDU in x). The link from 707 to 706 (shared axle) was read from positions, not from a build step. checker-JO: page 150 top left inset shows the ring arrow at the gantry top and the up/down arrow on the black rack. Gear train rechecked from LDU positions: 707 and 8 tooth 706 share the axle at x 80 y -420; 706 meshes 8 tooth 704 (20 apart); 704 is on axle 701 with 12 tooth 702, which meshes rack 699 (20 apart in x)."
+    },
+    {
+      "id": "42076-1/02",
+      "what": "The whole crane carriage slides sideways along the gantry rails",
+      "kind": "linkage",
+      "where": {
+        "book": "6225298",
+        "page": 150,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [
+        {
+          "part": "32526.dat",
+          "index": 694,
+          "at": [
+            0.0,
+            -420.0,
+            150.0
+          ],
+          "name": "crane carriage bent beam"
+        },
+        {
+          "part": "32526.dat",
+          "index": 703,
+          "at": [
+            0.0,
+            -420.0,
+            190.0
+          ],
+          "name": "crane carriage bent beam, other side"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 0,
+          "at": [
+            -120.0,
+            -20.0,
+            -30.0
+          ],
+          "name": "hull deck beam"
+        },
+        {
+          "part": "32278.dat",
+          "index": 210,
+          "at": [
+            0.0,
+            -100.0,
+            -330.0
+          ],
+          "name": "front deck beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-J",
+      "confirmed_by": "checker-JO",
+      "notes": "Page 150 top inset 2 shows the crane head with left and right arrows. I could not tell from the picture whether a hand pushes it or a knob drives it, and did not trace one, so control is null. The beams listed are the crane sub-model's bent beams (a guess at what the carriage is; confirmer to check). checker-JO: page 150 top middle inset shows the white crane head with left/right arrows on the gantry. Beams 694 and 703 are in the crane sub-model with the rack and hoist gears, which ride with the head. No control (moved by hand), so it is never scored."
+    },
+    {
+      "id": "42076-1/03",
+      "what": "The front ramp swings down and up; it is worked by the two linear actuators at the sides",
+      "kind": "linear actuator",
+      "where": {
+        "book": "6225298",
+        "page": 150,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 363,
+        "at": [
+          140.0,
+          -200.0,
+          -130.0
+        ],
+        "name": "knob gear on top of the right yellow ramp shaft"
+      },
+      "must_move": [
+        {
+          "part": "32525.dat",
+          "index": 537,
+          "at": [
+            0.0,
+            -81.2,
+            -405.3
+          ],
+          "name": "ramp beam"
+        },
+        {
+          "part": "32525.dat",
+          "index": 543,
+          "at": [
+            0.0,
+            -71.8,
+            -423.0
+          ],
+          "name": "ramp beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 0,
+          "at": [
+            -120.0,
+            -20.0,
+            -30.0
+          ],
+          "name": "hull deck beam"
+        },
+        {
+          "part": "32278.dat",
+          "index": 210,
+          "at": [
+            0.0,
+            -100.0,
+            -330.0
+          ],
+          "name": "front deck beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-03",
+      "confirmed_by": "confirmer-03",
+      "notes": "tracer-03: page 150 ring arrows are on the two deck knobs. Knob 363 on axle 358, bevel 364 to 264 and cross axle 262 to 265/349 and the left knob 348 (either knob works both). Axle 358 also carries gear 362, which by position meshes bevel 361 on the actuator input (axles 359, 583, universal joint to actuator 576); that mesh is not found by trace_drive.py (local part 32198). Earlier notes: UNTRACEABLE: page 150 lower-left inset shows the ramp swinging with a double arrow and no hand-turn arrow. Traced the drive from the actuators back as far as the deck: actuator input axles 573 and 583 (z -230) join axles 344 and 345 to 12 tooth bevels 346 and 361 (z -157), which meet 12 tooth double bevels 348 and 363 on vertical axles, down to 12 tooth bevels 349 and 364 and the double bevels 264 and 265 at the two ends of the cross axle through the deck (axle 7 at index 262, y -60, z -130, with yellow axle 9 at index 12 below it). I could not tell which part on that axle a hand turns, so no control. Earlier notes: Page 150 bottom left inset shows the ramp swinging with a double arrow. The ramp is the door sub-model. The actuators (bodies 566 and 576, axle actuators 568 and 578, pistons 569 and 579) are driven from a gear train in the deck; I could not follow which gear the hand turns, so control is null. Candidates for the control are the actuator axles 568 or 578. checker-JO: left draft. Ramp beams 537 and 543 (door sub-model, 11 long beams at the ramp edge) match the picture. The actuator axles (axle 3 with universal joints at x +-140, z -230) are fed from somewhere I could not trace; the bottom left inset has no hand-turn arrow, so the control is still unknown. | confirmer-03 (2026-12-04): confirmed. Page 150 viewed (ring arrows on both deck knobs). Gear 362 meshes bevel 361 (same offsets as a 12/20 bevel pair), then axles 359/583, universal joint 581/580 to the right actuator; cross axle 262 carries the drive to the left one. Pistons pin to ramp bent beams 556/559."
+    },
+    {
+      "id": "42076-1/04",
+      "what": "Turning the knob swings both rear propellers left and right to steer the hovercraft",
+      "kind": "steering",
+      "where": {
+        "book": "6225298",
+        "page": 151,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32269.dat",
+        "index": 374,
+        "at": [
+          0.0,
+          -208.0,
+          310.0
+        ],
+        "name": "20 tooth centre steering knob"
+      },
+      "must_move": [
+        {
+          "part": "15790.dat",
+          "index": 617,
+          "at": [
+            140.0,
+            -200.0,
+            510.0
+          ],
+          "name": "right propeller"
+        },
+        {
+          "part": "15790.dat",
+          "index": 649,
+          "at": [
+            -140.0,
+            -200.0,
+            510.0
+          ],
+          "name": "left propeller"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 0,
+          "at": [
+            -120.0,
+            -20.0,
+            -30.0
+          ],
+          "name": "hull deck beam"
+        },
+        {
+          "part": "32278.dat",
+          "index": 476,
+          "at": [
+            0.0,
+            -40.0,
+            450.0
+          ],
+          "name": "front skirt beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-03",
+      "confirmed_by": "confirmer-03",
+      "notes": "tracer-03: page 151 centre arrow. Knob 374, axle 373, joiner 314, axle 176, 4-knob 179 meshing 4-knob 173 (40 LDU, not detected by trace_drive.py), axle 172, crank block 157, links 159/160 and beam 163 to the propeller steering beam 164. Earlier notes: UNTRACEABLE: page 151 top-right inset shows a ring arrow on the centre gear and swing arrows at both propellers. The only candidate for the centre gear is the black 20 tooth double bevel 374 at (0, -208, 310) on a vertical axle (373) above the 4 knob gear 179 at (0, -60, 310), but I could not follow how it, or the knob gears 173, 179 and 198, reach the bars (164, 171) that swing the two propellers, so I will not name it. Earlier notes: Page 151 top right inset shows a ring arrow around a middle gear and swing arrows at both propellers. The propsteer sub-model holds the gear knobs 173 at z 350, with more knobs 179 and 198 behind it, but I could not tell which knob does this versus spinning the propellers, so control is null. checker-JO: left draft. Page 151 right insets show a ring arrow on a centre gear plus swing arrows round both propellers, but the file has several candidates (4 knob gears 173/179/198 at x 0 z 270-350, 20 tooth double bevel 374, tan bevels at the propellers) and I could not tell which is the pictured centre gear. | confirmer-03 (2026-12-04): confirmed. Page 151 viewed (ring arrow on the centre gear, swing arrows at both propellers). 374, 373, 314, 176, knob wheel 179 meshing 173 (40 LDU), axle 172, crank 157, pin 158, cross blocks 159/160, beam 163, tie beam 164 to the pod beams. Checked from part extents."
+    },
+    {
+      "id": "42076-1/05",
+      "what": "The orange truck steers when its roof gear is turned",
+      "kind": "steering",
+      "where": {
+        "book": "6225298",
+        "page": 151,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 939,
+        "at": [
+          -10.0,
+          -295.6,
+          -201.8
+        ],
+        "name": "truck roof gear"
+      },
+      "must_move": [
+        {
+          "part": "55982.dat",
+          "index": 986,
+          "at": [
+            60.0,
+            -147.3,
+            -236.5
+          ],
+          "name": "truck front wheel rim, right"
+        },
+        {
+          "part": "55982.dat",
+          "index": 993,
+          "at": [
+            -80.0,
+            -147.3,
+            -236.5
+          ],
+          "name": "truck front wheel rim, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "55982.dat",
+          "index": 989,
+          "at": [
+            60.0,
+            -146.8,
+            -41.8
+          ],
+          "name": "truck rear wheel rim, right"
+        },
+        {
+          "part": "55982.dat",
+          "index": 991,
+          "at": [
+            -80.0,
+            -146.8,
+            -41.8
+          ],
+          "name": "truck rear wheel rim, left"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-J",
+      "confirmed_by": "checker-JO",
+      "notes": "Page 151 truck inset shows a ring arrow on the roof gear and a turning arrow at the front wheel. Control is the pictured roof gear (12 tooth double bevel in truck.ldr). The path from it down to the front axle was not traced through the build steps, and which end is the front was read from the roof gear sitting nearer z -236. checker-JO: roof gear 939 sits on axle 938 and a vertical column of axles down to the bent beam 878, which pushes the drag link beam 875 (pins 876/877); its end pins 873/874 go into the front cross blocks 871/872 carrying the front rims. Rear axle (z -41.8) carries the shock rod 885, so the front is z -236.5 as the drafter said. Traced from positions only; not run in the engine."
+    },
+    {
+      "id": "42076-1/06",
+      "what": "Pushing down on the orange truck compresses its suspension",
+      "kind": "shock absorber",
+      "where": {
+        "book": "6225298",
+        "page": 151,
+        "step": null
+      },
+      "action": "press",
+      "control": {
+        "part": "32526.dat",
+        "index": 903,
+        "at": [
+          -70.0,
+          -211.1,
+          -105.6
+        ],
+        "name": "orange truck body side beam, left"
+      },
+      "must_move": [
+        {
+          "part": "4255.dat",
+          "index": 886,
+          "at": [
+            -10.0,
+            -211.1,
+            -105.6
+          ],
+          "name": "truck shock cylinder"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "55982.dat",
+          "index": 989,
+          "at": [
+            60.0,
+            -146.8,
+            -41.8
+          ],
+          "name": "truck rear wheel rim, right"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W2-06",
+      "confirmed_by": "reader-W3-05",
+      "notes": "Page 151 truck inset shows a vertical double arrow. The truck has a shock absorber (cylinder 886, rod 885, spring 887). Control is null because I did not identify a body beam of the truck by tracing; a confirmer can set it to the truck body. checker-JO: left draft. Control still null. Page 151 truck inset shows the up/down arrow, but I did not find a truck body part to name as the pressed part. reader-W1-06 changed it (first drafted by drafter-J): traced the truck body. The shock cylinder 886 at (-10, -211.1, -105.6) sits exactly where the orange Beam 3 x 5 Bent 90 (903 and 904, colour 25, truck body side beams) are, so the body presses the cylinder down; the rod 885 at y -129.6 sits at the rear axle height (rear rim 989 at z -41.8, rod at z -31.6) so it goes with the wheels. Control set to orange body beam 903. Page 151 truck inset (vertical double arrow) re-read: it fits. first drafted by drafter-J, traced by reader-W1-06 | reader-W2-06 (2026-12-03): press shape fixed: must_stay now starts with the wheel (rim 989) because the checker judges movement from the first must_stay part; the rod 885 (wheel side) follows. Viewed page 151: the truck inset has a vertical double arrow beside the truck, which fits a push-down on the truck suspension, and curved arrows for the wheel and the cab top. Viewed pages 7 to 9 (steps 14 to 21): the shock is built on the rear axle unit, but I could not tell from the pictures which beam of the body holds the cylinder top and which holds the rod end, and the listing has no beam within 80 LDU of axle 883 that proves the rod rides on the wheel axle. Chain body beam 903 to cylinder 886 and rod 885 to the wheel axle is therefore not confirmed. Left draft. Lead 2026-12-03: shock halves removed from must_stay (they tilt on their pins as the suspension works; FORMAT.md press rule). | reader-W3-05 (2026-12-04): traced: cylinder pin 859 in body beams 858/861, rod eye on axle 883 of swing arm beams 882/890, which hinge on axle 880 and carry the rear wheel axle pins 897/898; orange beam 903 is pinned to the body (pin 902, cross block 893). Page 151 as read by earlier readers."
+    }
+  ]
+}

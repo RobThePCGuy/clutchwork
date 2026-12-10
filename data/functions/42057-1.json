@@ -1,0 +1,50 @@
+{
+  "set": "42057-1",
+  "model": "models/omr/42057-1.mpd",
+  "title": "Ultralight Helicopter",
+  "books": {"6181875": "Ultralight Helicopter, the book for this model (the other book, 6191949, builds the second model and the extra 40 year PDF is a third)"},
+  "not_in_file": "The book has no function demo pages. The tail fin linkage (steering link 9L and the fin on its axle) is built but no arrow or caption says what moves it, so no row was written for it.",
+  "functions": [
+    {
+      "id": "42057-1/01",
+      "what": "Turning the main rotor by hand makes the two engine pistons pump up and down",
+      "kind": "piston engine",
+      "where": {"book": "6181875", "page": 68, "step": 85},
+      "action": "turn",
+      "control": {"part": "99012.dat", "index": 195, "at": [70.7, -273.3, 127.4], "name": "main rotor blade"},
+      "must_move": [
+        {"part": "2851.dat", "index": 72, "at": [0.0, -183.7, 186.7], "name": "rear engine piston"},
+        {"part": "2851.dat", "index": 76, "at": [0.0, -155.8, 151.7], "name": "front engine piston"},
+        {"part": "2853.dat", "index": 70, "at": [0.0, -134.8, 197.1], "name": "engine crankshaft"}
+      ],
+      "must_stay": [
+        {"part": "32525.dat", "index": 0, "at": [-40.0, -52.0, 0.0], "name": "11 long frame beam under the cabin"},
+        {"part": "42610.dat", "index": 175, "at": [164.9, -21.9, 170.0], "name": "landing wheel rim"}
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-F",
+      "confirmed_by": "reader-W1-05",
+      "notes": "checker-F left this draft: page 69 (step 86) builds the two rotor blades (idx 195 and 196 are the pair) and page 68 (step 85) is the mast with a flip-the-model icon, neither shows the rotor driving anything. Pages 19 to 27 build the engine block and crankshaft. I could not trace mast to crankshaft from the step pictures; in the file the mast carries a 12 tooth double bevel (idx 114) that sits 28 LDU from another 12 tooth double bevel (idx 84), which is not the spacing I expected for a bevel mesh. Parts named are real and in the right places. Drafter's note: No demo picture with arrows in this book. Page 69 (step 86) builds the main rotor blades, and the engine build is on pages 22 to 28. The link from the rotor mast to the crankshaft (a 12 tooth bevel pair near the cabin roof) is read from part positions in the file, not from a step picture. reader-W1-05 confirm: no demo arrows exist in this book; page 68 (step 85) shows the finished mast going into the body with the engine block, crank gears and rear propeller all in view (page 69 only builds the two blades). Traced in the listing, all by geometry: rotor axis runs from the hub (middle of blades 195 and 196, about [0,-259,58]) through gear 114 [0,-131.5,85.3] (rotoraxle sub-model), and is exactly perpendicular to the crank axis (0,-0.208,0.978). The two 12 tooth double bevels 114 and 84 [0,-116.1,109] are 28.3 LDU apart, which is the exact 90 degree mesh spacing for two 12 tooth bevels (the checker's doubt about the spacing is answered: it is 20 x root 2). Gear 84 lies on the crank axis, 50 LDU before crank 74, with crank pieces 74, 73, 70 on the same line; 20 tooth double bevel 86 [0,-145.2,246] lies on that same line at the rear end. 86 and 12 tooth double bevel 69 [0,-184.3,237.6] sit 40.0 LDU apart on parallel shafts, the spur distance for a 20 tooth and a 12 tooth gear (25 + 15). 69, bevel 92 and the propeller 163 are all on one shaft parallel to the crank, the propeller 37 LDU beyond 92 along it. Page changed from 69 to 68 by reader-W1-05 (same book)."
+    },
+    {
+      "id": "42057-1/02",
+      "what": "Turning the main rotor by hand spins the three-blade propeller at the back of the engine",
+      "kind": "gear train",
+      "where": {"book": "6181875", "page": 68, "step": 85},
+      "action": "turn",
+      "control": {"part": "99012.dat", "index": 195, "at": [70.7, -273.3, 127.4], "name": "main rotor blade"},
+      "must_move": [
+        {"part": "15790.dat", "index": 163, "at": [0.0, -196.8, 296.3], "name": "rear propeller"},
+        {"part": "6589.dat", "index": 92, "at": [0.0, -189.1, 260.1], "name": "12 tooth bevel gear driving the propeller"}
+      ],
+      "must_stay": [
+        {"part": "32525.dat", "index": 95, "at": [40.0, -52.0, 0.0], "name": "11 long frame beam under the cabin, other side"},
+        {"part": "42610.dat", "index": 188, "at": [-164.9, -21.9, 170.0], "name": "landing wheel rim, other side"}
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-F",
+      "confirmed_by": "reader-W1-05",
+      "notes": "checker-F left this draft: step 72 (page 59) fits the three blade propeller on its axle, but no page shows the gear route from the mast or engine to it, and page 68 (step 85) shows no drive. The 12 tooth bevel (idx 92) and the 12 tooth double bevel (idx 69) near it are real parts at plausible spots, but the mesh is not proved. Drafter's note: No demo picture. The propeller is fitted in step 72 (page 59) and the rotor mast in step 85 (page 68), which is the page cited. The gear route from engine to propeller (parts 69, 86, 92) is read from positions in the file, not checked against each step picture. reader-W1-05 confirm: no demo arrows exist in this book; page 68 (step 85) shows the finished mast going into the body with the engine block, crank gears and rear propeller all in view (page 69 only builds the two blades). Traced in the listing, all by geometry: rotor axis runs from the hub (middle of blades 195 and 196, about [0,-259,58]) through gear 114 [0,-131.5,85.3] (rotoraxle sub-model), and is exactly perpendicular to the crank axis (0,-0.208,0.978). The two 12 tooth double bevels 114 and 84 [0,-116.1,109] are 28.3 LDU apart, which is the exact 90 degree mesh spacing for two 12 tooth bevels (the checker's doubt about the spacing is answered: it is 20 x root 2). Gear 84 lies on the crank axis, 50 LDU before crank 74, with crank pieces 74, 73, 70 on the same line; 20 tooth double bevel 86 [0,-145.2,246] lies on that same line at the rear end. 86 and 12 tooth double bevel 69 [0,-184.3,237.6] sit 40.0 LDU apart on parallel shafts, the spur distance for a 20 tooth and a 12 tooth gear (25 + 15). 69, bevel 92 and the propeller 163 are all on one shaft parallel to the crank, the propeller 37 LDU beyond 92 along it."
+    }
+  ]
+}

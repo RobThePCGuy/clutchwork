@@ -1,0 +1,149 @@
+{
+  "set": "42071-1",
+  "model": "models/omr/42071-1.mpd",
+  "title": "Dozer Compactor",
+  "books": {
+    "6221058": "Dozer Compactor, book 1 of the set's two books (the other builds the alternate truck)"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "42071-1/01",
+      "what": "Turning the tall grey post (the chimney) behind the cab swings the front frame with the blade left and right around the middle joint, so the dozer steers by bending in the middle",
+      "kind": "steering",
+      "where": {
+        "book": "6221058",
+        "page": 48,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "26287.dat",
+        "index": 92,
+        "at": [
+          0.0,
+          -140.0,
+          40.0
+        ],
+        "name": "chimney post behind the cab"
+      },
+      "must_move": [
+        {
+          "part": "64782.dat",
+          "index": 145,
+          "at": [
+            0.0,
+            -14.7,
+            -271.2
+          ],
+          "name": "blade panel"
+        },
+        {
+          "part": "32524.dat",
+          "index": 151,
+          "at": [
+            120.0,
+            12.4,
+            -218.7
+          ],
+          "name": "orange blade arm beam, right"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 12,
+          "at": [
+            -20.0,
+            -40.0,
+            20.0
+          ],
+          "name": "chassis beam 11, rear frame"
+        },
+        {
+          "part": "64450.dat",
+          "index": 97,
+          "at": [
+            0.0,
+            -176.0,
+            -30.0
+          ],
+          "name": "cab roll cage"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-H",
+      "confirmed_by": "checker-H",
+      "notes": "Page 48 demo: top right picture, circle arrow on the chimney, front end swings. Chain read from the file: chimney axle, 12 tooth bevel at z=40, 20 tooth bevel at z=0, turntable at z=-60. I read the cab (rear frame) as the part that stays and the blade end as the part that swings; the picture agrees. The file holds only about 170 parts, fewer than the book builds, so the blade panel and arm are the closest match and were not checked step by step. Checked: page 48 top-right picture (circle arrow near the cab, front end swinging) and the grey chimney post (index 92, the 3L joiner) at the cab back; listing shows 12 tooth bevel at z=40 under it, 20 tooth at z=0, turntable at z=-60, so the post steers the front frame."
+    },
+    {
+      "id": "42071-1/02",
+      "what": "Turning the black bevel gear at the front of the cab raises and lowers the blade on its two orange lift arms",
+      "kind": "linear actuator",
+      "where": {
+        "book": "6221058",
+        "page": 48,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 120,
+        "at": [
+          0.0,
+          -100.0,
+          -120.0
+        ],
+        "name": "black 12 tooth bevel gear in front of the cab"
+      },
+      "must_move": [
+        {
+          "part": "64782.dat",
+          "index": 145,
+          "at": [
+            0.0,
+            -14.7,
+            -271.2
+          ],
+          "name": "blade panel"
+        },
+        {
+          "part": "32348.dat",
+          "index": 122,
+          "at": [
+            -40.0,
+            -40.0,
+            -160.0
+          ],
+          "name": "left lift arm, 4x4 bent beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 12,
+          "at": [
+            -20.0,
+            -40.0,
+            20.0
+          ],
+          "name": "chassis beam 11, rear frame"
+        },
+        {
+          "part": "64450.dat",
+          "index": 97,
+          "at": [
+            0.0,
+            -176.0,
+            -30.0
+          ],
+          "name": "cab roll cage"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-H",
+      "confirmed_by": "checker-H",
+      "notes": "Page 48 demo: bottom right picture, circle arrow on the gear, blade arms swing up and over. The gear drive (bevel gear, vertical axle, worm gear, 20 tooth bevel on the arm axle) is read from the file, not checked against each build step. Unsure which of the several black 12 tooth gears is the one in the picture; picked the one in front of the cab. Checked: page 48 bottom-right picture and the cab-front gear. Flag resolved: index 120 is the only 12 tooth bevel at roof height; it sits on the vertical axle (index 116) over the worm gear (index 118) that turns the 20 tooth on the blade arm axle (index 124). The other 12 tooth gear (index 17) is hidden under the chimney."
+    }
+  ]
+}

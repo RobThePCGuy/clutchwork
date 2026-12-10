@@ -1,0 +1,326 @@
+{
+  "set": "42081-1",
+  "model": "models/omr/42081-1.mpd",
+  "title": "Volvo Zeux Wheel Loader",
+  "books": {
+    "6247379": "Volvo Zeux wheel loader, the book for the main model with function pages 245 to 250 (42081_X_Volvo concept Hauler PEGAX is the B-model book and has no file here)"
+  },
+  "not_in_file": "The drone and the string on the camera arm are loose or cannot be scored.",
+  "functions": [
+    {
+      "id": "42081-1/01",
+      "what": "Turning the knob on the roof steers all four wheels",
+      "kind": "steering",
+      "where": {
+        "book": "6247379",
+        "page": 246,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "18575.dat",
+        "index": 565,
+        "at": [
+          0.0,
+          -397.2,
+          257.0
+        ],
+        "name": "roof steering knob gear"
+      },
+      "must_move": [
+        {
+          "part": "64781.dat",
+          "index": 35,
+          "at": [
+            0.0,
+            -147.7,
+            -3.5
+          ],
+          "name": "front steering rack"
+        },
+        {
+          "part": "87761.dat",
+          "index": 337,
+          "at": [
+            0.0,
+            -178.6,
+            555.1
+          ],
+          "name": "rear steering rack"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -128.0,
+            0.0
+          ],
+          "name": "front frame beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-02",
+      "confirmed_by": "confirmer-02",
+      "notes": "tracer-02: pages 246 and 251 (top view inset) show the roof knob. trace_drive from 565: axle 564, joiner 151, axle 149, bevel 150 to bevel 145 (possible mesh), then forward by 143, 144, 153, 70, 59 to gear 61 on front rack 35, and back through universal joints 146/147 and 368/369 to gear 365 on rear rack 337. No selector. Earlier notes (before this trace): UNTRACEABLE: Page 246 shows curved arrows on the wheels and a ringed knob; page 250 bottom right inset shows all four wheels turning (top view). I did not trace the knob, so no control is named. The rack is the file's steering rack sub-model. checker-KN: Page 246 confirmed (curved arrows on all four wheels and a green circle marker; the five-inset spread is pages 250 and 251). Control still null. reader-W1-10: three orange 47157 knob bushes sit on actuators (62271 base): main model idx 241 at [0,-127.9,210.4] drives a low actuator whose piston (idx 244/245, z 431-450) reaches the rear arm; laarm idx 442 [0,-255.7,130.9] with piston head at the front; digarm idx 508 [0,-458.3,-37.7] with its piston (idx 511/512, z -285) reaching the bucket pins. They look like the hand knobs on page 250, but the orange part is on the actuator itself and the drive chains (axle 489 and universal joint 486, bevels 482/453/458, axle 491) run back through the body, so which orange or exposed axle end a hand turns was not settled. Only three actuators exist against six pictured functions (camera arm turn and slide have no orange knob). | confirmer-02: checked pages 246 and 251 and the shaft chain 565 to both racks (fits and bevel/universal joint positions)."
+    },
+    {
+      "id": "42081-1/02",
+      "what": "Turning the knob by the bucket arm tips the bucket forward and back",
+      "kind": "linear actuator",
+      "where": {
+        "book": "6247379",
+        "page": 247,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 559,
+        "at": [
+          -100.0,
+          -362.1,
+          159.3
+        ],
+        "name": "bucket tilt knob, one end of the cross axle"
+      },
+      "must_move": [
+        {
+          "part": "15265.dat",
+          "index": 1198,
+          "at": [
+            0.0,
+            -493.7,
+            -345.7
+          ],
+          "name": "loader bucket"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -128.0,
+            0.0
+          ],
+          "name": "front frame beam"
+        },
+        {
+          "part": "32278.dat",
+          "index": 517,
+          "at": [
+            40.0,
+            -483.7,
+            -176.4
+          ],
+          "name": "loader arm beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-02",
+      "confirmed_by": "confirmer-02",
+      "notes": "tracer-02: page 250 second inset puts this knob highest of the three side knobs (page 247 arrow). 559 (560 is the other end) turns axle 479 with 20 tooth bevel 483 (part 32198, not read as a gear by trace_drive; measured by hand: 12 tooth bevel 482 is 27 LDU along its own axis from 483's axle and 483 is 17 LDU off 482's axis). 482 drives 481, 485, universal joint 486/487, axle 489 to the knob bush 508 of the arm's linear actuator (508 to 512), whose piston points at the bucket. The piston-to-bucket linkage is taken from the book's demo, not traced. Earlier notes (before this trace): UNTRACEABLE: Page 247: ringed knob near the arm base and a big arrow on the bucket (page 250 second inset). The digarm sub-model is the bucket tilt arm; the knob was not traced. checker-KN: Page 247 confirmed (big arrow on the bucket and a circle marker on the frame at the arm base). Control not traced. reader-W1-10: three orange 47157 knob bushes sit on actuators (62271 base): main model idx 241 at [0,-127.9,210.4] drives a low actuator whose piston (idx 244/245, z 431-450) reaches the rear arm; laarm idx 442 [0,-255.7,130.9] with piston head at the front; digarm idx 508 [0,-458.3,-37.7] with its piston (idx 511/512, z -285) reaching the bucket pins. They look like the hand knobs on page 250, but the orange part is on the actuator itself and the drive chains (axle 489 and universal joint 486, bevels 482/453/458, axle 491) run back through the body, so which orange or exposed axle end a hand turns was not settled. Only three actuators exist against six pictured functions (camera arm turn and slide have no orange knob). | confirmer-02: checked pages 247 and 250 and chain 559, bevel 483/482, universal joint, knob 508; piston 511 pin 525, rocker 526/528, links to bucket linkage 532 pinned to bucket by 1194/1195."
+    },
+    {
+      "id": "42081-1/03",
+      "what": "Turning the knob near the front wheel raises and lowers the whole loader arm with the bucket",
+      "kind": "linear actuator",
+      "where": {
+        "book": "6247379",
+        "page": 248,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 464,
+        "at": [
+          120.0,
+          -225.8,
+          171.0
+        ],
+        "name": "arm lift knob, one end of the cross axle"
+      },
+      "must_move": [
+        {
+          "part": "15265.dat",
+          "index": 1198,
+          "at": [
+            0.0,
+            -493.7,
+            -345.7
+          ],
+          "name": "loader bucket"
+        },
+        {
+          "part": "32278.dat",
+          "index": 517,
+          "at": [
+            40.0,
+            -483.7,
+            -176.4
+          ],
+          "name": "loader arm beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -128.0,
+            0.0
+          ],
+          "name": "front frame beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-02",
+      "confirmed_by": "confirmer-02",
+      "notes": "tracer-02: pages 248 and 250 first inset (middle of the three side knobs). trace_drive from 464 (467 is the other end): axles 462, 457, 456, bevel 458 to bevel 453 (possible mesh), axle 447 to knob bush 442 of linear actuator laarm (442 to 446), which pushes the arm. The actuator's own travel is outside the trace. Earlier notes (before this trace): UNTRACEABLE: Page 248: ringed knob low by the front wheel and vertical arrows at the arm (page 250 first inset). Arm parts (the laarm sub-model) were not matched to a sturdy beam with confidence, so none are named. checker-KN: Page 248 confirmed (vertical arrow at the front arm base and a circle marker low by the front wheel). Control not traced. reader-W1-10: three orange 47157 knob bushes sit on actuators (62271 base): main model idx 241 at [0,-127.9,210.4] drives a low actuator whose piston (idx 244/245, z 431-450) reaches the rear arm; laarm idx 442 [0,-255.7,130.9] with piston head at the front; digarm idx 508 [0,-458.3,-37.7] with its piston (idx 511/512, z -285) reaching the bucket pins. They look like the hand knobs on page 250, but the orange part is on the actuator itself and the drive chains (axle 489 and universal joint 486, bevels 482/453/458, axle 491) run back through the body, so which orange or exposed axle end a hand turns was not settled. Only three actuators exist against six pictured functions (camera arm turn and slide have no orange knob). | confirmer-02: checked pages 248 and 250 and chain 464, bevels 458/453, knob 442; laarm piston 445 is pinned to the loader arm by axle 539."
+    },
+    {
+      "id": "42081-1/04",
+      "what": "Turning the lowest side knob raises and lowers the rear of the body over the back wheels",
+      "kind": "linear actuator",
+      "where": {
+        "book": "6247379",
+        "page": 249,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 296,
+        "at": [
+          210.0,
+          -136.3,
+          161.1
+        ],
+        "name": "body lift knob, one end of the cross axle"
+      },
+      "must_move": [
+        {
+          "part": "87761.dat",
+          "index": 337,
+          "at": [
+            0.0,
+            -178.6,
+            555.1
+          ],
+          "name": "rear steering rack on the rear axle"
+        },
+        {
+          "part": "32525.dat",
+          "index": 173,
+          "at": [
+            60.0,
+            -189.3,
+            402.3
+          ],
+          "name": "rear arm beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -128.0,
+            0.0
+          ],
+          "name": "front frame beam"
+        },
+        {
+          "part": "32278.dat",
+          "index": 659,
+          "at": [
+            -60.0,
+            -369.6,
+            444.8
+          ],
+          "name": "rear body beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-02",
+      "confirmed_by": "confirmer-02",
+      "notes": "tracer-02: pages 249 and 251 first inset. 296 (302 is the other end) turns axles 294, 254, 252 with 20 tooth bevel 253 (part 32198, not read by trace_drive; measured by hand: 27 LDU and 17 LDU offsets to 12 tooth bevel 249), 249 turns axle 248 into knob bush 241 of the low linear actuator (241 to 245), whose piston reaches the rear arm. Frame of reference: the real set stands on its wheels and the book shows the rear of the body rising. The body, front frame 0 and front steering are one chassis and the rear arm (beam 173, pivoting on pins 175/176) swings under it, so seen from frame 0 the rear arm and rear axle move and the body stays. The checker should look at this choice. This is not the camera arm: the earlier wording was a misreading. Earlier notes (before this trace): UNTRACEABLE: Page 249: ringed knob underneath and vertical arrows at the rear body; page 250 third inset shows the camera arm swinging up. The page shows the knob and the arrows at different ends of the body, so the link was not traced. checker-KN: Page 249 confirmed (vertical arrow at the rear and a circle marker low at the rear). Control not traced. reader-W1-10: three orange 47157 knob bushes sit on actuators (62271 base): main model idx 241 at [0,-127.9,210.4] drives a low actuator whose piston (idx 244/245, z 431-450) reaches the rear arm; laarm idx 442 [0,-255.7,130.9] with piston head at the front; digarm idx 508 [0,-458.3,-37.7] with its piston (idx 511/512, z -285) reaching the bucket pins. They look like the hand knobs on page 250, but the orange part is on the actuator itself and the drive chains (axle 489 and universal joint 486, bevels 482/453/458, axle 491) run back through the body, so which orange or exposed axle end a hand turns was not settled. Only three actuators exist against six pictured functions (camera arm turn and slide have no orange knob). | confirmer-02: checked pages 249 and 251; chain 296, bevels 253/249, knob 241; piston 244 on axle 251 in the rear arm, which pivots on pins 175/176. Frame of reference as the drafter says (front frame still, rear arm swings)."
+    },
+    {
+      "id": "42081-1/06",
+      "what": "Turning the knob at the top rear slides the rear body out and back",
+      "kind": "rack",
+      "where": {
+        "book": "6247379",
+        "page": 245,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 949,
+        "at": [
+          0.0,
+          -427.3,
+          769.9
+        ],
+        "name": "rear slide knob gear"
+      },
+      "must_move": [
+        {
+          "part": "32524.dat",
+          "index": 735,
+          "at": [
+            0.0,
+            -406.3,
+            651.6
+          ],
+          "name": "beam carrying the knob axle, sliding body"
+        },
+        {
+          "part": "18940.dat",
+          "index": 627,
+          "at": [
+            0.0,
+            -319.2,
+            504.6
+          ],
+          "name": "rack housing on the sliding body"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -128.0,
+            0.0
+          ],
+          "name": "front frame beam"
+        },
+        {
+          "part": "18942.dat",
+          "index": 616,
+          "at": [
+            0.0,
+            -328.4,
+            442.0
+          ],
+          "name": "gear rack the worm climbs along"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-02",
+      "confirmed_by": "confirmer-02",
+      "notes": "tracer-02: page 245 and page 251 second inset. trace_drive from 949: axles 947, 897, 658, 657, 656, 655, 653 to worm 654, all axle fits. trace_drive does not join a worm to a rack; checked by hand: worm axis runs 40 LDU (perpendicular) from the origin of rack 616 (18942), parallel to it. The knob and worm travel with the rear body, so the rack stays and the body (with housing 627) moves. Earlier notes (before this trace): UNTRACEABLE: Page 245: long green double arrow along the lower body (page 250 fourth inset, arm sliding out). The file has a rack and housing (rackhousing sub-model) but I did not trace the knob. checker-KN: Page 245 confirmed (long green double arrow along the lower body). Control not traced. reader-W1-10: three orange 47157 knob bushes sit on actuators (62271 base): main model idx 241 at [0,-127.9,210.4] drives a low actuator whose piston (idx 244/245, z 431-450) reaches the rear arm; laarm idx 442 [0,-255.7,130.9] with piston head at the front; digarm idx 508 [0,-458.3,-37.7] with its piston (idx 511/512, z -285) reaching the bucket pins. They look like the hand knobs on page 250, but the orange part is on the actuator itself and the drive chains (axle 489 and universal joint 486, bevels 482/453/458, axle 491) run back through the body, so which orange or exposed axle end a hand turns was not settled. Only three actuators exist against six pictured functions (camera arm turn and slide have no orange knob). | confirmer-02: checked pages 245 and 251; chain 949 to worm 654, worm sits on the teeth of rack 616; rack is held to the front body (axle 618) and beams 659/660, housing 627 slides on it."
+    }
+  ]
+}

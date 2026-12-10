@@ -1,0 +1,186 @@
+{
+  "set": "8283-1",
+  "model": "models/omr/8283-1.mpd",
+  "title": "Telehandler",
+  "books": {
+    "4504630": "Book 1, the Telehandler (cover reads 8283-1)",
+    "4504632": "Book 2 is the Front End Loader, not this model"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "8283-1/01",
+      "what": "Turning the yellow knob on top of the cab steers the front wheels",
+      "kind": "steering",
+      "where": {
+        "book": "4504630",
+        "page": 3,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "6143.dat",
+        "index": 264,
+        "at": [
+          0.0,
+          -204.0,
+          -100.0
+        ],
+        "name": "yellow cab-top knob (trans yellow round brick)"
+      },
+      "must_move": [
+        {
+          "part": "32069.dat",
+          "index": 83,
+          "at": [
+            50.0,
+            0.0,
+            -270.0
+          ],
+          "name": "front steering arm"
+        },
+        {
+          "part": "6595.dat",
+          "index": 313,
+          "at": [
+            189.0,
+            0.0,
+            -270.0
+          ],
+          "name": "front wheel"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32009.dat",
+          "index": 45,
+          "at": [
+            60.0,
+            0.0,
+            80.0
+          ],
+          "name": "rear chassis beam"
+        },
+        {
+          "part": "6595.dat",
+          "index": 311,
+          "at": [
+            199.0,
+            0.0,
+            20.0
+          ],
+          "name": "rear wheel"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-X",
+      "confirmed_by": "checker-X",
+      "notes": "Page 3 top view shows the front wheels swinging with a double arrow next to the yellow cab knob; the knob is built on page 47 step 10 (sub-model 36). Traced: knob brick sits on a vertical axle column at x 0, z -100 (parts 255, 266) that ends in the 8-tooth gear 50 and 24-tooth gear 54, which drive the steering arms 83 and 88 at z -270. The link from gear 54 to the arms was followed by position only, not step by step, so check it. checker-X: page 3 top view shows the yellow cab-top knob with a double arrow and arrows on the two wheels nearest the bucket; parts match the listing (knob brick on the cab, arms and wheels at z -270, bucket end at z -437)."
+    },
+    {
+      "id": "8283-1/02",
+      "what": "Turning the black tube with the white ring at the tip of the boom tilts the bucket up and down",
+      "kind": "other",
+      "where": {
+        "book": "4504630",
+        "page": 3,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "59426.dat",
+        "index": 203,
+        "at": [
+          80.0,
+          -70.4,
+          -412.2
+        ],
+        "name": "axle with stop at the boom tip (the tube the hand turns)"
+      },
+      "must_move": [
+        {
+          "part": "2951.dat",
+          "index": 310,
+          "at": [
+            80.0,
+            -26.7,
+            -437.9
+          ],
+          "name": "bucket"
+        },
+        {
+          "part": "32056.dat",
+          "index": 201,
+          "at": [
+            55.0,
+            -26.7,
+            -437.9
+          ],
+          "name": "bent beam carrying the bucket tow balls"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 223,
+          "at": [
+            80.0,
+            -100.0,
+            -140.0
+          ],
+          "name": "boom beam 13"
+        },
+        {
+          "part": "32009.dat",
+          "index": 45,
+          "at": [
+            60.0,
+            0.0,
+            80.0
+          ],
+          "name": "rear chassis beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-X",
+      "confirmed_by": "checker-X",
+      "notes": "Page 3 top left picture shows the bucket swinging with a big arrow beside a ring-and-spring tube. Traced by position: the worm gear 205 sits on the same axle as control 203 and meshes the 8-tooth gear 202 (20 LDU apart); that gear's axle 199 turns the bent beams 201 and 214 that carry the bucket tow balls. The bucket is not the boom, so the boom beam must stay. checker-X: sub-model 33 holds worm 205 on the same axle as control 203, meshing 8-tooth gear 202 whose axle carries the bent beams with the bucket tow balls (306 to 309), so turning that axle tilts the bucket. Page 3 shows only the curved bucket arrow, no hand-turn icon, so what the hand turns is inferred from the build."
+    },
+    {
+      "id": "8283-1/03",
+      "what": "Turning one of the two knobs at the back raises and lowers the boom",
+      "kind": "linear actuator",
+      "where": {
+        "book": "4504630",
+        "page": 3,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-X",
+      "confirmed_by": "",
+      "notes": "UNTRACEABLE: tracer-01: trace_drive.py: knob 174 turns axle 23, joiner, worm 26, 24T 41 (POSSIBLE), Axle 8 40 and Axle 6 134 with crank liftarms 126, 128 into the linkage under the boom (sub22sub05); knob 175 turns worm 148, 8T 137, Axle 7 117 with connector 119 at the back of the boom, where the chain stops. I could not settle which of the two linkages lifts and which extends, and page 3 does not settle it (the 1 and 2 labels beside the arrows render blank). | UNTRACEABLE: page 3 re-read: knobs 1 and 2 are labelled on the photo and point into one picture holding both a curved arrow (boom swings up) and a straight arrow (boom extends), so the page does not say which knob does which. Parts: worm 26 (x 40, with 12 tooth double bevel knob 174) meshes the 24 tooth gear 41 on Axle 8 (index 40, along x at y -20, z 0); worm 148 (x 120, knob 175) meshes the 8 tooth gear 137 on Axle 7 (index 117, along x at y -80, z 20). I could not follow either axle to the boom pivot or the extension. Earlier notes: Page 3 pictures 1 and 2 show two rear knobs: one swings the boom up and down (curved arrow), the other extends it (straight arrow). The knobs are most likely the two 12-tooth double bevel gears 174 (x 40) and 175 (x 120), each on a worm gear (26 and 148) that is built in sub-models 08 and 26. Which knob does which, and where each worm's output goes, could not be traced to the boom; control left null. checker-X: left draft. Page 3 numbers the two knobs 1 (lower arrow) and 2 but both arrows land on one picture, so which knob lifts and which extends is not readable. Worm 26 (x 40) drives 24-tooth gear 41, worm 148 (x 120) drives 8-tooth gear 137; no trace from either to the boom was made."
+    },
+    {
+      "id": "8283-1/04",
+      "what": "Turning the other rear knob extends and retracts the telescopic boom",
+      "kind": "linear actuator",
+      "where": {
+        "book": "4504630",
+        "page": 3,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-X",
+      "confirmed_by": "",
+      "notes": "UNTRACEABLE: tracer-01: same stop as row 03: the drives are followed to cranks 126, 128 (knob 174) and to Axle 7 117 and connector 119 (knob 175), but not on to the extending boom section (beam 109), so neither knob can be named for extension. | UNTRACEABLE: same two rear knobs and same untraced axles as row 03 (see the note there); which one extends the boom is not readable from page 3 or from the listing. Earlier notes: Same page 3 picture 2 (straight arrow along the boom). Same two knob candidates as the boom lift row (parts 174 and 175); the worm gears 26 and 148 mesh a 24-tooth gear 41 and an 8-tooth gear 137, but the path on to the boom or its extension could not be followed with confidence. Control left null. checker-X: left draft, same reason as row 03 (knob to function not readable from page 3 and not traced)."
+    }
+  ]
+}

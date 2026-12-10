@@ -1,0 +1,30 @@
+{
+  "set": "42058-1",
+  "model": "models/omr/42058-1.mpd",
+  "title": "Stunt Bike",
+  "books": {"6191970": "Stunt Bike, the only book for the main model (the Power Racer of 42059 is a separate PDF and is not this model)"},
+  "not_in_file": "The inside of the pull-back motor (spring and flywheel) is a single sealed part in the file, so winding it up and letting it go cannot be shown. The ramp is in the file but the book shows no function for it.",
+  "functions": [
+    {
+      "id": "42058-1/01",
+      "what": "Pulling the bike backwards turns the rear wheel, which winds the pull-back motor through three gears; letting go drives the wheel forwards",
+      "kind": "gear train",
+      "where": {"book": "6191970", "page": 47, "step": null},
+      "action": "turn",
+      "control": {"part": "44309.dat", "index": 48, "at": [0.0, -120.3, -493.9], "name": "rear tyre"},
+      "must_move": [
+        {"part": "55013.dat", "index": 22, "at": [-10.0, -120.3, -493.9], "name": "rear wheel axle"},
+        {"part": "18946.dat", "index": 27, "at": [-60.0, -132.6, -532.0], "name": "middle gear between wheel axle and motor"},
+        {"part": "94925.dat", "index": 24, "at": [-60.0, -145.0, -570.0], "name": "gear on the pull-back motor axle"}
+      ],
+      "must_stay": [
+        {"part": "32524.dat", "index": 19, "at": [-80.0, -138.8, -551.0], "name": "7 long chassis beam"},
+        {"part": "44309.dat", "index": 63, "at": [0.0, -232.9, -827.4], "name": "front tyre"}
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-F",
+      "confirmed_by": "checker-F",
+      "notes": "Checked by checker-F: page 47 shows the hand holding the bike with red arrows toward the ramp and back, the pull-back demo. Steps 5 to 8 (pages 6 to 8) build the three 16 tooth gears on one beam, and step 15 puts the first wheel on the axle beside the motor; the front wheel is built later on its own fork (steps 21 to 23). In the file the three gears (idx 23, 27, 24) sit exactly 40 LDU apart, which is two 16 tooth gears meshing. The pull-back motor (idx 1, 2) is one sealed part, so winding and release cannot be shown in a geometry engine; the row is kept for the gear train only. Drafter's note: page 47 shows a hand pulling the bike back with a red arrow, which is the demo; the gear train itself is built in steps 8 to 11 and 15 to 19. I took the wheel beside the motor to be the rear one and the 16 tooth gear chain (rear axle, idler, motor axle) from gear spacing in the file, not from reading each step picture. The front wheel just rolls on the ground, so it stays still when the rear wheel is turned by hand."
+    }
+  ]
+}

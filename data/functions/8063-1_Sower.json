@@ -1,0 +1,91 @@
+{
+  "set": "8063-1_Sower",
+  "model": "models/omr/8063-1_Sower.mpd",
+  "title": "Tractor with Sowing Machine (B model)",
+  "books": {
+    "8063_X_8063 Sowing Machine 1 of 2": "Book 1 of 2",
+    "8063_X_8063 Sowing Machine 2 of 2": "Book 2 of 2"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "8063-1_Sower/01",
+      "what": "Turning a bevel gear at the side of the sowing machine's crossbar works the actuator that tips the green seed container",
+      "kind": "linear actuator",
+      "where": {
+        "book": "8063_X_8063 Sowing Machine 2 of 2",
+        "page": 12,
+        "step": 31
+      },
+      "action": "turn",
+      "control": {
+        "part": "32269.dat",
+        "index": 830,
+        "at": [
+          160.0,
+          60.0,
+          340.0
+        ],
+        "name": "20 tooth bevel gear at the right end of the crossbar axle"
+      },
+      "must_move": [
+        {
+          "part": "62275.dat",
+          "index": 722,
+          "at": [
+            60.0,
+            60.0,
+            556.2
+          ],
+          "name": "actuator piston"
+        },
+        {
+          "part": "32271.dat",
+          "index": 727,
+          "at": [
+            40.0,
+            60.0,
+            575.2
+          ],
+          "name": "bent beam on the piston head"
+        },
+        {
+          "part": "64782.dat",
+          "index": 933,
+          "at": [
+            180.0,
+            8.0,
+            659.2
+          ],
+          "name": "green seed container panel"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 773,
+          "at": [
+            0.0,
+            20.0,
+            400.0
+          ],
+          "name": "frame beam"
+        },
+        {
+          "part": "32525.dat",
+          "index": 784,
+          "at": [
+            120.0,
+            20.0,
+            400.0
+          ],
+          "name": "frame beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W3-06",
+      "confirmed_by": "reader-W4-03",
+      "notes": "reader-W4-03 (2026-12-04): confirmed. Page 12 step 31 joins the actuator head to the green container liftarm 955 with axle 972. Gear 830, crossbar axle, bevel 734 to 732, actuator. Gear 738 at the other end works it equally. No demo page. | Page 29 step 40 carries the turning icon. Path from positions: gears 738 and 830 are the ends of axle 7 (733); bevel 734 meets bevel 732 on axle 3 (731), which turns the actuator (718..722). That the actuator raises the seed bar was not read from a demo; beam 727 on the piston head is the nearest moving part. Tractor functions in this file were not traced. reader-W1-02: confirm wave: not confirmed. The cited page is wrong: PDF page 29 (printed 64) step 40 carries a yellow 'turn the model over' icon, not a turn-the-gear sign, and no page in book 2 shows the function (book 2 ends at step 43 with no demo page). Parts trace by position holds: 20 tooth bevels 738 (x -40) and 830 (x 160) are the two ends of the crossbar axle (733 and joiner 736); 734 meshes 12 tooth bevel 732 on axle 731, which feeds the actuator (718 to 722) and its beams 727 and 728 at z 575. Either end gear could be the hand control. That the actuator moves the seed bar is not shown by any page I read. Left draft; page needs replacing by a page that builds or shows the actuator drive. reader-W2-10 changed: page changed from 29 (step 40, only a turn-the-model-over icon) to PDF page 12 (printed 47) step 31 of book 2, the picture where the actuator, the 20 tooth bevel and the black end gears of the crossbar are all on show. Still no demo or arrow anywhere in books 1 and 2 (viewed book 2 pages 1-18 and 28-35 as contact sheets, and page 12 up close), so what the book wants a hand to turn is not stated; I kept the right-hand end gear 830 but the left-hand end gear 738 on the same rigid crossbar axle is equally the knob. Chain re-read in the listing: gear 830 and 738 are the two ends of crossbar axle 733 (joiners 736 and 828), 20T bevel 734 (x 43) meshes 12T bevel 732 on axle 731 which enters the actuator base 719, piston 722 and head 721 carry bent beams 727 and 728. Not shown: that this actuator moves the seed bar (nothing in the pictures ties beams 727 and 728 to it), so the what-line is a reading, not the book. Left draft for a second reader. | reader-W3-06 (2026-12-04): page 12 step 31 is the step that joins the actuator head (beams 727/728, axle 972) to liftarm 955 of the green seed container, so the actuator moves the container. Changed the what-line from 'seed bar' and added a container panel to must_move. No demo page; how far the container swings and its pivot were not traced."
+    }
+  ]
+}

@@ -1,0 +1,464 @@
+{
+  "set": "8285-1",
+  "model": "models/omr/8285-1.mpd",
+  "title": "Tow Truck",
+  "books": {
+    "4499315": "Book 1 of 3 (cover 8285-1, 1/3): has the function demo pages 2 and 3",
+    "4499318": "Book 2 of 3",
+    "4516176": "Book 3 of 3",
+    "4499336": "8285-2 B-model books (not this file): 4499336, 4499337, 4500154"
+  },
+  "not_in_file": "The book shows the truck with Power Functions lights on the cab and rear; those are not in the file.",
+  "functions": [
+    {
+      "id": "8285-1/01",
+      "what": "Pushing the truck along turns the V8 engine in the nose, so its six pistons move",
+      "kind": "piston engine",
+      "where": {
+        "book": "4499315",
+        "page": 2,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32019.dat",
+        "index": 2788,
+        "at": [
+          130.0,
+          -80.0,
+          290.0
+        ],
+        "name": "rear road tyre on the driven axle"
+      },
+      "must_move": [
+        {
+          "part": "2851.dat",
+          "index": 735,
+          "at": [
+            -25.2,
+            -198.9,
+            -500.0
+          ],
+          "name": "engine piston"
+        },
+        {
+          "part": "2851.dat",
+          "index": 738,
+          "at": [
+            25.2,
+            -198.9,
+            -540.0
+          ],
+          "name": "engine piston, other bank"
+        },
+        {
+          "part": "2853.dat",
+          "index": 724,
+          "at": [
+            0.0,
+            -180.0,
+            -500.0
+          ],
+          "name": "engine crankshaft"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32333.dat",
+          "index": 709,
+          "at": [
+            0.0,
+            -230.0,
+            -470.0
+          ],
+          "name": "engine block brick"
+        },
+        {
+          "part": "32278.dat",
+          "index": 0,
+          "at": [
+            -60.0,
+            -100.0,
+            270.0
+          ],
+          "name": "chassis beam 15"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-X",
+      "confirmed_by": "checker-X",
+      "notes": "Page 2 picture 1: arrows along the truck and the hood opened to show the engine pistons. Traced by position: tyre 2788 is on the axle with the differential 63 (z 290); the drive runs by bevel gears 19 and 27 to Axle 32 (388, along the chassis), gear 389 at z -430, idler gear 469, and gear 757 on the engine axle 723 to the crankshaft 724. The step from the differential to Axle 32 was not followed piece by piece, and gear 469 has a clutch, so check the gear train. checker-X: page 2 item 1 (arrows along the truck, engine pistons shown) is the function. Checked in the listing: tyre 2788 and rim 2787 sit on the rear axle at z 290 that carries differential 63; a gear 16T chain 389, 469 (clutch idler), 757 carries on to the engine crankshaft 724. The step-by-step link from the differential to Axle 32 was read from positions only."
+    },
+    {
+      "id": "8285-1/02",
+      "what": "Turning the black knob on the cab roof steers the front wheels",
+      "kind": "steering",
+      "where": {
+        "book": "4499315",
+        "page": 2,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "2654.dat",
+        "index": 904,
+        "at": [
+          0.0,
+          -450.0,
+          -250.0
+        ],
+        "name": "black dish knob on the cab roof, front one"
+      },
+      "must_move": [
+        {
+          "part": "3743.dat",
+          "index": 493,
+          "at": [
+            0.0,
+            -126.0,
+            -550.0
+          ],
+          "name": "steering rack at the front"
+        },
+        {
+          "part": "32019.dat",
+          "index": 2776,
+          "at": [
+            190.0,
+            -80.0,
+            -590.0
+          ],
+          "name": "front tyre"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32019.dat",
+          "index": 2780,
+          "at": [
+            -130.0,
+            -80.0,
+            290.0
+          ],
+          "name": "rear tyre"
+        },
+        {
+          "part": "32333.dat",
+          "index": 709,
+          "at": [
+            0.0,
+            -230.0,
+            -470.0
+          ],
+          "name": "engine block brick"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-X",
+      "confirmed_by": "checker-X",
+      "notes": "Page 2 item 2: knob icon linked to the top view where the front wheels swing. Traced by position: the knob axle goes down (701, 702, 781) to the bevel gears 518 and 523 in chassis2c, along Axle 8 (522) toward the nose, where the 8 tooth gear 495 meshes the gear rack 493 at z -550. The shaft passes gear 469 (shared with the engine drive), so the exact link from 522 to 495 should be checked. The page shows two roof knobs; this is the one at z -250, the other is at z -130. checker-X: label 2 on page 2 sits at the front roof knob (label 3 at the rear one). Chain checked part by part in the listing: dish 904 on axles 781, 702, 701, joiner 517, axle 516, bevels 518 and 523, Axle 8 (522), joiner 470, axle 467, angle connector 468, axle 494, 8-tooth gear 495 on rack 493 at the nose. Gear 469 (clutch) rides the same shaft."
+    },
+    {
+      "id": "8285-1/03",
+      "what": "Working the valve lever and the pump raises and lowers the rear frames (page 3 pictures with the down and up arrows)",
+      "kind": "pneumatics",
+      "where": {
+        "book": "4499315",
+        "page": 3,
+        "step": null
+      },
+      "action": "air",
+      "control": {
+        "part": "4695.dat",
+        "index": 2332,
+        "at": [
+          -119.0,
+          -240.0,
+          170.0
+        ],
+        "name": "pneumatic valve lever beside the crane base"
+      },
+      "must_move": [
+        {
+          "part": "32278.dat",
+          "index": 2500,
+          "at": [
+            -70.0,
+            -202.3,
+            652.7
+          ],
+          "name": "rear frame beam 15"
+        },
+        {
+          "part": "40490.dat",
+          "index": 2510,
+          "at": [
+            -120.0,
+            -182.0,
+            672.4
+          ],
+          "name": "rear frame beam 9"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 0,
+          "at": [
+            -60.0,
+            -100.0,
+            270.0
+          ],
+          "name": "chassis beam 15"
+        },
+        {
+          "part": "32019.dat",
+          "index": 2780,
+          "at": [
+            -130.0,
+            -80.0,
+            290.0
+          ],
+          "name": "rear tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-X",
+      "confirmed_by": "reader-W1-09",
+      "notes": "Page 3 items 8 and 9: pictures of a lever pushed right and left, a yellow pump with a knob, and rear grey frames going down and up. The hoses are in the file but the air path was not traced, so which cylinder lifts which frame is a guess from position (the curved base cylinder 51 and its rod 53 at z 490 sit under the rear platform). Needs a checker to confirm what the lever moves. checker-X: left draft. Page 3 items 8 and 9 show the lever pushed right (frames down) and left (frames up) and a yellow cylinder, but the file has one cylinder (51) and the hose runs were not followed, so the frame beams named are not proven to be what the lever moves. reader-W1-09: checked page 3 items 8 and 9: the lever pushed right (rear frames down) and left (frames up), with the yellow pump beside it. Checked in the listing: valve lever 4695 and side cover 4713 sit together at x -112 to -119, z 144 to 170; hose 1 runs from a valve port [-110,-210,159] to the base of the only cylinder 51 [0,-110,451]; hose 3 runs from the valve [-104,-210,170] to the pump base at [110,-220,290]. Rod 53 ends at [0,-213.6,528.4] exactly where axle 2467 of the platform sub-model sits, so the rod drives the platform (the rear grey frames, hinged on the axle at z 611). Beams 2500 and 2510 are in that platform sub-model, far from its hinge, so they swing; the chassis beam and the rear tyre do not."
+    },
+    {
+      "id": "8285-1/04",
+      "what": "Pushing the pump handle in sends air through the valve to the rear frame cylinder, which swings the rear frames",
+      "kind": "pneumatics",
+      "where": {
+        "book": "4499315",
+        "page": 3,
+        "step": null
+      },
+      "action": "air",
+      "control": {
+        "part": "2799.dat",
+        "index": 2677,
+        "at": [
+          110.0,
+          -420.0,
+          330.0
+        ],
+        "name": "pump piston with large knob handle"
+      },
+      "must_move": [
+        {
+          "part": "2796.dat",
+          "index": 53,
+          "at": [
+            0.0,
+            -213.6,
+            528.4
+          ],
+          "name": "rear frame cylinder piston rod"
+        },
+        {
+          "part": "32278.dat",
+          "index": 2500,
+          "at": [
+            -70.0,
+            -202.3,
+            652.7
+          ],
+          "name": "rear frame beam 15"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "2798.dat",
+          "index": 2675,
+          "at": [
+            110.0,
+            -324.0,
+            330.0
+          ],
+          "name": "pump cylinder body"
+        },
+        {
+          "part": "32278.dat",
+          "index": 0,
+          "at": [
+            -60.0,
+            -100.0,
+            270.0
+          ],
+          "name": "chassis beam 15"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W2-02",
+      "confirmed_by": "reader-W3-03",
+      "notes": "reader-W2-02 fixed it and left it draft (second reader still needed). Page 3 (viewed): item 9 is a yellow pump cylinder with a black rod and knob and a white push arrow; items 8 and 9 sit with the pictures of the rear frames going down and up. The old must_move was the pump gasket, which only proves the handle moves, not that air reaches the frames, so it now names what the air moves (the rod of the one rear cylinder and a rear frame beam, same parts as row 03). Air path checked in the listing: valve lever 4695 and cover 4713 at x -112 to -119, z 144 to 170; the three valve ports are tube ends at (-110,-210,159) [hose 1, to the cylinder base end at (0,-110,451)], (-104,-210,170) [hose 3, middle port, to (110,-220,290) beside the pump base 2797 at (110,-234,330)] and (-110,-210,181) [hose 2, to the cylinder cap end at (0,-203,476)]. So the pump feeds the middle port and the valve picks which end of cylinder 51 gets the air. The valve setting decides whether the frames go up or down; the checker should try both lever positions. The rod to frame link (rod 53 ends at axle 2467 of the platform) is the one row 03's confirmer traced; I did not re-trace it. | reader-W3-03 (2026-12-04): confirmed. Page 3 item 9 pump with push arrow. Hose ends checked: pump base to valve, valve to both ends of cylinder 51; rod 53 ends on platform axle 2467."
+    },
+    {
+      "id": "8285-1/05",
+      "what": "Turning the hook knob lowers and raises the hook on its rope",
+      "kind": "winch",
+      "where": {
+        "book": "4499315",
+        "page": 3,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "2654.dat",
+        "index": 2162,
+        "at": [
+          165.0,
+          -260.0,
+          50.0
+        ],
+        "name": "crane base side knob nearest the cab (dish on a round brick)"
+      },
+      "must_move": [
+        {
+          "part": "32012.dat",
+          "index": 1706,
+          "at": [
+            0.0,
+            -300.0,
+            50.0
+          ],
+          "name": "winch reel"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 0,
+          "at": [
+            -60.0,
+            -100.0,
+            270.0
+          ],
+          "name": "chassis beam 15"
+        },
+        {
+          "part": "32019.dat",
+          "index": 2780,
+          "at": [
+            -130.0,
+            -80.0,
+            290.0
+          ],
+          "name": "rear tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-X",
+      "confirmed_by": "reader-W2-02",
+      "notes": "Page 3 item 5: red round knob icon linked to the vertical double arrow beside the hook. The crane base has three dish knobs (2162 at x 165 z 50, 2165 at x 165 z 150, 2168 at x -165 z 90) and the reel 1706, but which knob is which function, and which one is this, could not be traced. Control left null. checker-X added the control from the listing, row stays draft: the two ball-knob icons 5 and 6 on page 2 sit side by side with 5 nearer the cab, which matches the side knobs 2162 (z 50) and 2165 (z 150). Traced in the listing: dish 2162, axle 2160, joiner 1698, Axle 6 (1697), bevel 1700 meshing 20T bevel 1705 on axle 1704 which carries the reel 1706. The rope and hook are not separate parts to name. reader-W1-09: not confirmed. Page 3 item 5 (knob, vertical arrow beside the hook) does match the side knob nearer the cab (2162, z 50). But the earlier chain 'bevel 1700 meshes 20 tooth bevel 1705' does not hold in the listing: both gears have their axle along x, 40 LDU apart (1700 at y -260, 1705 at y -300), and bevel gears only mesh at right angles. So the way the knob reaches the reel 1706 is not traced. reader-W2-02 confirmed, no field changed. Page 3 item 5 (round knob with a turning arrow, linked to the vertical arrow beside the hook) and page 2 callouts 5 and 6 (viewed): 5 is the knob nearer the cab, which is the dish at z 50 (2162), 6 the dish at z 150 (2165). Chain in the listing: dish 2162 on axle 2160 (x 110 to 170), offset joiner 1698 at x 110, Axle 6 1697 (x -10 to 110) carrying 12 tooth double bevel 1700 (x 40, y -260), which meshes the 20 tooth double bevel 1705 (x 40, y -300) on the reel axle 1704 with reel 1706 (both on x axes, 40 LDU apart = 15 + 25, one gear plane). The earlier objection that bevel gears only mesh at right angles does not apply to double bevel gears, and the book shows this mesh: book 2 (4499318) page 54 step 13 puts the 20 tooth gear and the reel on one axle in the gear box with the 12 tooth gear directly beside it."
+    },
+    {
+      "id": "8285-1/06",
+      "what": "Turning a crane knob extends and retracts the boom",
+      "kind": "rack",
+      "where": {
+        "book": "4499315",
+        "page": 3,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "2654.dat",
+        "index": 2168,
+        "at": [
+          -165.0,
+          -260.0,
+          90.0
+        ],
+        "name": "crane knob on the left side (x -165, z 90)"
+      },
+      "must_move": [
+        {
+          "part": "3743.dat",
+          "index": 2301,
+          "at": [
+            0.0,
+            -713.6,
+            612.9
+          ],
+          "name": "boom extension rack"
+        },
+        {
+          "part": "32278.dat",
+          "index": 2293,
+          "at": [
+            20.0,
+            -758.9,
+            727.1
+          ],
+          "name": "extending boom beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 2173,
+          "at": [
+            -40.0,
+            -441.5,
+            289.6
+          ],
+          "name": "outer boom beam"
+        },
+        {
+          "part": "32278.dat",
+          "index": 0,
+          "at": [
+            -60.0,
+            -100.0,
+            270.0
+          ],
+          "name": "chassis beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-03",
+      "confirmed_by": "confirmer-04",
+      "notes": "confirmer-04 (2026-12-04): pages 2 and 3: the item 7 knob goes to the diagonal boom arrow, and marker 7 on page 2 falls between the two knobs on the visible side (z 50 and 150), matching knob 2168 (z 90) on the far side. Chain 2168, 2166, 1658, bevels 1674, 1675, 1676, 2171, 2262, shafts 2260/2256, bevels 2257, 2240, 8 tooth 2239 beside rack 2300/2301. | Earlier notes: tracer-03: knob 2168, axles 2166 and 1658, bevels 1674/1675, up to 1676/2171, 2262, long shafts along the boom 2260/2256, bevels 2257/2240 to 8 tooth gear 2239 at the rack line 2299-2304. No selector. The 2239 to rack mesh is judged by position. Knob 2165 is a different function (worm 1649, boom raise), which has no row. Earlier notes: UNTRACEABLE: re-read by reader-W1-09. Page 3 items 6 and 7 (knob, then the diagonal arrow along the boom) are boom extension. The boom has six gear racks 2299 to 2304 but which of the three side knobs drives them was not traced: knob 2165 turns bevel 1638 into 1646 on a vertical axle 1645, worm gear 1649 sits in the crane base at z 150, and where either goes was not followed. (Earlier notes: Page 3 items 6 and 7: round knob icon linked to the diagonal double arrow along the boom. The boom extension sits on gear racks 2299 to 2304 (cranearmext). Which of the three side knobs drives it was not traced. Control left null. checker-X: left null. Knob 2165 (z 150) turns bevel 1638 into bevel 1646 on a vertical axle 1645 with a crank in cranebase2, but where that crank goes (boom racks or something else) was not followed; the third knob 2168 (x -165) was not traced either.)"
+    },
+    {
+      "id": "8285-1/07",
+      "what": "Moving the yellow lever shown beside the hook winch knob (the page does not say what the lever does)",
+      "kind": "other",
+      "where": {
+        "book": "4499315",
+        "page": 3,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "confirmer-04",
+      "confirmed_by": "",
+      "notes": "confirmer-04 (2026-12-04): not-a-function tag removed: page 3 item 4 shows the yellow lever with its own turn arrow. Sentence rewritten, so confirmer-04 is now its drafter. Reading it as a winch catch is inference from the line joining it to the hook knob. No control or moving part named; stays draft. | Earlier notes: (was tagged not a function) tracer-03: the yellow part is bent liftarm 1692 on axle 1688 above the hook reel 1706, and page 3 joins its inset (item 4) to the same hook up/down arrow as knob item 5. It is read here as the winch catch, not a separate crane movement (inference from the page). Earlier notes: UNTRACEABLE: re-read by reader-W1-09. Page 3 item 4 shows a yellow crank handle with a turn arrow, and page 2 item 4 puts it at the top of the crane base on the cab side. Nothing on the pages says what it moves, and the listing has no yellow crank part that could be told from other yellow parts without tracing, so no control is named. (Earlier notes: Page 3 item 4: a yellow crank handle with a turning arrow. Not traced to a boom raise or any other motion, and the page does not show what it moves, so the function itself is uncertain. Control left null.)"
+    },
+    {
+      "id": "8285-1/08",
+      "what": "Turning the second black knob on the cab roof works one of the crane movements",
+      "kind": "other",
+      "where": {
+        "book": "4499315",
+        "page": 2,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-X",
+      "confirmed_by": "",
+      "notes": "UNTRACEABLE: tracer-03: dish 1532, axle 1530, joiner 1013, axle 1012, joiner 606, axle 602, worm 605, and there the chain stops: the nearest gear, 24 tooth 614, is 60 LDU from the worm axis (40 needed). Empty holes in triangles 595/617 at (-20,-180) suggest a missing gear, but not proven. Beyond, gear 610 drives Axle 32 (370) to the rear. Earlier notes: UNTRACEABLE: re-read by reader-W1-09. Page 2 item 3 (black knob, two curved arrows) is linked on page 3 to a crane picture; most likely dish 1532 (z -130) as the earlier note says, but what it moves at the crane end was not followed. (Earlier notes: Page 2 item 3: black knob with two curved arrows, linked on page 3 to a picture of the crane. The knob is most likely dish 1532 (z -130), which drives worm gear 605 and gear 614 in chassis3, then Axle 32 toward the rear. What it moves at the crane end was not traced. Control left null.)"
+    }
+  ]
+}

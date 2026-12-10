@@ -1,0 +1,169 @@
+{
+  "set": "42124-1",
+  "model": "models/omr/42124-1.mpd",
+  "title": "Off-Road Buggy",
+  "books": {
+    "6351188": "The only book (88 pages, one model)"
+  },
+  "not_in_file": "The Control+ hub is in the file (index 387 to 395) but nothing connects it to the motors; both motors are driven only by the app, so each function needs the motor turned by the engine.",
+  "functions": [
+    {
+      "id": "42124-1/01",
+      "what": "The rear motor, run from the app, drives the buggy forward and back on its rear wheels",
+      "kind": "gear train",
+      "where": {
+        "book": "6351188",
+        "page": 78,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "4519.dat",
+        "index": 912,
+        "at": [
+          -80.0,
+          -170.1,
+          273.5
+        ],
+        "name": "axle on the rear drive motor output"
+      },
+      "must_move": [
+        {
+          "part": "56908.dat",
+          "index": 996,
+          "at": [
+            170.0,
+            -94.6,
+            247.1
+          ],
+          "name": "right rear wheel rim"
+        },
+        {
+          "part": "56908.dat",
+          "index": 998,
+          "at": [
+            -167.0,
+            -94.6,
+            247.1
+          ],
+          "name": "left rear wheel rim"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "39794.dat",
+          "index": 465,
+          "at": [
+            0.0,
+            -94.6,
+            247.1
+          ],
+          "name": "rear drive frame beam"
+        },
+        {
+          "part": "32524.dat",
+          "index": 266,
+          "at": [
+            0.0,
+            -137.9,
+            -212.3
+          ],
+          "name": "front frame beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-R",
+      "confirmed_by": "checker-RS",
+      "notes": "Page 79 left picture shows the buggy with driving arrows and the app icon. The rear L motor (index 524, in the drivemotor2 sub-model) turns a 3 long axle (912) carrying a 36 tooth double bevel gear (913). The wheels are on a differential casing (index 481) with a 28 tooth double bevel (482). I did not trace the gears between the 36 tooth gear and the differential, so the rear-wheels-move claim rests on the book picture. The model has no hand knob; the motor output is the only input. Checker-RS: where repointed to page 78 picture 4 (long arrows along the buggy's side with the app in hand) because page 79's left picture arrows fan out from the front wheel and read as steering. Drive chain traced in the file: motor 524 at x -60, bush 525, axle 912 and the 36 tooth double bevel 913 on it; 913 is 80 LDU from the 28 tooth double bevel 482 on the differential casing 481, which equals the two pitch radii (45 + 35), so they mesh; the casing drives axle 480 and axle 12 (928) to the rear rims 996 and 998."
+    },
+    {
+      "id": "42124-1/02",
+      "what": "The front motor, run from the app, steers the two front wheels left and right",
+      "kind": "steering",
+      "where": {
+        "book": "6351188",
+        "page": 79,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "59426.dat",
+        "index": 265,
+        "at": [
+          0.0,
+          -142.5,
+          -238.9
+        ],
+        "name": "axle on the front steering motor output"
+      },
+      "must_move": [
+        {
+          "part": "2739a.dat",
+          "index": 322,
+          "at": [
+            39.0,
+            -125.2,
+            -255.0
+          ],
+          "name": "steering link, right"
+        },
+        {
+          "part": "2739a.dat",
+          "index": 323,
+          "at": [
+            -39.0,
+            -125.2,
+            -255.0
+          ],
+          "name": "steering link, left"
+        },
+        {
+          "part": "15460.dat",
+          "index": 346,
+          "at": [
+            135.1,
+            -94.5,
+            -240.0
+          ],
+          "name": "steering arm, right front wheel"
+        },
+        {
+          "part": "15460.dat",
+          "index": 344,
+          "at": [
+            -135.1,
+            -94.5,
+            -240.0
+          ],
+          "name": "steering arm, left front wheel"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32524.dat",
+          "index": 266,
+          "at": [
+            0.0,
+            -137.9,
+            -212.3
+          ],
+          "name": "front frame beam"
+        },
+        {
+          "part": "39794.dat",
+          "index": 465,
+          "at": [
+            0.0,
+            -94.6,
+            247.1
+          ],
+          "name": "rear drive frame beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-R",
+      "confirmed_by": "checker-RS",
+      "notes": "Page 79 left picture: the wide arrows at the front wheels show them turning. The front L motor (index 0) points forward; the 5.5 long axle (265) sits in line with its output, then a connector part (index 314) and two ball pins (320, 321) join the steering links to the wheel arms. The crank to link joints were read from the parts positions, not from a book step, so this trace is likely but not proven. Checker-RS: page 79 left picture (arrows fanning out at the front wheel) used for steering. Traced in the file: the motor bush (0,-136.3,-202.4), axle 265 and crank piece 314 lie on one line tilted about 10 degrees; pin 315 hangs 20 LDU below the axle into beam 316, which carries the two ball pins 320 and 321 at x -40 and 40; each steering link (322, 323) starts at its ball pin and ends 100 LDU away at the steering arms 344 and 346. So turning the motor shaft rocks the beam and pushes the links the right way."
+    }
+  ]
+}

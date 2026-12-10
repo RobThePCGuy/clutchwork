@@ -1,0 +1,140 @@
+{
+  "set": "8260-1",
+  "model": "models/omr/8260-1.mpd",
+  "title": "Tractor",
+  "books": {
+    "4549716": "Tractor, Book 1 of 2",
+    "4549717": "Tractor, Book 2 of 2 (4549718 is the Motorbike B-model book)"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "8260-1/01",
+      "what": "Turning the red knob at the back raises and lowers the front loader arms",
+      "kind": "gear train",
+      "where": {
+        "book": "4549717",
+        "page": 18,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "3713.dat",
+        "index": 10,
+        "at": [
+          20.0,
+          -20.0,
+          80.0
+        ],
+        "name": "red knob at the back"
+      },
+      "must_move": [
+        {
+          "part": "47508.dat",
+          "index": 92,
+          "at": [
+            20.0,
+            3.4,
+            -205.7
+          ],
+          "name": "loader bucket"
+        },
+        {
+          "part": "32348.dat",
+          "index": 93,
+          "at": [
+            60.0,
+            -9.4,
+            -162.9
+          ],
+          "name": "loader arm beam 4 x 4"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32524.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "frame beam 7"
+        },
+        {
+          "part": "56904.dat",
+          "index": 98,
+          "at": [
+            90.0,
+            0.0,
+            40.0
+          ],
+          "name": "rear wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-V",
+      "confirmed_by": "checker-V",
+      "notes": "Page 18 (inside back cover) shows the tractor with a double arrow along the loader arm and a circular arrow on the red part at the back. Traced: the red 2-flange bush at the back end (index 10, one of three red bushes put on in book 1 step 6) sits on the axle that runs forward to the worm gear (index 19) turning the 8 tooth gear (index 52) on the loader arm pivot. The picture does not say whether the knob lifts the arm or tilts the bucket; the knob driving the arm is my reading of the worm and gear. checker-V: Page 18 seen: double arrow on the loader arm, curved arrow on the bucket, circular arrow on the red knob at the back. Geometry: red bush index 10 on axle 9, joiner 14, axle 16 with the worm (index 19), 8 tooth gear 52 on the cross axle by the arm lifters. The page shows the arrows separately, so that the knob lifts the arm (not tilts the bucket) is my reading; the bucket tilt is hand-moved on its click hinge."
+    },
+    {
+      "id": "8260-1/02",
+      "what": "Tilting the loader bucket by hand on its click hinge",
+      "kind": "linkage",
+      "where": {
+        "book": "4549717",
+        "page": 18,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "47508.dat",
+        "index": 92,
+        "at": [
+          20.0,
+          3.4,
+          -205.7
+        ],
+        "name": "loader bucket (the hand pushes the bucket itself)"
+      },
+      "must_move": [
+        {
+          "part": "47508.dat",
+          "index": 92,
+          "at": [
+            20.0,
+            3.4,
+            -205.7
+          ],
+          "name": "loader bucket"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32524.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "frame beam 7"
+        },
+        {
+          "part": "32348.dat",
+          "index": 93,
+          "at": [
+            60.0,
+            -9.4,
+            -162.9
+          ],
+          "name": "loader arm beam 4 x 4"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "reader-W1-05",
+      "confirmed_by": "",
+      "notes": "Page 18 shows a curved arrow on the bucket. The bucket (index 92) hangs on a click hinge with no knob or gear in the file that moves it, so there is no part for a hand to turn and no control. checker-V: Page 18 seen: curved arrow on the bucket confirms it is a pointed-out function. Left draft: a hand-moved part has no separate control to turn. reader-W1-05: first drafted by drafter-V, filled in by reader-W1-05. Page 18 shows the curved arrow on the bucket (seen by two readers). The bucket 47508 is fitted to the arm end through click hinge connector 91 [20,-17.2,-183.8] (sub-model bucket) and nothing in the file drives it, so the hand pushes the bucket directly: control and must_move are the same part, which is odd but true to the page. must_stay adds the loader arm beam 93, which stays when only the bucket tilts. Lead should decide whether a hand-swung part with no knob belongs in the key at all; if not, delete this row. [reader-W2-03] confirmed. Page 18 of book 4549717 (seen at full size): a curved double arrow on the bucket at top left, separate from the long lift arrow of the arm and the turning arrow on the red knob. Listing checked: bucket 92 (Excavator Bucket 8 x 4 with Click Hinge) at the listed place, hinged through connector 91 (click hinge) on the arm tip; beam 93 is the arm tip beam on the other side of axle 87 and stays when only the bucket tilts. Control and must_move are the same part on purpose: the hand pushes the bucket itself. Lead may still decide whether hand-swung parts belong in the key. Lead 2026-12-03: control and must_move are the same part, so this row would pass whatever the engine does; it proves nothing. Demoted to draft. | reader-W3-03 (2026-12-04): left draft. Curved arrow on page 18 accepted as before, but control and must_move are the same part, so the row cannot test anything (lead's earlier ruling). | confirmer-03 (2026-12-04): HAND MOVED: left draft. The bucket is swung by hand and is both control and must_move."
+    }
+  ]
+}

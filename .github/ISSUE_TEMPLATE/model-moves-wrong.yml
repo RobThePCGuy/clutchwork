@@ -1,0 +1,39 @@
+name: Model moves wrong
+description: A model that does not move the way the real one does, or does not open
+labels: ["model"]
+body:
+  - type: markdown
+    attributes:
+      value: Attach the model file below (zip it if GitHub refuses the extension). Only attach files you are allowed to share.
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      description: Set number or file name
+      placeholder: 42082-1 Rough Terrain Crane
+    validations:
+      required: true
+  - type: textarea
+    id: real
+    attributes:
+      label: What the real model does
+      placeholder: Turning the grey knob on the back raises the boom.
+    validations:
+      required: true
+  - type: textarea
+    id: lab
+    attributes:
+      label: What Clutchwork did instead
+      description: Which drive you picked, what moved, what did not. A screenshot or a Copy link link helps.
+    validations:
+      required: true
+  - type: textarea
+    id: file
+    attributes:
+      label: Model file
+      description: Drag the file (or a zip of it) here.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Installer version, or the commit if you run from source

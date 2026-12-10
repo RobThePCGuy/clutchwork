@@ -1,0 +1,180 @@
+{
+  "set": "42041-1",
+  "model": "models/omr/42041-1.mpd",
+  "title": "Race Truck",
+  "books": {
+    "6121342": "Book 1 of 2",
+    "6121343": "Book 2 of 2"
+  },
+  "not_in_file": "The B-model (Race Car, 42041_X_42041 Race Car.pdf) has no file in models/omr.",
+  "functions": [
+    {
+      "id": "42041-1/01",
+      "what": "Pushing the truck along makes the V8 engine run: the rear drive turns the crankshaft and the eight pistons move",
+      "kind": "piston engine",
+      "where": {
+        "book": "6121342",
+        "page": 27,
+        "step": 31
+      },
+      "action": "turn",
+      "control": {
+        "part": "41897.dat",
+        "index": 648,
+        "at": [
+          190.0,
+          -70.7,
+          520.4
+        ],
+        "name": "rear tyre, right"
+      },
+      "must_move": [
+        {
+          "part": "2851.dat",
+          "index": 94,
+          "at": [
+            67.2,
+            -117.2,
+            188.2
+          ],
+          "name": "piston, front cylinder bank right"
+        },
+        {
+          "part": "2851.dat",
+          "index": 98,
+          "at": [
+            4.0,
+            -125.5,
+            227.8
+          ],
+          "name": "piston, second cylinder bank left"
+        },
+        {
+          "part": "2851.dat",
+          "index": 104,
+          "at": [
+            12.8,
+            -120.6,
+            268.1
+          ],
+          "name": "piston, third cylinder bank left"
+        },
+        {
+          "part": "2853.dat",
+          "index": 91,
+          "at": [
+            40.0,
+            -96.9,
+            189.0
+          ],
+          "name": "crankshaft"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -69.0,
+            0.0
+          ],
+          "name": "long chassis beam"
+        },
+        {
+          "part": "2850b.dat",
+          "index": 76,
+          "at": [
+            -12.7,
+            -136.5,
+            187.4
+          ],
+          "name": "cylinder head"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-D",
+      "confirmed_by": "checker-D",
+      "notes": "Page 27 (step 31) has red and green arrows over the engine and a red turning arrow on the drive gear: the nearest thing to a demo. The chain rear wheel to differential to drive shaft to engine is read from the part layout (20 tooth bevel gears on a shaft toward the 12 tooth bevel at the crankshaft end), not step by step."
+    },
+    {
+      "id": "42041-1/02",
+      "what": "Turning the steering knob swings the front wheels left and right through a rack",
+      "kind": "steering",
+      "where": {
+        "book": "6121342",
+        "page": 46,
+        "step": 47
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 319,
+        "at": [
+          40.0,
+          -411.2,
+          45.8
+        ],
+        "name": "12 tooth gear on top of the cab roof"
+      },
+      "must_move": [
+        {
+          "part": "87761.dat",
+          "index": 65,
+          "at": [
+            40.0,
+            -89.0,
+            -0.8
+          ],
+          "name": "steering rack"
+        },
+        {
+          "part": "56908.dat",
+          "index": 645,
+          "at": [
+            190.0,
+            -70.7,
+            40.0
+          ],
+          "name": "front wheel rim, right"
+        },
+        {
+          "part": "56908.dat",
+          "index": 651,
+          "at": [
+            -110.0,
+            -70.7,
+            40.0
+          ],
+          "name": "front wheel rim, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -69.0,
+            0.0
+          ],
+          "name": "long chassis beam"
+        },
+        {
+          "part": "56908.dat",
+          "index": 647,
+          "at": [
+            190.0,
+            -70.7,
+            520.4
+          ],
+          "name": "rear wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W3-03",
+      "confirmed_by": "reader-W4-02",
+      "notes": "Checker-D could not settle which knob, so the row stays draft. Step 47 on page 46 adds a black gear knob to a vertical shaft in book 1, before any seats exist; index 283 sits in the seats sub-model (built later), which weighs for index 69 as the step 47 knob, but no page shows what that knob does or that it steers. UNSURE which knob. The file has two gear knobs (index 69 low at the front, index 283 high on a vertical shaft in the seats). Page 46 (step 47) places a knob on top of a tall shaft. I picked index 69 because its axle chain runs through a joiner to a 12 tooth bevel gear sitting on the rack (positions only). No demo page. reader-W1-02: confirm wave: not confirmed. Page 46 step 47 adds an axle 3 and a black knob (the Gear 4 Knob, idx 283 and axle 281 sit together in the seats sub-model at x 40, z 57). Knob idx 69 (x 40, y -112, z 78) sits at the end of a consecutive axle line along z at x 40: axle 67, joiner 68, axle 70 carrying 12 tooth double bevel 71 on the rack 65 (z -0.8). So 69 is certainly in the rack drive. Whether 283 meshes 69 (28 LDU apart) or is only a decoration was not settled, so which knob a hand turns is open. Rims 645 and 651 are the front pair (z 40), 647 is a rear rim (z 520). Left draft. [reader-W2-03] Left draft, not confirmed. New evidence: knob 283 (axle 281, step 47 page 46) sits 28.3 LDU diagonally from knob 69 (dy 19, dz 21) with their axes at right angles, the spacing two knob gears at 90 degrees use, so 283 very likely drives 69. A vertical column also runs up from 283 (joiner 282, axle 9 idx 311, joiner 312, axle 3 idx 318) to a 12 tooth bevel 319 on the cab roof, so the part a hand turns is probably that roof bevel, not 69, which is down inside the chassis. Page 46 shows no arrow and no demo; I could not see the rack steering the wheels in any picture, so the page does not show the function itself. Control left as 69 only because it is on the proven drive line to the rack. | reader-W3-03 (2026-12-04): Traced the whole line: roof gear 319, axle 318, joiner, axle 311, joiner, axle 281, knob gear 283 meshing knob 69, axles to gear 71 on rack 65. So the hand part is the roof gear. Page 46 step 47 builds part of the column; no demo arrow. Rack to wheels not re-traced. | reader-W4-02 (2026-12-04): confirmed. Page 46 step 47 adds the axle 3 and black gear that top the tall column (parts 318 and 319). Traced to knob gears 283/69, 12 tooth 71, rack 65, cross blocks 57/58, and the pins of knuckle blocks 49/56 that carry the front wheels. Joiner 312 is drawn 45 degrees off its axle in the file."
+    }
+  ]
+}

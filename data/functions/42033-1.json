@@ -1,0 +1,29 @@
+{
+  "set": "42033-1",
+  "model": "models/omr/42033-1.mpd",
+  "title": "Record Breaker",
+  "books": {"6106802": "Record Breaker, the only book for this model (the separate 42033 + 42034 Extreme Off-Roader book is the B-model and is not covered)"},
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "42033-1/01",
+      "what": "Rolling the car backwards winds up the pull-back motor, and letting go drives the rear wheels forward",
+      "kind": "other",
+      "where": {"book": "6106802", "page": 49, "step": null},
+      "action": "turn",
+      "control": {"part": "55978.dat", "index": 125, "at": [-40.0, -48.0, 200.0], "name": "left rear tyre"},
+      "must_move": [
+        {"part": "55978.dat", "index": 127, "at": [80.0, -48.0, 200.0], "name": "right rear tyre"},
+        {"part": "60485.dat", "index": 19, "at": [20.0, -48.0, 200.0], "name": "rear axle through the pull-back motor"}
+      ],
+      "must_stay": [
+        {"part": "32278.dat", "index": 0, "at": [0.0, -24.5, 0.4], "name": "15 long beam of the chassis"},
+        {"part": "32278.dat", "index": 31, "at": [40.0, -24.5, 0.4], "name": "15 long beam of the chassis, other side"}
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-C",
+      "confirmed_by": "checker-C",
+      "notes": "Page 49 is the 'Pull Back' demo picture (no arrows, the car shown racing after release); the pull-back motor is built in steps 4 to 6 (pages 6 to 7). The only moving mechanism the book points out. The wing, canopy and steering wheel yoke are shown as plain building with no function arrow, so no rows for them. The pull-back spring itself is not a separate part in the file, so the winding is not checkable. Checked by checker-C: page 49 is the Pull Back demo; both rear tyres sit on the 9 long axle through the pull-back motor casing (same x=20 centre line), chassis beams are the frame. Pull-back winding cannot be done in a geometry engine (the spring is not a part), so this row cannot be fully scored; kept as the set's one stated function."
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "set": "42071-1",
+  "model": "models/omr/42071-1_Articulated-Truck.mpd",
+  "title": "Articulated Truck (alternate model of 42071)",
+  "books": {
+    "6221062": "Articulated Truck, book 2 of the set's two books"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "42071-1_Articulated-Truck/01",
+      "what": "Turning the left grey post behind the cab bends the truck in the middle (articulated steering) so the rear half swings around the front half",
+      "kind": "steering",
+      "where": {
+        "book": "6221062",
+        "page": 47,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "59443.dat",
+        "index": 27,
+        "at": [
+          20.0,
+          -70.0,
+          -140.0
+        ],
+        "name": "steering post, the one nearer the cab"
+      },
+      "must_move": [
+        {
+          "part": "64782.dat",
+          "index": 62,
+          "at": [
+            20.0,
+            -59.1,
+            107.4
+          ],
+          "name": "tipper panel"
+        },
+        {
+          "part": "32524.dat",
+          "index": 69,
+          "at": [
+            20.0,
+            -99.1,
+            7.4
+          ],
+          "name": "tipper beam 7"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32524.dat",
+          "index": 94,
+          "at": [
+            40.0,
+            -40.0,
+            -120.0
+          ],
+          "name": "front frame beam 7"
+        },
+        {
+          "part": "32524.dat",
+          "index": 143,
+          "at": [
+            20.0,
+            20.0,
+            -300.0
+          ],
+          "name": "cab beam 7"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-H",
+      "confirmed_by": "checker-H",
+      "notes": "Page 47 demo, left top picture shows the middle bend. The page does not name which of the two grey posts steers. I worked it out from gear distances in the file: the 20 tooth bevel under the front post sits 60 LDU from the 28 tooth turntable, which is exactly meshing distance. Which half the engine treats as fixed is open, so this row only claims the two halves move relative to each other. Checked: page 47 top-left (middle bend, turn arrow behind the cab). Flag resolved from the file: the post nearer the cab (index 27, z=-140) sits over the 20 tooth bevel at z=-140, which is 60 LDU from the 28 tooth turntable at z=-80 (meshing distance for 20T plus 28T), so it steers. Only the relative bend is claimed."
+    },
+    {
+      "id": "42071-1_Articulated-Truck/02",
+      "what": "Turning the right grey post (the one above the turntable) tips the flat bed up",
+      "kind": "linear actuator",
+      "where": {
+        "book": "6221062",
+        "page": 47,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "59443.dat",
+        "index": 30,
+        "at": [
+          20.0,
+          -70.0,
+          -80.0
+        ],
+        "name": "tipping post above the turntable"
+      },
+      "must_move": [
+        {
+          "part": "64782.dat",
+          "index": 62,
+          "at": [
+            20.0,
+            -59.1,
+            107.4
+          ],
+          "name": "tipper panel"
+        },
+        {
+          "part": "32140.dat",
+          "index": 65,
+          "at": [
+            60.0,
+            -79.1,
+            67.4
+          ],
+          "name": "tipper lift arm, bent beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 45,
+          "at": [
+            40.0,
+            0.0,
+            0.0
+          ],
+          "name": "rear frame beam 11"
+        },
+        {
+          "part": "32524.dat",
+          "index": 94,
+          "at": [
+            40.0,
+            -40.0,
+            -120.0
+          ],
+          "name": "front frame beam 7"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-H",
+      "confirmed_by": "checker-H",
+      "notes": "Page 47 demo, right top picture shows the bed tipping. Post choice read from the file: its axle passes through the turntable centre and drives a worm gear at the rear, which is how the bed can tip at any steering angle. Not stated on the page. Checked: page 47 top-right (bed tipping). Flag resolved from the file: the post over the turntable (index 30, z=-80) stands on the turntable axis above the 12 tooth bevel at y=20 (index 29), which does not touch the turntable teeth; its drive runs back through the 12T (index 39), the 3L joiner (index 36) and the worm gear (index 35) to the 20T at z=40 (index 11), so it tips the bed."
+    }
+  ]
+}

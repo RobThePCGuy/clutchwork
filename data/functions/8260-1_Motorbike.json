@@ -1,0 +1,10 @@
+{
+  "set": "8260-1_Motorbike",
+  "model": "models/omr/8260-1_Motorbike.mpd",
+  "title": "Tractor, Motorbike B-model",
+  "books": {
+    "4549718": "Motorbike, B-model book for 8260"
+  },
+  "not_in_file": "checker-V: page 15 step 17 builds a rear spring shock; the file has no spring or shock part.",
+  "functions": []
+}

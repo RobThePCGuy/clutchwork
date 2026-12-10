@@ -1,0 +1,104 @@
+{
+ "model": "models/omr/42055-1.mpd",
+ "corrections": [
+  {
+   "what": "Technic Chain Tread 5 Wide sits 3.2 LDU off the line of Technic Pin 3/4, which real parts cannot do, so the two do not join",
+   "parts": [
+    {
+     "part": "57518.dat",
+     "index": 2838,
+     "at": [
+      -99.8,
+      -533.8,
+      -874.3
+     ]
+    }
+   ],
+   "move": [
+    3.19,
+    0.01,
+    -0.11
+   ],
+   "joins": {
+    "part": "32002.dat",
+    "index": 2857,
+    "at": [
+     -76.7,
+     -517.9,
+     -889.6
+    ]
+   },
+   "found_by": "tools/find_corrections.py",
+   "status": "proposed",
+   "confirmed_by": "",
+   "where": null,
+   "notes": "Not confirmed. Neighbouring tread links 2837 and 2839 sit at the same x (-99.8) as this one, while the pins and beam of this tread unit centre on x=-96.7, so the whole tread run is offset, not this one link; moving only this link would pull it off its neighbours. Tread pages not located in the book."
+  },
+  {
+   "what": "Technic Beam 5 x 0.5 sits 4.0 LDU off the line of Technic Pin Long with Friction and Slot, which real parts cannot do, so the two do not join",
+   "parts": [
+    {
+     "part": "32017.dat",
+     "index": 1309,
+     "at": [
+      185.0,
+      -204.0,
+      0.0
+     ]
+    }
+   ],
+   "move": [
+    0.0,
+    4.0,
+    0.0
+   ],
+   "joins": {
+    "part": "6558.dat",
+    "index": 1305,
+    "at": [
+     200.0,
+     -200.0,
+     40.0
+    ]
+   },
+   "found_by": "tools/find_corrections.py",
+   "status": "proposed",
+   "confirmed_by": "",
+   "where": null,
+   "notes": "Not confirmed, instruction step not found. Topology favours the move (this thin beam is at y=-204 while the beam 64179, axle pin 3749 and part 4185 beside it are all at y=-200, so moving it +4 puts it on their line), but I did not see the join on a rendered page."
+  },
+  {
+   "what": "Technic Pin with Friction with Perpendicular Pin Hole Type 1 sits 5.8 LDU off the line of Technic Axle Pin with Friction, which real parts cannot do, so the two do not join",
+   "parts": [
+    {
+     "part": "15100.dat",
+     "index": 3938,
+     "at": [
+      60.0,
+      -580.1,
+      539.0
+     ]
+    }
+   ],
+   "move": [
+    0.0,
+    1.91,
+    -5.52
+   ],
+   "joins": {
+    "part": "43093.dat",
+    "index": 3939,
+    "at": [
+     70.0,
+     -578.2,
+     533.5
+    ]
+   },
+   "found_by": "tools/find_corrections.py",
+   "status": "proposed",
+   "confirmed_by": "",
+   "where": null,
+   "notes": "Not confirmed. The light sub-assembly (4 parts, mutually exactly on-line) is built in book 6198466 step 668 (PDF page 538) and attached at page 539, but the pictures do not show this pin joining the 15100 hole at readable detail. Topology suggests moving 15100 would be right, but not seen."
+  }
+ ]
+}

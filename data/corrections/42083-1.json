@@ -1,0 +1,137 @@
+{
+ "model": "models/omr/42083-1.mpd",
+ "corrections": [
+  {
+   "what": "Technic Pin Long with Stop Bush sits 3.1 LDU off the line of Technic Panel Fairing Smooth #1 (Short), which real parts cannot do, so the two do not join",
+   "parts": [
+    {
+     "part": "32054.dat",
+     "index": 2327,
+     "at": [
+      100.0,
+      -183.0,
+      500.0
+     ]
+    }
+   ],
+   "move": [
+    -0.0,
+    3.08,
+    -0.65
+   ],
+   "joins": {
+    "part": "87080.dat",
+    "index": 2340,
+    "at": [
+     80.0,
+     -199.9,
+     499.3
+    ]
+   },
+   "found_by": "tools/find_corrections.py",
+   "status": "proposed",
+   "confirmed_by": "",
+   "where": null,
+   "notes": "Not confirmed. Could not find the build step for the fairing panels and these pins after looking at books 6257443 and 6257444 around the front, rear and body steps. Also note the fairing is tilted (its holes run 20 in y over 40 in z), yet the finder gives the same move to the pins at z=500 and z=520, so the move may not suit both pins; needs a page and a re-check."
+  },
+  {
+   "what": "Technic Pin Long with Stop Bush sits 3.1 LDU off the line of Technic Panel Fairing Smooth #1 (Short), which real parts cannot do, so the two do not join",
+   "parts": [
+    {
+     "part": "32054.dat",
+     "index": 2328,
+     "at": [
+      100.0,
+      -183.0,
+      520.0
+     ]
+    }
+   ],
+   "move": [
+    -0.0,
+    3.08,
+    -0.65
+   ],
+   "joins": {
+    "part": "87080.dat",
+    "index": 2340,
+    "at": [
+     80.0,
+     -199.9,
+     499.3
+    ]
+   },
+   "found_by": "tools/find_corrections.py",
+   "status": "proposed",
+   "confirmed_by": "",
+   "where": null,
+   "notes": "Not confirmed. Could not find the build step for the fairing panels and these pins after looking at books 6257443 and 6257444 around the front, rear and body steps. Also note the fairing is tilted (its holes run 20 in y over 40 in z), yet the finder gives the same move to the pins at z=500 and z=520, so the move may not suit both pins; needs a page and a re-check."
+  },
+  {
+   "what": "Technic Pin Long with Stop Bush sits 3.1 LDU off the line of Technic Panel Fairing Smooth #2 (Short), which real parts cannot do, so the two do not join",
+   "parts": [
+    {
+     "part": "32054.dat",
+     "index": 2329,
+     "at": [
+      -100.0,
+      -183.0,
+      500.0
+     ]
+    }
+   ],
+   "move": [
+    -0.0,
+    3.08,
+    -0.65
+   ],
+   "joins": {
+    "part": "87086.dat",
+    "index": 2339,
+    "at": [
+     -80.0,
+     -199.9,
+     499.3
+    ]
+   },
+   "found_by": "tools/find_corrections.py",
+   "status": "proposed",
+   "confirmed_by": "",
+   "where": null,
+   "notes": "Not confirmed. Could not find the build step for the fairing panels and these pins after looking at books 6257443 and 6257444 around the front, rear and body steps. Also note the fairing is tilted (its holes run 20 in y over 40 in z), yet the finder gives the same move to the pins at z=500 and z=520, so the move may not suit both pins; needs a page and a re-check."
+  },
+  {
+   "what": "Technic Pin Long with Stop Bush sits 3.1 LDU off the line of Technic Panel Fairing Smooth #2 (Short), which real parts cannot do, so the two do not join",
+   "parts": [
+    {
+     "part": "32054.dat",
+     "index": 2330,
+     "at": [
+      -100.0,
+      -183.0,
+      520.0
+     ]
+    }
+   ],
+   "move": [
+    -0.0,
+    3.08,
+    -0.65
+   ],
+   "joins": {
+    "part": "87086.dat",
+    "index": 2339,
+    "at": [
+     -80.0,
+     -199.9,
+     499.3
+    ]
+   },
+   "found_by": "tools/find_corrections.py",
+   "status": "proposed",
+   "confirmed_by": "",
+   "where": null,
+   "notes": "Not confirmed. Could not find the build step for the fairing panels and these pins after looking at books 6257443 and 6257444 around the front, rear and body steps. Also note the fairing is tilted (its holes run 20 in y over 40 in z), yet the finder gives the same move to the pins at z=500 and z=520, so the move may not suit both pins; needs a page and a re-check."
+  }
+ ]
+}

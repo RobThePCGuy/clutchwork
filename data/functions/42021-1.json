@@ -1,0 +1,208 @@
+{
+  "set": "42021-1",
+  "model": "models/omr/42021-1.mpd",
+  "title": "Snowmobile",
+  "books": {
+    "6094171": "Snowmobile, the only book for this model (the other book in the folder, 6073145, builds the Snow Motorcycle)"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "42021-1/01",
+      "what": "Turning the handlebar steers both skis left and right",
+      "kind": "steering",
+      "where": {
+        "book": "6094171",
+        "page": 35,
+        "step": 26
+      },
+      "action": "turn",
+      "control": {
+        "part": "57585.dat",
+        "index": 162,
+        "at": [
+          0.0,
+          -100.0,
+          0.0
+        ],
+        "name": "handlebar hub (bush with three axles) on the steering column"
+      },
+      "must_move": [
+        {
+          "part": "15460.dat",
+          "index": 12,
+          "at": [
+            120.0,
+            0.0,
+            -20.0
+          ],
+          "name": "right ski steering arm"
+        },
+        {
+          "part": "15460.dat",
+          "index": 13,
+          "at": [
+            -120.0,
+            0.0,
+            -20.0
+          ],
+          "name": "left ski steering arm"
+        },
+        {
+          "part": "32005.dat",
+          "index": 30,
+          "at": [
+            20.0,
+            0.0,
+            -40.0
+          ],
+          "name": "steering link, right"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "14720.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "central chassis block"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W1-08",
+      "confirmed_by": "reader-W2-10",
+      "notes": "No function or demo page in this book (last pages are adverts). Page 43 shows the finished model. Handlebar identified from the axle with a tooth at each end; I did not check it against the step that builds it, and the link from handlebar to steering arms is assumed. Checker-A: Left draft: checked the book's last pages (37 to 43), they show only build steps and no function arrow for this model, and the control-to-mover link was not traced. reader-W1-08 changed: control moved from the axle with two grip teeth (index 65, a front body part) to the handlebar hub (bush with three axles, index 162, sub-model 10). Traced: the handlebar hub sits on the vertical column through the H beam (axle 4 index 1, bush, axle joiner index 26), a 2-hole liftarm (index 2) at the bottom carries a pin (index 4) into the cross block (index 5) that holds two towballs, and the two 6L steering links (27, 30) run to the steering arms (12, 13). Handlebar is built at step 26 (page 35); no demo page, no arrow. (first drafted by drafter-A). reader-W2-10 confirmed: page 35 step 26 builds the handlebar on the steering column. Traced from the listing: handlebar hub 162 (y -100) joins by axle joiner 59443 (y -70) to the axle 87083 (y -70 to 10) that runs down through the H beam; the 2-hole liftarm 60483 (idx 2, y -20) on that axle carries pin 3673 (idx 4) into cross block 32184 (idx 5), whose axle ends hold the two towballs (idx 6, 7); the 6L steering links 27 and 30 run from the towballs to the steering arms 12 and 13 (link 30 spans x 20 to 120 = 5 studs, arm 12 at x 120). No demo arrow, book only shows the build."
+    },
+    {
+      "id": "42021-1/02",
+      "what": "Turning the track gears at the back runs the rubber track around",
+      "kind": "chain or track",
+      "where": {
+        "book": "6094171",
+        "page": 25,
+        "step": 9
+      },
+      "action": "turn",
+      "control": {
+        "part": "87407.dat",
+        "index": 96,
+        "at": [
+          10.0,
+          25.0,
+          174.5
+        ],
+        "name": "front track gear"
+      },
+      "must_move": [
+        {
+          "part": "15379.dat",
+          "index": 111,
+          "at": [
+            0.0,
+            49.0,
+            185.5
+          ],
+          "name": "track tread, bottom run"
+        },
+        {
+          "part": "15379.dat",
+          "index": 125,
+          "at": [
+            0.0,
+            49.0,
+            409.5
+          ],
+          "name": "track tread, bottom run, rear end"
+        },
+        {
+          "part": "87407.dat",
+          "index": 97,
+          "at": [
+            10.0,
+            25.0,
+            414.5
+          ],
+          "name": "rear track gear"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "14720.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "central chassis block"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-A",
+      "confirmed_by": "reader-W1-08",
+      "notes": "No demo page. The book shows the track built from page 40 on; no arrow. Which of the four gears a hand would turn was not checked. Checker-A: Left draft: checked the book's last pages (37 to 43), they show only build steps and no function arrow for this model, and the control-to-mover link was not traced. Confirmed by reader-W1-08 (where only changed): page fixed from 43 (finished model) to 25 (step 9: the finished track with its four sprocket gears). Kept control: the four 20-tooth bevel gears (96, 97, 98, 99) are the track sprockets, any one drives the track. Checked 96 and treads 111, 125 and gear 97 against the parts listing: right part, right place."
+    },
+    {
+      "id": "42021-1/03",
+      "what": "Pushing down on the body compresses the front shock absorbers",
+      "kind": "shock absorber",
+      "where": {
+        "book": "6094171",
+        "page": 30,
+        "step": 21
+      },
+      "action": "press",
+      "control": {
+        "part": "14720.dat",
+        "index": 0,
+        "at": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "name": "central chassis block (the body being pressed)"
+      },
+      "must_move": [
+        {
+          "part": "4254.dat",
+          "index": 158,
+          "at": [
+            60.0,
+            -80.0,
+            0.0
+          ],
+          "name": "shock absorber piston rod, right"
+        },
+        {
+          "part": "4254.dat",
+          "index": 160,
+          "at": [
+            -60.0,
+            -80.0,
+            0.0
+          ],
+          "name": "shock absorber piston rod, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32271.dat",
+          "index": 177,
+          "at": [
+            140.0,
+            60.0,
+            0.0
+          ],
+          "name": "ski, right (ground side)"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W2-10",
+      "confirmed_by": "reader-W3-02",
+      "notes": "No demo page and no arrow; the shock absorbers are visible in the finished model only. Control is a guess at a body part; the instructions never say it is a function. Checker-A: Left draft: checked the book's last pages (37 to 43), they show only build steps and no function arrow for this model, and the control-to-mover link was not traced. reader-W1-08 changed: action was turn on a guessed body beam; now press with the chassis block as the pushed body (same convention as other press rows). Pressed body carries the top pins of the front shocks (index 23, 24) and the shock piston rods; the cylinders (159, 161) pin to the ski hubs (index 14, 15 to connectors 18, 21). Shocks go in at step 21 (page 30). No demo page, no arrow; not traced from the book which beam of the body the shock tops sit on. (first drafted by drafter-A). reader-W2-10 changed: press row: must_stay now starts with the right ski (3x7 bent liftarm 32271, idx 177, lowest part at y 60, on the ground side) then the two shock cylinders. Page 29-31 steps 20-22 show the shock tops going onto pins on the green bent beams at the top of the body and page 30 shows the cylinder bottoms going into the grey ski hub. Not confirmed: the beam carrying the rod-end pin (idx 22/25) was not traced to the chassis block through the axles (idx 19, 20) it sits on. Lead 2026-12-03: shock halves removed from must_stay (they tilt on their pins as the suspension works; FORMAT.md press rule). | reader-W3-02 (2026-12-04): confirmed. Page 30 step 21 shows the front shocks going on to the pins of the green bent beams. Chain from the listing: chassis block 0 holds beam 39 (pin 40, axle 36), beam 39 and cross block 38 share axle 36, axle 19 is axle-held in 38 and in bent beam 22, and pin 23 through beam 22 holds the rod eye of 158; the left side mirrors it (35, 31, 34, 33, 20, 25, 24, 160)."
+    }
+  ]
+}

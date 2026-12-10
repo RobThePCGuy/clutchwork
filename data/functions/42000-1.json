@@ -1,0 +1,139 @@
+{
+  "set": "42000-1",
+  "model": "models/omr/42000-1.mpd",
+  "title": "Grand Prix Racer",
+  "books": {
+    "6037210": "Book 1 of 3",
+    "6037212": "Book 2 of 3",
+    "6044017": "Book 3 of 3 (function page is page 46)"
+  },
+  "not_in_file": "The Power Functions motor is not in the file (only gears and the engine). The Race Truck B-model has its own book in the set folder but no LDraw file, so it has no key here.",
+  "functions": [
+    {
+      "id": "42000-1/01",
+      "what": "Turning a rear wheel by hand spins the V8 engine, so the eight pistons pump up and down",
+      "kind": "piston engine",
+      "where": {
+        "book": "6037210",
+        "page": 69,
+        "step": 3
+      },
+      "action": "turn",
+      "control": {
+        "part": "44771.dat",
+        "index": 1378,
+        "at": [
+          270.0,
+          -60.0,
+          640.0
+        ],
+        "name": "right tyre on the differential axle (z=640)"
+      },
+      "must_move": [
+        {
+          "part": "2851.dat",
+          "index": 412,
+          "at": [
+            25.2,
+            -119.0,
+            470.0
+          ],
+          "name": "engine piston"
+        },
+        {
+          "part": "2851.dat",
+          "index": 415,
+          "at": [
+            38.0,
+            -128.6,
+            350.0
+          ],
+          "name": "engine piston, other end"
+        },
+        {
+          "part": "2854.dat",
+          "index": 403,
+          "at": [
+            0.0,
+            -100.0,
+            410.0
+          ],
+          "name": "crankshaft centre"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "floor beam of the chassis"
+        },
+        {
+          "part": "32278.dat",
+          "index": 38,
+          "at": [
+            -60.0,
+            0.0,
+            380.0
+          ],
+          "name": "red chassis beam beside the engine"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W1-01",
+      "confirmed_by": "reader-W2-09",
+      "notes": "Weak evidence: page 46 (the Power Functions page) shows the engine only in photo 3 with the body raised; there is no demo arrow on the pistons. I did not trace the gears from the wheel axle to the crankshaft in the build steps, and the real drive may come from the Power Functions motor only. Check before confirming. Checker-A: Left draft. Parts match the listing (crankshaft and 8 round pistons at z 350-470, a 28T differential and tyre at z=640, bevel gears and axles between them), but page 46 has no demo arrow on the engine and I could not settle the gear path from the axle to the crankshaft from the listing alone. reader-W1-01 (first drafted by drafter-A): fixed the page, left draft. Book 1 (6037210) page 69 step 3 builds the crankshaft and the eight pistons (the V8 sub-assembly is pages 68 to 72); page 46 does not show the engine working. From the listing the drive is the same shape as in set 42039: the differential (62821 at z 640) meshes a 20 tooth double bevel (272, z 600), an axle carries that to a second 20 tooth double bevel (270, z 560), which meshes a 12 tooth double bevel (453, [0,-100,560]) in line with the crankshaft (396 at z 470) through an Axle 5 (z 530). I did not confirm the last link (axle end to crankshaft slot) against a build step, so it stays draft. | reader-W2-09 (2026-12-03): Confirmed. Page 69 step 3 (book 6037210) builds the crankshaft with the eight round pistons and pushes the Axle 5 (circled 5) into its output end: matches the listing (crankshaft 396 at z 470, Axle 5 index 411 at [0,-100,530], 100 LDU long so z 480 to 580). Traced chain: tyre 1378 and rim 1373 on hub 351, driver 352, Axle 6 (353), driver 354 and joint 273 into differential 62821 (z 640); its bevel meshes 20 tooth double bevel 272 (z 600) on Axle 3 with Stud 269 shared with 20 tooth 270 (z 560); 270 meshes 12 tooth double bevel 453 (y -100, 40 LDU away, correct for 12 plus 20 tooth) which sits on Axle 5 (411). The driving ring and changeover catch are on a separate gear line at x -100. Same layout as confirmed 42039-1/01. No demo page; the real drive is by hand pushing the car."
+    },
+    {
+      "id": "42000-1/02",
+      "what": "Sliding the yellow lever under the body one way raises the white bodywork to show the engine, and the other way lowers it",
+      "kind": "linkage",
+      "where": {
+        "book": "6044017",
+        "page": 46,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "floor beam of the chassis"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "drafter-A",
+      "confirmed_by": "",
+      "notes": "MOTOR ONLY: page 46 panels 2 and 3 show the yellow lever moved by hand (arrow) and the white bodywork then folding up or down, but the bodywork is moved by the Power Functions motor, which is not in the file, so no hand-turnable part drives it. A yellow bent beam (Beam 3 x 5 Bent 90, index 252 at [-220,-80,490]) is a candidate for the lever but I could not tie it to the bodywork. Page 46 panels 2 and 3: arrow left on the yellow lever (panel 2) and right (panel 3, body lifts). I could not match the lever or the lifting panels to parts in the file with confidence, so no control and no parts. It may instead be a switch that engages the motor drive; the page does not say in words."
+    },
+    {
+      "id": "42000-1/03",
+      "what": "Sliding the orange switch on the battery box turns the motor on and off",
+      "kind": "other",
+      "where": {
+        "book": "6044017",
+        "page": 46,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-A",
+      "confirmed_by": "",
+      "notes": "MOTOR ONLY: Page 46 panel 1, double arrow on the orange switch. The battery box and motor are not in the file. Counted only. A switch with no part in the file; nothing to move by hand."
+    }
+  ]
+}

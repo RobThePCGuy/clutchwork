@@ -1,0 +1,91 @@
+{
+  "set": "42031-1",
+  "model": "models/omr/42031-1_Tow-Truck.mpd",
+  "title": "Tow Truck (B-model of 42031)",
+  "books": {
+    "6112234": "Tow Truck, book 2 of 2 (cover shows the tow truck with the spring and hook boom)",
+    "6112210": "Cherry Picker book (not this file)"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "42031-1_Tow-Truck/01",
+      "what": "Turning the black gear on top of the spring column raises and lowers the tow boom",
+      "kind": "gear train",
+      "where": {
+        "book": "6112234",
+        "page": 24,
+        "step": 19
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 68,
+        "at": [
+          0.0,
+          -130.0,
+          -20.0
+        ],
+        "name": "black 12 tooth bevel gear on top of the vertical axle"
+      },
+      "must_move": [
+        {
+          "part": "32065.dat",
+          "index": 92,
+          "at": [
+            -15.0,
+            -123.6,
+            121.8
+          ],
+          "name": "boom beam, left"
+        },
+        {
+          "part": "11478.dat",
+          "index": 94,
+          "at": [
+            -25.0,
+            -81.2,
+            53.9
+          ],
+          "name": "boom side beam, left"
+        },
+        {
+          "part": "11478.dat",
+          "index": 97,
+          "at": [
+            25.0,
+            -81.2,
+            53.9
+          ],
+          "name": "boom side beam, right"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "40490.dat",
+          "index": 0,
+          "at": [
+            -20.0,
+            20.0,
+            20.0
+          ],
+          "name": "chassis beam 9"
+        },
+        {
+          "part": "41239.dat",
+          "index": 8,
+          "at": [
+            -20.0,
+            0.0,
+            0.0
+          ],
+          "name": "chassis beam 13"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-B",
+      "confirmed_by": "checker-B",
+      "notes": "No demo picture with arrows (circular-arrow icons only mean 'turn the model'). Evidence is step 19 on page 24, where the black gear is pressed onto the top of the axle, with the worm gear in the lifting mechanism built in book steps 3 to 7 (pages 14 to 15) and the boom added in step 20 (page 27). Which gear the book calls what was matched by shape and position only. Checked by checker-B: page 24 step 19 presses the black gear onto the top of the vertical axle (worm gear 52 below it meshes the 24 tooth gear 64 at the boom pivot, built in steps on pages 20 to 23), and page 27 step 20 hangs the boom on that pivot. In the file index 68 is the only 12 tooth double bevel and sits at the top of the lifting mechanism (y=-130). Boom beams 92, 94, 97 are the crane sub-model and swing; chassis beams 0 and 8 stay. (id was 42031-1/01 until 2026-12-03)"
+    }
+  ]
+}

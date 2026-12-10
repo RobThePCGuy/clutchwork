@@ -1,0 +1,38 @@
+{
+ "model": "models/omr/42131-1.mpd",
+ "corrections": [
+  {
+   "what": "~Technic Linear Actuator 8 x 2 x 2 Piston Head sits 3.4 LDU off the line of Technic Axle 4 with Stop, which real parts cannot do, so the two do not join",
+   "parts": [
+    {
+     "part": "62274.dat",
+     "index": 6122,
+     "at": [
+      372.0,
+      -324.9,
+      -469.6
+     ]
+    }
+   ],
+   "move": [
+    -0.12,
+    1.49,
+    3.05
+   ],
+   "joins": {
+    "part": "87083.dat",
+    "index": 6638,
+    "at": [
+     373.0,
+     -334.0,
+     -483.5
+    ]
+   },
+   "found_by": "tools/find_corrections.py",
+   "status": "proposed",
+   "confirmed_by": "",
+   "where": null,
+   "notes": "Left proposed. The part to move is the piston head of a linear actuator, rigid with its piston rod (62275 at 371,-316.4,-452.6), so moving only the head would pull it off its rod; its position also depends on actuator extension. The axle belongs to the separate blade sub-assembly. No rendered page checked, so no join seen."
+  }
+ ]
+}

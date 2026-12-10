@@ -1,0 +1,51 @@
+{
+  "set": "42095-1",
+  "model": "models/omr/42095-1.mpd",
+  "title": "Remote-Controlled Stunt Racer",
+  "books": {"6270328": "Remote-controlled Stunt Racer, the only book for the main model (42095_X_Remote-controlled Racer is the B-model book)"},
+  "not_in_file": "The remote control and its batteries are not in the file. The file has the two large motors, the battery box and the IR receiver.",
+  "functions": [
+    {
+      "id": "42095-1/01",
+      "what": "The left motor drives the left track, so the racer turns that side forward or back",
+      "kind": "chain or track",
+      "where": {"book": "6270328", "page": 12, "step": 9},
+      "action": "turn",
+      "control": {"part": "94925.dat", "index": 279, "at": [-100.0, -85.0, -80.0], "name": "16 tooth gear on the left motor hub"},
+      "must_move": [
+        {"part": "42095 - 42529.dat", "index": 336, "at": [-140.0, -90.6, -40.4], "name": "left yellow drive wheel"},
+        {"part": "88323.dat", "index": 600, "at": [-140.0, -67.0, -351.7], "name": "left track link"}
+      ],
+      "must_stay": [
+        {"part": "42095 - 42529.dat", "index": 337, "at": [140.0, -90.6, -40.4], "name": "right yellow drive wheel"},
+        {"part": "88323.dat", "index": 570, "at": [140.0, -67.0, -351.7], "name": "right track link"},
+        {"part": "32524.dat", "index": 220, "at": [0.0, -183.7, 47.5], "name": "body beam"}
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-M",
+      "confirmed_by": "checker-LM",
+      "notes": "Page 67 step 15 shows the finished racer with its remote; pages 7 to 18 build the motor and its gears and the finished-model page 64-67 sequence shows the yellow drive wheels. No function demo picture. Trace by position: the left motor hub (1) carries the 16 tooth gear 279 at x -100, which meshes the 16 tooth gear 274 (40 LDU away) on the axle 273 that ends in the left yellow wheel 336. Motor A is driven by the remote, so the checker needs the motor hub turned. checker-LM: confirmed. Control changed from the motor hub to the first gear the motor turns (16 tooth 279, 30 LDU out on the hub axis). Page changed to page 12 step 9, which shows that gear meshing the gear on the drive beam (turn icon). Checked by position: 279 to gear 274 is 40 LDU, 274 sits on axle 273 to the left yellow wheel 336 at x -140. Left and right here are the file x sides."
+    },
+    {
+      "id": "42095-1/02",
+      "what": "The right motor drives the right track, so the racer turns that side forward or back",
+      "kind": "chain or track",
+      "where": {"book": "6270328", "page": 19, "step": 23},
+      "action": "turn",
+      "control": {"part": "94925.dat", "index": 238, "at": [100.0, -96.1, -0.8], "name": "16 tooth gear on the right motor hub"},
+      "must_move": [
+        {"part": "42095 - 42529.dat", "index": 337, "at": [140.0, -90.6, -40.4], "name": "right yellow drive wheel"},
+        {"part": "88323.dat", "index": 570, "at": [140.0, -67.0, -351.7], "name": "right track link"}
+      ],
+      "must_stay": [
+        {"part": "42095 - 42529.dat", "index": 336, "at": [-140.0, -90.6, -40.4], "name": "left yellow drive wheel"},
+        {"part": "88323.dat", "index": 600, "at": [-140.0, -67.0, -351.7], "name": "left track link"},
+        {"part": "32524.dat", "index": 220, "at": [0.0, -183.7, 47.5], "name": "body beam"}
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-M",
+      "confirmed_by": "checker-LM",
+      "notes": "Same layout mirrored: the right hub (105) carries 16 tooth gear 238 (x 100), which meshes 234 on the axle to the right yellow wheel 337. Running the two motors in opposite directions is how the racer steers and spins; the book does not draw it, so no separate row. checker-LM: confirmed. Control changed to the first gear the motor turns (16 tooth 238, 30 LDU out on the hub axis). Page changed to page 19 (step 23, second motor and gear on its beam, turn icon). Checked by position: 238 to gear 234 is 40 LDU, 234 sits on axle 233 to the right yellow wheel 337 at x 140."
+    }
+  ]
+}

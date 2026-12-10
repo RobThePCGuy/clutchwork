@@ -1,0 +1,159 @@
+{
+  "set": "42102-1",
+  "model": "models/omr/42102-1.mpd",
+  "title": "Mini CLAAS XERION",
+  "books": {
+    "6306676": "Mini CLAAS XERION, the only book for the main model (42102_X_Harvester is the B-model book)"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "42102-1/01",
+      "what": "Rolling the tractor forward on its front wheels spins the two round mower discs at the front",
+      "kind": "gear train",
+      "where": {
+        "book": "6306676",
+        "page": 52,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "55982.dat",
+        "index": 125,
+        "at": [
+          80.0,
+          0.0,
+          140.0
+        ],
+        "name": "front right wheel rim"
+      },
+      "must_move": [
+        {
+          "part": "32498.dat",
+          "index": 107,
+          "at": [
+            80.0,
+            12.6,
+            241.2
+          ],
+          "name": "mower disc, right"
+        },
+        {
+          "part": "32498.dat",
+          "index": 108,
+          "at": [
+            -40.0,
+            12.6,
+            241.2
+          ],
+          "name": "mower disc, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "48989.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "chassis cross block"
+        },
+        {
+          "part": "14720.dat",
+          "index": 10,
+          "at": [
+            20.0,
+            -20.0,
+            60.0
+          ],
+          "name": "chassis H-shaped beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-N",
+      "confirmed_by": "checker-KN",
+      "notes": "Page 52 is the back-cover demo: arrows show the mower discs turning, and a circle marker points at the front wheel axle. Traced: the front axle (axle 7, index 112) carries the wheels and a 20 tooth bevel (113), which meshes a 12 tooth bevel (91) driving a shaft through a universal joint (90) to a 12 tooth double bevel (88), then to the 12 tooth gear (109) between the two 36 tooth discs (steps 46-50, pages 45-49). Both front wheels sit on the one axle, so either rim works as the control. checker-KN: Page 52 is the back cover demo with turning arrows on the discs and a forward arrow: confirmed. Checked the drive in the listing: the front axle 112 carries both front rims (123 and 127, with bushes 114 and 115) and the 20 tooth bevel 113; bevel 91 at z 167 meshes it (a bevel pair at 90 degrees), shaft with universal joint 90 to double bevel 88 (z 220), which meshes the 12 tooth double bevel 109 (x 20) sitting 60 LDU between the two 36 tooth discs 107 and 108 (12 tooth radius 15 plus 36 tooth radius 45). Steps 39 to 50 (pages 38 to 47) build the unit."
+    },
+    {
+      "id": "42102-1/02",
+      "what": "Turning the knob on the cab roof steers the tractor",
+      "kind": "steering",
+      "where": {
+        "book": "6306676",
+        "page": 52,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 120,
+        "at": [
+          20.0,
+          -140.0,
+          100.0
+        ],
+        "name": "12 tooth double bevel knob on the cab roof"
+      },
+      "must_move": [
+        {
+          "part": "55982.dat",
+          "index": 121,
+          "at": [
+            -40.0,
+            0.0,
+            20.0
+          ],
+          "name": "rear wheel rim, left (x -40, z 20)"
+        },
+        {
+          "part": "55982.dat",
+          "index": 123,
+          "at": [
+            80.0,
+            0.0,
+            20.0
+          ],
+          "name": "rear wheel rim, right (x 80, z 20)"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "55982.dat",
+          "index": 125,
+          "at": [
+            80.0,
+            0.0,
+            140.0
+          ],
+          "name": "front wheel rim, right (x 80, z 140)"
+        },
+        {
+          "part": "55982.dat",
+          "index": 127,
+          "at": [
+            -40.0,
+            0.0,
+            140.0
+          ],
+          "name": "front wheel rim, left (x -40, z 140)"
+        },
+        {
+          "part": "32524.dat",
+          "index": 20,
+          "at": [
+            0.0,
+            -60.0,
+            80.0
+          ],
+          "name": "Beam 7 of the main frame (z 80)"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W1-06",
+      "confirmed_by": "reader-W3-03",
+      "notes": "Page 52 shows a wide arrow and a turning arrow at the rear under the cab, and the roof knob is built in step 53 (page 50). The knob gear (index 120, [20,-140,100]) drives a vertical axle down to a 16 tooth gear (index 13) that passes through gears 22 and 15 to a vertical axle at z 20 (index 14). I could not trace what that axle turns or which half of the tractor swings, so the control is null rather than a guess. The mower arm may also swing up by hand (curved arrow in the inset on page 52), but it is not clearly pointed out, so no row. checker-KN: Control still null. Traced further: knob 120 and axle 118 and joiner 117 to axle 12 with 16 tooth gear 13 (z 100), which meshes gears 22 (z 60) and 15 (z 20) in a row 40 LDU apart, on vertical axle 14 down to the part 8 (beam with boss at x 20, z 20). What swings on that axle (the cab frame or the rear section) cannot be told from the listing, so no moving part is named. A knob gear 120 could be the control once the moving half is known. reader-W1-06 changed it (first drafted by drafter-N): traced it. Knob gear 120 (20, -140, 100) on axle 118 and joiner 117 down to axle 12 with 16 tooth gear 13 (z 100); 13 meshes 16 tooth gear 22 (z 60) which meshes 16 tooth gear 15 (z 20), each 40 LDU apart, the right centre distance for two 16 tooth gears; gear 15 sits on vertical axle 14 at x 20, z 20, exactly midway between the two wheels of the z 20 axle (rims at x -40 and 80). So turning the knob yaws that whole wheel axle about a vertical pivot between its wheels. The z 20 pair is the rear: the mower and the drive gear 113 are at z 140 and more, and page 52 puts the wide arrow and the turning arrow at the rear wheels, so the rear wheels move and the front pair at z 140 and the main frame stay. Not confirmed: I did not prove the lower end of axle 14 is fixed to the rear axle block (part 8, index 8, at the pivot) from the listing alone. first drafted by drafter-N, traced by reader-W1-06 reader-W2-01: left draft. Re-checked: page 52 shows the swing arrow at the rear wheels and the roof knob, so the page is right. Coaxial chain checked in the listing: knob 120, axle 118, joiner 117, axle 12, 16 tooth gear 13 all on x 20, z 100 (axle lengths overlap the joiner), then gears 13, 22, 15 at y -40 spaced 40 LDU, gear 15 on axle 14 at x 20, z 20 whose lower end reaches the custom part 42102 - 33299b at [20, 0, 20] between the two wheel stub blocks (0 and 5) at x 0 and 40. Remaining doubt: parts 3 and 4 (24 tooth gear beams at [20, 20, +-20]) sit on the same vertical axis below it, so which part is fixed to the axle and which is the frame was not settled. | reader-W3-03 (2026-12-04): confirmed. The blocks and beams form a parallelogram: hubs pivot on pins in H beam 10, beam 9 is the tie rod, and the crank 33299b (8) on axle 14 is pinned into the tie rod, so gear 15 swings both rear hubs. Page 52 shows the swing arrow at the rear."
+    }
+  ]
+}

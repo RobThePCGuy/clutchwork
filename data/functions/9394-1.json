@@ -1,0 +1,318 @@
+{
+  "set": "9394-1",
+  "title": "Jet Plane (9394 main model)",
+  "books": {
+    "6004006": "Book 1 of 2, steps 1-58",
+    "6004005": "Book 2 of 2, steps 59-97; page 55 is the function page with four arrowed pictures"
+  },
+  "not_in_file": "Nothing needed is missing: all functions are hand-worked. The flexible hoses on the canopy and wings are LSynth shapes.",
+  "model": "models/omr/9394-1.mpd",
+  "functions": [
+    {
+      "id": "9394-1/01",
+      "what": "Moving the joystick in the cockpit tilts the tail stabilisers",
+      "kind": "linkage",
+      "where": {
+        "book": "6004005",
+        "page": 55,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "6553.dat",
+        "index": 194,
+        "at": [
+          20.0,
+          -60.0,
+          -100.0
+        ],
+        "name": "front joystick (connector on the rocker axle)"
+      },
+      "must_move": [
+        {
+          "part": "64392.dat",
+          "index": 541,
+          "at": [
+            -60.0,
+            -100.0,
+            660.0
+          ],
+          "name": "left tail stabiliser panel"
+        },
+        {
+          "part": "64682.dat",
+          "index": 546,
+          "at": [
+            100.0,
+            -100.0,
+            660.0
+          ],
+          "name": "right tail stabiliser panel"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "main frame beam 11"
+        },
+        {
+          "part": "64392.dat",
+          "index": 484,
+          "at": [
+            -280.2,
+            -80.0,
+            239.5
+          ],
+          "name": "left wing panel"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W3-06",
+      "confirmed_by": "reader-W4-03",
+      "notes": "reader-W4-03 (2026-12-04): confirmed. Page 55 top left. Traced stick 194, rocker 190/197, lower axle 192, beam 196, lever 201, beam 305, pins 306/307, beam 308, liftarm 310 on stabiliser axle 244. | Top-left picture on page 55: double arrows on the joystick and on both tail stabilisers. The joystick is the pair of blue 2x4 bent liftarms (218 and 220) built in book 1 step 34 and fixed in step 35. The linkage from the stick to the tail (long axles and the rods of book 2 steps 94-97) was NOT traced step by step; part identities come from position and colour only. [checker-AB] Checked: page 55 top-left does show joystick and both tail surfaces with double arrows, and 218/220 are the only blue (colour 1) liftarms, in the cockpit. Panels 541/546 sit at the tail, z 660. The rod run from stick to tail was still not traced, so left draft. reader-W1-10: re-read page 55 top left, matches; rod run from stick to tail still not traced, left draft. reader-W2-08: not confirmed. Re-read page 55 top left (matches). Parts 218/541/546 exist, but the rod run from stick to tail still not traced through book 2 steps 94-97; left draft. | reader-W3-06 (2026-12-04): changed control from 218 to 194. 218/220 are the pilot's seat or figure beams, rigid on cross block 212 on the fore-aft axle 210; they drive nothing. The stick is connector 194 (front, z -100): axle 191, rocker liftarms 190/197 on pivot pin 193, lower axle 192, beam 196, lever 201 on axle 184, beam 305, pins 306/307, beam 308, liftarm 310 on stabiliser axle 244 (joiner 245 and axle 246 carry the right panel). Every link checked in the part positions. Page 55 top left matches."
+    },
+    {
+      "id": "9394-1/02",
+      "what": "Turning the big wheel rim at the tail tilts the wings",
+      "kind": "linkage",
+      "where": {
+        "book": "6004005",
+        "page": 55,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "56145.dat",
+        "index": 284,
+        "at": [
+          20.0,
+          -40.0,
+          719.0
+        ],
+        "name": "tail engine rim, the knob at the rear"
+      },
+      "must_move": [
+        {
+          "part": "64392.dat",
+          "index": 484,
+          "at": [
+            -280.2,
+            -80.0,
+            239.5
+          ],
+          "name": "left wing panel"
+        },
+        {
+          "part": "64682.dat",
+          "index": 494,
+          "at": [
+            319.8,
+            -80.0,
+            239.5
+          ],
+          "name": "right wing panel"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "main frame beam 11"
+        },
+        {
+          "part": "64392.dat",
+          "index": 541,
+          "at": [
+            -60.0,
+            -100.0,
+            660.0
+          ],
+          "name": "left tail stabiliser panel"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-AB",
+      "confirmed_by": "reader-W3-06",
+      "notes": "Bottom-left picture on page 55: rotating arrow at the tail and double arrows on both wings. Chain traced from the rim: rim 284 sits on axle 78/79 (24 tooth gear 79) which meshes the 8 tooth gear 94, whose axle runs forward to worm 85, which turns 24 tooth gear 281 between two bevel gears 282/283 that drive the two racks 157/164 (book 1 steps 49-53, page 65 shows the rack sliding when the rim is turned). The last link from the racks out to the wing hinge arms (book 2 steps 61-66) was not traced, so whether the rim drives the wings or the landing gear rests on the page 55 pictures only. [checker-AB] Checked: page 55 bottom-left matches (tail rotating arrow, both wings). Rim 284 to rack chain re-read in the parts listing and holds up to racks 157/164 (24 tooth 79 and 8 tooth 94 are 40 LDU apart, worm 85 on the same axle line as 94 and 24 tooth 281). From the racks out to the wing panels 484/494 (red 13 beams 315/325 with pins out to x -300/340) not traced through book 2 steps 63 to 75, so left draft. reader-W1-10: re-read page 55 bottom left, matches. Racks 157/164 (y -19, z 443) mesh bevels 282/283; beam 15s 178/285 (z 420) and 186/289 run along z to cross blocks 188/291 at z 160 and the wing beams 13 (315, 325), which is plausible but pin by pin links were not checked. Left draft. reader-W2-08: not confirmed. Page 55 bottom left matches; rim to racks traced earlier by others holds, but the racks to the wing hinge arms (book 2 steps 61-66) are still not traced; left draft. | reader-W3-06 (2026-12-04): confirmed, the missing last links are now traced: rim 284, axle 78 with 24T 79, 8T 94, axles 93/81, worm 85, 24T 281 and bevels 282/283 on axle 280, racks 157/164, axle 159 across their front ends, connectors 299/301, push rods 382/383, wing beams 325/315 (pivot at the root pins 324/314), wing panels 494/484. Page 55 bottom left matches."
+    },
+    {
+      "id": "9394-1/03",
+      "what": "Turning the knob underneath the belly folds the landing gear up and down",
+      "kind": "linkage",
+      "where": {
+        "book": "6004005",
+        "page": 55,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "59443.dat",
+        "index": 25,
+        "at": [
+          110.0,
+          20.0,
+          150.0
+        ],
+        "name": "axle joiner under the belly, landing gear knob"
+      },
+      "must_move": [
+        {
+          "part": "42610.dat",
+          "index": 263,
+          "at": [
+            -80.0,
+            20.0,
+            300.0
+          ],
+          "name": "main wheel rim, one side"
+        },
+        {
+          "part": "42610.dat",
+          "index": 268,
+          "at": [
+            120.0,
+            20.0,
+            300.0
+          ],
+          "name": "main wheel rim, other side"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "fuselage beam"
+        },
+        {
+          "part": "32278.dat",
+          "index": 12,
+          "at": [
+            -20.0,
+            0.0,
+            -200.0
+          ],
+          "name": "fuselage beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-05",
+      "confirmed_by": "confirmer-07",
+      "notes": "Traced by tracer-05 (2026-12-04): joiner 25, axle 23, worm 28, 8 tooth gear 35, axle 32, knob wheels 44 and 121, then through knob wheels 251/257 and 249/253 to axles 259 and 255 with the leg connectors 265 and 262 (gear meshes POSSIBLE in trace_drive, consistent along the chain). Page 55 top right. No selector. | Earlier notes: UNTRACEABLE: Top-right picture on page 55 (rotating arrow under the fuselage, wheel arrows). Could not tell which single part is the knob, and it overlaps with the rim chain above; left unscored. [checker-AB] Checked: page 55 top-right shows a rotating arrow under the middle of the fuselage plus wheel arrows. Candidate for the knob: worm gear 28 (index 28, [20,20,150]) on axle 23, meshing 8 tooth gear 35, which feeds the knob gears 44/121/249/251/253/257 and the wheel legs at z 300; not traced enough to name it, control left null. | confirmer-07 (2026-12-04): Page 55 top right: the turning arrow is round the axle joiner beside the worm, which is part 25. Chain through worm 28, gear 35 and the knob wheels to axles 255/259 checked; connector 262 carries the rim through angle connector 261."
+    },
+    {
+      "id": "9394-1/04",
+      "what": "Turning the knob on the roof opens and closes the canopy",
+      "kind": "linkage",
+      "where": {
+        "book": "6004005",
+        "page": 55,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "55013.dat",
+        "index": 351,
+        "at": [
+          20.0,
+          -100.0,
+          270.0
+        ],
+        "name": "axle 8 with stop behind the cockpit (the shaft with the rotating arrow, worm gear 352 on it)"
+      },
+      "must_move": [
+        {
+          "part": "64683.dat",
+          "index": 402,
+          "at": [
+            -40.0,
+            -99.5,
+            21.5
+          ],
+          "name": "canopy side panel, left of listing x -40"
+        },
+        {
+          "part": "64391.dat",
+          "index": 403,
+          "at": [
+            80.0,
+            -99.5,
+            21.5
+          ],
+          "name": "canopy side panel, x 80"
+        },
+        {
+          "part": "32525.dat",
+          "index": 408,
+          "at": [
+            -40.0,
+            -76.5,
+            -98.0
+          ],
+          "name": "canopy lower rail"
+        },
+        {
+          "part": "32525.dat",
+          "index": 409,
+          "at": [
+            80.0,
+            -76.5,
+            -98.0
+          ],
+          "name": "canopy lower rail"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "main frame beam 11"
+        },
+        {
+          "part": "64392.dat",
+          "index": 484,
+          "at": [
+            -280.2,
+            -80.0,
+            239.5
+          ],
+          "name": "left wing panel"
+        },
+        {
+          "part": "64683.dat",
+          "index": 464,
+          "at": [
+            40.0,
+            -87.4,
+            -261.7
+          ],
+          "name": "fixed nose panel"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W3-06",
+      "confirmed_by": "reader-W4-03",
+      "notes": "reader-W4-03 (2026-12-04): confirmed. Page 55 bottom right and book 2 page 33 show the roof shaft turning and the canopy frame lifting. Axle 351, worm 352, 8 tooth 348, crank 347/356, rod 381, rocker 390/394, which carries the canopy hinge axle 392 and the hose frame ends. | Bottom-right picture on page 55: canopy swings up, rotating arrow on the roof. Book 2 steps 82-83 (pages 32-33) show the rotating arrow on the roof and the canopy hinge at the nose. Axle 350 is the highest axle in the model; its link to the canopy hoses and panels was not traced, so this is the least certain row. [checker-AB] Checked: book 2 page 33 (no step number) is the demo for this: a rotating arrow round a horizontal shaft just behind the cockpit and an arrow on the canopy frame at the nose. That shaft runs along the body, which fits axle 8 with stop 351 / worm 352 at z 230 to 270 better than axle 350 (vertical, top). Control 350 is doubtful; left draft, not changed. reader-W1-10: agree with checker-AB. Page 33 arrow is on a shaft along the roof line at y -100; axle 351 (z 270) with worm 352 (z 230) fits it and meshes 8 tooth gear 348 at [20,-80,240]; axle 350 at y -140 is not on that shaft. Which part of the canopy that gear drives was not traced. Control 350 is probably wrong; left draft, not changed. reader-W2-08: changed control from axle 3 (index 350, vertical, on the roof, not on the shaft in the picture) to axle 8 (index 351). Book 2 page 33 shows the rotating arrow round a horizontal shaft along the roof line behind the cockpit; 351 runs along z at y -100 with worm 352 (z 230) on it, and the worm meshes 8 tooth gear 348 at [20,-80,240] on axle 346 (the earlier checkers reached the same reading). The path from gear 348 out to the canopy frame at the nose is not traced, so still draft for someone else to confirm. | reader-W3-06 (2026-12-04): control 351 is right (worm 352, 8T 348 on axle 346, crank half beams 347/356, axle 350, push rod 381, pivoting canopy group 390/394/109/116 on axle 113). must_move was wrong: panels 464/465 are the fixed nose (pinned by axle 227 to the nose frame). The lifting frame, with the eagle panels shown raised on book 2 page 33, is 402/403 with rails 408/409. Changed must_move and added a nose panel to must_stay."
+    }
+  ]
+}

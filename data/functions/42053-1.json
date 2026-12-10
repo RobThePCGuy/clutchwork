@@ -1,0 +1,364 @@
+{
+  "set": "42053-1",
+  "model": "models/omr/42053-1.mpd",
+  "title": "Volvo EW160E",
+  "books": {
+    "6197964": "Volvo EW160E, the only book for this model (the B model has its own book, 42053_X_Volvo L30G; pages 221 to 246 show the optional Power Functions motor add-on)"
+  },
+  "not_in_file": "The Power Functions motor add-on (set 8293) is not in the file. The air in the pneumatic hoses is not a part, so what the cylinders do depends on the engine's own pneumatics model.",
+  "functions": [
+    {
+      "id": "42053-1/01",
+      "what": "Pushing the black pump plunger at the back of the cab pumps air into the pneumatic system that powers the arm",
+      "kind": "pneumatics",
+      "where": {
+        "book": "6197964",
+        "page": 218,
+        "step": null
+      },
+      "action": "air",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-E",
+      "confirmed_by": "",
+      "notes": "confirmer-04 (2026-12-04): not-a-function tag removed. Page 218 picture 2 points the pump out with a down arrow and a caption, and the answer key counts a pump as an air action. Stays draft: no part other than the plunger itself moves, so no must_move can be named. | Earlier notes: (was tagged not a function) tracer-07 (2026-12-04): pushing the plunger (rod 1982) only fills the system; on its own it moves nothing but itself. What it powers is already rows 02 to 04. Earlier notes: the pump piston rod is known (index 1982, black, 'pumpside' sub-model) but pushing it only pressurises the hoses; which cylinder moves depends on the valve position and no must_move part can be named without tracing the hoses and valves. Not traced by reader-W1-04. Page 218 picture 2 shows the black pump plunger with a down arrow, captioned 'Pneumatic pump' (the Chinese line says pump on or off). The file has one pump cylinder with a piston rod in the 'pumpside' sub-model (cap index 1981, rod index 1982 at [-100, -232, 60], both black like the plunger in the picture). Pushing it only fills the system and nothing else visibly moves, so no must_move part can be named; control left null so the row is counted and not scored. checker-E: left draft, I checked the picture and the part colours but added nothing."
+    },
+    {
+      "id": "42053-1/02",
+      "what": "Sliding switch A at the back of the cab one way or the other raises and lowers the whole digging arm (the boom)",
+      "kind": "pneumatics",
+      "where": {
+        "book": "6197964",
+        "page": 219,
+        "step": null
+      },
+      "action": "air",
+      "control": {
+        "part": "32039.dat",
+        "index": 527,
+        "at": [
+          100.0,
+          -321.5,
+          120.0
+        ],
+        "name": "switch A cap at the back of the cab"
+      },
+      "must_move": [
+        {
+          "part": "42053 - 19467.dat",
+          "index": 796,
+          "at": [
+            -20.0,
+            -448.8,
+            -357.8
+          ],
+          "name": "piston rod of the boom lift cylinder"
+        },
+        {
+          "part": "32525.dat",
+          "index": 779,
+          "at": [
+            -20.0,
+            -441.2,
+            -313.7
+          ],
+          "name": "11 long beam of the boom"
+        },
+        {
+          "part": "32271.dat",
+          "index": 2032,
+          "at": [
+            -40.0,
+            -471.7,
+            -658.1
+          ],
+          "name": "bent beam of the grab arm at the tip"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "55976.dat",
+          "index": 2621,
+          "at": [
+            127.0,
+            -72.0,
+            40.0
+          ],
+          "name": "rear tyre"
+        },
+        {
+          "part": "55976.dat",
+          "index": 2620,
+          "at": [
+            127.0,
+            -72.0,
+            -300.0
+          ],
+          "name": "front tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-E",
+      "confirmed_by": "checker-E",
+      "notes": "Switch A at the back of the cab slides left and right (page 218 picture 1, arrows). Page 219 picture A shows the whole arm swinging up and down, which is the function. The switches are three white caps in the 'pneumaticswitches' sub-model at x=+100, 0 and -100. checker-E: confirmed. Seen from behind the machine, picture-left is x=+100 (the nose is at -z: the front blade is at z=-420), so A is index 527. Traced through the hoses: the hose sub-models 07 and 08 run from the two ports at x=89 and x=111 on the switch to the ends of the boom lift cylinder (base 794 at [-20,-212,-240], rod 796). Rod 796, boom beam 779 and the grab-arm beam 2032 move with the boom; tyres and chassis stay. The beam 779 identity as boom is by position only."
+    },
+    {
+      "id": "42053-1/03",
+      "what": "Sliding switch B at the back of the cab one way or the other swings the stick (the second arm segment) with the grab on its end",
+      "kind": "pneumatics",
+      "where": {
+        "book": "6197964",
+        "page": 219,
+        "step": null
+      },
+      "action": "air",
+      "control": {
+        "part": "32039.dat",
+        "index": 526,
+        "at": [
+          0.0,
+          -321.5,
+          120.0
+        ],
+        "name": "switch B cap at the back of the cab"
+      },
+      "must_move": [
+        {
+          "part": "42053 - 19467.dat",
+          "index": 815,
+          "at": [
+            -20.0,
+            -593.1,
+            -574.3
+          ],
+          "name": "piston rod of the stick cylinder"
+        },
+        {
+          "part": "32271.dat",
+          "index": 2032,
+          "at": [
+            -40.0,
+            -471.7,
+            -658.1
+          ],
+          "name": "bent beam of the grab arm at the tip"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "42053 - 19467.dat",
+          "index": 796,
+          "at": [
+            -20.0,
+            -448.8,
+            -357.8
+          ],
+          "name": "piston rod of the boom lift cylinder"
+        },
+        {
+          "part": "55976.dat",
+          "index": 2621,
+          "at": [
+            127.0,
+            -72.0,
+            40.0
+          ],
+          "name": "rear tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-E",
+      "confirmed_by": "checker-E",
+      "notes": "Switch B (middle cap, index 526, x=0). Page 219 picture B shows the front part of the arm swinging in and out while the boom stays. checker-E: confirmed. Traced through the hoses: sub-models 09 and 10 run from the two ports at x=-11 and x=11 on the switch to the ends of the stick cylinder (base 813 at [-20,-545,-349], rod 815). Rod 815 and the tip beam 2032 move; the boom lift rod 796 and the tyre stay."
+    },
+    {
+      "id": "42053-1/04",
+      "what": "Sliding switch C at the back of the cab one way or the other opens and closes the two halves of the grab",
+      "kind": "pneumatics",
+      "where": {
+        "book": "6197964",
+        "page": 219,
+        "step": null
+      },
+      "action": "air",
+      "control": {
+        "part": "32039.dat",
+        "index": 525,
+        "at": [
+          -100.0,
+          -321.5,
+          120.0
+        ],
+        "name": "switch C cap at the back of the cab"
+      },
+      "must_move": [
+        {
+          "part": "2944.dat",
+          "index": 2014,
+          "at": [
+            -20.0,
+            -171.6,
+            -788.1
+          ],
+          "name": "piston rod of the grab cylinder"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32271.dat",
+          "index": 2032,
+          "at": [
+            -40.0,
+            -471.7,
+            -658.1
+          ],
+          "name": "bent beam of the grab arm"
+        },
+        {
+          "part": "55976.dat",
+          "index": 2621,
+          "at": [
+            127.0,
+            -72.0,
+            40.0
+          ],
+          "name": "rear tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-E",
+      "confirmed_by": "checker-E",
+      "notes": "Switch C (right cap seen from behind, index 525, x=-100). Page 219 picture C shows the two grab halves closing and opening. checker-E: confirmed after trimming must_move to the cylinder rod only. Traced through the hoses: sub-models 11 and 12 run from the switch ports at x=-89 and x=-111 to junctions at the arm tip (x=20 and -60, z=-625), then sub-models 13 and 14 run on to the grab cylinder (cap 2013, rod 2014). I removed the two thin jaw beams the drafter listed (2007 and 2022) because the file does not show which beams are the jaws."
+    },
+    {
+      "id": "42053-1/05",
+      "what": "Turning the black knob on the roof of the cab raises and lowers the cab",
+      "kind": "linear actuator",
+      "where": {
+        "book": "6197964",
+        "page": 219,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 2216,
+        "at": [
+          90.0,
+          -452.0,
+          -20.0
+        ],
+        "name": "black knob (12 tooth double bevel gear) at the top of the cab riser"
+      },
+      "must_move": [
+        {
+          "part": "40490.dat",
+          "index": 2251,
+          "at": [
+            80.0,
+            -252.0,
+            -318.6
+          ],
+          "name": "9 long beam of the cab frame"
+        },
+        {
+          "part": "2819.dat",
+          "index": 2401,
+          "at": [
+            90.0,
+            -361.9,
+            -377.9
+          ],
+          "name": "steering wheel inside the cab"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "55976.dat",
+          "index": 2621,
+          "at": [
+            127.0,
+            -72.0,
+            40.0
+          ],
+          "name": "rear tyre"
+        },
+        {
+          "part": "32278.dat",
+          "index": 305,
+          "at": [
+            0.0,
+            -72.0,
+            -420.0
+          ],
+          "name": "15 long beam of the front blade"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-E",
+      "confirmed_by": "checker-E",
+      "notes": "Page 218 picture D shows the black knob with a curved arrow, and page 219 picture D shows the cab rising and falling with a double arrow. checker-E: confirmed. The knob (12 tooth double bevel, black, index 2216 at the top of the cabinsupport sub-model, x=90, z=-20, behind the cab) sits on a vertical axle with a worm gear (2205) and a 24 tooth gear (2210) feeding beams to the cabin sub-model, which holds the cab frame beam 2251 and the steering wheel 2401. I did not trace each mesh. Tyres and the front blade beam stay."
+    },
+    {
+      "id": "42053-1/06",
+      "what": "Pressing down the rear support legs and locking them holds the machine steady while it digs",
+      "kind": "other",
+      "where": {
+        "book": "6197964",
+        "page": 219,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32316.dat",
+        "index": 154,
+        "at": [
+          140.0,
+          -92.0,
+          150.0
+        ],
+        "name": "rear support leg beam, one side"
+      },
+      "must_move": [
+        {
+          "part": "32316.dat",
+          "index": 154,
+          "at": [
+            140.0,
+            -92.0,
+            150.0
+          ],
+          "name": "rear support leg beam"
+        },
+        {
+          "part": "32140.dat",
+          "index": 150,
+          "at": [
+            80.0,
+            -72.0,
+            130.0
+          ],
+          "name": "bent beam of the same leg"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 134,
+          "at": [
+            0.0,
+            -92.0,
+            130.0
+          ],
+          "name": "chassis beam 13 at the rear axle"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "tracer-07",
+      "confirmed_by": "",
+      "notes": "HAND MOVED: confirmer-04 (2026-12-04): page 219 picture E shows the rear leg pressed down by hand and then locked. Stays draft; the control (154) is also a must_move part. | Earlier notes: tracer-07 (2026-12-04): matched page 219 picture E to the outrigger sub-model (leg: bent beams 150/162 and beam 154 swinging on axle 148, along z) and the grey lock link (32449 191/192 and 2 liftarms 194/195). Moved by hand, so the control is the leg itself. The lock is not part of this row. Confirmer: check that axle 148 is the pivot. Earlier notes (before tracing): the rear outrigger sub-model (legs 154 and 169, hinge axles 4519 at indexes 148 and 163) exists, but which part a hand presses and what locks the leg are not clear from the file or from page 219. Not traced by reader-W1-04. Page 219 picture E (label E on page 218): picture 1 shows a rear leg pressed down with arrows, picture 2 shows it locked with a padlock. The file has an 'outrigger' sub-model at the back (z=130 to 170) with two legs, hinge axles 4519 at x=+80 and x=-80 (indexes 148 and 163) and leg beams 154 (x=140) and 169 (x=-140). The book does not say how the legs are locked, and I could not tell which part a hand presses, so no control is named. checker-E: left draft, page corrected from 218 to 219 only."
+    }
+  ]
+}

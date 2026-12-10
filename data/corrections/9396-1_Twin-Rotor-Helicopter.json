@@ -1,0 +1,71 @@
+{
+ "model": "models/omr/9396-1_Twin-Rotor-Helicopter.mpd",
+ "corrections": [
+  {
+   "what": "Technic Pin with Friction and Slots sits 4.7 LDU off the line of Technic Beam 3 x 5 Bent 90, which real parts cannot do, so the two do not join",
+   "parts": [
+    {
+     "part": "2780.dat",
+     "index": 299,
+     "at": [
+      -80.0,
+      -160.0,
+      -30.0
+     ]
+    }
+   ],
+   "move": [
+    -0.97,
+    -4.63,
+    -0.0
+   ],
+   "joins": {
+    "part": "32526.dat",
+    "index": 411,
+    "at": [
+     -105.5,
+     -99.1,
+     0.0
+    ]
+   },
+   "found_by": "tools/find_corrections.py",
+   "status": "proposed",
+   "confirmed_by": "",
+   "where": null,
+   "notes": "Left proposed. Not located: the step in the four books was not found (6053059 page 36 step 87 is a different red-beam model). The pin is on a clean 20 LDU grid with its neighbour pin 298, while the beam sits at off-grid (-105.5,-99.1), so the beam is the more likely one to be off; the proposed move of the pin would put the pin off its neighbour's line."
+  },
+  {
+   "what": "Technic Pin with Friction and Slots sits 4.7 LDU off the line of Technic Beam 3 x 5 Bent 90, which real parts cannot do, so the two do not join",
+   "parts": [
+    {
+     "part": "2780.dat",
+     "index": 296,
+     "at": [
+      80.0,
+      -160.0,
+      -30.0
+     ]
+    }
+   ],
+   "move": [
+    0.97,
+    -4.63,
+    -0.0
+   ],
+   "joins": {
+    "part": "32526.dat",
+    "index": 410,
+    "at": [
+     105.5,
+     -99.1,
+     0.0
+    ]
+   },
+   "found_by": "tools/find_corrections.py",
+   "status": "proposed",
+   "confirmed_by": "",
+   "where": null,
+   "notes": "Left proposed. Same as the mirror correction: step not located in the books, and the pin sits on the clean grid with its neighbour while the beam is off-grid, so moving the pin is doubtful."
+  }
+ ]
+}

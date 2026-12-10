@@ -1,0 +1,297 @@
+{
+  "set": "9391-1",
+  "model": "models/omr/9391-1.mpd",
+  "title": "Tracked Crane (crawler crane)",
+  "books": {
+    "6002091": "9391 model A book (Tracked Crane)"
+  },
+  "not_in_file": "The hoist string is made of many LSynth string segments in the file; the engine cannot follow a string.",
+  "functions": [
+    {
+      "id": "9391-1/01",
+      "what": "Turning the gear at the right end of the winch axle winds the reel, which raises and lowers the hook on the boom",
+      "kind": "winch",
+      "where": {
+        "book": "6002091",
+        "page": 40,
+        "step": 31
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 120,
+        "at": [
+          100.0,
+          -84.0,
+          80.0
+        ],
+        "name": "winch crank gear, right side"
+      },
+      "must_move": [
+        {
+          "part": "2585.dat",
+          "index": 89,
+          "at": [
+            -3.0,
+            -84.0,
+            80.0
+          ],
+          "name": "winch reel"
+        },
+        {
+          "part": "3647.dat",
+          "index": 87,
+          "at": [
+            -40.0,
+            -84.0,
+            80.0
+          ],
+          "name": "8 tooth gear on the reel axle"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            16.0,
+            0.0
+          ],
+          "name": "lower frame beam"
+        },
+        {
+          "part": "32525.dat",
+          "index": 5,
+          "at": [
+            80.0,
+            36.0,
+            -20.0
+          ],
+          "name": "track side beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-AA",
+      "confirmed_by": "checker-AA",
+      "notes": "Page 40 shows the gear turning with a curved arrow and the hook line moving. Traced: gear 120 and gear 87 sit on axle 86 with the reel 89 (parts listing, same axle line). Gear 87 meshes idler gear 77. The hook (index 121) rides on string the engine cannot follow. checker-AA: Checked on page 40 (step 31): the red arrow is on the gear at the end of the side axle in line with the reel, with a hook arrow along the boom. Gear 120 at x=100 is on axle 86 (9 long, x -70 to 110) with reel 89 and gear 87. Gear 45 (boom drive) is a different gear, further back and lower."
+    },
+    {
+      "id": "9391-1/02",
+      "what": "Turning the gear at the back, on top, drives the worm that raises and lowers the boom",
+      "kind": "gear train",
+      "where": {
+        "book": "6002091",
+        "page": 34,
+        "step": 25
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 45,
+        "at": [
+          0.0,
+          -64.0,
+          120.0
+        ],
+        "name": "boom crank gear at the back, upper"
+      },
+      "must_move": [
+        {
+          "part": "32278.dat",
+          "index": 115,
+          "at": [
+            0.0,
+            -180.4,
+            -202.1
+          ],
+          "name": "boom main beam"
+        },
+        {
+          "part": "57779.dat",
+          "index": 102,
+          "at": [
+            0.0,
+            -178.9,
+            -130.0
+          ],
+          "name": "boom tip piece"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            16.0,
+            0.0
+          ],
+          "name": "lower frame beam"
+        },
+        {
+          "part": "32525.dat",
+          "index": 5,
+          "at": [
+            80.0,
+            36.0,
+            -20.0
+          ],
+          "name": "track side beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-AA",
+      "confirmed_by": "reader-W2-05",
+      "notes": "Page 34 shows the boom swinging in a big arc with a curved arrow on the rear gear. Traced: gear 45 sits on axle 44, joined to axle 37, which carries worm 38; the worm meshes the 8 tooth gear 57 on the cross axle 56. How gear 57 reaches the boom beams was not followed link by link. checker-AA: Left draft. Verified: gear 45 is the rear upper gear that the curved arrow on page 34 sits on; chain 45, axle 44, joiner 43, axle 37, worm 38, gear 57 on cross axle 56 holds in the file. Not verified: how gear 57 reaches the boom. The lift arms 96 and 105 sit at y -84 and the boom beams 97 and 104 end near y -190 at the rear, so they do not touch; the link goes through parts not traced (triangles 54 and 60, bent beams 63 and 67). reader-W1-09: not confirmed. Page 34 (step 25) re-read: the red arc on the boom and the turn arrow on the rear gear next to the worm and spool are on the page, so the function is shown. Drive: gear 45, worm 38 and 8 tooth gear 57 on cross axle 56 hold. The far end is not closed: liftarm 105 (33299 at [50,-84,-20]) has its axle hole on the end of axle 56, but a port check found no pin hole coinciding between the liftarms 96 and 105 and the boom beams 97 and 104, so how the crank reaches the boom was not shown. reader-W2-05 confirmed: chain closed. Gear 45 (12 tooth double bevel, axle hole), axle 44, joiner 43, axle 37, worm 38 meshes 8 tooth gear 57 (20 LDU apart) on cross axle 56 (Axle 6). Boss liftarms 96 and 105 sit on the ends of axle 56 (their boss axle hole) and their pin ends (y -44) go through the lower end holes of boom beams 97 and 104. Those beams are pinned to crane arm 102 (pins 98, 101 and 99, 103), which has axle holes on axle 106 at y -124, held by triangle liftarms 54 and 60, and boom beam 115 is pegged into arm 102. So the crank pushes the lever end of the boom and the boom swings about axle 106. Page 34 step 25 shows the red boom arc and the turn arrow on this gear. Name note: index 102 (crane arm) is the root piece of the boom (z -130), nearer the hinge than beam 115; it is the right part, the label \"boom tip piece\" is loose."
+    },
+    {
+      "id": "9391-1/03",
+      "what": "Turning the gear at the back, low down, turns the whole upper crane round on its turntable",
+      "kind": "turntable",
+      "where": {
+        "book": "6002091",
+        "page": 8,
+        "step": 5
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 31,
+        "at": [
+          0.0,
+          16.0,
+          120.0
+        ],
+        "name": "turntable crank gear at the back, lower"
+      },
+      "must_move": [
+        {
+          "part": "99010.dat",
+          "index": 4,
+          "at": [
+            0.0,
+            -4.0,
+            -20.0
+          ],
+          "name": "turntable top"
+        },
+        {
+          "part": "32278.dat",
+          "index": 115,
+          "at": [
+            0.0,
+            -180.4,
+            -202.1
+          ],
+          "name": "boom main beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            16.0,
+            0.0
+          ],
+          "name": "lower frame beam"
+        },
+        {
+          "part": "99009.dat",
+          "index": 3,
+          "at": [
+            0.0,
+            -4.0,
+            -20.0
+          ],
+          "name": "turntable bottom"
+        },
+        {
+          "part": "32525.dat",
+          "index": 5,
+          "at": [
+            80.0,
+            36.0,
+            -20.0
+          ],
+          "name": "track side beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-AA",
+      "confirmed_by": "reader-W3-06",
+      "notes": "No demo page; page 40 shows the finished crane. Traced: gear 31 is on axle 30, joined to axle 24, which carries bevel gear 25 at the front, about one gear radius from the turntable ring (index 4). I did not measure the mesh exactly. checker-AA: Left draft. Verified from the parts library: the top half of the 28 tooth turntable (99010) has its teeth out to about 36 LDU from its centre, spanning y -14 to 6, and bevel gear 25 (z -60, y 16, top about y 5) sits against them; axle chain 31, 30, 29, 24, 25 is continuous. Gear 31 and gear 25 are visible on page 27 (step 20). Not found: any page that shows the gear turning the turntable, so the function is not shown by the book. reader-W2-05 left draft: second read agrees with the first checker. Pages 27, 34, 40 and 45 were read: the arrows on page 40 are on the winch gear and the rope, none shows the turntable gear or the turntable turning, so the book does not point this function out. | reader-W3-06 (2026-12-04): confirmed; where changed from page 40 to page 8 step 5, which builds the gear under the turntable's teeth (turntable fitted at step 2, knob gear and joiner at step 7). No demo page, so the finished drive is the evidence. Chain 31, 30, 29, 24, 25 to turntable top 99010 checked; bottom 99009 is pinned to frame beams 0 and 23."
+    },
+    {
+      "id": "9391-1/04",
+      "what": "Turning a track gear runs the rubber track round",
+      "kind": "chain or track",
+      "where": {
+        "book": "6002091",
+        "page": 46,
+        "step": 35
+      },
+      "action": "turn",
+      "control": {
+        "part": "94925.dat",
+        "index": 828,
+        "at": [
+          100.0,
+          36.0,
+          -120.0
+        ],
+        "name": "front right track gear"
+      },
+      "must_move": [
+        {
+          "part": "3873.dat",
+          "index": 830,
+          "at": [
+            100.0,
+            56.0,
+            -108.0
+          ],
+          "name": "track link"
+        },
+        {
+          "part": "3873.dat",
+          "index": 850,
+          "at": [
+            100.0,
+            2.3,
+            13.0
+          ],
+          "name": "track link"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            16.0,
+            0.0
+          ],
+          "name": "lower frame beam"
+        },
+        {
+          "part": "99010.dat",
+          "index": 4,
+          "at": [
+            0.0,
+            -4.0,
+            -20.0
+          ],
+          "name": "turntable top"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-AA",
+      "confirmed_by": "reader-W3-06",
+      "notes": "No demo page; step 34 (page 45) adds the four 16 tooth track gears and step 35 the track links. Which gear carries the drive was not traced: the four gears are free wheels in the file listing. checker-AA: Left draft. Parts check out (the four gears 826 to 829 are free on axle pins and the 33 links per side at x=100 and x=-100 wrap them), but no page shows the tracks turning or points at this as a function. reader-W2-05 left draft: second read agrees with the first checker. Page 45 step 34 only adds the track gears and no page shows or points at the tracks running, and the drive to the tracks was not traced. | reader-W3-06 (2026-12-04): confirmed; where changed from page 45 to page 46 step 35, which fits the two tracks round the gears of step 34. No demo page. Gear 828 turns freely on its pin and the 33-link track on that side wraps it and the other gear. Note: with the front at -z this gear at x +100 is on the model's left, not right as its name says."
+    }
+  ]
+}

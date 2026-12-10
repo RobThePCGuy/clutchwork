@@ -1,0 +1,328 @@
+{
+  "set": "9397-1",
+  "title": "Container Truck with Snowplow (9397 B-model)",
+  "books": {
+    "9397_X_9397 Container Truck with Snowplow #1": "Book 1 of 2, 160 pages, steps 1 to 95 (chassis and engine)",
+    "9397_X_9397 Container Truck with Snowplow #2": "Book 2 of 2, 148 pages, steps 96 to 163 (cab, tipper, snowplow)"
+  },
+  "not_in_file": "The Power Functions battery box and cable are not drawn as working parts (the file has a cable shape and the medium motor).",
+  "model": "models/omr/9397-1_Snowplow.mpd",
+  "functions": [
+    {
+      "id": "9397-1_Snowplow/01",
+      "what": "Turning the black gear on top, behind the cab, steers the front wheels",
+      "kind": "steering",
+      "where": {
+        "book": "9397_X_9397 Container Truck with Snowplow #2",
+        "page": 115,
+        "step": 148
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 1342,
+        "at": [
+          0.0,
+          -380.0,
+          -130.0
+        ],
+        "name": "black 12 tooth gear on top behind the cab"
+      },
+      "must_move": [
+        {
+          "part": "87761.dat",
+          "index": 142,
+          "at": [
+            0.0,
+            -60.0,
+            -250.0
+          ],
+          "name": "steering gear rack"
+        },
+        {
+          "part": "86652.dat",
+          "index": 1455,
+          "at": [
+            143.0,
+            0.0,
+            -290.0
+          ],
+          "name": "front wheel rim, right"
+        },
+        {
+          "part": "86652.dat",
+          "index": 1456,
+          "at": [
+            -144.0,
+            0.0,
+            -290.0
+          ],
+          "name": "front wheel rim, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            250.0
+          ],
+          "name": "main frame beam 7 x 5"
+        },
+        {
+          "part": "86652.dat",
+          "index": 1453,
+          "at": [
+            130.0,
+            0.0,
+            250.0
+          ],
+          "name": "rear wheel rim, right"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W3-01",
+      "confirmed_by": "reader-W4-03",
+      "notes": "reader-W4-03 (2026-12-04): confirmed. Page 115 step 148 adds the black gear on top. Gear 1342, vertical axle line, knob wheels 816 to 511, axle to gear 506, rack 142, pinned to tie beam 129 whose ends meet the wheel hubs (hub 120 side checked). | No demo page; page 148 (step 163) is the finished truck and the wheel inside the cab is hard to see there, so the page is the best fit rather than a clear picture of the wheel. The steering wheel 1145 sits high in the cab at the front (z -370). The link from the wheel down to the front hubs was not traced. Front is the engine end (negative z). reader-W1-12: left draft, not confirmed. Wheel to front hubs link not traced; page 148 not shown to carry the wheel. reader-W2-07: still not confirmed: page 148 step 163 does not show the cab wheel clearly and no part leading from wheel 1145 to the front hubs was found. (id was 9397-1/01 until 2026-12-03) | reader-W3-01 (2026-12-04): Row rewritten: the cab steering wheel 1145 sits on a loose axle pin and drives nothing. Page 115 step 148 adds the gear on top. Traced: gear 1342, axle 1341, joiners and axles 1004, 1003, 814, 813, knob wheel 816 to knob wheel 511, axle 508, joiner 507, gear 506, rack 142, pins to tie beam 129 and the hub T beams."
+    },
+    {
+      "id": "9397-1_Snowplow/02",
+      "what": "Pushing the truck along turns the V8 engine so its pistons move",
+      "kind": "piston engine",
+      "where": {
+        "book": "9397_X_9397 Container Truck with Snowplow #1",
+        "page": 154,
+        "step": 89
+      },
+      "action": "turn",
+      "control": {
+        "part": "86652.dat",
+        "index": 1453,
+        "at": [
+          130.0,
+          0.0,
+          250.0
+        ],
+        "name": "rear wheel rim, right, on the differential axle"
+      },
+      "must_move": [
+        {
+          "part": "2851.dat",
+          "index": 793,
+          "at": [
+            0.0,
+            -170.0,
+            -220.0
+          ],
+          "name": "engine piston"
+        },
+        {
+          "part": "2851.dat",
+          "index": 796,
+          "at": [
+            0.0,
+            -150.0,
+            -340.0
+          ],
+          "name": "engine piston"
+        },
+        {
+          "part": "2854.dat",
+          "index": 783,
+          "at": [
+            0.0,
+            -120.0,
+            -320.0
+          ],
+          "name": "engine crankshaft centre"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            250.0
+          ],
+          "name": "main frame beam 7 x 5"
+        },
+        {
+          "part": "2819.dat",
+          "index": 1145,
+          "at": [
+            80.0,
+            -254.0,
+            -370.0
+          ],
+          "name": "steering wheel"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-AB",
+      "confirmed_by": "reader-W1-12",
+      "notes": "No demo arrow; the V8 with its yellow cylinder heads is visible on pages 154 to 160 (steps 89 to 95). Rims 1453/1454 sit at the differential 22 on the rear axle; the crankshaft is at the engine end (z -220 to -340). The drive line between the two was not traced link by link. reader-W1-12 checked: page 154 (book 1) step 89 shows the finished chassis with the V8 at the front and the drive shaft, no arrow (no demo in the book). Listing (axes read from the parts): rim 1453 sits on the differential 22 axle line; differential 28 tooth gear meets the 20 tooth bevel 21 at a right angle with 21 at 40 LDU from the crossing point; 21, axle 95 and 16 tooth gear 101 are one line; then 16 tooth gears 101, 452, 510, 806 are stacked 40 LDU apart (each meshes the next); 806, axle 797 and crankshaft 783 are one line. Stays: frame beam 0 and the steering wheel. (id was 9397-1/02 until 2026-12-03)"
+    },
+    {
+      "id": "9397-1_Snowplow/03",
+      "what": "The motor and the 8 x 2 x 2 linear actuator tip the container up",
+      "kind": "linear actuator",
+      "where": {
+        "book": "9397_X_9397 Container Truck with Snowplow #2",
+        "page": 148,
+        "step": 163
+      },
+      "action": "turn",
+      "control": {
+        "part": "94925.dat",
+        "index": 222,
+        "at": [
+          80.0,
+          -40.0,
+          50.0
+        ],
+        "name": "16 tooth gear on the output of the medium motor"
+      },
+      "must_move": [
+        {
+          "part": "62274.dat",
+          "index": 626,
+          "at": [
+            0.0,
+            -149.4,
+            335.4
+          ],
+          "name": "8 x 2 x 2 actuator piston head"
+        },
+        {
+          "part": "62531.dat",
+          "index": 950,
+          "at": [
+            -140.0,
+            -192.2,
+            416.9
+          ],
+          "name": "container side panel, left"
+        },
+        {
+          "part": "62531.dat",
+          "index": 951,
+          "at": [
+            140.0,
+            -192.2,
+            416.9
+          ],
+          "name": "container side panel, right"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            250.0
+          ],
+          "name": "main frame beam 7 x 5"
+        },
+        {
+          "part": "86652.dat",
+          "index": 1453,
+          "at": [
+            130.0,
+            0.0,
+            250.0
+          ],
+          "name": "rear wheel rim, right"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W1-12",
+      "confirmed_by": "reader-W3-01",
+      "notes": "first drafted by drafter-AB, traced by reader-W1-12. Motor driven only (Power Functions medium motor 240, no hand control in the file), so the control is the first gear the motor turns, as FORMAT.md says. Traced from the listing with axes read from the parts: motor 240 and 16 tooth gear 222 share a line; 222 meshes 16 tooth 225 (40 LDU apart); 225 and 12 tooth double bevel 226 share a line; 226 meshes 20 tooth double bevel 230 (40 LDU, 12 plus 20 teeth); 230, axle 227 and the universal joint 634 share a line, which runs to the 8 x 2 x 2 actuator at 623/624. The last step (joint into the actuator input) is read from positions only. Container panels 950 and 951 are taken to be the container sides by position. Page 148 shows the container tipped, no arrow; the step page that builds the motor drive was not found. Left draft for another reader. Earlier notes: Page 148 shows the container tipped up on the finished truck. The actuator (624 to 627) and the medium motor 240 are in the file; which gear the motor turns first was not traced. Left unscored. [checker-AB] Checked: no demo picture found; left null. reader-W2-07: not confirmed. Page 148 step 163 does show the container raised on the finished truck. Re-checked gears: 222 to 225 are 40 LDU apart (16 plus 16 teeth), 226 to 230 are 40 apart (12 plus 20 double bevel side by side), so those two meshes hold. Open: no part joins universal joint 634 (z 130) to the end of axle 227, and the actuator head 626 (z 335) is not shown joined to the container panels (z 417). (id was 9397-1/03 until 2026-12-03) | reader-W3-01 (2026-12-04): CONFIRMED. Page 148 shows the container tipped (no arrow). Drive traced with the gearbox ring 171 toward gear 156: axle 170, joiner 157, 156, 175, axle 172, joiner 176, axle 177, 226, 230, axle 227, universal joint 634/636/635, axle 633, actuator input. Piston head 626 is pinned by axle 650 to the container floor frame. Other ring position leaves the actuator still."
+    },
+    {
+      "id": "9397-1_Snowplow/04",
+      "what": "The snowplow at the front is raised and lowered with the small linear actuator",
+      "kind": "linear actuator",
+      "where": {
+        "book": "9397_X_9397 Container Truck with Snowplow #2",
+        "page": 145,
+        "step": 160
+      },
+      "action": "turn",
+      "control": {
+        "part": "94925.dat",
+        "index": 222,
+        "at": [
+          80.0,
+          -40.0,
+          50.0
+        ],
+        "name": "16 tooth gear on the output of the medium motor"
+      },
+      "must_move": [
+        {
+          "part": "92696.dat",
+          "index": 466,
+          "at": [
+            0.0,
+            -0.1,
+            -493.4
+          ],
+          "name": "small linear actuator piston"
+        },
+        {
+          "part": "41239.dat",
+          "index": 1414,
+          "at": [
+            0.0,
+            -54.2,
+            -688.9
+          ],
+          "name": "yellow plow blade beam"
+        },
+        {
+          "part": "32278.dat",
+          "index": 1417,
+          "at": [
+            0.0,
+            -34.8,
+            -693.9
+          ],
+          "name": "yellow plow blade beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            250.0
+          ],
+          "name": "main frame beam 7 x 5"
+        },
+        {
+          "part": "86652.dat",
+          "index": 1453,
+          "at": [
+            130.0,
+            0.0,
+            250.0
+          ],
+          "name": "rear wheel rim, right"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-01",
+      "confirmed_by": "confirmer-02",
+      "notes": "UNTRACEABLE: reader-W1-12 looked at pages 145 to 148 (viewed): step 160 puts the plow on, steps 161 and 162 turn the dark liftarms with a rotate symbol (an orientation mark, not a function arrow), nothing shows how the plow is raised. In the file the 4 x 1 x 1 actuator 463 to 466 sits at z -350 to -493 with a universal joint 467 to 469 at its rear, but I could not follow that line back to a hand part or the motor. Earlier notes: The 4 x 1 x 1 actuator (463 to 466) sits at the front under the plow and the plow goes on in step 160 (page 145). Pages 146 and 147 (steps 161, 162) show turning arrows on dark liftarms at the cab sides but I could not tell from the pictures what they turn. Left unscored. (id was 9397-1/04 until 2026-12-03) | tracer-01: Page 145 step 160 fits the yellow plow; no demo arrow in the book. trace_drive.py both ways: motor gear 222, 16T 225, 229, 231, 224, Axle 7 161, joiner 160, driving ring 162, clutch gear 159, 16T 166, 182, axle chain 180 to 134, universal joint 468 to 467 (POSSIBLE), input 465 of the 4 x 1 x 1 actuator (463 to 466). Selector position: ring 162 on clutch gear 159 (not 183). That the actuator piston raises the blade is judged from position. | confirmer-02: checked page 145 (no demo) and chain 222 to actuator input 465 (ring 162 on clutch gear 159); piston pin 471 drives lever 487/497, pivoted on pin 488, which carries the plow mount."
+    }
+  ]
+}

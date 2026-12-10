@@ -1,0 +1,51 @@
+{
+  "set": "42020-1",
+  "model": "models/omr/42020-1.mpd",
+  "title": "Twin-Rotor Helicopter",
+  "books": {"6073134": "Twin-Rotor Helicopter, the only book for this model"},
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "42020-1/01",
+      "what": "Turning one rotor by hand spins the other rotor too, because bevel gears and a long axle link them",
+      "kind": "gear train",
+      "where": {"book": "6073134", "page": 31, "step": 26},
+      "action": "turn",
+      "control": {"part": "57585.dat", "index": 137, "at": [20.0, -60.0, 40.0], "name": "rotor hub at the z=+40 end"},
+      "must_move": [
+        {"part": "57585.dat", "index": 100, "at": [20.0, -32.0, -180.0], "name": "rotor hub at the z=-180 end"},
+        {"part": "99012.dat", "index": 101, "at": [-8.3, -32.0, -208.3], "name": "blade on the z=-180 rotor"},
+        {"part": "3705.dat", "index": 87, "at": [20.0, 20.0, -130.0], "name": "long drive axle between the two rotors"}
+      ],
+      "must_stay": [
+        {"part": "40490.dat", "index": 42, "at": [-20.0, 60.0, -100.0], "name": "white side beam of the body"},
+        {"part": "32525.dat", "index": 115, "at": [-20.0, 20.0, -80.0], "name": "blue long beam on the body"}
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-pilot",
+      "confirmed_by": "reader-W1-05",
+      "notes": "Page 31 shows red turning arrows on both rotor hubs together (demo picture); that is the evidence for both rows. The book does not say which end is the nose, so the hubs are named by position. The drive-axle row assumes the 12 tooth bevel gear pairs in the file are the ones the book builds in steps 18 to 21; I did not check each gear against its step picture. reader-W1-05 confirm: page 31 (step 26) shows red turning arrows on both rotor hubs. Traced the drive in the parts listing: hub 137 [20,-60,40] on axle 134 with double bevel 135 (z 40) which meshes bevel 95 (z 23, y 20); drive axle line along z at y 20 (axle 5.5 93, joiner 91, axle 88, joiner 90, axle 87) to double bevel 89 (z -160), which meshes bevel 98 (z -180, y 3) on the axle (96) of hub 100 [20,-32,-180]. The two ends are mirror images and each gear pair sits 17 to 20 LDU from the crossing of its axes, so each hub turns the other. Blades 101 and 138 sit on those hubs; white beams 42, 43 and blue beams 115, 116 are fuselage. Rows 01 and 02 are the same mechanism turned from either end. Not covered by any row: the small oval arrow at the rear end of the body on page 31, which looks like the rear pod swivelling; I could not tell what it shows."
+    },
+    {
+      "id": "42020-1/02",
+      "what": "Turning the other rotor by hand spins the first rotor too (the link works both ways)",
+      "kind": "gear train",
+      "where": {"book": "6073134", "page": 31, "step": 26},
+      "action": "turn",
+      "control": {"part": "57585.dat", "index": 100, "at": [20.0, -32.0, -180.0], "name": "rotor hub at the z=-180 end"},
+      "must_move": [
+        {"part": "57585.dat", "index": 137, "at": [20.0, -60.0, 40.0], "name": "rotor hub at the z=+40 end"},
+        {"part": "99012.dat", "index": 138, "at": [48.3, -60.0, 11.7], "name": "blade on the z=+40 rotor"},
+        {"part": "3705.dat", "index": 88, "at": [20.0, 20.0, -50.0], "name": "long drive axle between the two rotors"}
+      ],
+      "must_stay": [
+        {"part": "40490.dat", "index": 43, "at": [60.0, 60.0, -100.0], "name": "white side beam of the body, other side"},
+        {"part": "32525.dat", "index": 116, "at": [60.0, 20.0, -80.0], "name": "blue long beam on the body, other side"}
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-pilot",
+      "confirmed_by": "reader-W1-05",
+      "notes": "Same demo picture as 42020-1/01 (page 31, both rotors with arrows). The 'both ways' reading comes from the picture showing both hubs turning, not from a text caption. reader-W1-05 confirm: page 31 (step 26) shows red turning arrows on both rotor hubs. Traced the drive in the parts listing: hub 137 [20,-60,40] on axle 134 with double bevel 135 (z 40) which meshes bevel 95 (z 23, y 20); drive axle line along z at y 20 (axle 5.5 93, joiner 91, axle 88, joiner 90, axle 87) to double bevel 89 (z -160), which meshes bevel 98 (z -180, y 3) on the axle (96) of hub 100 [20,-32,-180]. The two ends are mirror images and each gear pair sits 17 to 20 LDU from the crossing of its axes, so each hub turns the other. Blades 101 and 138 sit on those hubs; white beams 42, 43 and blue beams 115, 116 are fuselage. Rows 01 and 02 are the same mechanism turned from either end. Not covered by any row: the small oval arrow at the rear end of the body on page 31, which looks like the rear pod swivelling; I could not tell what it shows."
+    }
+  ]
+}

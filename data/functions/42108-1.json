@@ -1,0 +1,455 @@
+{
+  "set": "42108-1",
+  "model": "models/omr/42108-1.mpd",
+  "title": "Mobile Crane",
+  "books": {
+    "6310950": "Mobile Crane, the only book (no B model)"
+  },
+  "not_in_file": "The model has a placeholder geared motor and a linear actuator where the set has none of its own parts; the red lock lever and the lights are not clearly identifiable in the file.",
+  "functions": [
+    {
+      "id": "42108-1/01",
+      "what": "Turning the left front knob on the crane body raises and lowers the boom",
+      "kind": "linear actuator",
+      "where": {
+        "book": "6310950",
+        "page": 267,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "2654.dat",
+        "index": 3225,
+        "at": [
+          -192.0,
+          -180.0,
+          -100.0
+        ],
+        "name": "boom lift knob, left side, front"
+      },
+      "must_move": [
+        {
+          "part": "42108 - u9488.dat",
+          "index": 529,
+          "at": [
+            0.0,
+            -140.0,
+            -381.0
+          ],
+          "name": "boom lift actuator piston"
+        },
+        {
+          "part": "62274.dat",
+          "index": 528,
+          "at": [
+            0.0,
+            -140.0,
+            -400.0
+          ],
+          "name": "actuator piston head"
+        },
+        {
+          "part": "41239.dat",
+          "index": 2946,
+          "at": [
+            10.0,
+            -260.0,
+            -460.0
+          ],
+          "name": "boom base beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "18939.dat",
+          "index": 431,
+          "at": [
+            0.0,
+            -80.0,
+            -60.0
+          ],
+          "name": "turntable bottom"
+        },
+        {
+          "part": "56145.dat",
+          "index": 3296,
+          "at": [
+            -120.0,
+            0.0,
+            -20.0
+          ],
+          "name": "rear left tyre rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-O",
+      "confirmed_by": "checker-JO",
+      "notes": "Page 267 middle picture: right-hand knob of the pair seen from the cab-right side, with the arrow raising the boom. Orientation worked out: the truck faces -z, so seen from the -x side with the cab on the right, the front knob is z -100. Traced through the file by position: knob 3225, axle 3219, bevel 3220, bevel 540, axle 538, bevel 541, bevel 534, axle 533, linear actuator 526 to 529 (the actuator is the grey cylinder under the boom). The boom base beam 2946 is assumed to be the first boom section. checker-JO: page 267 middle picture, right knob of the pair raising the boom; orientation agrees with the listing (front knob z -100). Chain verified in the listing: knob 3225 on axle 3219 (x -120), bevel 3220 (x -80) meshing 20 tooth bevel 540 on axle 538, 20 tooth bevel 541 meshing 12 tooth bevel 534 on axle 533, which runs into the 12L actuator (526-529) at x 0, y -140."
+    },
+    {
+      "id": "42108-1/02",
+      "what": "Turning the left rear knob on the crane body winds the hook up and down (hoist)",
+      "kind": "winch",
+      "where": {
+        "book": "6310950",
+        "page": 267,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "2654.dat",
+        "index": 3228,
+        "at": [
+          -192.0,
+          -180.0,
+          20.0
+        ],
+        "name": "hoist knob, left side, rear"
+      },
+      "must_move": [
+        {
+          "part": "30395.dat",
+          "index": 3080,
+          "at": [
+            0.0,
+            -46.4,
+            -870.1
+          ],
+          "name": "hook"
+        },
+        {
+          "part": "42108 - 13971.dat",
+          "index": 3074,
+          "at": [
+            0.0,
+            -72.8,
+            -900.1
+          ],
+          "name": "hook block pulley rim"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "18939.dat",
+          "index": 431,
+          "at": [
+            0.0,
+            -80.0,
+            -60.0
+          ],
+          "name": "turntable bottom"
+        },
+        {
+          "part": "56145.dat",
+          "index": 3296,
+          "at": [
+            -120.0,
+            0.0,
+            -20.0
+          ],
+          "name": "rear left tyre rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-O",
+      "confirmed_by": "reader-W1-04",
+      "notes": "Page 267 left picture: left knob of the pair, with the unlocked lever, the hook lowering. Knob picked from the page orientation (left knob = rear = z 20) and the hoist icon next to it; the gear train from the knob to the winch drum and the rope was not traced, so confirm the knob. checker-JO: left draft. Page 267 left picture (left knob, hook lowering, lock lever) matches the row, but the train from knob 3228 to the winch and the rope was not traced. reader-W1-04 confirmed. Page 267 left picture: the knob on the left of the pair (rear) is turned and the hook is lowered by the arrow, with the lock lever unlocked. Parts: knobs are 2654 dishes, three on the crane body: pair at x -192 (z 20 and z -100) and a single at x 192; the crane faces -z so rear z 20 is the left one in the picture. Traced: knob 3228 on 6 long axle 3214 (x -190 to -70) with 24 tooth gear 3215 at x -100; it meshes the 12 tooth double bevel 2583 (distance 44.7 LDU, a 24 plus 12 tooth mesh) on 8 long axle 544 (x -130 to 30), which carries the belt wheel 546 at x -5 with the rope cylinders beside it: the winch drum. Hook 3080 and pulley rim 3074 are the hook block; turntable bottom 431 and the tyre rim do not move."
+    },
+    {
+      "id": "42108-1/03",
+      "what": "Turning the knob on the right side of the crane body extends and retracts the telescopic boom",
+      "kind": "rack",
+      "where": {
+        "book": "6310950",
+        "page": 267,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "2654.dat",
+        "index": 3188,
+        "at": [
+          192.0,
+          -180.0,
+          20.0
+        ],
+        "name": "boom extension knob, right side"
+      },
+      "must_move": [
+        {
+          "part": "3743.dat",
+          "index": 3037,
+          "at": [
+            10.0,
+            -229.0,
+            -892.0
+          ],
+          "name": "boom rack, outer end"
+        },
+        {
+          "part": "32524.dat",
+          "index": 3016,
+          "at": [
+            -10.0,
+            -211.0,
+            -932.0
+          ],
+          "name": "boom tip beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "18939.dat",
+          "index": 431,
+          "at": [
+            0.0,
+            -80.0,
+            -60.0
+          ],
+          "name": "turntable bottom"
+        },
+        {
+          "part": "41239.dat",
+          "index": 2946,
+          "at": [
+            10.0,
+            -260.0,
+            -460.0
+          ],
+          "name": "boom base beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-O",
+      "confirmed_by": "reader-W3-02",
+      "notes": "Page 267 right picture: the single knob on the other side, with the boom lengthening. The boom has a row of ten 4 long racks (3032 to 3041) and 20 tooth gears at both ends (2870, 3052). Which rack is on the moving section was not read from a build step; the knob to rack path was not traced. checker-JO: left draft. Page 267 right picture (single knob on the other side, boom lengthening) matches, but which rack is on the moving section and the path from knob 3188 were not traced. reader-W1-04: left draft. Page 267 right picture checked (single knob on the other side, long arrow along the boom). Traced part way: knob 3188 on 6 long axle 3167, joiner 2596 at x 70, 5 long axle 2585 with 16 tooth gear 2587 at x 10, which meshes the 16 tooth clutch gear 3059 above it (40 LDU apart); beyond 3059 (axle 2841) the path to the boom racks (3032 to 3041, sub-model step_340) was not followed. reader-W2-05 left draft: second reader traced further. The single knob (dish 3188 on round brick 3189, which sits on Axle 6 index 3167; the other two dishes are on the left side, as page 267 shows) is on the other side from the two knobs, matching the right picture of page 267. Axle 3167, joiner 2596, Axle 5 (2585) with 16 tooth gear 2587, which meshes 16 tooth clutch gear 3059 (40 LDU) on Axle 7 (2841); 3059 sits 44.7 LDU from 20 tooth double bevel 2870 on Axle 7 (2869) at y -260 (pitch distance for 16 and 20 teeth), 2870 meshes 12 tooth bevel 2968, a chain of axles and joiners (2961, 2960, 2959, 2957, 2958, 2963, 2962, 2964, 2969) runs the length of the boom to bevel 2970, which meshes 20 tooth double bevel 3052 at the tip of the base section; 3052 sits on rack 3037 and 3038 of the extension section (racks 3032 to 3041 and tip beam 3016 are one sub-model). NOT confirmed: the clutch gears 3059, 2870 and 3052 have round (pin) holes in the parts library, so the listing cannot show that the axle drives them, which the real clutch must do. | reader-W3-02 (2026-12-04): confirmed. Page 267 viewed. The round-holed gears 3059, 2870 and 3052 are idlers: power passes tooth to tooth (2587 to 3059 to 2870 to 2968, then the continuous boom axle to 2970, 3052 and the racks), so they need not be fixed to their axles."
+    },
+    {
+      "id": "42108-1/04",
+      "what": "Turning an orange beacon on the cab roof steers the wheels",
+      "kind": "steering",
+      "where": {
+        "book": "6310950",
+        "page": 266,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "2654.dat",
+        "index": 2742,
+        "at": [
+          80.0,
+          -212.0,
+          -680.0
+        ],
+        "name": "orange beacon on the cab roof, right (the twin is index 2746)"
+      },
+      "must_move": [
+        {
+          "part": "87761.dat",
+          "index": 200,
+          "at": [
+            0.0,
+            -20.0,
+            -480.0
+          ],
+          "name": "front steering rack"
+        },
+        {
+          "part": "56145.dat",
+          "index": 3290,
+          "at": [
+            -120.0,
+            0.0,
+            -540.0
+          ],
+          "name": "front left tyre rim"
+        },
+        {
+          "part": "56145.dat",
+          "index": 3298,
+          "at": [
+            120.0,
+            0.0,
+            -540.0
+          ],
+          "name": "front right tyre rim"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "18939.dat",
+          "index": 431,
+          "at": [
+            0.0,
+            -80.0,
+            -60.0
+          ],
+          "name": "turntable bottom"
+        },
+        {
+          "part": "18938.dat",
+          "index": 432,
+          "at": [
+            0.0,
+            -80.0,
+            -60.0
+          ],
+          "name": "turntable top"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W2-05",
+      "confirmed_by": "reader-W3-02",
+      "notes": "Page 266 upper left picture shows every wheel with a turning arrow. The file has four steering racks (164, 178, 190, 200), one per axle, so all four axles steer and no wheel is listed as staying still. The cab steering wheel is part 2666. The link from the wheel (bevels at z -663 to -680) to the racks was not traced; whether this picture is driven by the steering wheel or by the orange knobs was not settled. checker-JO: left draft. Page 266 X-ray picture does put turning arrows on every wheel, but it does not show whether the cab wheel 2666 or the orange knobs drive them; the link was not traced. reader-W1-04: left draft. Page 266 picture is an X-ray with turning arrows on every wheel and shows no cab steering wheel; I could not tell this from the knob-driven outrigger picture. The path from the steering wheel (2666) to the four racks was not traced. reader-W2-05 left draft: control changed. The cab steering wheel (2666) is held only by an axle pin (2665) and touches no gear or axle, so it is decoration. The two trans-orange beacons on the roof (dish 2742 on round brick 2740 on Axle 4 index 2741, and the twin 2746, 2744, 2745) drive vertical axles 2741 and 2745, joiners 286 and 291, axles 285 and 290, bevels 284 and 289, bevels 293, 279, 292 on Axle 11 (278), bevel 271, axles 270, 272, joiner 273, 12 tooth double bevel 277, which meshes 20 tooth double bevel 67 (40 LDU), then the long z axle through gears 60, 47, 36 and 4 that mesh racks 200, 178, 164, 190 (one per axle). Page 266 top left X-ray shows the two orange knobs with turn arrows and the wheels with arrows; the beacons are not named on the page, which is my reading of that picture. NOT traced: racks to the wheel hubs (rack 200 has no axle or pin through its holes in the listing, racks 164 and 178 carry axles 24316 at x +-40); so whether rack 200 steers rims 3290 and 3298 is unproven. | reader-W3-02 (2026-12-04): confirmed. Page 266 viewed (orange knobs with turn arrows, wheels with arrows). Beacon-to-gear 60 chain checked in the listing. The missing link is present: rack 200 carries axle 197 in its axle hole, cross block 199 on it holds the pin of steering arm 105, whose axle 106 carries rim 3298 (mirror on the left)."
+    },
+    {
+      "id": "42108-1/05",
+      "what": "Turning the black gear at the rear of the chassis swings the rear outrigger on that side down and up",
+      "kind": "linkage",
+      "where": {
+        "book": "6310950",
+        "page": 266,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 354,
+        "at": [
+          80.0,
+          -40.0,
+          160.0
+        ],
+        "name": "rear left outrigger gear"
+      },
+      "must_move": [
+        {
+          "part": "32316.dat",
+          "index": 348,
+          "at": [
+            114.4,
+            -37.3,
+            120.0
+          ],
+          "name": "rear left outrigger link beam"
+        },
+        {
+          "part": "41677.dat",
+          "index": 343,
+          "at": [
+            113.8,
+            20.0,
+            130.0
+          ],
+          "name": "rear left outrigger foot"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 369,
+          "at": [
+            0.0,
+            0.0,
+            160.0
+          ],
+          "name": "rear frame beam 15"
+        },
+        {
+          "part": "25214.dat",
+          "index": 2764,
+          "at": [
+            140.0,
+            0.0,
+            -740.0
+          ],
+          "name": "front left outrigger elbow"
+        },
+        {
+          "part": "32316.dat",
+          "index": 361,
+          "at": [
+            -114.4,
+            -37.3,
+            120.0
+          ],
+          "name": "rear right outrigger link beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "confirmer-04",
+      "confirmed_by": "final-03",
+      "notes": "final-03 (2026-12-04): confirmed. Page 266 top middle viewed. Gear 354, axle 351, crank 352 whose boss is in the top hole of link 348; idle crank 349 holds its middle hole; foot at the bottom. | Earlier notes: confirmer-04 (2026-12-04): Sentence and kind fixed: page 266 top middle shows curved arrows on two black gears at the licence plate end, not orange knobs, and the legs are cranks and links, not linear actuators. Chain checked: gear 354, axle 351, crank 352, whose boss sits 40 LDU from the axle at the top hole of link beam 348, then the foot. The row covers one side only (x positive, which is the vehicle left when it faces its cab end at -z); part names corrected to match. Needs a second reader. | Earlier notes: TRACED (tracer-04): page 266 top middle picture shows the REAR outriggers (licence plate end) with curved arrows on two gears; page 60 step 106/107 shows the outrigger with its gear. Gear 354, axle pin 351, lever 33299b 352, link 348, foot. Left twin is gear 367 (axle 364, lever 365). trace_drive stops at the lever. CHECK: the row text says 'orange knobs at the front' and kind linear actuator; the orange dishes 2742/2746 are the steering beacons (row 04) and these legs are swung by two black gears at the rear. Position of this row is rear right only. Page 60 step 107 for the build. | Earlier notes: UNTRACEABLE: the only translucent orange dishes in the file are 2742 and 2746 at the cab roof (x +/-80, y -212, z -680); I did not follow them to the outrigger legs, so which knob works which pair, and which parts are the legs, is unknown. The two elbows listed as must_move are a location guess and are not scored while the control is null. Page 266 top middle picture shows the outriggers swinging down with curved arrows, reached from the orange knobs in the upper left picture. Two orange knobs are parts 2742 and 2746 (translucent orange dishes at the cab roof) but I could not tell which one works which pair of outriggers, so the control is null. The outrigger legs themselves were not identified in the file; the two elbows listed are a guess by location and need checking. checker-JO: left draft. Page 266 upper left and top middle pictures match (orange knobs, outriggers swinging down); knobs and legs still unidentified."
+    },
+    {
+      "id": "42108-1/06",
+      "what": "The whole crane body turns a full circle (360 degrees) on the turntable",
+      "kind": "turntable",
+      "where": {
+        "book": "6310950",
+        "page": 266,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "18938.dat",
+        "index": 432,
+        "at": [
+          0.0,
+          -80.0,
+          -60.0
+        ],
+        "name": "turntable top ring"
+      },
+      "must_move": [
+        {
+          "part": "41239.dat",
+          "index": 2946,
+          "at": [
+            10.0,
+            -260.0,
+            -460.0
+          ],
+          "name": "boom base beam"
+        },
+        {
+          "part": "2654.dat",
+          "index": 3225,
+          "at": [
+            -192.0,
+            -180.0,
+            -100.0
+          ],
+          "name": "boom lift knob on the body"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "18939.dat",
+          "index": 431,
+          "at": [
+            0.0,
+            -80.0,
+            -60.0
+          ],
+          "name": "turntable bottom"
+        },
+        {
+          "part": "56145.dat",
+          "index": 3296,
+          "at": [
+            -120.0,
+            0.0,
+            -20.0
+          ],
+          "name": "rear left tyre rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-O",
+      "confirmed_by": "checker-JO",
+      "notes": "Page 266 lower left picture: the boom swung round with a 360 degree arrow. Turned by hand on the 60 tooth turntable (431 bottom, 432 top). checker-JO: page 266 lower left picture shows the 360 degree arrow on the body. Listing: 431 is Turntable 60 Tooth Bottom and 432 is Turntable 60 Tooth Top (same place, y -80, z -60); the boom base beam and the left-side knob 3225 sit on the body above it. Turned by hand, so the top ring is the control."
+    }
+  ]
+}

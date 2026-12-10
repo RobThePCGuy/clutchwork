@@ -1,0 +1,179 @@
+{
+  "set": "42109-1",
+  "model": "models/omr/42109-1.mpd",
+  "title": "App-Controlled Top Gear Rally Car",
+  "books": {
+    "6310649": "App-Controlled Top Gear Rally Car, the only book (no B model)"
+  },
+  "not_in_file": "The Control+ hub and both motors are in the file but there is no battery power or app, so both functions need the motor output turned by hand. Page 115 also shows a door swung open, with no arrow and no hinge traced; it is not listed.",
+  "functions": [
+    {
+      "id": "42109-1/01",
+      "what": "The XL motor drives the rear wheels, so the car drives forward and backward",
+      "kind": "gear train",
+      "where": {
+        "book": "6310649",
+        "page": 115,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32498.dat",
+        "index": 366,
+        "at": [
+          80.0,
+          -143.0,
+          -1.7
+        ],
+        "name": "36 tooth gear on the XL motor output axle"
+      },
+      "must_move": [
+        {
+          "part": "56145.dat",
+          "index": 985,
+          "at": [
+            -155.0,
+            -63.0,
+            0.0
+          ],
+          "name": "rear left wheel rim"
+        },
+        {
+          "part": "56145.dat",
+          "index": 987,
+          "at": [
+            147.0,
+            -63.0,
+            0.0
+          ],
+          "name": "rear right wheel rim"
+        },
+        {
+          "part": "42109 - 65413.dat",
+          "index": 17,
+          "at": [
+            80.0,
+            -63.0,
+            0.0
+          ],
+          "name": "rear differential housing"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "87761.dat",
+          "index": 702,
+          "at": [
+            0.0,
+            -74.2,
+            -420.4
+          ],
+          "name": "steering rack"
+        },
+        {
+          "part": "u9479c01.dat",
+          "index": 405,
+          "at": [
+            0.0,
+            -94.6,
+            -400.8
+          ],
+          "name": "steering L motor body"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-O",
+      "confirmed_by": "reader-W3-04",
+      "notes": "Page 115 upper arrows show the car going forward and back (app Multi-function control). The XL motor is part 46 with its output bush 47; gear 366 (36 tooth) sits on the axle 367 at the motor's output, at the motor height. The rear differential parts are 17 to 22 (65413 and bevels at y -63, z 0). The step from gear 366 to the differential was not traced by a build step, only by position. Whether the front wheels are also driven was not established, so no front wheel is listed as staying still. checker-JO: left draft. Page 115 pictures (car driving forward and back, app Multi-function control) match. Gear 366 (36 tooth double bevel, x 80) is the first gear on the XL motor output (bush 47 at x 70), but the differential input is not clearly matched: 12 tooth bevel 20 sits at (60,-80,0), 63 LDU from the gear axis, and the differential housing 65413 is a custom part, so I could not confirm that 366 meshes it. reader-W1-08 checked, left draft: in the listing no gear lies between the 36 tooth gear 366 (x 80, y -143, z -2) and the differential's input 12 tooth bevel 20 (x 60, y -80), they are about 66 LDU apart and I found no other gear, axle or joint within x 20 to 140, y -50 or higher, z -60 to 60, so the drive path from the motor gear to the rear differential is not shown in the file. The page 115 arrows are real, but the control cannot be certified. [reader-W2-03] Left draft, not confirmed. I did not repeat the listing search: reader-W1-08 found no gear between motor gear 366 and the differential input, and the chain from the motor to the rear wheels is the missing link, so the whole chain cannot be shown. | reader-W3-04 (2026-12-04): confirmed. The differential input is 65413 itself: it has a ring of teeth (about 28 by its size) round it, in the same plane as 36 tooth gear 366 and exactly 80 LDU below, the right mesh distance. Then bevels, axle 15 to rim 987, and axle 31, joiner 32, axle 33 to rim 985. Page 115 shows the car driving."
+    },
+    {
+      "id": "42109-1/02",
+      "what": "The L motor steers the front wheels left and right",
+      "kind": "steering",
+      "where": {
+        "book": "6310649",
+        "page": 115,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 708,
+        "at": [
+          0.0,
+          -94.2,
+          -420.8
+        ],
+        "name": "12 tooth gear on the steering L motor output"
+      },
+      "must_move": [
+        {
+          "part": "87761.dat",
+          "index": 702,
+          "at": [
+            0.0,
+            -74.2,
+            -420.4
+          ],
+          "name": "steering rack"
+        },
+        {
+          "part": "56145.dat",
+          "index": 981,
+          "at": [
+            140.0,
+            -55.0,
+            -380.0
+          ],
+          "name": "front right wheel rim"
+        },
+        {
+          "part": "56145.dat",
+          "index": 983,
+          "at": [
+            -140.0,
+            -55.0,
+            -380.0
+          ],
+          "name": "front left wheel rim"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "56145.dat",
+          "index": 985,
+          "at": [
+            -155.0,
+            -63.0,
+            0.0
+          ],
+          "name": "rear left wheel rim"
+        },
+        {
+          "part": "56145.dat",
+          "index": 987,
+          "at": [
+            147.0,
+            -63.0,
+            0.0
+          ],
+          "name": "rear right wheel rim"
+        },
+        {
+          "part": "42109 - 39794.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -63.0,
+            0.0
+          ],
+          "name": "rear frame part"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-O",
+      "confirmed_by": "checker-JO",
+      "notes": "Page 115 shows the front wheels turned with arrows (Gyro control). The L motor is part 405 with its output bush 406; the 12 tooth double bevel 708 and the rack 702 sit right next to it at the same height (y -94 and -74, z -420), so the rack meshes the gear. The knuckles that carry the front rims were not identified, so the rims are listed as moving on the strength of the rack. checker-JO: page 115 second picture shows the front wheels turned (Gyro control). L motor 405 (output bush 406 at z -410.8) carries 12 tooth double bevel 708 at z -420.8, the first gear on its output; rack 702 is 20 LDU below it (y -74 vs -94), the right spacing for a 12 tooth gear on a rack. Front rims 981/983 at z -380; rear rims 985/987 at z 0."
+    }
+  ]
+}

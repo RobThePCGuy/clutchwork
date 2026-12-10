@@ -1,0 +1,90 @@
+{
+  "set": "8256-1_Lawn-Mover",
+  "model": "models/omr/8256-1_Lawn-Mover.mpd",
+  "title": "Lawn Mower (B-model of the Go-Kart; the file name misspells Mower)",
+  "books": {
+    "4548375": "Lawn Mower, B-model book for 8256"
+  },
+  "not_in_file": "The file has two engine crankshafts in sub-models submodel-1 and submodel-2 and no cylinders or pistons. The book shows no mower blade or engine movement, so none is listed.",
+  "functions": [
+    {
+      "id": "8256-1_Lawn-Mover/01",
+      "what": "Turning the steering wheel steers the two front wheels",
+      "kind": "steering",
+      "where": {
+        "book": "4548375",
+        "page": 20,
+        "step": 16
+      },
+      "action": "turn",
+      "control": {
+        "part": "2819.dat",
+        "index": 38,
+        "at": [
+          0.0,
+          -88.6,
+          47.8
+        ],
+        "name": "steering wheel"
+      },
+      "must_move": [
+        {
+          "part": "32524.dat",
+          "index": 61,
+          "at": [
+            0.0,
+            -20.0,
+            -30.0
+          ],
+          "name": "steering track rod behind the front wheels"
+        },
+        {
+          "part": "32069.dat",
+          "index": 53,
+          "at": [
+            30.0,
+            0.0,
+            -70.0
+          ],
+          "name": "steering arm, right"
+        },
+        {
+          "part": "32069.dat",
+          "index": 56,
+          "at": [
+            -30.0,
+            0.0,
+            -70.0
+          ],
+          "name": "steering arm, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "40490.dat",
+          "index": 0,
+          "at": [
+            -40.0,
+            0.0,
+            80.0
+          ],
+          "name": "frame beam at the back"
+        },
+        {
+          "part": "58090.dat",
+          "index": 108,
+          "at": [
+            90.0,
+            0.0,
+            140.0
+          ],
+          "name": "rear tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-V",
+      "confirmed_by": "reader-W3-01",
+      "notes": "Page 20 step 16 has a curved arrow on the steering wheel and a magnified circle of the joint at the foot of the column: the closest thing to a demo. The linkage to the front is built on pages 23 to 24 (steps 19 and 20). Traced by position and by analogy to the go-kart: wheel column, 4x6 bent beam and 3x0.5 arms, track rod (7-long beam at z -30) with a steering arm at each end next to the front wheels (z -70). Not run in the engine. checker-V: Page 20 step 16 seen: curved arrow on the wheel plus the zoom circle, so the page is right. NOT confirmed: the link from the wheel to the track rod was not traced. The two 7-long beams (index 67 and 68, nearly level at y -86) run from the column lever back at z +7 to liftarms at z -110, but nothing I could find joins them to the track rod (index 61 at z -30) that the must_move list assumes. Left draft. [reader-W1-03] Not confirmed: wheel-to-track-rod link not traced by me either. reader-W2-01: left draft. Looked at pages 19 to 27: steps 19 and 20 fit the grey steering arms (32069) to a green beam but I could not see what joins the column's two 7 long beams (67, 68, which end at the z -110 liftarms and the cross axle 40 with connectors 96 and 97) to the track rod 61 or the arms. Link wheel to track rod still untraced. | reader-W3-01 (2026-12-04): CONFIRMED. Link found: column axle 33, connector 34, axle 35 with bush 36 sticks out below the column and sits in the fork of liftarms 64/65 on the 7 long beam 61, so turning the wheel slides that beam; pins 59/60 carry it to the steering arms. Page 20 step 16 circle shows the bush entering the fork. Beams 67/68, which earlier notes followed, are not the steering link."
+    }
+  ]
+}

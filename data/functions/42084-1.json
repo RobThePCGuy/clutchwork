@@ -1,0 +1,149 @@
+{
+  "set": "42084-1",
+  "model": "models/omr/42084-1.mpd",
+  "title": "Hook Loader",
+  "books": {
+    "6220549": "Hook Loader, the book for the main model (6220551 is the B-model book and has no file here)"
+  },
+  "not_in_file": "The file has the chassis, cab and gear train but no grey container and no hook arm that can be told apart by name.",
+  "functions": [
+    {
+      "id": "42084-1/01",
+      "what": "Turning the gear at the back of the chassis by hand tips the grey container up at the rear",
+      "kind": "linkage",
+      "where": {
+        "book": "6220549",
+        "page": 46,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 102,
+        "at": [
+          20.0,
+          -20.0,
+          200.0
+        ],
+        "name": "12 tooth bevel on the side of the chassis, the hand gear"
+      },
+      "must_move": [
+        {
+          "part": "62531.dat",
+          "index": 169,
+          "at": [
+            20.0,
+            -80.0,
+            220.0
+          ],
+          "name": "container side panel"
+        },
+        {
+          "part": "62531.dat",
+          "index": 170,
+          "at": [
+            -100.0,
+            -80.0,
+            220.0
+          ],
+          "name": "other container side panel"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 75,
+          "at": [
+            -60.0,
+            -20.0,
+            200.0
+          ],
+          "name": "chassis beam 11"
+        },
+        {
+          "part": "3666.dat",
+          "index": 130,
+          "at": [
+            -40.0,
+            -157.0,
+            40.0
+          ],
+          "name": "cab roof plate"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-01",
+      "confirmed_by": "confirmer-05",
+      "notes": "confirmer-05 (2026-12-04): confirmed. Page 46 middle picture shows the container tipping with the rear gear turned. Chain 102, 100, 101, 96, 99, axle 88, connector 87, axle 82, arm beams 84/86 checked; the arm hook holds the container's front bar (pin 159, beam 162) by contact, not by a joint. The UNTRACEABLE text below is superseded. | UNTRACEABLE: re-read by reader-W1-09. Page 46 shows three states (container tipping at the rear, container leaving on the hook arm, container sliding back along the frame) and a circle on a dark gear at the rear of the chassis. The file is small (176 parts) and the parts exist, but the hook arm and container cannot be told apart: the candidate input is the row of three 8 tooth gears 101, 96, 99 (x 0, z 200 to 240, bevel 102 on the first), and from bevel 102 the drive was not followed to a part that moves. Sub-model 42084_15 (angle connectors and beam 7 at z 20 to 60) is the likely arm and 42084_20 (panels 169 and 170) the likely container, but that is a guess from shape and was not traced. (Earlier notes: Page 46 top picture shows the container tipping with a turning arrow on the rear gear. Build page 33 step 34 shows the same gear (small yellow arrow) and the arm arcing. The gear train at the back (8 tooth gears 101, 96, 99 at x 0, z 200 to 240, with a 12 tooth bevel 102 on the first) is the likely input but I could not trace which beams are the arm, so no part is named. checker-KN: Page 46 confirmed: the demo shows a circle marker on a dark gear at the rear of the chassis and three states of the container and hook arm in the inset. Control left null (no moving part named). Candidate hand gear is idx 99 (10928.dat at 0 -20 240): gears 99 (z 240), 96 (z 220) and 101 (z 200, with the 12 tooth bevel 102 on its axle at x 20) are three 8 tooth gears meshing in a row at 20 LDU steps, so turning the rearmost one turns the lot. Not traced: where bevel 102 sends the drive, so no moving part is named and the row stays draft. The cab roof plate must_stay is fine but weak (it only shows the frame).) | tracer-01: Page 46 circle marker is on the dark gear at the chassis side near the rear. trace_drive.py from 102 (all CERTAIN): axle 100, 8T 101, idler 96, 8T 99, axle 88 along x, connector 87. By position, 87 also holds axle 82 of sub-model 42084_10 (angle connector 81, axle 83, beams 84 and 86), which is the hook arm swinging about axle 88; that last step is not reported by the tool. The container is sub-model 42084_20 (panels 169 and 170), carried by the arm hook. One gear for all three stages, no selector."
+    },
+    {
+      "id": "42084-1/03",
+      "what": "Turning the same rear gear further slides the container back off the truck on the hook arm, and the other way drags it on again",
+      "kind": "linkage",
+      "where": {
+        "book": "6220549",
+        "page": 46,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 102,
+        "at": [
+          20.0,
+          -20.0,
+          200.0
+        ],
+        "name": "12 tooth bevel on the side of the chassis, the hand gear"
+      },
+      "must_move": [
+        {
+          "part": "62531.dat",
+          "index": 169,
+          "at": [
+            20.0,
+            -80.0,
+            220.0
+          ],
+          "name": "container side panel"
+        },
+        {
+          "part": "32316.dat",
+          "index": 163,
+          "at": [
+            -20.0,
+            -40.0,
+            260.0
+          ],
+          "name": "container floor beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 75,
+          "at": [
+            -60.0,
+            -20.0,
+            200.0
+          ],
+          "name": "chassis beam 11"
+        },
+        {
+          "part": "3666.dat",
+          "index": 130,
+          "at": [
+            -40.0,
+            -157.0,
+            40.0
+          ],
+          "name": "cab roof plate"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "confirmer-05",
+      "confirmed_by": "final-02",
+      "notes": "confirmer-05 (2026-12-04): page 46 bottom picture shows the container slid back off the frame; the file starts with it on the truck, so 'drags it up onto the bed' was the wrong way round from this pose. Sentence rewritten. Needs a second reader. | UNTRACEABLE: re-read by reader-W1-09. Page 46 shows three states (container tipping at the rear, container leaving on the hook arm, container sliding back along the frame) and a circle on a dark gear at the rear of the chassis. The file is small (176 parts) and the parts exist, but the hook arm and container cannot be told apart: the candidate input is the row of three 8 tooth gears 101, 96, 99 (x 0, z 200 to 240, bevel 102 on the first), and from bevel 102 the drive was not followed to a part that moves. Sub-model 42084_15 (angle connectors and beam 7 at z 20 to 60) is the likely arm and 42084_20 (panels 169 and 170) the likely container, but that is a guess from shape and was not traced. (Earlier notes: Bottom picture on page 46 (container slid back along the frame). Cannot tell from the pictures whether this is a separate stage or the same sweep as row 02; written separately because the book draws three states. Parts not traced. checker-KN: Same page 46 bottom picture and same candidate gear as row 01.) | tracer-01: Page 46 circle marker is on the dark gear at the chassis side near the rear. trace_drive.py from 102 (all CERTAIN): axle 100, 8T 101, idler 96, 8T 99, axle 88 along x, connector 87. By position, 87 also holds axle 82 of sub-model 42084_10 (angle connector 81, axle 83, beams 84 and 86), which is the hook arm swinging about axle 88; that last step is not reported by the tool. Container sub-model 42084_20 drawn back onto the truck by the arm; same gear, opposite direction. | final-02 confirmed: Page 46 viewed; same chain as row 02; container sub-model hangs on pin 159 between arm beams 84 and 86."
+    }
+  ]
+}

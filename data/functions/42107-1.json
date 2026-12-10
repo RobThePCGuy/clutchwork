@@ -1,0 +1,376 @@
+{
+  "set": "42107-1",
+  "model": "models/omr/42107-1.mpd",
+  "title": "Ducati Panigale V4 R",
+  "books": {
+    "6324430": "Ducati Panigale V4 R, the only book (no B model)"
+  },
+  "not_in_file": "The paddock stand shown on page 121 is not in the file, and the fairings that come off (page 120) are only decoration.",
+  "functions": [
+    {
+      "id": "42107-1/01",
+      "what": "Turning the handlebars steers the front fork and wheel",
+      "kind": "steering",
+      "where": {
+        "book": "6324430",
+        "page": 120,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "15462.dat",
+        "index": 342,
+        "at": [
+          -60.0,
+          -344.8,
+          -284.0
+        ],
+        "name": "left handlebar end"
+      },
+      "must_move": [
+        {
+          "part": "88517.dat",
+          "index": 379,
+          "at": [
+            -20.0,
+            -118.7,
+            -367.0
+          ],
+          "name": "front wheel rim"
+        },
+        {
+          "part": "32348.dat",
+          "index": 391,
+          "at": [
+            20.0,
+            -265.1,
+            -254.9
+          ],
+          "name": "front fork bent liftarm"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32524.dat",
+          "index": 62,
+          "at": [
+            0.0,
+            -243.5,
+            -9.2
+          ],
+          "name": "main frame beam"
+        },
+        {
+          "part": "88517.dat",
+          "index": 529,
+          "at": [
+            -20.0,
+            -119.5,
+            181.2
+          ],
+          "name": "rear wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-O",
+      "confirmed_by": "checker-JO",
+      "notes": "Page 120 lower right picture shows the front wheel turned with a curved arrow. The handlebar ends are the two 5 long axles with stop (342, 353) at the top of the frontfork sub-model; that sub-model also holds the front wheel, so the whole fork turns as one. Matched by sub-model and height; the book does not number the handlebar. checker-JO: page 120 bottom right inset shows the front wheel turned with a curved arrow. The two 5 long axles with stop (342 at x -60, 353 at x 20, y -345) are the highest parts of the frontfork sub-model, 80 LDU apart, so they are the handlebar ends; the wheel 379 and bent liftarm 391 are in the same sub-model, so the whole fork turns with either end. Handlebar colour (reddish brown in the file) was not matched to the black grips in the pictures."
+    },
+    {
+      "id": "42107-1/02",
+      "what": "Pushing down on the bike compresses the front suspension",
+      "kind": "shock absorber",
+      "where": {
+        "book": "6324430",
+        "page": 120,
+        "step": null
+      },
+      "action": "press",
+      "control": {
+        "part": "32524.dat",
+        "index": 62,
+        "at": [
+          0.0,
+          -243.5,
+          -9.2
+        ],
+        "name": "main frame beam"
+      },
+      "must_move": [
+        {
+          "part": "65143.dat",
+          "index": 375,
+          "at": [
+            -60.0,
+            -309.1,
+            -278.5
+          ],
+          "name": "front shock body, left"
+        },
+        {
+          "part": "65143.dat",
+          "index": 383,
+          "at": [
+            20.0,
+            -309.1,
+            -278.5
+          ],
+          "name": "front shock body, right"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "88516.dat",
+          "index": 387,
+          "at": [
+            -21.0,
+            -118.7,
+            -367.0
+          ],
+          "name": "front tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-O",
+      "confirmed_by": "checker-JO",
+      "notes": "Page 120 lower left picture: arrow up at the front fork. Same convention as other press rows: the control is a frame beam, the shock bodies sit high on the frame side and the piston rods low on the wheel side (rod y -223, body y -309). No numbered build step was matched. checker-JO: page 120 bottom left picture has the arrow up at the front fork. Listing: 11L shock bodies 375/383 high (y -309), piston rod 374 low (y -223), front tyre 387 on the wheel. Lead 2026-12-03: shock halves removed from must_stay (they tilt on their pins as the suspension works; FORMAT.md press rule)."
+    },
+    {
+      "id": "42107-1/03",
+      "what": "Pushing down on the bike compresses the rear shock absorber and swings the rear fork up",
+      "kind": "shock absorber",
+      "where": {
+        "book": "6324430",
+        "page": 120,
+        "step": null
+      },
+      "action": "press",
+      "control": {
+        "part": "32524.dat",
+        "index": 62,
+        "at": [
+          0.0,
+          -243.5,
+          -9.2
+        ],
+        "name": "main frame beam"
+      },
+      "must_move": [
+        {
+          "part": "4255.dat",
+          "index": 285,
+          "at": [
+            0.0,
+            -306.5,
+            -2.0
+          ],
+          "name": "rear shock cylinder"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "67140.dat",
+          "index": 530,
+          "at": [
+            -20.0,
+            -119.5,
+            181.2
+          ],
+          "name": "rear tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-O",
+      "confirmed_by": "checker-JO",
+      "notes": "Page 120 lower left picture: arrow up at the rear fork. Rear shock is 6.5L (parts 284 to 286) in the rearfork sub-model; the cylinder sits high at the frame and the rod low at the fork. checker-JO: page 120 bottom left picture has the arrow up at the rear fork. Listing: rear shock cylinder 285 high (y -306), piston rod 284 low (y -222) in the rearfork sub-model; rear tyre 530. Lead 2026-12-03: shock halves removed from must_stay (they tilt on their pins as the suspension works; FORMAT.md press rule)."
+    },
+    {
+      "id": "42107-1/04",
+      "what": "Moving the gear shift lever on the left side selects neutral, 1 or 2 in the gearbox",
+      "kind": "gear shift",
+      "where": {
+        "book": "6324430",
+        "page": 121,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "3708.dat",
+        "index": 130,
+        "at": [
+          -30.0,
+          -196.1,
+          -40.0
+        ],
+        "name": "gear shift axle"
+      },
+      "must_move": [
+        {
+          "part": "35188.dat",
+          "index": 137,
+          "at": [
+            -20.0,
+            -196.1,
+            -40.0
+          ],
+          "name": "changeover rotary catch"
+        },
+        {
+          "part": "18947.dat",
+          "index": 127,
+          "at": [
+            -20.0,
+            -187.8,
+            -79.1
+          ],
+          "name": "transmission driving ring"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32524.dat",
+          "index": 62,
+          "at": [
+            0.0,
+            -243.5,
+            -9.2
+          ],
+          "name": "main frame beam"
+        },
+        {
+          "part": "88517.dat",
+          "index": 529,
+          "at": [
+            -20.0,
+            -119.5,
+            181.2
+          ],
+          "name": "rear wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-O",
+      "confirmed_by": "reader-W3-01",
+      "notes": "Page 121 lower right inset shows the lever with positions 2, N and 1. Traced by position: axle 12 (130) runs along x at y -196.1, z -40 through the changeover catch (137), with the lever beams (129, 131) at the right end and a knob (299) at the left end; the catch drives the driving ring (127) on the gearbox axle. Which end is the pictured lever was not read from a build step. checker-JO: left draft. Page 121 lower right inset (lever positions 2, N, 1) matches. Axle 130 and catch 137 are plausible but which end of axle 130 is the pictured lever was not read from a build step. | reader-W1-11 second look (2026-12-03), left draft. Page 121 lower right inset (lever with positions 2, N, 1 and a ring arrow, on the bike left side) matches the function. File: Axle 12 (3708.dat, index 130) runs along x at y=-196.1, z=-40 from x=-150 to 90. On its right end (x=15 to 40) sit two 5x3 triangle beams (134, 135) and Beam 1 (133), which look like a lever; on its left end are the changeover rotary catch 137 (x=-20), Beam 1 297, 16 tooth clutch gear 298 and the Gear 4 Knob 299 (x=-120). The left side is -x (front of the bike is -z), and page 121 shows the left side, but the lever-like parts are on the +x end, so I cannot say which end is the pictured lever. Not confirmed. | reader-W2-04 (2026-12-03): not confirmed, left draft. Page 121 lower right inset checked: lever on the bike's left side with positions 2, N, 1. Side now settled: the bike's left is +x (front is -z; the chain sprocket 527 at x +66 is on the left, as on the real bike). So the lever-like parts on the +x end of axle 130 (beams 129, 131, 133 and triangles 134, 135) are the pictured left lever, and the knob 299 at -x is the right end. What is still missing: how axle 130 moves the driving ring. Catch 137 sits on axle 130 (x -20) and the ring 127 slides on a different axle (z -79) along x, but a catch turned about x sweeps in the y-z plane, so the shift link was not shown. Gearbox build steps (pages 19 to 36) were read at contact-sheet size only. | reader-W3-01 (2026-12-04): CONFIRMED. Book page 20 step 38 shows the rotary catch on the 12 long axle engaged in the driving ring, with the lever on its end; the catch is a cam, so turning axle 130 slides ring 127. Liftarm with boss 129 at +x is the lever of page 121."
+    },
+    {
+      "id": "42107-1/05",
+      "what": "Turning the rear wheel drives the chain and spins the engine, so the pistons move",
+      "kind": "piston engine",
+      "where": {
+        "book": "6324430",
+        "page": 38,
+        "step": 76
+      },
+      "action": "turn",
+      "control": {
+        "part": "88517.dat",
+        "index": 529,
+        "at": [
+          -20.0,
+          -119.5,
+          181.2
+        ],
+        "name": "rear wheel rim"
+      },
+      "must_move": [
+        {
+          "part": "2853.dat",
+          "index": 182,
+          "at": [
+            -30.0,
+            -266.1,
+            -95.7
+          ],
+          "name": "engine crankshaft"
+        },
+        {
+          "part": "2851.dat",
+          "index": 190,
+          "at": [
+            -30.0,
+            -289.8,
+            -74.9
+          ],
+          "name": "engine piston"
+        },
+        {
+          "part": "2851.dat",
+          "index": 192,
+          "at": [
+            10.0,
+            -301.9,
+            -64.4
+          ],
+          "name": "engine piston"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32524.dat",
+          "index": 62,
+          "at": [
+            0.0,
+            -243.5,
+            -9.2
+          ],
+          "name": "main frame beam"
+        },
+        {
+          "part": "88516.dat",
+          "index": 387,
+          "at": [
+            -21.0,
+            -118.7,
+            -367.0
+          ],
+          "name": "front tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-O",
+      "confirmed_by": "reader-W3-01",
+      "notes": "Page 120 top picture shows the engine open (no arrow, no demo). Chain: rear sprocket 527 on the wheel axle, chain loop 533 to 567, gear 291 on axle 11 (290). From there to the crankshaft the path goes through the gearbox and was not traced, so treat the engine end as unconfirmed. checker-JO: left draft. Page 120 shows the engine with no arrow, so the page does not say the wheel turns it; the chain to the crankshaft was not traced. | reader-W1-11 second look (2026-12-03), left draft. Page 120 has no engine demo: its bottom left inset has arrows on the front fork and rear wheel (rows 02 and 03), top left shows the fairings coming off. The engine turning with the wheel is therefore shown only by the build steps, which I did not trace (wheel sprocket 527 to chain to gear 291 to the gearbox to crankshaft 182). | reader-W2-04 (2026-12-03): not confirmed, left draft. Pages 120 and 121 re-read: no arrow or demo shows the engine turning (page 120 arrows are on the fork, the rear wheel and the tail, page 121 has the stand, the chain picture and the gear lever). The chain from wheel sprocket 527 to gear 291 is real, but the path through the gearbox to crankshaft 182 was not traced, and the book does not point the pistons out as a function with an arrow, so this row may need to be tagged NOT A FUNCTION by the lead. | reader-W3-01 (2026-12-04): CONFIRMED. Page repointed 120 to 38 step 76, which shows the white rubber band joining the gearbox shaft to the crankshaft (half bushes 233 and 232). Drive: wheel, sprocket 527, chain, gear 291, axle 290, 295, idler 298, 234, ring 127, clutch gear 202 or 125, countershaft gears to 158, 163 on axle 160/162, band, axle 181, crank. Needs gear 1 or 2. No demo arrow."
+    },
+    {
+      "id": "42107-1/06",
+      "what": "Lifting the bike onto the rear stand raises the rear wheel off the ground",
+      "kind": "other",
+      "where": {
+        "book": "6324430",
+        "page": 121,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [
+        {
+          "part": "88517.dat",
+          "index": 529,
+          "at": [
+            -20.0,
+            -119.5,
+            181.2
+          ],
+          "name": "rear wheel rim"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "88516.dat",
+          "index": 387,
+          "at": [
+            -21.0,
+            -118.7,
+            -367.0
+          ],
+          "name": "front tyre"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "drafter-O",
+      "confirmed_by": "",
+      "notes": "NO PART: the paddock stand (page 121 upper right inset, arrow up under the rear wheel) is not in the LDraw file, so there is nothing to check; the control stays null and the part listed is only the thing the stand would lift. Earlier notes: Page 121 upper inset shows the stand swung under the bike with an arrow up. The stand is not in the LDraw file, so nothing can be checked and the control is null. The wheel listed is only the part the stand would lift. checker-JO: left draft. Page 121 upper inset shows the stand lifting the rear wheel (arrow up). The stand is not in the file, so no part can be checked."
+    }
+  ]
+}

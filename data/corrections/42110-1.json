@@ -1,0 +1,38 @@
+{
+ "model": "models/omr/42110-1.mpd",
+ "corrections": [
+  {
+   "what": "Plate 1 x 2 with Offset Peghole on Underside sits 3.7 LDU off the line of Technic Pin with Friction and Slots, which real parts cannot do, so the two do not join",
+   "parts": [
+    {
+     "part": "18677.dat",
+     "index": 1796,
+     "at": [
+      10.0,
+      -444.3,
+      -48.9
+     ]
+    }
+   ],
+   "move": [
+    2.25,
+    -0.01,
+    -2.93
+   ],
+   "joins": {
+    "part": "2780.dat",
+    "index": 1795,
+    "at": [
+     0.0,
+     -454.3,
+     -58.9
+    ]
+   },
+   "found_by": "tools/find_corrections.py",
+   "status": "proposed",
+   "confirmed_by": "",
+   "where": null,
+   "notes": "Left proposed. Book is 496 image-only pages with no step text, and the roof sub-assembly step was not located in a couple of page views, so no rendered page shows this plate and pin joined. The pin (0,-454.3,-58.9) sits with its neighbour parts on a clean grid; whether the small plate or the roof pieces are the ones off is not provable from the file."
+  }
+ ]
+}

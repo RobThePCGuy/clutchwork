@@ -1,0 +1,209 @@
+{
+  "set": "8063-1",
+  "model": "models/omr/8063-1.mpd",
+  "title": "Tractor with Trailer",
+  "books": {
+    "4565345": "Book 1 of 2",
+    "4565346": "Book 2 of 2"
+  },
+  "not_in_file": "Hood: the earlier drafter noted a hood arrow on page 49 step 36; the checker could not confirm it (page 49 has a red curved arrow near the cab, the hood panel is built on pages 48 and 49, no hood hinge part was identifiable in the listing), so no hood row is written.",
+  "functions": [
+    {
+      "id": "8063-1/01",
+      "what": "Turning a bevel gear at the side of the trailer's front crossbar tips the green load bed up",
+      "kind": "linear actuator",
+      "where": {
+        "book": "4565346",
+        "page": 77,
+        "step": 30
+      },
+      "action": "turn",
+      "control": {
+        "part": "32269.dat",
+        "index": 790,
+        "at": [
+          160.0,
+          60.0,
+          541.0
+        ],
+        "name": "20 tooth bevel gear at the right end of the crossbar axle"
+      },
+      "must_move": [
+        {
+          "part": "62275.dat",
+          "index": 776,
+          "at": [
+            60.0,
+            -5.9,
+            736.5
+          ],
+          "name": "actuator piston"
+        },
+        {
+          "part": "32278.dat",
+          "index": 938,
+          "at": [
+            40.0,
+            -60.0,
+            902.0
+          ],
+          "name": "tipper bed beam"
+        },
+        {
+          "part": "64782.dat",
+          "index": 982,
+          "at": [
+            -100.0,
+            -120.0,
+            1002.0
+          ],
+          "name": "tipper bed panel"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 735,
+          "at": [
+            0.0,
+            20.0,
+            621.0
+          ],
+          "name": "red trailer frame beam"
+        },
+        {
+          "part": "32278.dat",
+          "index": 794,
+          "at": [
+            20.0,
+            20.0,
+            381.0
+          ],
+          "name": "red trailer frame beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-T",
+      "confirmed_by": "checker-TU",
+      "notes": "Page 77 step 30 shows the bed tipped up with arrows at the hinge. Path from positions: gears 789 and 790 are the two ends of axle 7 (769, with joiners 785/786); 20 tooth bevel 780 on it meshes 12 tooth bevel 779 on axle 3 (778), which turns the actuator (773..777). Gear 789 at the other end works the same. Tractor functions (roof knob steering with rack 355, piston engine, hood arrow on page 49 step 36, rotating beacon page 3) were seen but not traced, so they have no rows. [checker-TU] Page 77 (PDF page of book 4565346) step 30 shows the bed tipped up on the actuator. Listing checked: axle 769 carries gears 789 and 790 at its two ends and bevel 780, which meets bevel 779 on axle 778 into the actuator base 773; rod 776 is the piston, 938 and 982 sit in the tipper bed sub-model, 735 and 794 are red frame beams. Page 77 has no arrow, only the finished position."
+    },
+    {
+      "id": "8063-1/02",
+      "what": "Turning the steering input on the tractor turns the front wheels through a gear and rack",
+      "kind": "steering",
+      "where": {
+        "book": "4565345",
+        "page": 39,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32269.dat",
+        "index": 501,
+        "at": [
+          60.0,
+          -350.0,
+          20.0
+        ],
+        "name": "steering knob gear on the roof"
+      },
+      "must_move": [
+        {
+          "part": "3743.dat",
+          "index": 355,
+          "at": [
+            60.0,
+            -26.0,
+            -300.0
+          ],
+          "name": "steering rack"
+        },
+        {
+          "part": "41896.dat",
+          "index": 710,
+          "at": [
+            230.0,
+            20.0,
+            -340.0
+          ],
+          "name": "front wheel rim"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "main frame beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-07",
+      "confirmed_by": "confirmer-02",
+      "notes": "tracer-07 (2026-12-04): traced: roof gear 501, axles 498/421/124, knob wheels 125 and 94, axles 84/119, 16 tooth 120 (on axle 119), 134, axle 133, joiner 136, axle 356, 8 tooth 357, rack 355. trace_drive misses that 16 tooth 4019 gears are keyed (119 to 120, 133 to 134); checked by position. The small cab steering wheel 193 drives nothing. Earlier notes (before tracing): Added by the checker, not traced to an input. Page 39 (book 4565345, front axle sub-model, sub-step 5) builds the 1x4 rack onto the 13 long beam; in the listing the rack 355 meets 8 tooth gears 357 and 358 on axle 10 (356) in the steering sub-model at the front. What the user turns (a roof knob was mentioned by the earlier drafter, the small steering wheel is index 193) was not traced and no page shows an arrow, so control is null. Steering knuckles for must_move not identified. reader-W1-10: rack 355 at [60,-26,-300] meshes 8 tooth gears 357/358 on axle 356 (axle 10, along z, z -360 to -260); the column from steering wheel 193 [60,-180.4,-92.8] to that axle was not found. | confirmer-02: checked page 39 (no demo) and chain 501 to rack 355; rack beam 346 links by pins to the knuckles carrying the wheel axles."
+    },
+    {
+      "id": "8063-1/03",
+      "what": "Pushing the tractor along turns the four cylinder engine under the hood (crankshaft and pistons move)",
+      "kind": "piston engine",
+      "where": {
+        "book": "4565345",
+        "page": 36,
+        "step": 28
+      },
+      "action": "turn",
+      "control": {
+        "part": "54120.dat",
+        "index": 713,
+        "at": [
+          233.0,
+          20.0,
+          60.0
+        ],
+        "name": "rear tyre"
+      },
+      "must_move": [
+        {
+          "part": "2853.dat",
+          "index": 257,
+          "at": [
+            60.0,
+            -80.0,
+            -250.0
+          ],
+          "name": "engine crankshaft"
+        },
+        {
+          "part": "2851.dat",
+          "index": 269,
+          "at": [
+            60.0,
+            -110.0,
+            -250.0
+          ],
+          "name": "first piston"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "main frame beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-07",
+      "confirmed_by": "confirmer-02",
+      "notes": "tracer-07 (2026-12-04): traced: rear wheel 711/713, axles to differential 199, its 24 tooth side meshes 12 tooth 42 (spacing 44.7), axle 40, bevel 42 to bevel 29, axle 28, joiner 32, axle 34, 16 tooth 37, 135 (idler), 306, axle 256 into crankshaft 257. No selector in this path. The differential mesh and the keyed 16 tooth gears are by position; trace_drive reports neither. The book shows no turning arrow. Earlier notes (before tracing): Added by the checker. Engine sub-model is built on pages 31 to 34 (crankshaft with 4 pistons, then cylinder heads); page 36 step 28 fits it with a curved arrow. No page shows an arrow for the engine turning, and the drive from the wheels to the 16 tooth gear 306 on the crankshaft axle was not traced, so control is null. Whether the wheels drive it is an assumption of this row until traced. reader-W1-10: crank gear 306 [60,-80,-180] meshes 16 tooth 135 [60,-40,-180], which meshes 37 [60,0,-180] on axle 34; the road back through the driving ring 33 and changeover catch 106 to the differential was not settled. | confirmer-02: checked page 36 and the path from the rear wheels through differential 199, gears 42/29, 37/135/306 to the crankshaft."
+    }
+  ]
+}

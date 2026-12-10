@@ -1,0 +1,16 @@
+name: Something else is broken
+description: The app crashes, a button does nothing, the installer fails
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, what you saw. Include any error text.
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      placeholder: Windows 11, installer 0.1.abc1234

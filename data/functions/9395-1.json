@@ -1,0 +1,238 @@
+{
+  "set": "9395-1",
+  "title": "Pick-up Truck (Fred's Garage tow truck)",
+  "books": {
+    "6030670": "Book 1 of 3",
+    "6030671": "Book 2 of 3 (page 55 ends the book)",
+    "6030672": "Book 3 of 3 (page 46 on: Power Functions motor and the tow frame)"
+  },
+  "not_in_file": "The Power Functions motor, battery box and cable (book 3 steps 8 to 12, pages 46 to 51) are not in the LDraw file; the file has the string and hook of the winch as LSynth pieces.",
+  "model": "models/omr/9395-1.mpd",
+  "functions": [
+    {
+      "id": "9395-1/01",
+      "what": "Turning the black gear on top of the cab steers the front wheels",
+      "kind": "steering",
+      "where": {
+        "book": "6030672",
+        "page": 9,
+        "step": 70
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 779,
+        "at": [
+          0.0,
+          -260.0,
+          20.0
+        ],
+        "name": "black 12 tooth gear on top of the cab"
+      },
+      "must_move": [
+        {
+          "part": "86652.dat",
+          "index": 930,
+          "at": [
+            150.0,
+            0.0,
+            -260.0
+          ],
+          "name": "front wheel rim, right"
+        },
+        {
+          "part": "86652.dat",
+          "index": 931,
+          "at": [
+            -150.0,
+            0.0,
+            -260.0
+          ],
+          "name": "front wheel rim, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            320.0
+          ],
+          "name": "main frame beam 7 x 5 at the rear axle"
+        },
+        {
+          "part": "86652.dat",
+          "index": 932,
+          "at": [
+            160.0,
+            0.0,
+            320.0
+          ],
+          "name": "rear wheel rim, right"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W3-05",
+      "confirmed_by": "reader-W4-02",
+      "notes": "No demo page. Page 19 (step 44, repeated unchanged on pages 21 to 27) shows the finished chassis with the steering wheel on its column behind the engine. The steering wheel 260 sits on axle 259 and angle connector 258 at the cab side. The rack or linkage that carries the turn out to the front hubs was not traced step by step, so the front rims are named from position (front is the engine end, negative z). [checker-AB] Checked: page 19 shows no function arrow. Steering wheel 260 is the only steering wheel part. Rack 158 at the front axle looks like the steering rack but a stack of 16 tooth gears 187/193/306 at the same spot also feeds the engine crankshaft, so the wheel-to-rack path was not separated; left draft. | reader-W1-11 second look (2026-12-03), left draft: not re-traced. Page 19 has no function arrow, as checker-AB found. | reader-W2-06 (2026-12-03): left draft, not confirmed. Viewed book 2 pages 10 to 19: step 44 (page 19) is the finished chassis with no function arrow. I traced a candidate: gear 192 (12 tooth double bevel at 0,-40,-200) is 20 LDU from rack 158 and sits on axle 188 (Axle 6, z -250 to -130) together with clutch gear 193; but I could not follow steering wheel 260 (axle 259, angle connector 258) to axle 188, and the 16 tooth stack 187/193/306 on that axle also feeds the crankshaft, so the wheel-to-rack route and the rack to front hubs are unproven. | reader-W3-05 (2026-12-04): fixed, left draft. The cab steering wheel 260 is not on the steering line. Traced: roof gear 779, axles 778/323, 4 knob gears 324 and 214, axles 213/216/188, 12 tooth gear 192, rack 158, connectors 162/161 and 165/166 to the knuckle blocks (167) of the front wheels. Book 3 page 9 step 70 adds the roof gear; no demo. | reader-W4-02 (2026-12-04): confirmed. Page 9 step 70 adds the black gear on the cab roof. Traced 779 to knob gears 324/214, axles to 12 tooth 192, rack 158, connectors 162/161 and 166/165, which take pins of the front knuckle blocks."
+    },
+    {
+      "id": "9395-1/02",
+      "what": "Pushing the truck along turns the V8 engine so the pistons move",
+      "kind": "piston engine",
+      "where": {
+        "book": "6030671",
+        "page": 19,
+        "step": 44
+      },
+      "action": "turn",
+      "control": {
+        "part": "86652.dat",
+        "index": 933,
+        "at": [
+          -160.0,
+          0.0,
+          320.0
+        ],
+        "name": "rear wheel rim, left"
+      },
+      "must_move": [
+        {
+          "part": "2851.dat",
+          "index": 297,
+          "at": [
+            38.1,
+            -108.6,
+            -270.0
+          ],
+          "name": "engine piston"
+        },
+        {
+          "part": "2851.dat",
+          "index": 298,
+          "at": [
+            -38.1,
+            -108.6,
+            -230.0
+          ],
+          "name": "engine piston"
+        },
+        {
+          "part": "2854.dat",
+          "index": 285,
+          "at": [
+            0.0,
+            -80.0,
+            -250.2
+          ],
+          "name": "crankshaft centre"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            320.0
+          ],
+          "name": "main frame beam 7 x 5 at the rear axle"
+        },
+        {
+          "part": "2819.dat",
+          "index": 260,
+          "at": [
+            60.0,
+            -158.2,
+            -81.8
+          ],
+          "name": "steering wheel"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-AB",
+      "confirmed_by": "reader-W2-06",
+      "notes": "No demo arrow; the V8 (yellow cylinder heads at the front) is clearly visible on page 19 and later pages. Rear rims 932/933 sit on the differential 8 at the rear axle; the engine crankshaft 285 is at the front. The drive shaft between them (axle 10 and the long axles near the middle) was not traced, so this is the usual place for a driven engine but is not confirmed link by link. | reader-W1-11 second look (2026-12-03), left draft: not re-traced; the drive shaft from the rear differential to the crankshaft is still unproven and page 19 shows no arrow. | reader-W2-06 (2026-12-03): confirmed from parts positions and axle lengths (axle origin is its centre). Left rear rim 933 (86652 with axle bush) is on axle 41 (Axle 5 at x -140, spans -190 to -90), joiner 40 at x -90, axle 9 (Axle 4, spans -92 to -12) into the differential 8 at z 320. The differential ring gear meshes 20 tooth double bevel 7 (z 280) on axle 5 (Axle 3, z 230 to 290); joiner 6 (z 230), Axle 10 idx 48 (z 30 to 230), joiner 128 (z 30), Axle 8 idx 129 (z -130 to 30), joiner 186 (z -130), Axle 4 idx 185 (z -210 to -130) carrying 16 tooth gear 187 (z -180). Gears 187 (y 0), 193 (y -40), 306 (y -80) are 40 LDU apart (16 plus 16 teeth mesh); 306 is on axle 282 (Axle 4, z -220 to -140) which ends in crankshaft 283 (z -230). Pistons 297 to 300, rods and crank centre 285 sit on that crank. The steering wheel 260 is not on this route. Page 19 step 44 (viewed) shows the finished chassis with the V8 and the rear differential, no arrow, as noted; mesh teeth not seen in pictures."
+    },
+    {
+      "id": "9395-1/03",
+      "what": "The motor lifts the tow frame at the back of the truck up and down",
+      "kind": "linkage",
+      "where": {
+        "book": "6030672",
+        "page": 51,
+        "step": 12
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-AB",
+      "confirmed_by": "",
+      "notes": "MOTOR ONLY: the tow frame is lifted by a Power Functions motor that is not in the LDraw file (book 3 steps 7 to 12, pages 46 to 51; reader-W1-11 viewed them: step 12 on page 51 shows arrows swinging the red tow frame up and over). The gear train from the motor to the frame was not traced and the motor output gear is not in the file. Earlier notes: Book 3 steps 8 to 12 (pages 46 to 51): the motor goes on and arrows on page 51 show the red tow frame swinging up and down. The motor is not in the LDraw file and the gearing from the motor to the frame was not traced. Left unscored. [checker-AB] Checked: book 3 page 51 (step 12) does show arrows swinging the red tow frame, motor added in steps 7 to 9 (pages 46 to 48). Likely first gears are 16 tooth 62/438 near [0,-40,250] / [0,-80,250], then worm 441 turning 24 tooth 451 on the frame crank, but the motor output gear is not in the file and I could not tell which gear it turns. Control left null."
+    },
+    {
+      "id": "9395-1/04",
+      "what": "The winch hook at the back is wound in and out",
+      "kind": "winch",
+      "where": {
+        "book": "6030671",
+        "page": 19,
+        "step": 44
+      },
+      "action": "turn",
+      "control": {
+        "part": "32209.dat",
+        "index": 67,
+        "at": [
+          0.0,
+          -40.0,
+          377.0
+        ],
+        "name": "rear axle the motor plugs into"
+      },
+      "must_move": [
+        {
+          "part": "61510.dat",
+          "index": 414,
+          "at": [
+            0.0,
+            -160.0,
+            160.0
+          ],
+          "name": "winch reel"
+        },
+        {
+          "part": "30395.dat",
+          "index": 581,
+          "at": [
+            0.0,
+            -191.0,
+            541.0
+          ],
+          "name": "winch hook"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            320.0
+          ],
+          "name": "main frame beam 7 x 5 at the rear axle"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-07",
+      "confirmed_by": "confirmer-01",
+      "notes": "confirmer-01: checked page 46 of book 3 and page 19 of book 2; trace 67 to ring 60 at clutch gear 58, 374, 405, bevels 404/409, 24T 413, axle 412; reel 414 has a drawn cross hole on that axle. No demo arrow for the winch. | tracer-07 (2026-12-04): traced: page 46 of book 3 shows the motor (not in the file) plugging onto the rear centre axle, taken to be 67. Chain 67, joiner 66, axle 61, joiner 59 with driving ring 60 toward clutch gear 58 (forward position; toward 62 drives the worm for the tow frame), 374, 405, axle 403, bevel 404, 12 tooth 409, 24 tooth 413, axle 412, reel 414. Page 19 step 44 shows the string on the reel and the red lever; no demo arrow for the winch. The hook hangs on an LSynth string, which is not a joint. Earlier notes (before tracing): the file has a string and hook (581) at the rear and a worm 441 with 24 tooth gear 451 near the middle, but I could not find a page that shows the hook being wound, so I cannot name a hand control or say the page-19 citation shows it. reader-W1-11 viewed book 3 pages 46 to 54 (2026-12-03): the motor and tow frame steps only, no winch or hook. Books 1 and 2 were not re-read for a winch demo. Earlier notes: The file has a string (LSynth) and a hook 581 at the rear, with a worm 441 and 24 tooth gear 451 near the middle, but the book pages checked do not show how it is worked or by what, so no control is named. [checker-AB] Checked: book 3 pages 46 to 54 show no winch or hook function."
+    }
+  ]
+}

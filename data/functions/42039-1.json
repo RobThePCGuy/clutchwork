@@ -1,0 +1,415 @@
+{
+  "set": "42039-1",
+  "model": "models/omr/42039-1.mpd",
+  "title": "24 Hours Race Car",
+  "books": {
+    "6117421": "the only book for this model (42039_X_42039 SUV Racer is the B-model book)"
+  },
+  "not_in_file": "The Power Functions motor, battery box and lights (pages 240 to 250) are not in the file. The model has no motor.",
+  "functions": [
+    {
+      "id": "42039-1/01",
+      "what": "Pushing the car along turns the rear wheels, which spin the V8 engine so its pistons pump",
+      "kind": "piston engine",
+      "where": {
+        "book": "6117421",
+        "page": 27,
+        "step": 3
+      },
+      "action": "turn",
+      "control": {
+        "part": "15038.dat",
+        "index": 1302,
+        "at": [
+          226.2,
+          -106.1,
+          680.0
+        ],
+        "name": "rear right wheel rim"
+      },
+      "must_move": [
+        {
+          "part": "2851.dat",
+          "index": 178,
+          "at": [
+            -27.2,
+            -100.4,
+            510.0
+          ],
+          "name": "engine piston"
+        },
+        {
+          "part": "2851.dat",
+          "index": 179,
+          "at": [
+            27.2,
+            -100.4,
+            510.0
+          ],
+          "name": "engine piston, other bank"
+        },
+        {
+          "part": "2853.dat",
+          "index": 175,
+          "at": [
+            0.0,
+            -80.0,
+            510.0
+          ],
+          "name": "engine crankshaft"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64178.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -120.0,
+            680.0
+          ],
+          "name": "main frame beam"
+        },
+        {
+          "part": "2850.dat",
+          "index": 159,
+          "at": [
+            52.7,
+            -119.6,
+            510.0
+          ],
+          "name": "engine cylinder head"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-Z",
+      "confirmed_by": "reader-W1-01",
+      "notes": "No demo page; the V8 (sub-model motor) is built on book page 27 step 3 (crankshaft and pistons) and fitted in the car from page 25. Traced: rear wheel hubs to differential 6 (z 680), its 20 tooth double bevel pinion 5, 12 tooth double bevel 225, axle 7 (199, spans z 520 to 660) which is the engine's output end, crankshaft 175 to 198 at z 360 to 510. Nothing else in the chain was seen to slip or disconnect. checker-Z left this draft: the cited page 27 is step 50 (front chassis), not the engine build, so the where is wrong and I did not find the page that builds the V8 (no demo page exists). Parts in the file (crankshaft 175 and 198, pistons 178/179/196/197, axle 199 at z 590, differential 6 with 20 tooth double bevel 5 and 12 tooth double bevel 225) fit the drafter's trace, but the page evidence is missing. reader-W1-01 confirmed. Page: checker-Z was wrong about page 27; in the PDF, page 27 (printed 27) is the engine sub-assembly, step 3 (crankshaft and pistons), so the where holds (there is no demo page). Parts: the listing has the chain the drafter described: rear differential 6 (62821 at z 680) with its 28 tooth bevel, 20 tooth double bevel 5 (z 640) meshing it, 12 tooth double bevel 225 (z 640, y -80) meshing that, Axle 7 index 199 (z 590) running to the crankshaft 175 (z 510) with pistons 178 and 179. Pushing the car turns the wheels, the differential carrier and so the engine."
+    },
+    {
+      "id": "42039-1/02",
+      "what": "Turning the knob on the roof steers the front wheels",
+      "kind": "steering",
+      "where": {
+        "book": "6117421",
+        "page": 236,
+        "step": 165
+      },
+      "action": "turn",
+      "control": {
+        "part": "32269.dat",
+        "index": 928,
+        "at": [
+          0.0,
+          -300.0,
+          320.0
+        ],
+        "name": "roof knob gear"
+      },
+      "must_move": [
+        {
+          "part": "87761.dat",
+          "index": 552,
+          "at": [
+            0.0,
+            -100.0,
+            0.0
+          ],
+          "name": "steering rack"
+        },
+        {
+          "part": "15038.dat",
+          "index": 1300,
+          "at": [
+            226.6,
+            -114.1,
+            -60.0
+          ],
+          "name": "front right wheel rim"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64178.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -120.0,
+            680.0
+          ],
+          "name": "main frame beam"
+        },
+        {
+          "part": "15038.dat",
+          "index": 1302,
+          "at": [
+            226.2,
+            -106.1,
+            680.0
+          ],
+          "name": "rear right wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-Z",
+      "confirmed_by": "checker-Z",
+      "notes": "No demo page; the black roof gear is visible on page 236 (step 165). Traced from the file: roof gear 928, vertical axles 926 and 588, bevel 591 meshes bevel 590, axle 589, joiner 593, axle 5 (406, 407), 10 long axle 564 in the front axle, axle 561 and 12 tooth double bevel 562 on the rack 552. Same layout as the Extreme Cruiser roof gear. The page that builds the roof gear was not found, so only the finished car is cited. Checked by checker-Z: the black roof gear is visible on page 236 (step 165), no demo. Traced independently: roof gear 928 on axle 926, angle connector 592 joins 926 to axle 588, bevel 591 meshes 20 tooth bevel 590 on axle 589, joiner 593, axle 10 (564), angle connector 563, axle 561 and 12 tooth double bevel 562 on the rack 552. Wheel rim 1300 is a front wheel, 1302 a rear one, as named."
+    },
+    {
+      "id": "42039-1/04",
+      "what": "Turning the knob on the side of the car with the lever on one setting lifts the doors",
+      "kind": "gear shift",
+      "where": {
+        "book": "6117421",
+        "page": 239,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 820,
+        "at": [
+          -280.0,
+          -100.0,
+          320.0
+        ],
+        "name": "side-sill knob (black 12 tooth double bevel gear on a red axle end, left side of the car)"
+      },
+      "must_move": [
+        {
+          "part": "11478.dat",
+          "index": 648,
+          "at": [
+            185.0,
+            -120.0,
+            460.0
+          ],
+          "name": "door lift link, right side"
+        },
+        {
+          "part": "4716.dat",
+          "index": 657,
+          "at": [
+            160.0,
+            -100.0,
+            460.0
+          ],
+          "name": "door lift worm gear, right side"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64178.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -120.0,
+            680.0
+          ],
+          "name": "main frame beam"
+        },
+        {
+          "part": "2850.dat",
+          "index": 159,
+          "at": [
+            52.7,
+            -119.6,
+            510.0
+          ],
+          "name": "engine cylinder head"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-Z",
+      "confirmed_by": "checker-Z",
+      "notes": "Demo: page 238 inset (lever with positions 1 and 2, knob with a turning arrow) and page 239 picture 1 (both door panels lifting). Traced: axle 639 (hand end, x 211) feeds the driving ring selector 640 on joiner 638 (x 160, z 240) which locks either gear 674 or gear 637; gear 674 meshes 675 and gear 671, axle 669, double bevel 666, axle 667, worm gear 657 and 8 tooth gear 659 on the door link (sub-model doorlift). Which lever position is the door position was not read; the checker tries both. Checker-Z corrected the control: the old control (axle 639, black axle 4 at x 211) is only the far end of the shaft through the selector. The knob in the page 238 inset is a black gear with a red axle end on the side sill, which is part 820 (black 12 tooth double bevel, red axle 2 819) at x -280. Its drive: 820, axle 819, joiner 818, axle 791 (gear 792), idler 794, gear 793 on the long cross shaft along z 240 (axle 412 to 402) to joiner 638 and the driving ring 640. Checked by checker-Z: which lever position does what: page 238 inset shows lever positions 1 (up arrow) and 2 (down arrow), page 239 pictures 1 (both door wings lift) and 2 (rear hood opens) carry the same numbers, so position 1 is doors and position 2 the hood by matching numbers; the book prints no other label, and the checker tries every position anyway. In the file the ring 640 locks either gear 674 or gear 637 on the knob shaft. 674 meshes idler 675 then 671, axle 669, bevel 670, double bevel 666, axle 667, joiner 668, axle 654, worm 657 and 8 tooth gear 659 whose axle 658 carries the door links (648, 650, 661, 662)."
+    },
+    {
+      "id": "42039-1/05",
+      "what": "Turning the same knob with the lever on the other setting swings the rear hood up",
+      "kind": "gear shift",
+      "where": {
+        "book": "6117421",
+        "page": 239,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 820,
+        "at": [
+          -280.0,
+          -100.0,
+          320.0
+        ],
+        "name": "side-sill knob (black 12 tooth double bevel gear on a red axle end, left side of the car)"
+      },
+      "must_move": [
+        {
+          "part": "4716.dat",
+          "index": 764,
+          "at": [
+            -140.0,
+            -100.0,
+            580.0
+          ],
+          "name": "hood lift worm gear, left side"
+        },
+        {
+          "part": "3648b.dat",
+          "index": 777,
+          "at": [
+            -140.0,
+            -140.0,
+            580.0
+          ],
+          "name": "hood lift 24 tooth gear, left side"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64178.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -120.0,
+            680.0
+          ],
+          "name": "main frame beam"
+        },
+        {
+          "part": "2850.dat",
+          "index": 159,
+          "at": [
+            52.7,
+            -119.6,
+            510.0
+          ],
+          "name": "engine cylinder head"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-Z",
+      "confirmed_by": "checker-Z",
+      "notes": "Demo: page 239 picture 2 (rear hood opening). From the same selector, gear 637 meshes 641 on a second axle that runs to the left side, where the hood lift sub-models hoodlift and hoodlift2 (worm gear 764 and 24 tooth gear 777) sit. The path across the car was followed by position only, not gear by gear. Checker-Z corrected the control: the old control (axle 639, black axle 4 at x 211) is only the far end of the shaft through the selector. The knob in the page 238 inset is a black gear with a red axle end on the side sill, which is part 820 (black 12 tooth double bevel, red axle 2 819) at x -280. Its drive: 820, axle 819, joiner 818, axle 791 (gear 792), idler 794, gear 793 on the long cross shaft along z 240 (axle 412 to 402) to joiner 638 and the driving ring 640. Checked by checker-Z: gear 637 meshes 641 on the second cross shaft along z 280 (axles 403, 407, 787, joiners 405 and 409) to bevel 788 on the left, which meshes double bevel 784 in the hoodlift sub-model, axle 783, joiners 785 and 789, axles 786 and 761, worm 764 and 24 tooth gear 777 on axle 776 with the hood links. Gear 675 and 794 are smooth idlers so only the ring position decides which path runs. Page 239 picture 2 shows the hood opening."
+    },
+    {
+      "id": "42039-1/06",
+      "what": "Pushing down on the car body compresses the rear shock absorbers",
+      "kind": "shock absorber",
+      "where": {
+        "book": "6117421",
+        "page": 11,
+        "step": 17
+      },
+      "action": "press",
+      "control": {
+        "part": "64178.dat",
+        "index": 0,
+        "at": [
+          0.0,
+          -120.0,
+          680.0
+        ],
+        "name": "main frame beam"
+      },
+      "must_move": [
+        {
+          "part": "4255.dat",
+          "index": 79,
+          "at": [
+            20.0,
+            -180.0,
+            680.0
+          ],
+          "name": "rear shock cylinder, right"
+        },
+        {
+          "part": "4255.dat",
+          "index": 82,
+          "at": [
+            -20.0,
+            -180.0,
+            680.0
+          ],
+          "name": "rear shock cylinder, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "15038.dat",
+          "index": 1302,
+          "at": [
+            226.2,
+            -106.1,
+            680.0
+          ],
+          "name": "rear right wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-Z",
+      "confirmed_by": "reader-W1-01",
+      "notes": "No demo page; finished car on page 237 (step 166). Cylinders at y -180 (high, body side), rods at y -153 reaching out to the wheel hub at x 126 to 179, so the cylinders ride with the body and the rods stay with the axle. checker-Z left this draft: page 237 step 166 shows the finished car (wheels being added) with the shock absorbers not visible, and no demo, so the page does not show this function. Part positions (cylinders high, rods low at the hub) look right. reader-W1-01 confirmed after fixing the page: page 11 step 17 shows the two yellow shock absorbers being fitted to the rear axle (the one with the differential built on pages 3 to 9); checker-Z was right that page 237 shows nothing. Parts: yellow cylinders 79 and 82 at x +-20 (body side, pinned to Beam 7 pair 76 and 85), black rods 80 and 83 at x +-126 out at the hub, wheel rim 1302 out at x 226. The diff housing (index 0) is the sprung body here because the wheels drive through CV joints (92906 at x +-60). Codex audit 2026-12-03 (read-only, LDraw geometry): the first must_stay part was a shock half, not the ground side; reordered so a tyre or sprocket comes first (press rule). Positions checked by the lead. Lead 2026-12-03: shock halves removed from must_stay (they tilt on their pins as the suspension works; FORMAT.md press rule)."
+    },
+    {
+      "id": "42039-1/07",
+      "what": "Pushing down on the front of the car compresses the front shock absorbers",
+      "kind": "shock absorber",
+      "where": {
+        "book": "6117421",
+        "page": 66,
+        "step": 9
+      },
+      "action": "press",
+      "control": {
+        "part": "41239.dat",
+        "index": 479,
+        "at": [
+          0.0,
+          -80.0,
+          -60.0
+        ],
+        "name": "front axle chassis beam 13"
+      },
+      "must_move": [
+        {
+          "part": "4255.dat",
+          "index": 507,
+          "at": [
+            80.3,
+            -164.6,
+            -60.0
+          ],
+          "name": "front shock cylinder, right"
+        },
+        {
+          "part": "4255.dat",
+          "index": 510,
+          "at": [
+            -80.3,
+            -164.6,
+            -60.0
+          ],
+          "name": "front shock cylinder, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "44771.dat",
+          "index": 1301,
+          "at": [
+            229.6,
+            -114.1,
+            -60.0
+          ],
+          "name": "front right tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W2-02",
+      "confirmed_by": "reader-W3-02",
+      "notes": "No demo page; finished car on page 237. Front cylinders at y -165 near the centre, rods at y -96 out at the wheel hub. checker-Z left this draft: same page problem as row 06; the front shocks are not visible on page 237. reader-W1-01 fixed the page only: the front axle sub-assembly is on pages 62 to 72 and page 66 step 9 fits the two yellow shock absorbers (matches cylinders 507 and 510, rods 508 and 511 in frontaxle). Left draft because the control is the rear differential housing (index 0), which is a rear part; for a push on the front a front body part (for example the Beam 11 at index 583, [0,-100,-100]) would be the honest control, and I could not tell from the file that it is the sprung body. First drafted by drafter-Z. reader-W2-02 fixed it and left it draft. Control changed from the rear differential housing (index 0, a rear part) to the front axle chassis beam 13 (index 479, the frame the front suspension arms hang from), so a push on the front goes through a front body part. must_stay now starts with the front right tyre (ground side), then the piston rod, as press rows require. Page 66 step 9 (viewed) shows the two yellow shocks being fitted to the front axle sub-assembly: the cylinder end sits on the upper suspension arm's inner pivot (cylinder 507 shares axle 504 with arm 503 at x 80.3, y -164.6) and the rod end goes down to the hub-side link (508 at x 159.5, y -95.7, beside beams 11478 joined to both arms), which agrees with cylinders riding with the body and rods with the wheels. NOT traced: hole by hole, that axle 504 is held by the chassis uprights (bent liftarms 490 to 500) and that beam 479 is rigid with them, so the control to cylinder chain is not fully shown. Not confirmed. Lead 2026-12-03: shock halves removed from must_stay (they tilt on their pins as the suspension works; FORMAT.md press rule). | reader-W3-02 (2026-12-04): confirmed. Pages 65 and 66 viewed. Correction to the earlier reading: the shock's cylinder eye is on the inner end of the upper arm, which rocks on axle 501 in the frame uprights (rigid with beam 479); pushing the frame down still drives that eye down and shortens the shock."
+    }
+  ]
+}

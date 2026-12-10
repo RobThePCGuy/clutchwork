@@ -1,0 +1,269 @@
+{
+  "set": "42122-1",
+  "model": "models/omr/42122-1.mpd",
+  "title": "Jeep Wrangler",
+  "books": {
+    "6364779": "The only book"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "42122-1/01",
+      "what": "Turning the gear at the back of the car spools the winch at the front so the hook pays out and winds in",
+      "kind": "winch",
+      "where": {
+        "book": "6364779",
+        "page": 118,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 85,
+        "at": [
+          0.0,
+          -240.9,
+          161.5
+        ],
+        "name": "rear gear on top of the spare wheel mount"
+      },
+      "must_move": [
+        {
+          "part": "61510.dat",
+          "index": 235,
+          "at": [
+            0.0,
+            -110.0,
+            -290.0
+          ],
+          "name": "winch reel"
+        },
+        {
+          "part": "30395.dat",
+          "index": 419,
+          "at": [
+            0.0,
+            -119.0,
+            -318.0
+          ],
+          "name": "hook"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "56145.dat",
+          "index": 831,
+          "at": [
+            130.0,
+            -70.0,
+            190.0
+          ],
+          "name": "rear right wheel rim"
+        },
+        {
+          "part": "41239.dat",
+          "index": 425,
+          "at": [
+            60.0,
+            -130.0,
+            -170.0
+          ],
+          "name": "chassis beam 13 at the winch"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-Q",
+      "confirmed_by": "checker-Q",
+      "notes": "Page 118: top inset shows a ring arrow on the rear gear, the main picture a ring arrow on the front winch with the hook pulled out. Traced in the file: gear 85 on axle 5.5 (82), joiners and axles 81, 80, 79, 78, 77, 76, 72, universal joint 73 to 75 along the car's centre line to axle joiner 421 and the 16 tooth gear 234 and reel 235. Reel and hook were chosen as the moving parts; the rope is a string of small cylinders. checker-Q: Page 118: top inset ring on the rear gear, main picture ring on the front winch with the hook out. Gear 85 is the only 12 tooth gear in the file; its shaft chain (82, 81 to 76, joint 73-75, 72, 421) is continuous along the centre line to reel 235. Rim 831 and winch beam 425 positions checked."
+    },
+    {
+      "id": "42122-1/02",
+      "what": "Turning the steering wheel in the cab steers the front wheels",
+      "kind": "steering",
+      "where": {
+        "book": "6364779",
+        "page": 41,
+        "step": 75
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [
+        {
+          "part": "42122 - 65489.dat",
+          "index": 130,
+          "at": [
+            -80.0,
+            -70.0,
+            -210.0
+          ],
+          "name": "left front wheel carrier"
+        },
+        {
+          "part": "42122 - 65489.dat",
+          "index": 131,
+          "at": [
+            80.0,
+            -70.0,
+            -210.0
+          ],
+          "name": "right front wheel carrier"
+        },
+        {
+          "part": "56145.dat",
+          "index": 830,
+          "at": [
+            130.0,
+            -70.0,
+            -190.0
+          ],
+          "name": "front right wheel rim"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32524.dat",
+          "index": 122,
+          "at": [
+            0.0,
+            -70.0,
+            -190.0
+          ],
+          "name": "front axle beam"
+        },
+        {
+          "part": "56145.dat",
+          "index": 831,
+          "at": [
+            130.0,
+            -70.0,
+            190.0
+          ],
+          "name": "rear right wheel rim"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "reader-W3-03",
+      "confirmed_by": "",
+      "notes": "Page 118 is the demo page and does not show steering with an arrow; it is cited for the finished car only and the step page that builds the steering (sub-models frontaxle and steer, beam 145 with the two steering links 150 and 151) was not located, so the confirmer should replace the page. The link from the steering wheel down to the steering links was not traced part by part. checker-Q: Steering wheel is fitted at step 75 (page 41) onto the yellow column; where repointed from the demo page. Wheel carriers 130 and 131 and front rim 830 are the steering side; axle beam 122 and rear rim 831 are not. The column-to-link run was not followed part by part, so the row is left draft. reader-W1-02: confirm wave: not confirmed. Page 118 shows no steering arrow; page 41 step 75 shows the wheel going onto a yellow angle connector on the dashboard (idx 228, axle 229, wheel 230 at x 60, y -188, z -12). I could not find the rods or gears from there to the front steering beam (steer sub-model idx 145 to 152, z -230); the axle chain at x 0 (idx 78 to 80) is the winch drive, not steering. Left draft. | reader-W3-03 (2026-12-04): Control set to null. The steering wheel's 2L axle 229 ends in angle connector 228 on the dashboard; the file's only gears are 85 and 234 (the winch). Nothing links the wheel to the front beam, so no hand control could be shown to steer."
+    },
+    {
+      "id": "42122-1/03",
+      "what": "Pressing the body down compresses the suspension on its shock absorbers",
+      "kind": "shock absorber",
+      "where": {
+        "book": "6364779",
+        "page": 118,
+        "step": null
+      },
+      "action": "press",
+      "control": {
+        "part": "32525.dat",
+        "index": 675,
+        "at": [
+          0.0,
+          -170.0,
+          270.0
+        ],
+        "name": "rear body cross beam (pushed down)"
+      },
+      "must_move": [
+        {
+          "part": "4255.dat",
+          "index": 194,
+          "at": [
+            20.0,
+            -170.0,
+            150.0
+          ],
+          "name": "rear shock absorber upper half"
+        },
+        {
+          "part": "41239.dat",
+          "index": 54,
+          "at": [
+            40.0,
+            -90.0,
+            -30.0
+          ],
+          "name": "chassis beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "42122 - 70695.dat",
+          "index": 838,
+          "at": [
+            130.0,
+            -70.0,
+            190.0
+          ],
+          "name": "rear right tyre"
+        },
+        {
+          "part": "42122 - 70695.dat",
+          "index": 833,
+          "at": [
+            -130.0,
+            -70.0,
+            190.0
+          ],
+          "name": "rear left tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-06",
+      "confirmed_by": "confirmer-07",
+      "notes": "Traced by tracer-06: press row: page 118 bottom inset shows the car on uneven ground. Body pushed at rear beam 675; shocks 193 to 200 have their cylinders high on the body and piston rods low on the rear axle (by position; trace_drive does not cover suspension). Tyres are the embedded 70695 parts. Earlier notes: UNTRACEABLE: page 118 bottom right shows the car on uneven ground, so the function is real, but the control for a press row (the body part pressed) is not one obvious part and I did not pick one. Shock absorbers are idx 193 to 200. Read by reader-W1-02. Earlier notes: Page 118 bottom inset shows the car on uneven ground. The file lists two rear shock absorbers (parts 193 to 200) plus the front axle sub-model; the control for a press row (the body part pressed) was not matched. checker-Q: Page 118 bottom inset does show uneven ground; control (body part pressed) not matched, stays null. | confirmer-07 (2026-12-04): Page 118 bottom inset (uneven ground). Checked pin by pin: shock tops pinned to body liftarms (pins 188/192; 189 into cross block 25), bottoms on pins 196/197 through rear axle beams 182/184."
+    },
+    {
+      "id": "42122-1/04",
+      "what": "Lifting the bonnet opens it on its hinges to show the engine",
+      "kind": "other",
+      "where": {
+        "book": "6364779",
+        "page": 118,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [
+        {
+          "part": "42122 - 71709.dat",
+          "index": 625,
+          "at": [
+            0.0,
+            -210.0,
+            -170.0
+          ],
+          "name": "bonnet panel"
+        },
+        {
+          "part": "32524.dat",
+          "index": 634,
+          "at": [
+            0.0,
+            -210.0,
+            -130.0
+          ],
+          "name": "bonnet beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32524.dat",
+          "index": 122,
+          "at": [
+            0.0,
+            -70.0,
+            -190.0
+          ],
+          "name": "front axle beam"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "drafter-Q",
+      "confirmed_by": "",
+      "notes": "UNTRACEABLE: tracer-06. Bonnet swung by hand (page 118 middle picture); there is no control part to trace from, and no turn, air or press control is shown. Earlier notes: UNTRACEABLE: page 118 middle picture shows the bonnet raised, so the function is real, but it is a hand swing with no knob and the key has no action type for lifting. must_move names the bonnet panel (idx 625) and beam (634). The lead should decide how hand-swung parts are keyed. Read by reader-W1-02. Earlier notes: Page 118 middle inset shows the bonnet and a door standing open. This is swung by hand with no knob, so no control is named; the bonnet sub-model is parts 625 to 649. The door (sub-model door1, parts 555 to 571) is the other hand-swung part shown on that inset. checker-Q: Page 118 middle inset shows bonnet and door open. No control (swung by hand); left draft."
+    }
+  ]
+}

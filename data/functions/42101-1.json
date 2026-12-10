@@ -1,0 +1,139 @@
+{
+  "set": "42101-1",
+  "model": "models/omr/42101-1.mpd",
+  "title": "Buggy",
+  "books": {
+    "6306672": "Buggy, the only book for the main model (42101_X_Race Car is the B-model book)"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "42101-1/01",
+      "what": "Turning the gear knob on the roll cage steers the front wheels",
+      "kind": "steering",
+      "where": {
+        "book": "6306672",
+        "page": 33,
+        "step": 27
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 95,
+        "at": [
+          0.0,
+          -97.4,
+          47.1
+        ],
+        "name": "steering knob gear on the roll cage"
+      },
+      "must_move": [
+        {
+          "part": "55982.dat",
+          "index": 62,
+          "at": [
+            70.0,
+            28.0,
+            -56.7
+          ],
+          "name": "front right wheel rim"
+        },
+        {
+          "part": "55982.dat",
+          "index": 69,
+          "at": [
+            -70.0,
+            28.0,
+            -56.7
+          ],
+          "name": "front left wheel rim"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32348.dat",
+          "index": 15,
+          "at": [
+            -20.0,
+            -5.5,
+            39.6
+          ],
+          "name": "frame bent beam, left"
+        },
+        {
+          "part": "32348.dat",
+          "index": 34,
+          "at": [
+            20.0,
+            -5.5,
+            39.6
+          ],
+          "name": "frame bent beam, right"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-N",
+      "confirmed_by": "checker-KN",
+      "notes": "No demo page in this book. Traced through the steps: gear 12T on an upright axle (step 27, page 33), joined by an axle joiner to a second upright axle down to a 2L beam crank (steps 8-9, pages 9-10; the knob gear sits at y -97, the crank at y +12, same z about 50-60). The crank drives the bent 2x4 beam (step 21, page 26) and a lever (step 22, page 27) that push the tie rod beam 5 between the two front steering knuckles at z -56 (steps 18-20, pages 21-24). The model has the same mechanism in the Race Car B-model, where the knob is the visible steering control. Not 100 percent sure the lever link to the crank is direct, since steps 21-22 show it only in small pictures. The printed steering wheel (index 92) looks fixed. checker-KN: Page 33 step 27 builds the 12 tooth double bevel gear (idx 95) on a 4 long upright axle on the roll cage: confirmed. Chain checked against the parts listing: gear 95 and axle 93 (z 50) down through joiner 21 and axle 19 to the 2 beam crank 18 (its second hole at z 82 meets axle pin 77 at z 83); the lever 76 (z 24 to 83, pivot axle 78) runs to the bent 2x4 beam 72, whose far end pin 73 at z -35 holds the tie rod beam 75 between the front knuckle blocks 58 and 65. Steps 21 and 22 (pages 26, 27) show that link. Front rims and frame beams as named."
+    },
+    {
+      "id": "42101-1/02",
+      "what": "Pushing down on the buggy compresses the rear shock absorber while the rear swing arms rise",
+      "kind": "shock absorber",
+      "where": {
+        "book": "6306672",
+        "page": 13,
+        "step": 12
+      },
+      "action": "press",
+      "control": {
+        "part": "32348.dat",
+        "index": 15,
+        "at": [
+          -20.0,
+          -5.5,
+          39.6
+        ],
+        "name": "frame bent beam, left"
+      },
+      "must_move": [
+        {
+          "part": "4255.dat",
+          "index": 30,
+          "at": [
+            0.0,
+            -66.2,
+            128.2
+          ],
+          "name": "rear shock cylinder, frame end"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "55982.dat",
+          "index": 82,
+          "at": [
+            -70.0,
+            28.0,
+            167.4
+          ],
+          "name": "rear left wheel rim"
+        },
+        {
+          "part": "60485.dat",
+          "index": 80,
+          "at": [
+            0.0,
+            28.0,
+            167.4
+          ],
+          "name": "rear axle"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W3-02",
+      "confirmed_by": "reader-W4-02",
+      "notes": "No demo page. Step 12 (page 13) adds the shock absorber and the finished rear is visible in step 23 (page 28). Swing arm beams pivot on pins near z 99 and carry the rear axle (axle 9, index 80, z 167); the shock runs from the frame at the top (y -66) to the swing arm end (z 195). Front end has no spring. checker-KN: Page 13 step 12 does build the shock (confirmed). Left draft: the old must_stay (front frame bent beam) is part of the body that is pressed, so it was replaced with the two rear wheel rims, which stay on the ground. Still unsettled which end of the shock moves when the frame is pressed: the cylinder (idx 30, top) is on the frame and the rod (idx 31) is pinned at the swing arm end next to the wheel, so the rod may travel little in the world. Swing arm beam 25 is right (step 10). reader-W1-05, left draft and not confirmed: page 13 step 12 does show the shock fitted between a bracket on the frame (grey top end) and the end of the black bent swing arm (blue pin at the bottom), and in the listing the rear axle 80 [0,28,167.4] with both rear wheels rides on the swing arm beams 25 and 38, so the function is real and the parts named exist. What I cannot settle is the meaning of 'press' for scoring: when the body is pushed down, the wheels stay on the ground, so in the world the shock cylinder 30 (on the frame) goes down with the body, the swing arm beam turns about its frame pivot, and the rod 31 (pinned next to the wheel axle at z 195) hardly travels at all; it moves only relative to the cylinder or the frame. If press is scored in the world, the rod is a poor must_move and the cylinder is better; if relative to the body, the rod is right. Lead to decide the convention before this row is confirmed. reader-W2-10 changed: press convention applied (hand pushes the body down, tyres stay on the ground). Page 13 step 12 re-checked: the grey cylinder end sits on the frame bracket and the black rod end goes on the blue pin at the swing arm end. So must_move is now the cylinder (30, y -66, on the frame) and must_stay is the left rear rim, the rod (31, at the swing arm end next to the wheel axle) and the swing arm beam 25 (carries the rear axle, stays with the wheels). The swing arm rising is relative to the body, so it moved to must_stay. Not traced: that the cylinder bracket is rigid with the pressed frame beam 15 (same frame, not followed through the build). Lead 2026-12-03: shock halves removed from must_stay (they tilt on their pins as the suspension works; FORMAT.md press rule). | reader-W3-02 (2026-12-04): chain to the cylinder checked (axle 17 is held in frame beam 15 and passes through the cylinder eye; page 13 was not re-opened by me, earlier readers viewed it). Changed must_stay only: removed swing arm beam 25, which tilts about the wheel axle as the suspension works, and added the rear axle and right rim. | reader-W4-02 (2026-12-04): confirmed under the press rule. Page 13 step 12 fits the shock; cylinder 30 hangs on axle 17 held in frame beam 15; swing beams 25/38 pivot on pins in the frame and carry rear axle 80."
+    }
+  ]
+}

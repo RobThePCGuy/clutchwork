@@ -1,0 +1,159 @@
+{
+  "set": "8256-1",
+  "model": "models/omr/8256-1.mpd",
+  "title": "Go-Kart",
+  "books": {
+    "4548365": "Go-Kart, the only book for the main model (4548375 is the Lawn Mower B-model book)"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "8256-1/01",
+      "what": "Turning the steering wheel steers the two front wheels",
+      "kind": "steering",
+      "where": {
+        "book": "4548365",
+        "page": 40,
+        "step": 33
+      },
+      "action": "turn",
+      "control": {
+        "part": "2819.dat",
+        "index": 52,
+        "at": [
+          20.0,
+          -86.8,
+          -143.9
+        ],
+        "name": "steering wheel"
+      },
+      "must_move": [
+        {
+          "part": "40490.dat",
+          "index": 89,
+          "at": [
+            20.0,
+            -20.0,
+            -230.0
+          ],
+          "name": "steering track rod behind the front wheels"
+        },
+        {
+          "part": "32069.dat",
+          "index": 80,
+          "at": [
+            70.0,
+            0.0,
+            -270.0
+          ],
+          "name": "steering arm, right"
+        },
+        {
+          "part": "32069.dat",
+          "index": 81,
+          "at": [
+            -30.0,
+            0.0,
+            -270.0
+          ],
+          "name": "steering arm, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "60484.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -40.0,
+            0.0
+          ],
+          "name": "T-shaped frame beam"
+        },
+        {
+          "part": "58090.dat",
+          "index": 132,
+          "at": [
+            -90.0,
+            0.0,
+            20.0
+          ],
+          "name": "rear tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-V",
+      "confirmed_by": "checker-V",
+      "notes": "No demo page. Page 36 step 29 and page 40 step 33 carry the only motion arrows; the wheel goes on at page 21 step 16 and the linkage is built on pages 40 to 47. Traced by position: steering wheel (axle 4 and cross block in the steering wheel sub-model) to the bent 4x6 beam and 3x0.5 arms, down to the 9-long beam at z -230 that carries a steering arm at each end (-30 and 70 at z -270, front wheels at z -270). Not run in the engine. checker-V: Page 40 step 33 shows the curved arrow on the wheel (seen). Page 41 step 34 places the big grey bent beam that carries the turn forward, pages 42 to 47 fit the track rod arms. Geometry checked: the 9-long beam at z -230 runs along x and carries a steering arm at each end next to the front wheels. Rear tyre stays."
+    },
+    {
+      "id": "8256-1/02",
+      "what": "Pushing the go-kart along turns the rear wheels, which turn the engine so its piston moves up and down",
+      "kind": "piston engine",
+      "where": {
+        "book": "4548365",
+        "page": 8,
+        "step": 8
+      },
+      "action": "turn",
+      "control": {
+        "part": "55982.dat",
+        "index": 131,
+        "at": [
+          -90.0,
+          0.0,
+          20.0
+        ],
+        "name": "left rear wheel rim"
+      },
+      "must_move": [
+        {
+          "part": "2851.dat",
+          "index": 15,
+          "at": [
+            50.0,
+            -47.8,
+            -20.0
+          ],
+          "name": "engine piston"
+        },
+        {
+          "part": "2852.dat",
+          "index": 14,
+          "at": [
+            50.0,
+            -8.2,
+            -25.7
+          ],
+          "name": "engine connecting rod"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "2850a.dat",
+          "index": 10,
+          "at": [
+            50.0,
+            -66.0,
+            -20.0
+          ],
+          "name": "engine cylinder head"
+        },
+        {
+          "part": "60484.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -40.0,
+            0.0
+          ],
+          "name": "T-shaped frame beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-V",
+      "confirmed_by": "checker-V",
+      "notes": "No demo arrow. Page 7 step 7 builds the piston and crank; page 8 step 8 adds the 16 tooth gear that joins it to the rear axle. Traced: rear axle (7 long) carries a 16 tooth gear at x -20, z 20 which meshes the 16 tooth gear on the 5-long axle at z -20 that runs to the crankshaft. Both rear rims (index 131 and 133) sit on the same axle line at z 20; I picked the left one. Which wheel the checker must turn may need a look. checker-V: Pages 7 and 8 seen: step 7 builds the piston and crank, step 8 adds the 16 tooth gear. Geometry checked: both 16 tooth gears sit 40 LDU apart (they mesh) and both rear rims sit on one axle. No demo arrow, as the drafter said."
+    }
+  ]
+}

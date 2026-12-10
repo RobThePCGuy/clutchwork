@@ -1,0 +1,209 @@
+{
+  "set": "42080-1",
+  "model": "models/omr/42080-1.mpd",
+  "title": "Forest Machine",
+  "books": {
+    "6245456": "Forest Machine, the book for the main model with demo pages 200 and 201 (42080_X_Log Loader is the B-model book and has no file here)"
+  },
+  "not_in_file": "The Power Functions battery box and pump motor wiring are not in the file.",
+  "functions": [
+    {
+      "id": "42080-1/01",
+      "what": "The cab and the arm on it turn round up to 270 degrees on the cab turntable",
+      "kind": "turntable",
+      "where": {
+        "book": "6245456",
+        "page": 200,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "18938.dat",
+        "index": 282,
+        "at": [0.0, -171.0, -210.0],
+        "name": "cab turntable top ring, turned by hand"
+      },
+      "must_move": [
+        {
+          "part": "3703.dat",
+          "index": 1370,
+          "at": [40.0, -519.1, -311.3],
+          "name": "arm beam, right side"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "18939.dat",
+          "index": 281,
+          "at": [0.0, -171.0, -210.0],
+          "name": "cab turntable bottom ring, fixed to the frame"
+        },
+        {
+          "part": "32525.dat",
+          "index": 270,
+          "at": [0.0, -51.0, -150.0],
+          "name": "chassis beam"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "tracer-03",
+      "confirmed_by": "",
+      "notes": "HAND MOVED: confirmer-04 (2026-12-04): page 200 shows only the 270 degree arrow, and no gear or worm is listed within 150 LDU of turntable 281/282. Stays draft. | Earlier notes: tracer-03: page 200 shows the 270 degree arrow on the cab with no gear inset, and no gear or worm in the file lies within reach of turntable 281/282, so the cab is swung by hand; the turntable top stands in as the control. Earlier notes: UNTRACEABLE: reader-W1-12: page 200 shows the 270 degree arrow on the cab; the cab turntable (281 bottom, 282 top) has no gear or knob meshing it in the listing, so it is probably turned by hand on the ring and has no separate control part. Earlier notes: Page 200 top left inset shows the 270 degree turn. I could not tell from the pictures which gear or knob a hand turns, so no control is named. checker-KN: Page 200 (left half of the first demo spread) shows the 270 degree arrow on the cab and arm: confirmed. Control still null: I found no hand gear or knob that turns the cab turntable (parts 281 and 282); nothing meshes it in the listing, so it may simply be turned by hand on the ring. The cab-side gears at x +-108 (idx 1907, 1908) belong to the two air switches (PneuSwitch1 and 2), not to the turntable."
+    },
+    {
+      "id": "42080-1/02",
+      "what": "Turning the dark gear on top of the green tank steers the machine by bending it in the middle",
+      "kind": "steering",
+      "where": {
+        "book": "6245456",
+        "page": 201,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [
+        {
+          "part": "18939.dat",
+          "index": 281,
+          "at": [0.0, -171.0, -210.0],
+          "name": "cab turntable bottom ring, fixed to the frame"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "drafter-K",
+      "confirmed_by": "",
+      "notes": "Page 200 top right inset: curved arrows on the wheels, with a line from the inset to a gear on the tank top. The file has a SteerLever sub-model and a second 60 tooth turntable in the trailer (idx 590, 592). I did not trace which parts bend, so no control or moving part is named. checker-KN: Page repointed from 200 to 201 (the right half of the spread: the circle marker on the gear on top of the tank and the inset with wheel arrows). Control left null (the checker needs a moving part before a control can be named); the traced control candidate is gear 851 (\"42080 - 18575.dat\", at 0 -311 50), the top of tank gear: gear 851 on axle 848 (y -273) down through joiner 582, axle 580 to double bevel 581 (y -131), which meshes the 20 tooth gear 584 on the vertical axle 583 with the second gear 809 (y -91, z 90) that sits 100 LDU from the centre of the trailer turntable 590/592 (z -10), which is the 20 tooth radius 25 plus the 60 tooth ring radius 75. Left null and draft because I could not tell which half swings on that turntable (the trailer or the front frame), so must_move is empty and the old must_stay (cab turntable bottom ring) may be wrong, since the front frame could be the part that moves. reader-W1-12: re-checked the chain with axes read from the parts: 851 on the tank top shares a line with axle 848, 580 and 12 tooth bevel 581; 581 meshes 20 tooth gear 584 (40 LDU); 584, axle 583 and gear 809 share a vertical line; 809 sits 100 LDU from the centre of turntable 590/592 (20 tooth radius 25 plus 60 tooth ring radius 75), so the chain is sound. Which half of that turntable moves (trailer or front frame) is still undecided, so the row stays null."
+    },
+    {
+      "id": "42080-1/03",
+      "what": "The head on the end of the arm turns round on its small turntable",
+      "kind": "turntable",
+      "where": {
+        "book": "6245456",
+        "page": 201,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [
+        {
+          "part": "99010.dat",
+          "index": 1500,
+          "at": [0.0, -476.4, -654.1],
+          "name": "arm head turntable top ring"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "18939.dat",
+          "index": 281,
+          "at": [0.0, -171.0, -210.0],
+          "name": "cab turntable bottom ring, fixed to the frame"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "drafter-K",
+      "confirmed_by": "",
+      "notes": "Page 200 bottom right inset: curved arrows on the saw and grabber head. The control (a hand gear on the head) was not identified. checker-KN: Page repointed from 200 to 201 (bottom right inset: curved arrow on a gear at the head and arrows on the grabber arms). Control still null: the head turntable is 1498/1500 (28 tooth); the 12 tooth double bevel 1421 at x -50 sits 50 LDU from its centre (right spacing to mesh it), and the custom gear 1648 (x 70, on the arm) is a candidate hand gear, but I could not find the axle joining them, so I did not name either. reader-W1-12: re-checked: the 12 tooth double bevel 1421 is 50 LDU from the head turntable centre (12 plus 28 teeth), but its axle runs at a slant and I could not find the gears that join it to the hand gear 1648 (axle 1641 runs along x), so the control stays null."
+    },
+    {
+      "id": "42080-1/04",
+      "what": "With the pump running, turning the valve gear on one side of the cab raises and lowers the arm",
+      "kind": "pneumatics",
+      "where": {
+        "book": "6245456",
+        "page": 203,
+        "step": null
+      },
+      "action": "air",
+      "control": {
+        "part": "42080 - 18575.dat",
+        "index": 1908,
+        "at": [108.0, -231.0, -170.0],
+        "name": "gear on the right cab air switch (x 108)"
+      },
+      "must_move": [
+        {
+          "part": "3703.dat",
+          "index": 1370,
+          "at": [40.0, -519.1, -311.3],
+          "name": "arm beam, right side"
+        },
+        {
+          "part": "32271.dat",
+          "index": 1394,
+          "at": [0.0, -496.3, -512.0],
+          "name": "arm tip bent beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "18939.dat",
+          "index": 281,
+          "at": [0.0, -171.0, -210.0],
+          "name": "cab turntable bottom ring, fixed to the frame"
+        },
+        {
+          "part": "32525.dat",
+          "index": 270,
+          "at": [0.0, -51.0, -150.0],
+          "name": "chassis beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "confirmer-04",
+      "confirmed_by": "final-03",
+      "notes": "final-03 (2026-12-04): confirmed. Page 203 left sequence is viewed from the x positive side. Gear 1908, axle 390, switch 388; supply tee 426; its two outlets reach tees 1111 and 1162 and both ends of cylinders 1961/1967 (hose ends matched by position). Piston rods are pinned at the cab end, bodies carry the arm. | Earlier notes: confirmer-04 (2026-12-04): Sentence fixed: page 203 left sequence: the orange slider at the rear, then a turned gear on the cab side (not a pushed lever). Gear 1908, axle 390, valve 388 (x positive, the side that picture views). Hose end pieces checked: switch1 feeds tee 1111 (cylinder tops 1961, 1967) and tee 1162 (cylinder bases 1962, 1968). Chain holds; needs a second reader for the new sentence. | Earlier notes: tracer-03: gear 1908, axle 390, switch PneuSwitch1 (388). Followed the hose sub-models: its two outlet ports go through tee pieces 1111 and 1162 to both ends of both 2 x 11 arm cylinders (1961/1962 and 1967/1968). The pump supply (tee 426) must be running. trace_drive.py does not follow hoses; ends were matched by position. Earlier notes: UNTRACEABLE: reader-W1-12 did not trace this. See the earlier notes: the two cab gears 1907 and 1908 are the likely hand parts but which one works the arm is not shown by the page, and hoses are not in the file. Earlier notes: Page 201 shows lever position 1 then 2 and the arm lifting. The cab has two lever sub-models, PneuSwitch1 (beam idx 380 at x 60) and PneuSwitch2 (idx 394 at x -60); the book does not say which lever drives the arm, so no control is named. A Power Functions pump motor must also run; the file has no battery box. checker-KN: Page repointed from 201 to 203 (the right half of the pneumatics spread 202 and 203). The page shows two sequences, each with the orange lever on the green tank pushed (step 1), then a curved arrow on a gear in the cab (step 2) and the result: left sequence the arm goes up and down, right sequence the head grabber opens and closes. So the hand control is a gear in the cab, not a lever: idx 1907 (x -108) and 1908 (x +108), the knob ends of PneuSwitch2 and PneuSwitch1 (axles 404 and 390). The page does not say which side's gear does which job, so no control is named. The orange lever on the tank side is not matched to a part either."
+    },
+    {
+      "id": "42080-1/05",
+      "what": "With the pump running, turning the valve gear on the other side of the cab opens and closes the grabber head",
+      "kind": "pneumatics",
+      "where": {
+        "book": "6245456",
+        "page": 203,
+        "step": null
+      },
+      "action": "air",
+      "control": {
+        "part": "42080 - 18575.dat",
+        "index": 1907,
+        "at": [-108.0, -231.0, -170.0],
+        "name": "gear on the left cab air switch (x -108)"
+      },
+      "must_move": [
+        {
+          "part": "74695.dat",
+          "index": 1550,
+          "at": [80.6, -565.4, -754.1],
+          "name": "grabber arm link, right"
+        },
+        {
+          "part": "74695.dat",
+          "index": 1532,
+          "at": [-80.6, -410.8, -795.6],
+          "name": "grabber arm link, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "18939.dat",
+          "index": 281,
+          "at": [0.0, -171.0, -210.0],
+          "name": "cab turntable bottom ring, fixed to the frame"
+        },
+        {
+          "part": "3703.dat",
+          "index": 1370,
+          "at": [40.0, -519.1, -311.3],
+          "name": "arm beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "confirmer-04",
+      "confirmed_by": "final-03",
+      "notes": "final-03 (2026-12-04): confirmed. Page 203 right sequence is viewed from the x negative side. Gear 1907, axle 404, switch 402; hoses via connectors 1396/1397/1570 reach both ports of head cylinder 1435, whose rod end links to the grabber arms (hose ends matched by position). | Earlier notes: confirmer-04 (2026-12-04): Sentence fixed: page 203 right sequence, viewed from the other side. Gear 1907, axle 404, valve 402; hoses from switch2 run through connectors 1396 and 1397 (and 1570) to the head cylinder 1435/1436. Chain holds; needs a second reader for the new sentence. | Earlier notes: tracer-03: gear 1907, axle 404, switch PneuSwitch2 (402); its hoses go through arm connectors 1396/1397 (and 1570) to the head cylinder 1435/1436. So this lever opens and closes the head. Pump must be running. Hose ends matched by position. Earlier notes: UNTRACEABLE: reader-W1-12 did not trace this. See row 04: the same two cab gears, and the page does not say which works the head. Earlier notes: Page 201 right panel shows lever 1 then 2 and the head moving. Same two levers as row 04; which one does which was not traced. checker-KN: Page repointed from 201 to 203, see row 04: this is the right-hand sequence (head grabber), also worked by a cab gear (idx 1907 or 1908) after the tank lever; which one is not shown."
+    }
+  ]
+}

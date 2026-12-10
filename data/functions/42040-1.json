@@ -1,0 +1,126 @@
+{
+  "set": "42040-1",
+  "model": "models/omr/42040-1.mpd",
+  "title": "Fire Plane",
+  "books": {
+    "6133208": "Fire Plane (seaplane), the model's book (the other book for this set, 6133210, is the B-model fire jet and is not covered)"
+  },
+  "not_in_file": "The water bricks (transparent light blue 1 x 1 round pieces) that the demo page shows dropping from the plane are loose pieces and are not in the file.",
+  "functions": [
+    {
+      "id": "42040-1/01",
+      "what": "Rolling the plane on its wheels spins the propeller and moves the engine's pistons through a bevel gear train",
+      "kind": "piston engine",
+      "where": {
+        "book": "6133208",
+        "page": 26,
+        "step": 14
+      },
+      "action": "turn",
+      "control": {
+        "part": "42040 - 61254.dat",
+        "index": 174,
+        "at": [
+          20.0,
+          -34.0,
+          -120.0
+        ],
+        "name": "main wheel tyre, right"
+      },
+      "must_move": [
+        {
+          "part": "99012.dat",
+          "index": 557,
+          "at": [
+            -100.0,
+            -258.8,
+            -308.5
+          ],
+          "name": "propeller blade"
+        },
+        {
+          "part": "60208.dat",
+          "index": 555,
+          "at": [
+            -120.0,
+            -223.2,
+            -290.3
+          ],
+          "name": "propeller hub"
+        },
+        {
+          "part": "2851.dat",
+          "index": 78,
+          "at": [
+            -150.0,
+            -219.5,
+            -220.4
+          ],
+          "name": "engine piston"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 194,
+          "at": [
+            -180.0,
+            -245.3,
+            51.3
+          ],
+          "name": "11 long beam of the fuselage frame"
+        },
+        {
+          "part": "32526.dat",
+          "index": 229,
+          "at": [
+            -140.0,
+            -165.3,
+            49.1
+          ],
+          "name": "3 x 5 bent beam of the cabin floor"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-C",
+      "confirmed_by": "checker-C",
+      "notes": "No demo page for this one. The bevel gears from the wheels up to the engine are built in steps 9 to 17 (pages 22 to 27, white arrows show each part going on); page 26 step 14 shows the gear on the vertical shaft. The propeller is fitted on pages 111 to 113. I did not follow each gear from tyre to crankshaft, so that the wheels (rather than a hand turning the propeller) are the intended input is my reading. Checked by checker-C: traced by coordinates. Wheel axle (tyres at x=20 and x=-260) carries the 12 tooth bevel at x=-103, which meshes the double bevel on the vertical axle (index 143); the top bevel (144) meshes the bevel (148) on the horizontal axle toward the crankshafts; the 6 long axle (index 81) runs from the crank to the propeller hub. The last short axle gap between the 5.5 long axle and the crank at z=-190 was not traced part by part. Page 26 step 14 shows the vertical shaft going in."
+    },
+    {
+      "id": "42040-1/02",
+      "what": "Pressing the red pin on top of the fuselage near the tail opens the doors under the plane so the water bricks drop out",
+      "kind": "linkage",
+      "where": {
+        "book": "6133208",
+        "page": 115,
+        "step": null
+      },
+      "action": "press",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-C",
+      "confirmed_by": "",
+      "notes": "UNTRACEABLE: tracer-06. Red bush 367 on axle 366, connector 360, axle 359, connector 362, axle 361 and arm 358 form the push rod; 6L link 371 hangs below arm 358 and nothing in the file sits at its lower end (nearest floor parts are about 140 LDU forward), so the chain stops at 371. Earlier notes: UNTRACEABLE: page 115 picture 3 confirms the function (finger on the red pin, arrow at the floats, bricks falling). The red top knob is the red Technic Bush 3713 at the top of the joystick sub-model (index 367, [-120,-315.8,235.2]); the next part down is Axle 3 (366), then a stack of axles to the suspension arm 6572 (358) at [-120,-215.9,230]. The tail gearing sub-model (indexes 372 to 387) sits just forward of it, but I could not follow it to the parts the book calls the doors under the plane (the floor and float sub-models), so no control is given. Page 115 picture 3 shows a finger on a red pin on top of the fuselage with an arrow at the floats and water bricks falling. The red knob is likely the 'joystick' sub-model at the tail (the red bush at [-120,-315.8,235.2], index 367), joined by the gears of the tail gearing to the doors, but I could not tell which parts the door is made of, so control and parts are left null rather than guessed. Checker-C left this draft: control still null."
+    },
+    {
+      "id": "42040-1/03",
+      "what": "The hatch on the top of the plane lifts open by hand so water bricks can be loaded",
+      "kind": "other",
+      "where": {
+        "book": "6133208",
+        "page": 115,
+        "step": null
+      },
+      "action": "press",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-C",
+      "confirmed_by": "",
+      "notes": "UNTRACEABLE: tracer-06. Hand lifted hatch; no panel or beam group in the listing near the top behind the engine could be matched to the red and white hatch on page 115. Earlier notes: UNTRACEABLE: page 115 pictures 1 and 2 confirm a red and white hatch lifted by hand behind the engine. The red panels that sit in the motorhood sub-model (indexes 120 to 124) are the engine cowling, not obviously the hatch, and the wing flap sub-model (indexes 511 to 528, at x +-280 to +-620) is a wing part. No single hatch part could be told apart. Page 115 pictures 1 and 2 show the red and white hatch lifting with an arrow, then bricks being loaded. I could not match the hatch panel to a single part in the listing (the red and white panels near the engine are built into several sub-models), so control is null. The hatch is swung by hand; the arrow is the evidence. Checker-C left this draft: control still null."
+    }
+  ]
+}

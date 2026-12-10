@@ -1,0 +1,229 @@
+{
+  "set": "8419",
+  "model": "models/omr/8419-1.mpd",
+  "title": "Excavator",
+  "books": {
+    "4505208": "Excavator book (cover 8419, the main model): pages 60 and 61 are the function demos",
+    "4505209": "Dozer B-model book (own file)"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "8419-1/01",
+      "what": "Turning the whole upper body by hand swings the cab, arm and bucket round on the turntable",
+      "kind": "turntable",
+      "where": {
+        "book": "4505208",
+        "page": 60,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "48168.dat",
+        "index": 57,
+        "at": [
+          80.0,
+          -80.0,
+          0.0
+        ],
+        "name": "turntable top, carrying the upper body"
+      },
+      "must_move": [
+        {
+          "part": "32525.dat",
+          "index": 283,
+          "at": [
+            140.0,
+            -100.0,
+            40.0
+          ],
+          "name": "upper body beam 11"
+        },
+        {
+          "part": "32524.dat",
+          "index": 331,
+          "at": [
+            80.0,
+            -330.5,
+            -165.1
+          ],
+          "name": "boom beam 7"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "48452.dat",
+          "index": 58,
+          "at": [
+            80.0,
+            -80.0,
+            0.0
+          ],
+          "name": "turntable base"
+        },
+        {
+          "part": "41239.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "tracks frame beam 13"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-X",
+      "confirmed_by": "checker-X",
+      "notes": "Page 60: a big ring arrow round the upper body and an inset of the turntable gear. The upper frame, boom and arm all sit above the turntable (y -80 and higher); the base 58 and the track frame stay. checker-X: page 60 shows the ring arrow round the upper body and the turntable inset; the hand turns the upper body, so the turntable top is the control. (id was 8419/01 until 2026-12-03)"
+    },
+    {
+      "id": "8419-1/02",
+      "what": "Turning the rear knob gear with the worm behind it swings the boom up and down",
+      "kind": "linkage",
+      "where": {
+        "book": "4505208",
+        "page": 61,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32269.dat",
+        "index": 271,
+        "at": [
+          120.0,
+          -140.0,
+          210.0
+        ],
+        "name": "20 tooth double bevel knob gear at the back, x 120 (boom)"
+      },
+      "must_move": [
+        {
+          "part": "6629.dat",
+          "index": 199,
+          "at": [
+            80.0,
+            -295.6,
+            -317.0
+          ],
+          "name": "bent boom beam"
+        },
+        {
+          "part": "32250.dat",
+          "index": 202,
+          "at": [
+            95.0,
+            -210.7,
+            -119.0
+          ],
+          "name": "curved boom side beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "tracks frame beam 13"
+        },
+        {
+          "part": "48452.dat",
+          "index": 58,
+          "at": [
+            80.0,
+            -80.0,
+            0.0
+          ],
+          "name": "turntable base"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W4-03",
+      "confirmed_by": "confirmer-05",
+      "notes": "confirmer-05 (2026-12-04): confirmed. Page 61 is seen from behind; left knob 271 (worm behind it) has the curved arm arrow. Chain checked part by part: 271, axle 243, worm 246, gear 238, cross axle, crank 226, beam 227, crank 223, levers 210/211, links 214/218, axle 217 keyed into levers 203/228 on the boom. | reader-W4-03 (2026-12-04): fixed, needs a second reader. Was confirmed with knob 270, which is the dipper knob. Page 61 is seen from behind (+x on the left, and the worm 246 shows behind the left knob): the left knob 271 has the curved arrow at the arm. Trace: 271, axle 243, worm 246, 24 tooth 238, cross axle, crank 226, beam 227, crank 223, levers 210/211, links 214/218, axle 217 on the boom. must_move now uses boom beams, not the dipper linkage beams 331 and 347. | Page 61: two knob gears with ring arrows at the back; the upper one (left picture) is linked to the picture where the arm swings through a curve at the shoulder, the other to a picture with a straight arrow at the bucket. Which knob is which is NOT stated in words; this assignment comes from the build. Traced by position: knob 270 (x 40, z 210) and bevel 254 share Axle 253; bevel 254 meshes the 16 tooth gear 242 on the shaft that runs through the turntable centre (bevels 164 and 165, universal joint 168) up the boom to the worm gear 195 and 8 tooth gear 201 at the boom foot. The step in the book where this is built was not located. checker-X settled the two knobs from the steps: knob 270 (x 40) shares Axle 253 with bevel 254, which meshes 16T gear 242 on an axle along the centre line (steps 28 and 30) to bevels 164/165 and universal joint 168 up to the worm 195 and 8T gear 201 in the arm base (steps 6 to 10), so 270 swings the arm at the shoulder. The picture reading (left knob = curve at the elbow) needs the camera behind the machine, where left is +x, which gives 271 for the left knob and agrees with this. (id was 8419/02 until 2026-12-03) | reader-W4-02 (2026-12-04): fixed, left draft. The control was the dipper knob. Page 61 is seen from behind, so the left knob (with the worm behind it) is 271 at +x, and it has the curved arm arrow; 270 has the straight bucket arrow. 271 turns axle 243, worm 246, 24 tooth 238 and the cranks and links to the boom foot. 270 runs up to worm 195 and 8 tooth 201 on the boom itself. Control changed to 271; movers changed from the top linkage beams 331/347 to boom parts 183 and 199. The older notes that give 270 to the boom are superseded."
+    },
+    {
+      "id": "8419-1/03",
+      "what": "Turning the other rear knob gear pushes the bucket arm out and pulls it back",
+      "kind": "linkage",
+      "where": {
+        "book": "4505208",
+        "page": 61,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32269.dat",
+        "index": 270,
+        "at": [
+          40.0,
+          -140.0,
+          210.0
+        ],
+        "name": "knob gear at the back, x 40 (dipper)"
+      },
+      "must_move": [
+        {
+          "part": "2950.dat",
+          "index": 350,
+          "at": [
+            80.0,
+            -125.5,
+            -382.1
+          ],
+          "name": "bucket"
+        },
+        {
+          "part": "32525.dat",
+          "index": 345,
+          "at": [
+            100.0,
+            -223.0,
+            -403.3
+          ],
+          "name": "dipper arm beam 11"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "tracks frame beam 13"
+        },
+        {
+          "part": "48452.dat",
+          "index": 58,
+          "at": [
+            80.0,
+            -80.0,
+            0.0
+          ],
+          "name": "turntable base"
+        },
+        {
+          "part": "6629.dat",
+          "index": 199,
+          "at": [
+            80.0,
+            -295.6,
+            -317.0
+          ],
+          "name": "bent boom beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W4-03",
+      "confirmed_by": "confirmer-05",
+      "notes": "confirmer-05 (2026-12-04): confirmed. Right knob 270 has the straight bucket arrow. Chain checked: 270, 254, 242, shaft, bevels 164/165, universal joint, worm 195, gear 201, levers 327/334, beam 331, lever 328/333 pivoting on axle 335 in the boom, rod 347 from axle 349 to pin 346 on dipper beams 345/348. | reader-W4-03 (2026-12-04): fixed, needs a second reader. Control 270 and the must_move parts are right (270, 254, 242, shaft through the turntable, universal joint, worm 195, 8 tooth 201, levers, dipper). But must_stay beam 347 is a coupler rod of this very linkage (pinned on axle 349 and pin 346), so it moves; replaced it with boom beam 199. | reader-W3-04 (2026-12-04): fixed, needs a second reader. Control moved from knob 271 to knob 270. 270 runs up to worm 195 on the boom, turning 8 tooth 201 and levers 327/334, which work the rods to dipper beam 345. 271 works the push rod to cranks 223, 210/211 and the link beams 214/218 up to the boom, so it is the boom knob. This agrees with page 61: the +x knob (271, on the left seen from behind) has the curved arm arrow and 270 the straight bucket arrow. ROW 8419-1/02 (confirmed, not in this batch) uses 270 for the boom and appears wrong. | Earlier notes: Page 61, picture with the straight double arrow at the bucket. Traced by position: bevel 271 (x 120, z 210) sits on Axle 10 (243) with the worm gear 246, which meshes the 24 tooth gear 238 (40 LDU below) on a cross axle (236, 235, 237, 224) toward the boom linkage in sub-model 23. The end of that linkage at the dipper was not followed, and the boom beam moves too if the dipper link carries it, so the must_stay list holds only the base parts. checker-X: left draft. By elimination knob 271 (worm axle 243, steps 27 and 29, to 24T gear 238 and the cross axle) should drive the dipper, but the far end of that cross axle was not followed to the dipper. Page 61 shows the left knob with a curve arrow at the elbow, the right knob with a straight arrow at the bucket. reader-W1-09: not confirmed, and one thing to settle. The earlier trace (271 -> worm 246 -> 24 tooth gear 238 -> cross axle x 120 to 20 -> liftarm 226 and push beam 9 (227) toward the boom foot) holds in the listing. Page 61 is viewed from behind the machine, so the LEFT knob in the picture is the +x one, 271, and the page draws a CURVED arrow for it (arm swinging at the elbow); the RIGHT knob (270) gets the STRAIGHT arrow at the bucket. This row (and the 'left of the two' wording in row 02) says the opposite for the straight arrow. Whether the curved arrow means boom or stick is not settled, so the two 'what' sentences may need swapping. reader-W2-02 (left draft). Page 61 re-viewed. Camera is behind the machine (arm goes away from the viewer), so +x is on the LEFT: left knob = 271 (x 120), right knob = 270 (x 40). The left knob's picture has the CURVED arrow, the right knob's the STRAIGHT arrow. Listing traces: 270 -> double bevel 254 -> 16 tooth 242 -> axles 241, 240, 239, 160, 162 -> bevel 164 -> bevel 165 -> axle 166 -> universal joints 167 to 169 -> axle 189, joiner 190, Axle 8 (191) at 45 degrees -> worm 195 and 8 tooth gear 201 at the boom foot (an unbroken line, checked part by part). 271 -> Axle 10 (243) -> worm 246 -> 24 tooth 238 -> cross axle (236, 235, 237, 225, 224) -> crank liftarm 226 -> beam 9 (227) / beam 11 (222) -> crank liftarm 223 and axle at z -60 -> beams 210 and 211 -> axles 213 and 217 at the boom foot. So the traced chain gives 270 the worm at the boom foot and 271 the push rod linkage, while the page picture, read with the camera behind, gives the curved arrow to 271 and the straight arrow to 270. Either the camera reading or the meaning of curved versus straight is the other way round, and which linkage swings the boom and which pushes the dipper was not settled; the end of the 271 linkage at the dipper was not followed. This row and row 02 may need their 'what' sentences swapped. Not confirmed. (id was 8419/03 until 2026-12-03)"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+ "model": "models/omr/8110-1.mpd",
+ "corrections": [
+  {
+   "what": "Technic Ball Joint 2.25 Diameter with C-Shape Frame sits 4.4 LDU off the line of Technic Axle 3, which real parts cannot do, so the two do not join",
+   "parts": [
+    {
+     "part": "92910.dat",
+     "index": 998,
+     "at": [
+      20.0,
+      40.0,
+      40.0
+     ]
+    }
+   ],
+   "move": [
+    0.0,
+    -4.35,
+    0.0
+   ],
+   "joins": {
+    "part": "4519.dat",
+    "index": 17,
+    "at": [
+     20.0,
+     40.0,
+     80.0
+    ]
+   },
+   "found_by": "tools/find_corrections.py",
+   "status": "proposed",
+   "confirmed_by": "",
+   "where": null,
+   "notes": "Left proposed. The ball joint sits exactly on the same spot (20,40,40) as the ball socket 92911 and the universal joint ends, which are firmly joined there, while axle 3 at (20,40,80) is already on x=20,y=40. Moving the ball down 4.35 would break that ball socket join, so the finder's 4.35 is more likely the C-frame axle hole sitting off the ball centre than a misplaced part. No instruction page was viewed that shows the pair."
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+  "set": "8281-1",
+  "model": "models/omr/8281-1_Side-Car.mpd",
+  "title": "Side Car (8281-2 B model)",
+  "books": {
+    "4504615": "B model book (24 pages)"
+  },
+  "not_in_file": "The book shows no demo page, no arrows and no turning icons, and the mechanisms in the file were not identified, so no function row is written.",
+  "functions": []
+}

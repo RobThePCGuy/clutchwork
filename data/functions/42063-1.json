@@ -1,0 +1,289 @@
+{
+  "set": "42063-1",
+  "model": "models/omr/42063-1.mpd",
+  "title": "BMW R 1200 GS Adventure",
+  "books": {
+    "6187737": "BMW R 1200 GS Adventure, main model (112 pages)",
+    "6196567": "Alternate model (hover bike), not in the file",
+    "42063_X_Technic 40 year anniversary model": "Anniversary extra book, not used"
+  },
+  "not_in_file": "Book 6196567 builds the alternate hover bike, which is not in this LDraw file and was not used.",
+  "functions": [
+    {
+      "id": "42063-1/01",
+      "what": "Turning the handlebars steers the front wheel",
+      "kind": "steering",
+      "where": {
+        "book": "6187737",
+        "page": 107,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32291.dat",
+        "index": 414,
+        "at": [
+          0.0,
+          -397.9,
+          -126.2
+        ],
+        "name": "handlebar centre block"
+      },
+      "must_move": [
+        {
+          "part": "88517.dat",
+          "index": 388,
+          "at": [
+            0.0,
+            -121.9,
+            -280.8
+          ],
+          "name": "front wheel rim"
+        },
+        {
+          "part": "11957.dat",
+          "index": 390,
+          "at": [
+            0.0,
+            -126.3,
+            -289.8
+          ],
+          "name": "front tyre"
+        },
+        {
+          "part": "32278.dat",
+          "index": 347,
+          "at": [
+            -40.0,
+            -239.5,
+            -202.1
+          ],
+          "name": "front fork beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64178.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -145.0,
+            0.0
+          ],
+          "name": "main frame beam"
+        },
+        {
+          "part": "88517.dat",
+          "index": 336,
+          "at": [
+            0.0,
+            -122.2,
+            298.5
+          ],
+          "name": "rear wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-G",
+      "confirmed_by": "reader-W3-06",
+      "notes": "Demo page 107, first small picture (front wheel angled, curved arrow at the fork). The handlebar centre block is picked by position from the handlebar sub-model; I did not match it to a build step. checker-G: page 107 first small picture shows the handlebar steering demo, so the function and page are right. Left draft because the control is unproven: the handlebar sub-model has two cross blocks, 410 (z=-170.9, at the fork top, joined to 414 by two pins) and 414 (z=-126.2, under the grip bar), and I could not confirm from the build pages which turns as one rigid piece with the fork. Any rigid piece of the bars would be right, but I could not show 414 is one. reader-W1-04: left draft. Page 107 (viewed) shows the steering demo in the left inset. The handlebar sub-model's own parts are the T beam 60484 (index 283) with axles 281 and 282 and grip bushes 273 to 280; the listed control 414 sits in the same sub-model and is held to the fork-top block 410 by two pins (412, 413), so it is rigid with it, but I could not show that block 410 and the fork turn as one with the handlebar (410's axle 411 passes through fork beam 363). reader-W2-10 left draft: page 107 (checked): the left inset shows the steering demo, so page and function are right. NOT confirmed: I could not show the chain from the handlebar centre block (414) to the fork. The handlebar sub-model block 410 and the fork-top beam 363 sit at the same spot (0,-397,-170.9) on one axle 411 (axle 2 notched), and 363 is a plain pin-hole liftarm, so the listing alone does not say the handlebar and fork turn as one. Needs the build step that joins the handlebar to the fork, which was not located. | reader-W3-06 (2026-12-04): confirmed. Traced: block 414 is pinned twice to split block 410; axle 411 goes through AXLE holes in both 410 and fork-top beam 363 (library ports), so the bars and fork2 turn as one; the lower fork follows on its two long axles (telescopic) and ball joints. Page 107 left inset shows the steering."
+    },
+    {
+      "id": "42063-1/02",
+      "what": "Turning the rear wheel (or rolling the bike) spins the pistons and crankshaft of the engine",
+      "kind": "piston engine",
+      "where": {
+        "book": "6187737",
+        "page": 107,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "88517.dat",
+        "index": 336,
+        "at": [
+          0.0,
+          -122.2,
+          298.5
+        ],
+        "name": "rear wheel rim"
+      },
+      "must_move": [
+        {
+          "part": "2851.dat",
+          "index": 67,
+          "at": [
+            50.0,
+            -184.5,
+            -30.7
+          ],
+          "name": "engine piston, right"
+        },
+        {
+          "part": "2851.dat",
+          "index": 68,
+          "at": [
+            -30.0,
+            -184.5,
+            -30.7
+          ],
+          "name": "engine piston, left"
+        },
+        {
+          "part": "2853.dat",
+          "index": 64,
+          "at": [
+            0.0,
+            -184.5,
+            -30.7
+          ],
+          "name": "engine crankshaft"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64178.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -145.0,
+            0.0
+          ],
+          "name": "main frame beam"
+        },
+        {
+          "part": "60484.dat",
+          "index": 144,
+          "at": [
+            0.0,
+            -183.3,
+            -100.7
+          ],
+          "name": "front chassis T beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-G",
+      "confirmed_by": "checker-G",
+      "notes": "Demo page 107: second small picture (rear wheel with a curved arrow) and third (engine area with arrows). I did not trace the drive from the rear wheel up to the engine. checker-G: page 107 second picture (rear wheel turning with the final drive gear) and third picture (horizontal arrows at the boxer cylinders) support it. Parts match the listing: pistons 67 and 68 sit at x=50 and x=-30 either side of crankshaft 64 inside the engine sub-model; the shaft from the rear axle (universal joints 129 to 134, bevel gear 23 at z=20, 12 tooth gear 71 at z=19) leads toward the engine. I did not trace every gear to the crank from the listing."
+    },
+    {
+      "id": "42063-1/03",
+      "what": "Pressing down on the bike compresses the front shock absorber",
+      "kind": "shock absorber",
+      "where": {
+        "book": "6187737",
+        "page": 107,
+        "step": null
+      },
+      "action": "press",
+      "control": {
+        "part": "64178.dat",
+        "index": 0,
+        "at": [
+          0.0,
+          -145.0,
+          0.0
+        ],
+        "name": "main frame beam"
+      },
+      "must_move": [
+        {
+          "part": "4255.dat",
+          "index": 163,
+          "at": [
+            0.0,
+            -339.6,
+            -110.1
+          ],
+          "name": "front shock cylinder, frame end"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "11957.dat",
+          "index": 390,
+          "at": [
+            0.0,
+            -126.3,
+            -289.8
+          ],
+          "name": "front tyre"
+        },
+        {
+          "part": "11957.dat",
+          "index": 337,
+          "at": [
+            0.0,
+            -124.5,
+            301.2
+          ],
+          "name": "rear tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W2-10",
+      "confirmed_by": "reader-W3-06",
+      "notes": "Demo page 107: the large bike picture shows up and down arrows at the front shock and at the rear shock, so the book does show both. Pressing the frame is my reading of how a person works it; the book shows arrows only. checker-G: page 107 main picture does show arrows on the front fork and the rear shock. Left draft because I cannot tell from the listing which side of the shock the frame moves: the cylinder (163, y=-339) is high and the rod (164, y=-240) is low near the suspension arm, so pressing the frame down may move the cylinder and leave the rod with the wheel. Parts and names match the listing. reader-W1-04: left draft. Page 107 (viewed) has arrows along the front fork and at the rear swing arm, so the page is right. Open point unchanged: pressing the frame moves the cylinder with the frame while the rod end follows the wheel arm, so listing the rod as must_move (and the arm) is the wrong way round or at best uncertain. reader-W2-10 changed: press row, was the wrong way round. Page 107 (checked): the big picture has arrows along the front fork, so page and function are right. The cylinder (163, y -339, high at the frame) goes down with the frame; the rod (164, y -240) and the suspension arm are at the wheel end and stay with the wheel. Now must_move = cylinder only, must_stay = front tyre, rod, rear tyre (tyre first). Suspension arm 157 dropped because it was not traced to the wheel side. Not traced: that the cylinder top is rigid with the main frame beam 64178. Lead 2026-12-03: shock halves removed from must_stay (they tilt on their pins as the suspension works; FORMAT.md press rule). | reader-W3-06 (2026-12-04): confirmed. Cylinder eye is on axle 180 through arm 179, which is held to frame beam 168 by two separate pins (176, 177), so it is frame side. Rod eye is on axle 162 in arm 157, which swings on the single axle 156: wheel side. Page 107 arrows along the fork."
+    },
+    {
+      "id": "42063-1/04",
+      "what": "Pressing down on the bike compresses the rear shock absorber",
+      "kind": "shock absorber",
+      "where": {
+        "book": "6187737",
+        "page": 107,
+        "step": null
+      },
+      "action": "press",
+      "control": {
+        "part": "64178.dat",
+        "index": 0,
+        "at": [
+          0.0,
+          -145.0,
+          0.0
+        ],
+        "name": "main frame beam"
+      },
+      "must_move": [
+        {
+          "part": "4255.dat",
+          "index": 198,
+          "at": [
+            0.0,
+            -278.0,
+            116.3
+          ],
+          "name": "rear shock cylinder, frame end"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "11957.dat",
+          "index": 337,
+          "at": [
+            0.0,
+            -124.5,
+            301.2
+          ],
+          "name": "rear tyre"
+        },
+        {
+          "part": "32524.dat",
+          "index": 100,
+          "at": [
+            0.0,
+            -121.9,
+            137.3
+          ],
+          "name": "rear swing arm beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W2-10",
+      "confirmed_by": "reader-W3-06",
+      "notes": "Same demo picture as row 03. The swing arm beam at index 100 is chosen by position; I did not check it against the rear-axle build steps. checker-G: same page and same open question as row 03 (cylinder 198 is high at y=-278, rod 199 low at y=-179). Beam 100 is a rear-axle beam as named. reader-W1-04: left draft. Page 107 (viewed) has arrows along the front fork and at the rear swing arm, so the page is right. Open point unchanged: pressing the frame moves the cylinder with the frame while the rod end follows the wheel arm, so listing the rod as must_move (and the arm) is the wrong way round or at best uncertain. reader-W2-10 changed: press row, was the wrong way round. Page 107 (checked): arrow at the rear swing arm, so page and function are right. The cylinder (198, y -278, high) goes down with the frame; the rod (199, y -179) sits low at the swing arm with the rear wheel. Now must_move = cylinder only, must_stay = rear tyre, rod, swing arm beam (tyre first). Not traced: that the cylinder top is rigid with the main frame beam 64178 (it may sit on the seat sub-model). Lead 2026-12-03: shock halves removed from must_stay (they tilt on their pins as the suspension works; FORMAT.md press rule). | reader-W3-06 (2026-12-04): confirmed. Cylinder eye is held by the seat beams 201 and 215 (pinned to the frame at several points); rod eye is on pins 96/117 of the rear swing arm. Page 107 arrow at the rear shock."
+    }
+  ]
+}

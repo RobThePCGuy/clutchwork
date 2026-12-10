@@ -1,0 +1,38 @@
+{
+ "model": "models/omr/42099-1.mpd",
+ "corrections": [
+  {
+   "what": "49283 sits 4.0 LDU off the line of Technic Axle 3, which real parts cannot do, so the two do not join",
+   "parts": [
+    {
+     "part": "42099 - 49283.dat",
+     "index": 922,
+     "at": [
+      0.0,
+      -464.0,
+      86.9
+     ]
+    }
+   ],
+   "move": [
+    0.0,
+    0.08,
+    -4.0
+   ],
+   "joins": {
+    "part": "4519.dat",
+    "index": 1286,
+    "at": [
+     0.0,
+     -463.9,
+     82.9
+    ]
+   },
+   "found_by": "tools/find_corrections.py",
+   "status": "proposed",
+   "confirmed_by": "",
+   "where": null,
+   "notes": "Left proposed. Not confirmed on a page. Book 6314520 page 56 (steps 99-100) shows the front motor with its output axle, but I did not find the step showing axle 3 (4519, chassis step 5) going into it. File evidence for the move: the rear motor copy (index 372) sits at the same height as this axle (z 82.9) and the front motor is 4 LDU off at 86.9, so moving the motor -4 in z looks right. Needs a reader to find the page."
+  }
+ ]
+}

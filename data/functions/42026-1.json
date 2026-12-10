@@ -1,0 +1,82 @@
+{
+  "set": "42026-1",
+  "model": "models/omr/42026-1.mpd",
+  "title": "Black Champion Racer",
+  "books": {
+    "6099689": "Black Champion Racer, the main book (48 pages)",
+    "6113588": "Pull-back racing leaflet shared with 42027 (8 pages, no building steps)",
+    "42026_X_42026 + 42027 Race Truck": "B-model book for the Race Truck (no file for it in this task)"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "42026-1/01",
+      "what": "Rolling the car backwards on its rear wheels winds the built-in pull-back motor, and letting go drives both rear wheels forward",
+      "kind": "gear train",
+      "where": {
+        "book": "6099689",
+        "page": 4,
+        "step": 3
+      },
+      "action": "turn",
+      "control": {
+        "part": "56145.dat",
+        "index": 126,
+        "at": [
+          90.0,
+          -20.0,
+          120.0
+        ],
+        "name": "rear wheel rim, +x side (the rear wheels sit on the pull-back motor's axle)"
+      },
+      "must_move": [
+        {
+          "part": "56145.dat",
+          "index": 127,
+          "at": [
+            -90.0,
+            -20.0,
+            120.0
+          ],
+          "name": "rear wheel rim, -x side"
+        },
+        {
+          "part": "55978.dat",
+          "index": 131,
+          "at": [
+            -90.0,
+            -20.0,
+            120.0
+          ],
+          "name": "right rear tyre"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 0,
+          "at": [
+            -20.0,
+            0.0,
+            0.0
+          ],
+          "name": "chassis beam 11"
+        },
+        {
+          "part": "32525.dat",
+          "index": 20,
+          "at": [
+            20.0,
+            0.0,
+            0.0
+          ],
+          "name": "chassis beam 11, +x side"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-B",
+      "confirmed_by": "checker-B",
+      "notes": "The pull-back motor is a sealed part added in step 3 (page 4). The cover (page 1) and the leaflet 6113588 (pages 1 to 3) show 'pull back' as the play feature, with no arrow demo. The motor is spring driven, so the key row only checks that the two rear wheels turn together when one is turned by hand; the wind-up and release cannot be checked from a geometry file. Left and right rear wheels are named by x position only. The front wheels (steered by the yoke at index 55 if at all) are not claimed. Checked by checker-B: page 4 step 3 adds the sealed pull-back motor (u9029 at index 6 to 8, z=120); the two rear rims (126, 127) and tyres (131, 132) are at the same z, the front pair (125, 128) at z=-284. Pull-back motors cannot be wound in a geometry engine, so this row only tests that turning one rear wheel by hand turns the other; the wind-up and release are real but unscoreable. Left/right names in the row were by x only and were changed to +x/-x."
+    }
+  ]
+}

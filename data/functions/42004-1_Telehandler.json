@@ -1,0 +1,238 @@
+{
+  "set": "42004-1",
+  "model": "models/omr/42004-1_Telehandler.mpd",
+  "title": "Mini Backhoe Loader, B model (the file is named Telehandler; the book builds a wheel loader)",
+  "books": {
+    "6033743": "B-model book (same content as the 42004_X_42004 Telehandler.pdf in the folder)"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "42004-1_Telehandler/01",
+      "what": "Turning the gear on top of the cab steers the rear wheels",
+      "kind": "steering",
+      "where": {
+        "book": "6033743",
+        "page": 57,
+        "step": 44
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 90,
+        "at": [
+          20.0,
+          -120.0,
+          20.0
+        ],
+        "name": "12 tooth bevel gear on the roof of the cab"
+      },
+      "must_move": [
+        {
+          "part": "56145.dat",
+          "index": 206,
+          "at": [
+            130.0,
+            0.0,
+            60.0
+          ],
+          "name": "rear right wheel rim"
+        },
+        {
+          "part": "56145.dat",
+          "index": 208,
+          "at": [
+            -90.0,
+            0.0,
+            60.0
+          ],
+          "name": "rear left wheel rim"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "main chassis beam"
+        },
+        {
+          "part": "32525.dat",
+          "index": 14,
+          "at": [
+            40.0,
+            0.0,
+            0.0
+          ],
+          "name": "second chassis beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W3-04",
+      "confirmed_by": "reader-W4-03",
+      "notes": "reader-W4-03 (2026-12-04): confirmed. Page 57 step 44 shows the roof gear. Roof gear, axle 79, 80, 13, axle 12, crank 73 to tie beam 54; hub arms 55 and 63 swing on the pins at z 60, the same 40 LDU radius as the crank, so the parallelogram moves. | reader-W3-04 (2026-12-04): fixed, needs a second reader. Page changed from 55 (decorative cab wheel) to 57 step 44, which shows the roof gear on its axle. Chain is complete: gear 90, axle 79, gear 80, gear 13, axle 12, crank 73 whose pin sits in the centre hole of tie beam 54. The wheel hubs pivot on pins at z 60 (56 and 64) and are joined to the tie beam at z 100 (axles 53 and 60), so crank and hubs form a parallelogram and nothing locks. | Earlier notes: Fixed by reader-W1-11 (first drafted by drafter-A): the earlier control (cab steering wheel 30663.dat 198) sits on a lone Pin 1/2 (197) on a cross block with no gear near it, so it drives nothing; it is decoration. Trace from the file: roof gear 90 (12 tooth bevel, at y=-120) is on the vertical axle 79 (Axle 8 with Stop, x=20 z=20), through joiner 88 and bush 89; the same axle carries 12 tooth gear 80 at y=-20; gear 80 meshes 20 tooth double bevel 13 at (20,-20,60) (40 LDU apart, correct for 12 plus 20 tooth), on a vertical Axle 4 with Stop (12) that ends in the boss beam 73 (33299.dat, crank) in front of the rear steering sub-model (tie beam 54, steering arms 55 and 63 at z=100). Rear wheel rims are 206 and 208. Not proven: the pin that joins crank 73 to tie beam 54. The cited page 55 only builds the cab wheel (sub-steps 7 and 8 of step 43); the roof gear is on page 57 (step 44) at the top of the model. No demo page, so someone else must confirm. Sibling check: 42075-1/01 (confirmed) is the same design, roof knob steering the front wheels. Earlier notes: The book has no demo page for this model (last pages are adverts). Page 55 builds the steering wheel; there is no printed step number on it (sub-steps 7 and 8 of step 43). The file has a sub-model called rear steering; that the cab wheel steers the rear axle is my reading from that name, not from an arrow. Checker-A: Left draft. Book check: LEGO's own file name for this book is 'Telehandler' and its cover and steps build a wheel loader with a loader arm, which matches this file (sub-models rear steering, arm lever, arm), so the book is the right one. But the cab wheel sits at x=140, outside the wheel track, and I could not trace a gear path from it to the rear steering beams. | reader-W2-09 (2026-12-03): Second look, left draft. Shown: roof gear 90 on Axle 8 (79) with 12 tooth 80 meshing 20 tooth 13 (40 LDU, correct) on vertical Axle 4 (12); book page 3 step 4 builds that 20 tooth gear on an axle at the rear end of the 11 long beam, and page 57 step 44 shows the roof gear on top. Crank 33299 (73) lies along z from the axle (20,-40,60) to its pin at z 100, which lands on the centre hole of tie beam 54 (20,-20,100). Not shown: how tie beam 54 turns the hub blocks 50 and 59 (arms 55 and 63 and axles 53 and 60 both sit at the beam's end holes, so a pivot-only link would lock it). Chain from the tie beam to the rear wheel hubs is not proven."
+    },
+    {
+      "id": "42004-1_Telehandler/02",
+      "what": "Turning the knob on the side of the loader opposite the cab raises and lowers the loader arms",
+      "kind": "gear train",
+      "where": {
+        "book": "6033743",
+        "page": 61,
+        "step": 48
+      },
+      "action": "turn",
+      "control": {
+        "part": "59443.dat",
+        "index": 138,
+        "at": [
+          -90.0,
+          -40.0,
+          -40.0
+        ],
+        "name": "joiner on the end of the cross axle, the hand grip"
+      },
+      "must_move": [
+        {
+          "part": "32525.dat",
+          "index": 152,
+          "at": [
+            0.0,
+            -80.0,
+            -140.0
+          ],
+          "name": "loader arm beam"
+        },
+        {
+          "part": "32525.dat",
+          "index": 157,
+          "at": [
+            40.0,
+            -80.0,
+            -140.0
+          ],
+          "name": "loader arm beam, other side"
+        },
+        {
+          "part": "2951.dat",
+          "index": 212,
+          "at": [
+            20.0,
+            0.0,
+            -300.0
+          ],
+          "name": "loader bucket"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "main chassis beam"
+        },
+        {
+          "part": "32525.dat",
+          "index": 14,
+          "at": [
+            40.0,
+            0.0,
+            0.0
+          ],
+          "name": "second chassis beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "confirmer-03",
+      "confirmed_by": "final-01",
+      "notes": "TRACED (tracer-04): joiner 138, axle 103, 12 tooth 104, 12 tooth 92 (right angle), axle 91, worm 96, 8 tooth 116, axle 115, arm lever 119/120. The 138 end is the one with something to grip (the other end carries the axle's stop). No demo arrow on page 61. | Earlier notes: UNTRACEABLE: the arm lift is real (worm gear 96 on axle 91 at z=-110 meshes 8 tooth gear 116 on the arm pivot, 20 LDU apart) but the hand input is not found. The roof gear 90 does NOT drive it: it steers the rear wheels (see row 01). Worm axle 91 is fed by 12 tooth gear 92 (20,-40,-60), which meshes 12 tooth gear 104 at (40,-40,-40) on the cross axle 103 (Axle 8 with Stop, x from -90 to 70); the only other gear on that axle is 8 tooth gear 137 at x=-60, with joiner 138 at the end, so the knob is probably one end of axle 103, but I could not tell which end is turned by hand. reader-W1-11 second look, 2026-12-03. Earlier notes: No demo page. Page 61 shows the finished loader. The worm gear (index 96) and 8 tooth gear (index 116) in the arm lever sub-model are the likely drive, but I could not pick the knob axle with confidence, so control is null. Checker-A: Left draft. Listing shows a worm gear (index 96, on axle 6 index 91) meshing the 8 tooth gear (116) on the arm pivot, so the arm lift is real; the drive from the roof knob (12 tooth bevel index 90) down to that axle was not fully traced, so control stays null. | confirmer-03 (2026-12-04): sentence fixed, left draft for a second reader: joiner 138 is at x -90, on the side away from the cab (cab parts are at x 115 to 165), not on top of the cab. Chain re-checked and holds: 138, 103, 104, 92, 91, worm 96, gear 116, lever 119/120, links 123/124, arm pins. Page 61 shows no arrow. | final-01 (2026-12-04): confirmed. chain re-checked against positions, trace_drive and build steps; p.61 shows the finished loader, no arrow."
+    },
+    {
+      "id": "42004-1_Telehandler/03",
+      "what": "Swinging the lever across the loader arms by hand tilts the bucket",
+      "kind": "linkage",
+      "where": {
+        "book": "6033743",
+        "page": 61,
+        "step": 48
+      },
+      "action": "turn",
+      "control": {
+        "part": "59443.dat",
+        "index": 170,
+        "at": [
+          -50.0,
+          -110.0,
+          -208.0
+        ],
+        "name": "joiner on the end of the axle across the arms, the hand grip"
+      },
+      "must_move": [
+        {
+          "part": "2951.dat",
+          "index": 212,
+          "at": [
+            20.0,
+            0.0,
+            -300.0
+          ],
+          "name": "loader bucket"
+        },
+        {
+          "part": "32449.dat",
+          "index": 162,
+          "at": [
+            -15.0,
+            -95.0,
+            -234.0
+          ],
+          "name": "bucket crank beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "main chassis beam"
+        },
+        {
+          "part": "32525.dat",
+          "index": 14,
+          "at": [
+            40.0,
+            0.0,
+            0.0
+          ],
+          "name": "second chassis beam"
+        },
+        {
+          "part": "32525.dat",
+          "index": 152,
+          "at": [
+            0.0,
+            -80.0,
+            -140.0
+          ],
+          "name": "loader arm beam"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "confirmer-03",
+      "confirmed_by": "",
+      "notes": "TRACED (tracer-04): joiner 170, axle 163, joiner 165, axle 164, cranks 162 and 167 keyed on it, links 168/169 (beam 7 x 0.5) to the bucket pins. Cranks to links to bucket matched by position. No demo arrow on page 61. | Earlier notes: UNTRACEABLE: no gear or axle in the listing can be tied to the bucket tilt. The bucket (2951.dat index 212) hangs on the arm axle 211; the file shows no worm, rack or linkage that a hand knob would turn for it, and the book has no demo page for this model. reader-W1-11 second look, 2026-12-03. Earlier notes: No demo page; control not matched, null. Checker-A: Left draft: no matching control found. | confirmer-03 (2026-12-04): HAND MOVED: sentence and kind fixed, left draft. There is no gear: joiner 170 is on axle 163, the free end of cranks 162/167, which pivot on axle 161 in the arm beams. So 170 is pushed round as a lever, it is rigid with must_move crank 162, and page 61 shows no arrow."
+    }
+  ]
+}

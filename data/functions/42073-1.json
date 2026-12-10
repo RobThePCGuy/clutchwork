@@ -1,0 +1,98 @@
+{
+  "set": "42073-1",
+  "model": "models/omr/42073-1.mpd",
+  "title": "BASH!",
+  "books": {
+    "6227047": "the model's only book"
+  },
+  "not_in_file": "The pull-back motor's inner flywheel is not shown as a moving part in the LDraw file.",
+  "functions": [
+    {
+      "id": "42073-1/01",
+      "what": "Pulling the car backwards winds up the pull-back motor in the rear axle, and letting go launches the car forward",
+      "kind": "other",
+      "where": {
+        "book": "6227047",
+        "page": 52,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "55976.dat",
+        "index": 124,
+        "at": [
+          -70.0,
+          -20.0,
+          180.0
+        ],
+        "name": "rear wheel tyre, left"
+      },
+      "must_move": [
+        {
+          "part": "55976.dat",
+          "index": 125,
+          "at": [
+            110.0,
+            -20.0,
+            180.0
+          ],
+          "name": "rear wheel tyre, right"
+        },
+        {
+          "part": "3708.dat",
+          "index": 67,
+          "at": [
+            20.0,
+            -20.0,
+            180.0
+          ],
+          "name": "rear axle, 12 long"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "chassis beam 15"
+        },
+        {
+          "part": "3708.dat",
+          "index": 68,
+          "at": [
+            20.0,
+            -20.0,
+            -80.0
+          ],
+          "name": "front axle, 12 long, free rolling"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-H",
+      "confirmed_by": "checker-H",
+      "notes": "Demo page: hand pulling back, arrow forward. The motor's flywheel inside is a sealed part, so the only moving parts the file can show are the rear wheels and axle turning together. The front axle rolls on its own and is not driven by the motor. Action is turn because pulling the car back turns the rear wheels. Checked: page 52 right-hand column shows the hand pulling back and the car launching. Listing puts the pull-back motor (indexes 6 to 8) on the axle at z=180 with the big off-road tyres at both ends (indexes 124, 125); the front axle (index 68) carries no motor."
+    },
+    {
+      "id": "42073-1/02",
+      "what": "On a hard impact the plate on the hood pops off the car",
+      "kind": "other",
+      "where": {
+        "book": "6227047",
+        "page": 52,
+        "step": null
+      },
+      "action": "press",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-H",
+      "confirmed_by": "",
+      "notes": "Control left null. Page 52 demo (top left picture and the right-hand pictures) shows the hood piece flying off after a crash; there is nothing a hand turns or pushes, and the file cannot show a part detaching. The hood plate is built in the last step before the demo page. Checker-H: page 52 top-left picture does show the plate flying off on impact. Left draft because no part a hand works exists and the hood plate part was not matched. reader-W1-10 (tag removed by reader-W2-05): page 52 shows the plate flying off on a crash, but nothing is turned or pushed by a hand and the file cannot show a part detaching. reader-W2-05: tag removed. Page 52 top left picture shows the plate popping off the front on impact with a call-out circle at the hood, so the book does point it out as a feature. It has no hand-worked control and the file cannot show a part detaching, so the row stays with control null (never scored). Left draft."
+    }
+  ]
+}

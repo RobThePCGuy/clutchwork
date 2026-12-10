@@ -1,0 +1,160 @@
+{
+  "set": "8273-1",
+  "model": "models/omr/8273-1_Utility-Cargo-Truck.mpd",
+  "title": "8273 B model (blue truck with a red crane; the file is named Utility Cargo Truck)",
+  "books": {
+    "4518919": "B model book 1 of 2 (8273-2)",
+    "4520315": "B model book 2 of 2"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "8273-1_Utility-Cargo-Truck/01",
+      "what": "Turning the gear on the cab roof steers the front wheels",
+      "kind": "steering",
+      "where": {
+        "book": "4518919",
+        "page": 47,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32269.dat",
+        "index": 394,
+        "at": [
+          0.0,
+          -300.0,
+          200.0
+        ],
+        "name": "20 tooth bevel gear on the cab roof"
+      },
+      "must_move": [
+        {
+          "part": "56145.dat",
+          "index": 4090,
+          "at": [
+            130.0,
+            0.0,
+            0.0
+          ],
+          "name": "front wheel rim, right"
+        },
+        {
+          "part": "56145.dat",
+          "index": 4092,
+          "at": [
+            -130.0,
+            0.0,
+            0.0
+          ],
+          "name": "front wheel rim, left"
+        },
+        {
+          "part": "3743.dat",
+          "index": 36,
+          "at": [
+            0.0,
+            -46.0,
+            40.0
+          ],
+          "name": "steering gear rack"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "56145.dat",
+          "index": 4098,
+          "at": [
+            130.0,
+            0.0,
+            500.0
+          ],
+          "name": "rear wheel rim, right"
+        },
+        {
+          "part": "56145.dat",
+          "index": 4096,
+          "at": [
+            -130.0,
+            0.0,
+            340.0
+          ],
+          "name": "middle axle rim, left"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W1-05",
+      "confirmed_by": "reader-W2-01",
+      "notes": "Re-traced by reader-W1-05 (first drafted by drafter-W; checker-W found no path from the steering wheel). Same layout as the main model 8273-1: a vertical shaft at x 0, z 200 runs from the 4 knob gear 107 at y -80 up through axle 3 (106), offset joiner 108, axle 5 (109), joiner 110 and axle 4 (393) to the 20 tooth bevel gear 394 on the roof at y -300. Knob gear 107 sits over the 4 knob gear 73 at [0,-60,180] (axes cross at [0,-60,200], each gear 20 LDU from it); 73 is on the axle with 8 tooth gears 42, 43 that drive rack 36. The in-cab steering wheel 258 is joined to nothing. Page 47 only shows the finished truck, no demo page for this model; the roof gear is inferred from geometry and from the 8273-1 book showing roof arrows, so a confirmer should look at the step that builds the cab roof. That the rack steers the front wheels was not traced further. reader-W2-01 confirmed: page 47 of book 4518919 shows the finished truck with the roof gear in place (no demo page in this book, so the finished mechanism page is cited); the B model book builds the same rack with swivel blocks in steps 4 to 9 and adds the knob gear in step 16. Chain checked: roof bevel gear, then coaxial axles and offset joiners down to the 4 knob gear at the roof shaft foot (listing: axles overlap the joiners, all on one vertical line), the 4 knob gear meets the 4 knob gear on the horizontal axle that carries two 8 tooth gears (each 20 LDU from the crossing point), those gears drive the 1x4 gear rack. The book steps that build the front axle (book 1 p6 to p8 for 8273-1, step 7 shows the rack and two swivel blocks carrying the wheel stub axles, step 8 drops the gear axle in) show the rack ends tied to the swivel blocks that carry the front wheels, so the rack slides sideways and yaws the wheel stubs."
+    },
+    {
+      "id": "8273-1_Utility-Cargo-Truck/02",
+      "what": "Turning the gear on the winch reel winds the rope that raises or lowers the hook",
+      "kind": "winch",
+      "where": {
+        "book": "4520315",
+        "page": 19,
+        "step": 21
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 3977,
+        "at": [
+          60.0,
+          -264.0,
+          328.0
+        ],
+        "name": "12 tooth hand gear on the winch reel axle"
+      },
+      "must_move": [
+        {
+          "part": "30395.dat",
+          "index": 3978,
+          "at": [
+            0.0,
+            -309.0,
+            646.0
+          ],
+          "name": "crane hook"
+        },
+        {
+          "part": "32012.dat",
+          "index": 513,
+          "at": [
+            0.0,
+            -264.0,
+            328.0
+          ],
+          "name": "winch reel"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 142,
+          "at": [
+            -60.0,
+            -80.0,
+            40.0
+          ],
+          "name": "chassis beam"
+        },
+        {
+          "part": "32525.dat",
+          "index": 495,
+          "at": [
+            -20.0,
+            -290.0,
+            446.6
+          ],
+          "name": "crane arm beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "confirmer-05",
+      "confirmed_by": "final-01",
+      "notes": "confirmer-05 (2026-12-04): checked gear 3977, axle 3972, reel 513. Removed 'extends the crane arm' (nothing drives the sliding section; the green arrows on page 19 follow the rope). Needs a second reader. | tracer-03: step 20 of book 4520315 adds gear 3977 to reel axle 3972 with reel 513 (page 19 shows the rope to hook 3978). Gears 3975/511 on the other end look like the holding friction. This knob only winds the hook: nothing in the trace drives the sliding arm section, which appears to be pulled by hand, so the 'extends the crane arm' half of the sentence is not backed. Hook movement is by rope. Earlier notes: UNTRACEABLE: crane arm extension and hook. The crane has worm gear 483 [0,-190,320], crown gear 490, 8 tooth gears 511 and 3975 and reel 513, and the line of bevel gears at 3992 and 4041 (x 20 and 160), but the drive from a hand knob through the turntable could not be followed with confidence, and the side knobs cannot be told apart in the listing. Earlier notes: Page 19 step 21 of book 2 shows green arrows along the crane arm and at the hook. The crane carries a worm gear 483 at [0,-190,320], a reel 513 at [0,-264,328] and 8 tooth gears 511 and 3975 at x -60. Not traced to the hand knob. Checker-W: not traced, left draft. | final-01 (2026-12-04): confirmed. book 4520315 pp.18-19; gear 3977, axle 3972, reel 513 checked."
+    }
+  ]
+}

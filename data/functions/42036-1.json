@@ -1,0 +1,267 @@
+{
+  "set": "42036-1",
+  "model": "models/omr/42036-1.mpd",
+  "title": "Street Motorcycle",
+  "books": {
+    "6133085": "Street Motorcycle, the model's book (the other book for this set, 6117746, is the B-model and is not covered)"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "42036-1/01",
+      "what": "Turning the rear wheel by hand drives the chain and gears, so both pairs of engine pistons move up and down",
+      "kind": "piston engine",
+      "where": {
+        "book": "6133085",
+        "page": 40,
+        "step": 28
+      },
+      "action": "turn",
+      "control": {
+        "part": "88516.dat",
+        "index": 119,
+        "at": [
+          20.0,
+          -120.0,
+          392.1
+        ],
+        "name": "rear tyre"
+      },
+      "must_move": [
+        {
+          "part": "2851.dat",
+          "index": 149,
+          "at": [
+            -28.0,
+            -214.4,
+            34.9
+          ],
+          "name": "piston of the left engine bank"
+        },
+        {
+          "part": "2851.dat",
+          "index": 164,
+          "at": [
+            72.0,
+            -215.4,
+            24.0
+          ],
+          "name": "piston of the right engine bank"
+        },
+        {
+          "part": "3648b.dat",
+          "index": 130,
+          "at": [
+            78.0,
+            -120.0,
+            392.1
+          ],
+          "name": "24 tooth sprocket on the rear wheel"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32526.dat",
+          "index": 16,
+          "at": [
+            20.0,
+            -126.0,
+            79.7
+          ],
+          "name": "bent frame beam low in the middle of the bike"
+        },
+        {
+          "part": "32524.dat",
+          "index": 23,
+          "at": [
+            40.0,
+            -126.6,
+            99.7
+          ],
+          "name": "7 long frame beam beside the engine"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-C",
+      "confirmed_by": "checker-C",
+      "notes": "No demo page. Page 40 step 28 fits the chain onto the rear sprocket (the last link of the drive); the engine itself is built on pages 31 to 36 and the gear train on pages 19 to 29. I did not trace every gear between the chain and the crankshafts, so that the pistons really follow the wheel is my reading of the book, not a stated function. Checked by checker-C: page 40 step 28 is the chain going on. Traced by coordinates: rear tyre and 24 tooth sprocket share the 7 long rear axle; chain to the 16 tooth gear on the swing-arm pivot; four 16 tooth gears each 40 LDU apart carry the drive up to the 24 tooth gear, which meshes the 8 tooth gear on the crankshaft between the two cylinder banks (distance 40 = 30 + 10). The crank-to-piston link inside the engine was not traced part by part."
+    },
+    {
+      "id": "42036-1/02",
+      "what": "Pushing down on the bike compresses the front fork, which is sprung by two shock absorbers",
+      "kind": "shock absorber",
+      "where": {
+        "book": "6133085",
+        "page": 51,
+        "step": 14
+      },
+      "action": "press",
+      "control": {
+        "part": "32526.dat",
+        "index": 10,
+        "at": [
+          0.0,
+          -223.5,
+          -3.3
+        ],
+        "name": "bent beam of the upper frame near the front"
+      },
+      "must_move": [
+        {
+          "part": "2909.dat",
+          "index": 227,
+          "at": [
+            -20.0,
+            -229.8,
+            -115.0
+          ],
+          "name": "front shock cylinder, left"
+        },
+        {
+          "part": "2909.dat",
+          "index": 237,
+          "at": [
+            60.0,
+            -229.8,
+            -115.0
+          ],
+          "name": "front shock cylinder, right"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "88516.dat",
+          "index": 233,
+          "at": [
+            20.0,
+            -120.0,
+            -163.3
+          ],
+          "name": "front tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-C",
+      "confirmed_by": "checker-C",
+      "notes": "No demo page or arrow. The fork with its springs is shown on pages 49 to 52; page 51 step 14 shows the finished fork. The control is a frame beam I picked by position only; it is the 'body' being pushed, not a named control in the book. Checked by checker-C: control beam is in the main model (not in the front fork sub-model) so it is on the sprung frame; shock cylinders are the fork top and the piston rods sit down at the wheel axle, so the rods and tyre stay. Page is the finished fork, not a demo, as the drafter said. Lead 2026-12-03: shock halves removed from must_stay (they tilt on their pins as the suspension works; FORMAT.md press rule)."
+    },
+    {
+      "id": "42036-1/03",
+      "what": "Pushing down on the bike compresses the rear shock absorber, which swings the rear fork up on its pivot",
+      "kind": "shock absorber",
+      "where": {
+        "book": "6133085",
+        "page": 23,
+        "step": 17
+      },
+      "action": "press",
+      "control": {
+        "part": "32526.dat",
+        "index": 10,
+        "at": [
+          0.0,
+          -223.5,
+          -3.3
+        ],
+        "name": "bent beam of the upper frame near the front"
+      },
+      "must_move": [
+        {
+          "part": "4255.dat",
+          "index": 456,
+          "at": [
+            20.0,
+            -298.5,
+            233.7
+          ],
+          "name": "rear shock cylinder"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "88516.dat",
+          "index": 119,
+          "at": [
+            20.0,
+            -120.0,
+            392.1
+          ],
+          "name": "rear tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-C",
+      "confirmed_by": "checker-C",
+      "notes": "No demo page. Page 23 step 17 shows the rear fork and the yellow rear shock in place (circled). Same caveat on the control as the front row. Checked by checker-C: control beam is in the main model so it is on the sprung frame; the shock cylinder sits high at the frame, its piston rod low at the swing arm. Page 23 shows the yellow shock; no demo arrow."
+    },
+    {
+      "id": "42036-1/04",
+      "what": "Turning the handlebars steers the front wheel",
+      "kind": "steering",
+      "where": {
+        "book": "6133085",
+        "page": 54,
+        "step": 30
+      },
+      "action": "turn",
+      "control": {
+        "part": "4519.dat",
+        "index": 269,
+        "at": [
+          20.0,
+          -357.9,
+          -58.5
+        ],
+        "name": "handlebar centre axle (the bar the two grips sit on)"
+      },
+      "must_move": [
+        {
+          "part": "2909.dat",
+          "index": 227,
+          "at": [
+            -20.0,
+            -229.8,
+            -115.0
+          ],
+          "name": "front fork leg, left"
+        },
+        {
+          "part": "2909.dat",
+          "index": 237,
+          "at": [
+            60.0,
+            -229.8,
+            -115.0
+          ],
+          "name": "front fork leg, right"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32526.dat",
+          "index": 16,
+          "at": [
+            20.0,
+            -126.0,
+            79.7
+          ],
+          "name": "bent frame beam low in the middle of the bike"
+        },
+        {
+          "part": "88516.dat",
+          "index": 119,
+          "at": [
+            20.0,
+            -120.0,
+            392.1
+          ],
+          "name": "rear tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W2-03",
+      "confirmed_by": "reader-W3-06",
+      "notes": "No demo page. Page 54 step 30 joins the fork to the frame with the circled pivot and an arrow; the handlebars are built on pages 50 to 51. I took the 5 long axle with the two cross blocks at [-20,-347.7,-84.9] and [60,-347.7,-84.9] to be the handlebar; I could not see the grips as separate parts in the listing, so the control is a reading of positions. Checker-C left this draft: could not identify the handlebar. The listed 5 long axle sits inside the fork sub-model with two 7 long axles below it, and steps 41 to 45 build grips and fork legs without naming a handlebar. Also the pivot between fork and frame (page 54 step 30 arrow is an insertion arrow, not a demo) was not traced. reader-W1-04: left draft. The file has a 'handlebar' sub-model (indexes 269 to 285: axle 3 269, angle connectors 270 and 271, 3 x 3 T beam 60484 at index 283, grip bushes 273 to 280 on axles 281 and 282), at z -58 to -14, not the 5 long axle 243 at z -84.9 listed as the control, which sits in the top-level sub-model, not in the handlebar one. The handlebar's connection to the fork legs (shock cylinders 227 and 237) was not traced. Control is likely wrong or at best unproven. [reader-W2-03] changed control from 243 to the handlebar sub-model's centre axle 269 (agreeing with reader-W1-04 that 243 is not the handlebar). Evidence: axle 269 at (20,-357.9,-58.5) lies on one straight tilted line with the steering stem parts 267, 258 and 268 (step 18.3 up in y per 8.1 in z), and that line runs parallel to the fork legs 227 and 237. Left draft: the link from the stem to the fork legs (the cross piece around y -274, z -117) and which side of the stem is the fixed frame were not traced, and no page shows steering with an arrow. | reader-W3-06 (2026-12-04): confirmed. Steering stem 267 is fixed in the frame support (axle hole of 251); the fork yoke (268, 221, 222) turns on it through round holes. Handlebar angle connectors 270/271 sit on the tops of the fork axles 220/240, which carry the shock cylinders 227/237, so handlebar and fork are one. Page 54 step 30 mounts the fork on the frame; there is no steering arrow."
+    }
+  ]
+}

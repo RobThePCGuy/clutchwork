@@ -1,0 +1,139 @@
+{
+  "set": "8272-1",
+  "model": "models/omr/8272-1.mpd",
+  "title": "Snowmobile",
+  "books": {
+    "4506660": "Snowmobile (the only book for the main model; 8272 has one B-model book, 4506663)"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "8272-1/01",
+      "what": "Pushing the snowmobile along turns the rubber track round on its wheels",
+      "kind": "chain or track",
+      "where": {
+        "book": "4506660",
+        "page": 3,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "57520.dat",
+        "index": 146,
+        "at": [
+          0.0,
+          84.2,
+          441.8
+        ],
+        "name": "rear track sprocket wheel, low"
+      },
+      "must_move": [
+        {
+          "part": "57518.dat",
+          "index": 170,
+          "at": [
+            0.0,
+            114.1,
+            143.9
+          ],
+          "name": "track link on the ground run"
+        },
+        {
+          "part": "57520.dat",
+          "index": 156,
+          "at": [
+            0.0,
+            84.1,
+            143.2
+          ],
+          "name": "front track sprocket wheel"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32250.dat",
+          "index": 3,
+          "at": [
+            20.0,
+            -25.5,
+            1.9
+          ],
+          "name": "body beam near the front, left"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-W",
+      "confirmed_by": "checker-W",
+      "notes": "Page 2 is the cover demo: a translucent band with a big arrow shows the track running. Sprockets 146, 154 and 156 are all in one sub-model with the chain links 170 onward and are the only track wheels. No drive is shown; a hand or the ground turns the track. Pick of 146 over 156 is by position (rear, lowest) only. Checker-W: the spread is pages 2 and 3; the translucent band with the big arrow over the track is on page 3 (fixed from page 2). Track parts checked against the listing; nothing drives it, a hand or the ground turns it."
+    },
+    {
+      "id": "8272-1/02",
+      "what": "Pushing down on the snowmobile compresses its shock absorbers",
+      "kind": "shock absorber",
+      "where": {
+        "book": "4506660",
+        "page": 3,
+        "step": null
+      },
+      "action": "press",
+      "control": {
+        "part": "32065.dat",
+        "index": 30,
+        "at": [
+          0.0,
+          -27.9,
+          -7.8
+        ],
+        "name": "beam 7 on the body, middle"
+      },
+      "must_move": [
+        {
+          "part": "4255.dat",
+          "index": 34,
+          "at": [
+            60.0,
+            -31.4,
+            -22.4
+          ],
+          "name": "shock cylinder, right"
+        },
+        {
+          "part": "4255.dat",
+          "index": 37,
+          "at": [
+            -60.0,
+            -31.4,
+            -22.4
+          ],
+          "name": "shock cylinder, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32271.dat",
+          "index": 619,
+          "at": [
+            154.5,
+            120.5,
+            -64.1
+          ],
+          "name": "right ski runner (ground side)"
+        },
+        {
+          "part": "32271.dat",
+          "index": 630,
+          "at": [
+            -154.5,
+            120.5,
+            -64.1
+          ],
+          "name": "left ski runner (ground side)"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W3-01",
+      "confirmed_by": "reader-W4-02",
+      "notes": "Page 2 top right inset shows a yellow shock absorber with a double arrow beside a diagram of the whole snowmobile with an arrow at the back. The file holds only two shock absorbers (4254/4255, with spring 22977, at x about +/-80 to 96, z about -35 to -47, which is toward the ski end), so I could not tell whether the diagram's arrow is these two or a part the file leaves out. Following the 42036-1 convention: body pressed, cylinders (top) move, rods (bottom, nearer the skis) stay. A confirmer should check which end the book's arrow marks. Checker-W: page 3 inset diagram has its double arrow at the ski (front) end, where the file's shock pair sits (z -22 to -47, skis at z -70, track at z +143 and up), so the row marks the right end. Page fixed from 2 to 3. Cylinders are the body end, rods the ski end. Lead 2026-12-03: must_stay holds only shock rods, which tilt on their pins; under the press rule it needs a tyre or wheel first. Demoted to draft. | reader-W3-01 (2026-12-04): must_stay changed from the two shock rods to the two ski runners, as the press rule needs a ground-side part first. Page 3 demo, control and cylinders checked. | reader-W4-02 (2026-12-04): confirmed. Page 3 shows the double arrow at the ski end and the shock inset. Beam 30's end holes are on the same line as the cylinder eyes 34 and 37, so the pressed beam carries the cylinders; ski runners are the ground side."
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "set": "42050-1",
+  "model": "models/omr/42050-1.mpd",
+  "title": "Drag Racer",
+  "books": {
+    "6153719": "Drag Racer, the only book for this model (the B model has its own book, 42050_X_Supercharged Dragster; pages 119 to 135 show the optional Power Functions motor add-on)"
+  },
+  "not_in_file": "The Power Functions motor, battery box and cables from pages 120 to 135 are not in the file (they belong to a separate set, 8293).",
+  "functions": [
+    {
+      "id": "42050-1/01",
+      "what": "Rolling the car on its big rear wheels makes the eight pistons of the V8 engine pump",
+      "kind": "piston engine",
+      "where": {
+        "book": "6153719",
+        "page": 29,
+        "step": 50
+      },
+      "action": "turn",
+      "control": {
+        "part": "18450.dat",
+        "index": 974,
+        "at": [
+          110.0,
+          -108.0,
+          500.0
+        ],
+        "name": "big rear tyre, right"
+      },
+      "must_move": [
+        {
+          "part": "2851.dat",
+          "index": 91,
+          "at": [
+            -18.0,
+            -188.4,
+            103.0
+          ],
+          "name": "engine piston, back cylinder of the left bank"
+        },
+        {
+          "part": "2851.dat",
+          "index": 100,
+          "at": [
+            58.0,
+            -185.5,
+            63.0
+          ],
+          "name": "engine piston, second cylinder of the right bank"
+        },
+        {
+          "part": "2853.dat",
+          "index": 89,
+          "at": [
+            20.0,
+            -159.9,
+            105.0
+          ],
+          "name": "engine crankshaft"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -32.3,
+            3.8
+          ],
+          "name": "red 15 long chassis beam"
+        },
+        {
+          "part": "32333.dat",
+          "index": 72,
+          "at": [
+            20.0,
+            -212.0,
+            131.4
+          ],
+          "name": "engine block brick"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-E",
+      "confirmed_by": "checker-E",
+      "notes": "No demo page and no arrow for this in the book. Page 29 step 50 shows the V8 on the chassis next to a green tick and a red cross picture for a gear position. The step that builds the pistons themselves is earlier and I did not find it. That the rear wheels drive the engine (through the bevel gears and flexible axles at the rear, sub-models 'wheelgears' and 'technicflexaxle') is my reading of the file, not something the book says. The tyre is the control because the wheel is what a hand pushes. checker-E: confirmed. Page 29 shows the V8 on the chassis with a long yellow driveshaft running back to a gear at the rear, with a tick and cross picture for how that gear must sit, so the engine is joined to the rear drive. In the parts listing the rear axle (3708 at x=20, y=-108, z=500) carries the tyre at x=110 and a 20 tooth bevel at x=37 next to the 12 tooth bevel at z=527 on the driveshaft side; the pistons (2851, indexes 91 and 100) and crank 89 are in the engine sub-model at the front; indexes 0 and 72 are chassis and engine block. The mesh was checked by position and page only; the engine was not run."
+    },
+    {
+      "id": "42050-1/02",
+      "what": "Turning the hand drive at the back works the linear actuator and the rear legs swing down to lift the nose of the car off the ground",
+      "kind": "linear actuator",
+      "where": {
+        "book": "6153719",
+        "page": 114,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "44294.dat",
+        "index": 246,
+        "at": [
+          20.0,
+          -51.1,
+          263.5
+        ],
+        "name": "7 long hand drive axle under the car, with a bevel gear that turns the linear actuator"
+      },
+      "must_move": [
+        {
+          "part": "92696.dat",
+          "index": 243,
+          "at": [
+            20.0,
+            -33.0,
+            386.0
+          ],
+          "name": "piston of the linear actuator"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -32.3,
+            3.8
+          ],
+          "name": "red 15 long chassis beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-E",
+      "confirmed_by": "reader-W1-08",
+      "notes": "Page 114 step 185 shows two curved arrows: one at the rear underside (the hand turning something) and one at the nose (the nose rising). Pages 119 (A and B pictures) show the same lift driven by the motor add-on. The file has a linear actuator at the back (sub-model 'linact', body index 240, piston index 243, actuator axle 242) and 'wheelgears' ending in an 8 long axle with stop (index 223 at [20, -114.3, 587.8]), but I could not tell which part is the one a hand turns. The red legs are the 15 long beams around index 161 and 268 at z=243, and 195, 196, 259, 263 at z=480, again not confirmed. Control left null on purpose. checker-E: page 114 is the demo (no step number; step 185 is on page 113): a curved arrow at a hand crank at the side of the underside and an arrow at the nose rising. I added the control: the 7 long axle 44294 (index 246) in the linact sub-model runs along x with an axle joiner at each end (indexes 258 and 269, x=-50 and x=90), carries a 12 tooth bevel (247) that meets the 12 tooth double bevel (245) on the actuator axle (242). I added the actuator piston (243) as must_move and the chassis beam as must_stay. Still draft: the legs and nose are not named because I could not trace the linkage from the piston (pins and beams 237 to 257 near z=405 to 565) to the part that lifts the nose, and the file has no crank handle part, only the axle ends. Confirmed by reader-W1-08, scope limited to what I checked: page 114 (viewed) shows a crank at the side of the underside with a curved arrow and a second arrow at the nose rising, so it is the demo page. In the parts listing the 7 long axle 246 (x 20, z 263.5, joiners 258 and 269 at its ends) carries bevel 247 at x 3 that sits next to double bevel 245 on the actuator axle 242, inside the same linear actuator (body 240, piston 243 at z 386), so turning 246 drives the piston; chassis beam 0 is a front rail at z 3.8. I did not trace the pins from the piston to the legs or the nose, so the legs are not named as must_move."
+    }
+  ]
+}

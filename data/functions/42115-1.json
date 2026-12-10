@@ -1,0 +1,237 @@
+{
+  "set": "42115-1",
+  "model": "models/omr/42115-1.mpd",
+  "title": "Lamborghini Sian FKP 37",
+  "books": {
+    "6392465": "Book 1 of 2 (boxes 1 to 3: gearbox and rear suspension, engine and front suspension, interior)",
+    "6394695": "Book 2 of 2 (bodywork)"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "42115-1/01",
+      "what": "Turning the steering wheel in the cockpit steers the two front wheels",
+      "kind": "steering",
+      "where": {
+        "book": "6394695",
+        "page": 13,
+        "step": 512
+      },
+      "action": "turn",
+      "control": {
+        "part": "2741.dat",
+        "index": 1834,
+        "at": [
+          120.0,
+          -140.0,
+          -558.0
+        ],
+        "name": "steering wheel"
+      },
+      "must_move": [
+        {
+          "part": "87761.dat",
+          "index": 1025,
+          "at": [
+            0.0,
+            -100.0,
+            -880.0
+          ],
+          "name": "steering gear rack"
+        },
+        {
+          "part": "23799.dat",
+          "index": 3782,
+          "at": [
+            -261.4,
+            -54.1,
+            -800.0
+          ],
+          "name": "front left tyre"
+        },
+        {
+          "part": "23799.dat",
+          "index": 3783,
+          "at": [
+            261.4,
+            -54.1,
+            -800.0
+          ],
+          "name": "front right tyre"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 34,
+          "at": [
+            0.0,
+            -60.0,
+            -20.0
+          ],
+          "name": "rear differential housing beam"
+        },
+        {
+          "part": "23799.dat",
+          "index": 3781,
+          "at": [
+            -261.4,
+            -54.1,
+            -20.0
+          ],
+          "name": "rear left tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-Q",
+      "confirmed_by": "checker-Q",
+      "notes": "Traced in the file: steering wheel 1834 on axle 1305/1304 and axle 1297, two universal joints (1298-1300 and 1292-1294) then onward to the front axle section; the 12 tooth gear 961 meshes rack 1025 (steering rack sub-model 2-4), whose 9L steering links 1026 and 1027 reach the front hubs. The last stretch from the second universal joint to gear 961 was not followed part by part. The cited page is the opener of the box where this is built (it names the mechanism but shows no arrows); the book has no function demo pages, and the exact build step page was not located, so the confirmer should replace it. checker-Q: Wheel is fitted to the column at step 512 (book 2 page 13); where repointed from the box opener. Chain re-traced in the parts file: wheel 1834, axle 1305/1304, 1297, joints 1298-1300 and 1292-1294, axle 6 (1291), a row of four 16 tooth gears at z -860 (1303, 960, 959, 958) into axle 955, 12 tooth gear 961, rack 1025, steering links 1026 and 1027 out to the front tyres. Parts and positions match the names. The drafter's untraced gap (second joint to gear 961) is the 16 tooth train."
+    },
+    {
+      "id": "42115-1/02",
+      "what": "Pushing the car along turns the V12 engine: the crankshaft and connecting rods move as the front wheels turn",
+      "kind": "piston engine",
+      "where": {
+        "book": "6392465",
+        "page": 151,
+        "step": 205
+      },
+      "action": "turn",
+      "control": {
+        "part": "23799.dat",
+        "index": 3782,
+        "at": [
+          -261.4,
+          -54.1,
+          -800.0
+        ],
+        "name": "front left tyre"
+      },
+      "must_move": [
+        {
+          "part": "2854.dat",
+          "index": 685,
+          "at": [
+            0.0,
+            -100.0,
+            -270.0
+          ],
+          "name": "crankshaft centre"
+        },
+        {
+          "part": "2852.dat",
+          "index": 683,
+          "at": [
+            -10.0,
+            -100.0,
+            -290.0
+          ],
+          "name": "connecting rod"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 34,
+          "at": [
+            0.0,
+            -60.0,
+            -20.0
+          ],
+          "name": "rear differential housing beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W3-01",
+      "confirmed_by": "reader-W4-01",
+      "notes": "Page 138 text: the V12 engine is one of the model's key features. Rear differential 38 (sub-model 1-1-1) feeds the gearbox (1-2-0), which drives the engine crankshaft (2-2-2); the path from gearbox to crankshaft was not traced part by part, and the active gear depends on the paddle shifter, so the checker's gear positions matter. The cited page is the opener of the box where this is built (it names the mechanism but shows no arrows); the book has no function demo pages, and the exact build step page was not located, so the confirmer should replace it. checker-Q: where repointed to step 205 (page 151) where the finished V12 goes into the chassis and meets the gearbox gear; crank built on pages 145 to 147. Left draft: the path from rear tyre through differential and gearbox to the crankshaft was not traced here, and neither was neutral in the paddle gearbox. reader-W1-12: left draft, not confirmed. Checked only the listing: rear differential 38 (28 tooth, 0,-60,-20) and the 20 tooth double bevel 36 at z 20 are 40 LDU apart, a possible mesh. The gearbox (1-2-0, with transmission driving rings 215 and 249) and the path to the crankshaft were not traced, and page 151 was not checked. reader-W2-05 left draft: in the parts listing the crank pieces (685 to 705, joined by notched axles) end with crankshaft 705 at z -60, and no axle, gear or other part lies within 45 LDU of its slot end (only the rear suspension cross block 147 and axle 148 at z -20, running sideways), so the file shows no link from the gearbox to the engine crank; page 151 was not checked for a demo. | reader-W3-01 (2026-12-04): Control changed from the rear tyre to the front tyre, and the front tyre removed from must_stay. The crank is driven from its FRONT end, which earlier readers did not look at: front differential 801, gear 805, axles 800 and 554, joiner 552, axle 483, 20 tooth 485, 12 tooth 486 on axle 484, joiner 752, 751, 750, axle 747, crankshaft. No gear selection involved. The rear wheel route through the gearbox is not traced. Page 151 shows the engine fitted, not this gear pair. | reader-W4-01 (2026-12-04): confirmed. Page 151 step 205 viewed. CORRECTION to the traced route above: axles 800 and 554 only meet end to end and are not joined, and a gear selection IS involved. Route: front diff, 805, axle 800, 806, 757, axle 756 line, gear 550, clutch gear 555, driving ring 553, joiner 552, axle 483, 485, 486, axles to the crankshaft. The ring can also take clutch gear 551 (driven by 543). The ring sits in the middle in the file (neither engaged), so try both positions. Control and movers are right as written."
+    },
+    {
+      "id": "42115-1/03",
+      "what": "Pulling a paddle behind the steering wheel shifts the gearbox",
+      "kind": "gear shift",
+      "where": {
+        "book": "6392465",
+        "page": 28,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-Q",
+      "confirmed_by": "",
+      "notes": "UNTRACEABLE: in 1-4-paddle-shifter, liftarms 587, 588, 606, 607 are keyed to axles 590 and 591, which run through joiners 1278 and 1277 to axles 1280 and 1279 and liftarms 1813 and 1814. Which part is the paddle the hand pulls (candidates near angle connectors 601 and 605) was not established, and no step page was found. (tracer-05, 2026-12-04) | Earlier notes: UNTRACEABLE: reader-W1-12 did not find the step page for the paddle shifter and could not tell the paddle from the selector parts in sub-model 1-4-paddle-shifter. Earlier notes: Page 28 text says the real gearbox is simulated and visible through windows on the underside. The file has a sub-model '1-4-paddle-shifter' (parts 584 to 613) but the paddle itself and the selector it moves were not told apart, so no control is named. The cited page is the opener of the box where this is built (it names the mechanism but shows no arrows); the book has no function demo pages, and the exact build step page was not located, so the confirmer should replace it. checker-Q: Not resolved: no step page located for the paddle; control stays null."
+    },
+    {
+      "id": "42115-1/04",
+      "what": "Pressing the body down compresses the suspension at all four wheels",
+      "kind": "shock absorber",
+      "where": {
+        "book": "6392465",
+        "page": 138,
+        "step": null
+      },
+      "action": "press",
+      "control": {
+        "part": "39790.dat",
+        "index": 291,
+        "at": [
+          0.0,
+          -60.0,
+          -200.0
+        ],
+        "name": "central chassis frame, pushed down"
+      },
+      "must_move": [
+        {
+          "part": "39790.dat",
+          "index": 194,
+          "at": [
+            0.0,
+            0.0,
+            -200.0
+          ],
+          "name": "chassis frame"
+        },
+        {
+          "part": "32278.dat",
+          "index": 452,
+          "at": [
+            0.0,
+            -20.0,
+            -400.0
+          ],
+          "name": "chassis beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "42115 - 68577.dat",
+          "index": 3774,
+          "at": [
+            -286.6,
+            -54.1,
+            -800.0
+          ],
+          "name": "front wheel rim"
+        },
+        {
+          "part": "42115 - 68577.dat",
+          "index": 3773,
+          "at": [
+            -286.6,
+            -54.1,
+            -20.0
+          ],
+          "name": "rear wheel rim"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "tracer-05",
+      "confirmed_by": "",
+      "notes": "confirmer-06 (2026-12-04): kept draft. Page 138 is only the box opener and shows no press or suspension build step. Missing: a build page for the suspension and the wheel, pushrod, rocker, shock chain, none of which was traced. | Traced by tracer-05 (2026-12-04): press row, chosen by structure: frame parts of the central chassis as the body, road wheel rims as the ground side. The pushrods and rockers to the eight shocks were NOT traced, and page 138 only introduces the suspension (no press arrow). | Earlier notes: UNTRACEABLE: reader-W1-12: the eight shocks (176 to 187 at the back, 964 to 975 at the front) lie sideways (cylinder at x +-70, rod end at x +-169), so they are worked by pushrods and rockers that were not traced. Which end of each shock moves with the body is unknown, so no control or moving parts are named. Earlier notes: The file has four 6.5L shock absorbers (parts 176 to 187) with pushrod and wishbone arms at the front (sub-model 2-3) and wishbones at the rear (1-1-2, 1-1-3). Page 138 introduces the pushrod suspension. Left without a control because a press row needs the body part pressed and that was not matched. The cited page is the opener of the box where this is built (it names the mechanism but shows no arrows); the book has no function demo pages, and the exact build step page was not located, so the confirmer should replace it. checker-Q: Not resolved: the opener page does not show the press; control stays null."
+    }
+  ]
+}

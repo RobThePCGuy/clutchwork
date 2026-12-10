@@ -1,0 +1,319 @@
+{
+  "set": "8049-1_Log-Handler",
+  "model": "models/omr/8049-1_Log-Handler.mpd",
+  "title": "Tractor with Log Loader, Log Handler (B model)",
+  "books": {
+    "8049_X_8049 Log Handler 1 of 3": "Book 1 of 3",
+    "8049_X_8049 Log Handler 2 of 3": "Book 2 of 3",
+    "8049_X_8049 Log Handler 3 of 3": "Book 3 of 3"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "8049-1_Log-Handler/01",
+      "what": "Turning the amber knob on the cab roof steers the front wheels",
+      "kind": "steering",
+      "where": {
+        "book": "8049_X_8049 Log Handler 2 of 3",
+        "page": 11,
+        "step": 32
+      },
+      "action": "turn",
+      "control": {
+        "part": "4032a.dat",
+        "index": 189,
+        "at": [
+          120.0,
+          -328.0,
+          370.0
+        ],
+        "name": "roof knob (round plate on the steering column)"
+      },
+      "must_move": [
+        {
+          "part": "87761.dat",
+          "index": 42,
+          "at": [
+            0.0,
+            -84.0,
+            440.0
+          ],
+          "name": "steering rack"
+        },
+        {
+          "part": "32069.dat",
+          "index": 30,
+          "at": [
+            50.0,
+            -64.0,
+            500.0
+          ],
+          "name": "steering arm, right"
+        },
+        {
+          "part": "32069.dat",
+          "index": 31,
+          "at": [
+            -50.0,
+            -64.0,
+            500.0
+          ],
+          "name": "steering arm, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 114,
+          "at": [
+            60.0,
+            -144.0,
+            230.0
+          ],
+          "name": "frame beam"
+        },
+        {
+          "part": "41896.dat",
+          "index": 466,
+          "at": [
+            -140.0,
+            -84.0,
+            170.0
+          ],
+          "name": "rear wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-T",
+      "confirmed_by": "checker-TU",
+      "notes": "Page 11 step 32 shows a hand and a red circle where the cab column meets the frame (no arrow text). Chain from positions: dish 190, round brick 191, plate 189 on axle 4 (145), joiner 137, axle 5 (135), joiner 136, axle 3 (134), knob gear 138 against knob gear 113 on axle 5 (60), bevel 61 against bevel 50, axle 4 (47), joiner 48, axle 3 (65), bevel 66, rack 42. The small steering wheel 175 is not on this path. Front axle at z=500 carries the steering arms, so wheels 462 and 464 steer. [checker-TU] Page 11 (PDF page of book 2 of 3) step 32 shows the hand and red circle at the column, with the amber knob on top. Listing chain: plate 189 on axle 4 (145) at x=120, joiner 137, axle 5 (135), joiner 136, axle 3 (134), knob gear 138 against knob gear 113, axle 5 (60), bevel 61 against bevel 50, axle 4 (47), joiner 48, axle 3 (65), bevel 66 on rack 42; arms 30 and 31 at the front axle."
+    },
+    {
+      "id": "8049-1_Log-Handler/02",
+      "what": "With the pump pushed in, moving the cab valve lever raises and lowers the main boom",
+      "kind": "pneumatics",
+      "where": {
+        "book": "8049_X_8049 Log Handler 2 of 3",
+        "page": 21,
+        "step": 38
+      },
+      "action": "air",
+      "control": {
+        "part": "4695.dat",
+        "index": 214,
+        "at": [
+          40.0,
+          -250.9,
+          504.6
+        ],
+        "name": "valve lever on the cab side of the pair"
+      },
+      "must_move": [
+        {
+          "part": "2796.dat",
+          "index": 243,
+          "at": [
+            0.0,
+            -274.0,
+            363.4
+          ],
+          "name": "piston rod of the boom cylinder"
+        },
+        {
+          "part": "32278.dat",
+          "index": 218,
+          "at": [
+            20.0,
+            -294.0,
+            328.8
+          ],
+          "name": "red boom beam"
+        },
+        {
+          "part": "32278.dat",
+          "index": 249,
+          "at": [
+            -20.0,
+            -294.0,
+            328.8
+          ],
+          "name": "red boom beam, other side"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 114,
+          "at": [
+            60.0,
+            -144.0,
+            230.0
+          ],
+          "name": "frame beam"
+        },
+        {
+          "part": "41896.dat",
+          "index": 466,
+          "at": [
+            -140.0,
+            -84.0,
+            170.0
+          ],
+          "name": "rear wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-T",
+      "confirmed_by": "checker-TU",
+      "notes": "No demo page in these three books. Page 21 step 38 shows the cylinder going on at the boom foot (the cylinder 241 sits at the frame and its rod 243 meets the boom). Which of the two valve levers (idx 214 on the cab, 228 on the arm) works it was not traced. [checker-TU] Control changed to the valve lever. Hoses re-traced from the file: LQ 16cm (hose 245) and 12.8cm (hose 250) join valve casing 212 (lever 214) to the base and cap of cylinder 241 (rod 243, the boom cylinder); 6.4cm hose 272 from pump 252 to T-piece 247, then 246 and 248 to the two valves. Page 21 step 38 shows the cylinder going in at the boom foot. No demo page in the three books."
+    },
+    {
+      "id": "8049-1_Log-Handler/03",
+      "what": "With the pump pushed in, moving the arm valve lever opens and closes the claw jaws",
+      "kind": "pneumatics",
+      "where": {
+        "book": "8049_X_8049 Log Handler 3 of 3",
+        "page": 35,
+        "step": 64
+      },
+      "action": "air",
+      "control": {
+        "part": "4695.dat",
+        "index": 228,
+        "at": [
+          40.0,
+          -287.8,
+          417.5
+        ],
+        "name": "valve lever on the arm"
+      },
+      "must_move": [
+        {
+          "part": "2796.dat",
+          "index": 451,
+          "at": [
+            0.0,
+            -241.3,
+            -129.6
+          ],
+          "name": "piston rod of the claw cylinder"
+        },
+        {
+          "part": "32348.dat",
+          "index": 391,
+          "at": [
+            -40.0,
+            -192.5,
+            -211.3
+          ],
+          "name": "claw jaw, left"
+        },
+        {
+          "part": "32348.dat",
+          "index": 402,
+          "at": [
+            40.0,
+            -192.5,
+            -211.3
+          ],
+          "name": "claw jaw, right"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32009.dat",
+          "index": 454,
+          "at": [
+            -20.0,
+            -524.0,
+            -69.6
+          ],
+          "name": "boom end beam above the claw"
+        },
+        {
+          "part": "32525.dat",
+          "index": 114,
+          "at": [
+            60.0,
+            -144.0,
+            230.0
+          ],
+          "name": "frame beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-T",
+      "confirmed_by": "checker-TU",
+      "notes": "Page 35 step 64 shows the yellow cylinder going into the claw with red arrows on the jaws. No demo page. Jaw choice from position under the turntable; valve lever not traced. [checker-TU] Control changed to the valve lever. Hoses 460 (33.6cm) and 461 (28.8cm) join valve casing 226 (lever 228) to the cap and base of cylinder 449 (rod 451) under the claw. Page 35 step 64 shows the yellow cylinder going into the claw with arrows on the jaws. Which jaw beams move for the engine was checked by position only."
+    },
+    {
+      "id": "8049-1_Log-Handler/04",
+      "what": "Turning the black gear on top of the claw rotates the claw",
+      "kind": "turntable",
+      "where": {
+        "book": "8049_X_8049 Log Handler 3 of 3",
+        "page": 33,
+        "step": 15
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 440,
+        "at": [
+          0.0,
+          -420.1,
+          -209.6
+        ],
+        "name": "12 tooth bevel gear on top of the claw"
+      },
+      "must_move": [
+        {
+          "part": "32348.dat",
+          "index": 391,
+          "at": [
+            -40.0,
+            -192.5,
+            -211.3
+          ],
+          "name": "claw jaw, left"
+        },
+        {
+          "part": "32348.dat",
+          "index": 402,
+          "at": [
+            40.0,
+            -192.5,
+            -211.3
+          ],
+          "name": "claw jaw, right"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32009.dat",
+          "index": 454,
+          "at": [
+            -20.0,
+            -524.0,
+            -69.6
+          ],
+          "name": "boom end beam above the claw"
+        },
+        {
+          "part": "32525.dat",
+          "index": 114,
+          "at": [
+            60.0,
+            -144.0,
+            230.0
+          ],
+          "name": "frame beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-T",
+      "confirmed_by": "reader-W1-01",
+      "notes": "Page 33 step 15 carries the turning icon on the claw turntable; page 32 step 7 builds the shaft with the gears. Path from positions: 12 tooth bevel 440 on vertical axle 438, 8 tooth gear 439 against the turntable 382/383 at radius 80. Which half of the turntable the jaws hang on was not checked. [checker-TU] Left draft: page 33 step 15 does show the turning icon on the claw turntable and the knob gear, but which half of the turntable (base 383 or top 382) carries the jaws was not proven. reader-W1-01 confirmed. Page 33 step 15 (printed 113) shows the round turntable ring on the jaw frame with the turn icon, and the knob (black bevel on a vertical shaft whose 8 tooth gear meshes the ring) built on page 32 step 7. Which half carries the jaws, settled from the file: the 56 tooth ring (radius 74 in the library) is 48168 Top (index 382); the 8 tooth gear 439 sits 80 LDU from the turntable centre (pitch radii 10 + 70) and at the ring level; in the claw sub-model the four pins that hold the jaw frame (384 to 387) are on the Top side, while the knob sub-model (claw rotation, bush 436) is on the Base side (48452, index 383). So the knob gear drives the Top and the jaws turn with it; the boom end beam 454 and frame beam 114 stay."
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "set": "42092-1",
+  "model": "models/omr/42092-1.mpd",
+  "title": "Rescue Helicopter",
+  "books": {
+    "6263865": "Rescue Helicopter, the only book for the main model (42092_X_Concept Plane is the B-model book)"
+  },
+  "not_in_file": "The rope on the winch is a flexible part; the stretcher sits at the bottom of the hook.",
+  "functions": [
+    {
+      "id": "42092-1/01",
+      "what": "Turning the gear on the side of the cabin winds the winch so the hook and stretcher go up and down",
+      "kind": "winch",
+      "where": {
+        "book": "6263865",
+        "page": 80,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "6589.dat",
+        "index": 314,
+        "at": [
+          100.0,
+          -209.0,
+          -43.0
+        ],
+        "name": "tan 12 tooth bevel gear on the winch reel axle"
+      },
+      "must_move": [
+        {
+          "part": "61510.dat",
+          "index": 310,
+          "at": [
+            100.0,
+            -209.0,
+            -20.0
+          ],
+          "name": "winch reel"
+        },
+        {
+          "part": "30395.dat",
+          "index": 313,
+          "at": [
+            120.0,
+            -131.0,
+            -18.0
+          ],
+          "name": "hook on the rope"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32316.dat",
+          "index": 109,
+          "at": [
+            0.0,
+            -89.0,
+            80.0
+          ],
+          "name": "fuselage beam"
+        },
+        {
+          "part": "32125.dat",
+          "index": 315,
+          "at": [
+            0.0,
+            -293.0,
+            0.0
+          ],
+          "name": "main rotor blades"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-M",
+      "confirmed_by": "checker-LM",
+      "notes": "Page 80 (back page photo) shows the up and down arrow on the hook and the tan gear above the reel. Page 72 step 116 fits that tan gear onto the reel axle and pages 70-71 (steps 108-115) build the hook and rope. Gear 314 sits on the reel axle (reel 310 at x 100). It meshes the 12 tooth double bevel 288 on the cross axle, which is why the checker may also see 288 and 292 turn. Whether the same gear also drives the rotors was not traced. Rope is not scorable. checker-LM: confirmed. Page 80 shows the winch with an up and down arrow on the hook, and step 116 (page 72) fits the tan 12 tooth bevel 314 with the turn icon. Part 314 is the only tan bevel beside the reel; reel 310, hook 313 and the rope are in the winch assembly. The winch gear train (314 to 288 on a cross axle to 292 at x -90) is separate from the rotor shaft; 292 may be the gear a hand actually turns, either works to wind the winch."
+    },
+    {
+      "id": "42092-1/02",
+      "what": "Turning the gear spins the main rotor and the tail rotor together",
+      "kind": "gear train",
+      "where": {
+        "book": "6263865",
+        "page": 80,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 199,
+        "at": [
+          0.0,
+          -29.0,
+          0.0
+        ],
+        "name": "12 tooth double bevel at the foot of the main rotor shaft"
+      },
+      "must_move": [
+        {
+          "part": "32125.dat",
+          "index": 315,
+          "at": [
+            0.0,
+            -293.0,
+            0.0
+          ],
+          "name": "main rotor blades"
+        },
+        {
+          "part": "32125.dat",
+          "index": 320,
+          "at": [
+            0.0,
+            -277.0,
+            0.0
+          ],
+          "name": "main rotor blades, lower hub"
+        },
+        {
+          "part": "92842.dat",
+          "index": 278,
+          "at": [
+            30.0,
+            -209.0,
+            420.0
+          ],
+          "name": "tail rotor propeller"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32316.dat",
+          "index": 109,
+          "at": [
+            0.0,
+            -89.0,
+            80.0
+          ],
+          "name": "fuselage beam"
+        },
+        {
+          "part": "32278.dat",
+          "index": 217,
+          "at": [
+            0.0,
+            -189.0,
+            200.0
+          ],
+          "name": "tail boom beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-M",
+      "confirmed_by": "reader-W1-07",
+      "notes": "Page 80 top left picture has the turning arrows on both rotors. Traced in the file: main shaft carries the 20 tooth bevel (196) which meshes the 12 tooth bevel 224 on the tail drive axle running back to 270 and 276 and the propeller (steps 96-100 and 57). What I could not trace is the hand gear that turns the main shaft (no gear on the file meshes the bottom 12 tooth double bevel 199), so the control is null. checker-LM: control filled, left draft. Page 80 top left shows a small turning arrow at the bottom of the fuselage as well as the rotor arrows, so the hand gear is the double bevel at the foot of the main shaft (199, y -29, the lowest gear on the shaft). Link from 199 up the shaft to the 20 tooth 196 was not walked step by step. reader-W1-07 viewed page 80: top left picture has the big turning arrows on the main rotor and the tail rotor and a small turning arrow under the fuselage at the foot of the main shaft, which matches control 199. Walked the whole chain in the listing: 199 (y -29) on axle 192, joiner 193, axle 194, 20 tooth 196 (y -189), joiner 197, axle 319 (rotor, blades 320 and 315 above); 196 meshes 12 tooth bevel 224 (0,-209,27) on axle 222, joiner 223, axle 226 (12 long), joiner 227, axle 268, bevel 270 (z 403), which meshes 12 tooth bevel 276 (z 420) on pin 274 carrying propeller 278. Every link has the next part in line. The page has no step number (photo page)."
+    },
+    {
+      "id": "42092-1/03",
+      "what": "The side doors and landing skid arms swing open by hand to load the cabin",
+      "kind": "other",
+      "where": {
+        "book": "6263865",
+        "page": 80,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "24116.dat",
+        "index": 95,
+        "at": [
+          -60.0,
+          -109.0,
+          60.0
+        ],
+        "name": "white bent panel of one rear door"
+      },
+      "must_move": [
+        {
+          "part": "32526.dat",
+          "index": 88,
+          "at": [
+            -60.0,
+            -169.0,
+            40.0
+          ],
+          "name": "beam in the same door"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32316.dat",
+          "index": 109,
+          "at": [
+            0.0,
+            -89.0,
+            80.0
+          ],
+          "name": "fuselage floor beam"
+        },
+        {
+          "part": "32524.dat",
+          "index": 120,
+          "at": [
+            0.0,
+            -149.0,
+            80.0
+          ],
+          "name": "fuselage upright beam"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "tracer-01",
+      "confirmed_by": "",
+      "notes": "HAND MOVED: confirmer-07 (2026-12-04): page 80 only shows the doors swung by hand. | Page 80 bottom left picture has swing arrows on the cabin side doors. Parts not matched to the pages with confidence, so no parts are listed. checker-LM: left draft. Page 80 does show swing arrows on the lower doors and skids, but no parts matched, so no control. reader-W1-07: UNTRACEABLE: page 80 bottom left (viewed) has swing arrows on two white side panels and on the skid arms below. Candidates in the file are the white bent panels 24116 (index 95 at (-60,-109,60) and 108 at (60,-109,60), sub-models backside1 and backside2) and the white fairings 87080/87086 (index 19 and 28, sub-models side1 and side2), but I could not tell which are the doors the arrows mark and I did not find the skid arm parts, so no control was written. | tracer-01: Page 80 bottom left, seen from behind: swing arrows on the two white doors at the back. They are the white bent panels 24116 in sub-models backside1 (95) and backside2 (108), the only mirrored white panels at the rear (z 60, x -60 and +60). Hand swung, no gear chain. One control can only move one door, so the backside1 door is named. The skid arms the earlier note mentions were not matched."
+    }
+  ]
+}

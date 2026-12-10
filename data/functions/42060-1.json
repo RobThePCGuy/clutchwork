@@ -1,0 +1,70 @@
+{
+  "set": "42060-1",
+  "model": "models/omr/42060-1.mpd",
+  "title": "Roadwork Crew (tipper truck, trailer and mini excavator)",
+  "books": {"6181998": "Roadwork Crew, main model (84 pages)", "6182000": "Alternate model (snow plough), not in the file"},
+  "not_in_file": "Book 6182000 builds the alternate model, which is not in this LDraw file and was not used.",
+  "functions": [
+    {
+      "id": "42060-1/01",
+      "what": "Turning the axle end low on the side of the truck, just ahead of the rear wheel, tips the load bed up",
+      "kind": "linear actuator",
+      "where": {"book": "6181998", "page": 83, "step": null},
+      "action": "turn",
+      "control": {"part": "59443.dat", "index": 30, "at": [170.0, -40.0, -80.0], "name": "axle end on the side of the truck under the load bed"},
+      "must_move": [
+        {"part": "32525.dat", "index": 159, "at": [40.0, -120.0, 0.0], "name": "load bed side beam"},
+        {"part": "15458.dat", "index": 172, "at": [100.0, -100.0, 0.0], "name": "load bed panel"}
+      ],
+      "must_stay": [
+        {"part": "32525.dat", "index": 20, "at": [100.0, -40.0, -200.0], "name": "chassis beam"},
+        {"part": "55981.dat", "index": 194, "at": [170.0, -40.0, 20.0], "name": "rear wheel"}
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-G",
+      "confirmed_by": "checker-G",
+      "notes": "Demo picture on page 83 (axle end with turning arrow, then the bed tipped up); step 63 on page 51 also has a yellow arrow on this axle. The control is the axle joiner at x=170 because it is the outermost part on the side axle line that runs through the 33299b part at x=140; I could not see the axle end in the book closely enough to rule out the axle part itself (index 28). checker-G: page 83 demo (lower pair of pictures) and step 63 page 51 show the turning axle stub low on the side just ahead of the rear wheel (front wheels are at z=-240, rear wheels at z=20, this stub at z=-80; I corrected the wording in what). It is the only axle joiner on the truck side; axle 15462 and 33299b sit inside it on the same line."
+    },
+    {
+      "id": "42060-1/02",
+      "what": "Turning the knob on top of the excavator's tall post raises and lowers the digging arm",
+      "kind": "gear train",
+      "where": {"book": "6181998", "page": 83, "step": null},
+      "action": "turn",
+      "control": {"part": "32270.dat", "index": 270, "at": [100.0, -240.0, 360.0], "name": "knob gear on top of the excavator's rear post"},
+      "must_move": [
+        {"part": "32316.dat", "index": 277, "at": [80.0, -159.9, 217.5], "name": "orange boom beam"},
+        {"part": "32316.dat", "index": 280, "at": [100.0, -219.8, 213.9], "name": "orange boom beam, upper"},
+        {"part": "30394.dat", "index": 294, "at": [100.0, -162.7, 140.9], "name": "bucket"}
+      ],
+      "must_stay": [
+        {"part": "32316.dat", "index": 318, "at": [100.0, -100.0, 260.0], "name": "excavator track frame beam"},
+        {"part": "94925.dat", "index": 308, "at": [140.0, -80.0, 200.0], "name": "track gear"}
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-G",
+      "confirmed_by": "checker-G",
+      "notes": "Demo on page 83; the page 71 step 93 yellow arrow shows the knob turning with the boom in place. I matched the knob to the double bevel gear at the top of a stack of axles at x=100, z=360 by position only; the book does not label it. The bucket is listed because it rides along with the boom. checker-G: step 93 page 71 puts the yellow turning arrow on the gear at the top of the vertical axle; part 270 is the only gear there (parts listing near 100,-230,360), so the position match is backed by the page."
+    },
+    {
+      "id": "42060-1/03",
+      "what": "Turning the axle at the elbow of the digging arm swings the stick and bucket in and out",
+      "kind": "linear actuator",
+      "where": {"book": "6181998", "page": 83, "step": null},
+      "action": "turn",
+      "control": {"part": "4519.dat", "index": 286, "at": [100.0, -219.8, 212.6], "name": "axle at the elbow of the digging arm"},
+      "must_move": [
+        {"part": "32524.dat", "index": 295, "at": [120.0, -243.6, 199.7], "name": "orange stick beam"},
+        {"part": "30394.dat", "index": 294, "at": [100.0, -162.7, 140.9], "name": "bucket"}
+      ],
+      "must_stay": [
+        {"part": "32316.dat", "index": 318, "at": [100.0, -100.0, 260.0], "name": "excavator track frame beam"},
+        {"part": "94925.dat", "index": 311, "at": [60.0, -80.0, 320.0], "name": "track gear"}
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-G",
+      "confirmed_by": "checker-G",
+      "notes": "Demo on page 83 (third and fourth small pictures). The axle choice is a guess from position: it is the axle at the joint between the two orange beams; I did not match it to a build step. The boom beams are not listed as staying still because I am not sure the book shows the boom held still. checker-G: step 94 page 72 builds this joint from an axle 3, an inline joiner and a black connector, which are indexes 286, 287 (at x=70) and 288 (33299b, x=120) in the file; the axle runs through the elbow of the orange boom beam 280 and the stick sub-model. Turning the axle or its joiner end is the same motion."
+    }
+  ]
+}

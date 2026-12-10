@@ -1,0 +1,307 @@
+{
+  "set": "42006-1",
+  "model": "models/omr/42006-1.mpd",
+  "title": "Excavator",
+  "books": {
+    "6037216": "Book 1 of 2",
+    "6037218": "Book 2 of 2 (function page is page 41)"
+  },
+  "not_in_file": "The Power Functions motors, battery box and wires are not in the file (the geared motor shows only as a bush). The Tracked Tractor B-model has its own book but no LDraw file, so it has no key here.",
+  "functions": [
+    {
+      "id": "42006-1/01",
+      "what": "Raising the main boom with its big actuator lifts the whole arm and grab",
+      "kind": "linear actuator",
+      "where": {
+        "book": "6037218",
+        "page": 42,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 295,
+        "at": [
+          21.0,
+          -160.0,
+          220.0
+        ],
+        "name": "black 12 tooth double bevel knob at the rear of the upper body (gearbox input)"
+      },
+      "must_move": [
+        {
+          "part": "62272.dat",
+          "index": 361,
+          "at": [
+            0.0,
+            -306.9,
+            -311.2
+          ],
+          "name": "main boom actuator body"
+        },
+        {
+          "part": "62275.dat",
+          "index": 363,
+          "at": [
+            0.0,
+            -343.7,
+            -329.1
+          ],
+          "name": "main boom actuator piston"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "48452.dat",
+          "index": 376,
+          "at": [
+            0.0,
+            -80.0,
+            -120.0
+          ],
+          "name": "turntable base (undercarriage)"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W4-03",
+      "confirmed_by": "confirmer-06",
+      "notes": "confirmer-06 (2026-12-04): confirmed. Page 42 lower arrow viewed. Checked: 295 keyed on 274 to gear 238, 233, line to ring 278, rear clutch gear 279, 292 (diagonal mesh, read from positions), axles to bevel 208, idler 370, bevel 368, axle 364 into actuator 360. Selector: ring 278 rearward. | reader-W4-03 (2026-12-04): fixed, needs a second reader. Control moved to rear knob 295, the first hand-worked gear of this drive. Route: 295, axle 274 line to gear 238, gear 233, axle 232, joiner 234 and axle 235 to driving ring 278 on joiner 271. Selector: ring 278 engaged with clutch gear 279 (the rear one, z 160); then 279, 292, axle 291, 269, 268, 207, 206, bevel 208, idler 370, bevel 368, actuator 360. The Power Functions motor is not in the file, and the selector lever was not traced. | Page 41: curved arrow on the arm (PF demo, motor driven). The real set drives this only by Power Functions motor; the actuator input is the nearest thing to a hand control. Which of the two 8x2x2 actuators is the main boom (index 360 low, index 459 high) is my reading from height. Checker-A: Page corrected from 41 to 42 (page 41 is build step 10; the orange Power Functions demo page with the two curved arrows on the arm is PDF page 42). Left draft: control is the actuator base, which is not a part a hand turns, and I did not trace which actuator is which beyond height. reader-W1-09: not confirmed. Page 42 re-read: it shows the arm swinging at two joints (two curved arrows) and the grab closing, so the function is on the page. But the control named is the actuator base 62271, which only has an axle port facing x and is not a hand part; the book page is the Power Functions option page (motor, battery box, receiver), and the file's motor is just the bush 359 on a tilted axis. The likely hand input is the pair of 12 tooth double bevels at the rear of the body (295 and 296 on a z axis shaft by the transmission driving ring 278) but nothing links them to the actuators in this trace. Also not shown which of 360 or 459 is the boom. | reader-W2-04 (2026-12-03): not confirmed, left draft. Page 42 (the Power Functions page) does point out the arm swinging at two joints with curved arrows, so the function is real. The chain from a hand-turned part to the actuator was not traced: control 62271 (index 360) is the actuator's base, not a part a hand turns, and nothing in the listing ties the rear-body gears to it. Which of 360 or 459 is the main boom is still only read from height. | reader-W3-02 (2026-12-04): control moved from the actuator base to 12 tooth bevel 368, on axle 364 which enters the actuator's input (bracket 365); it meshes 20 tooth bevel 370 on the gearbox side. The motor side beyond 370 is not traced. Page 42 viewed: the lower arrow is this joint, and actuator 360 is the one at the turntable."
+    },
+    {
+      "id": "42006-1/02",
+      "what": "Extending the second actuator swings the dipper arm and grab in and out",
+      "kind": "linear actuator",
+      "where": {
+        "book": "6037218",
+        "page": 42,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 295,
+        "at": [
+          21.0,
+          -160.0,
+          220.0
+        ],
+        "name": "black 12 tooth double bevel knob at the rear of the upper body (gearbox input)"
+      },
+      "must_move": [
+        {
+          "part": "62272.dat",
+          "index": 460,
+          "at": [
+            1.0,
+            -589.6,
+            -505.2
+          ],
+          "name": "dipper actuator body"
+        },
+        {
+          "part": "62275.dat",
+          "index": 462,
+          "at": [
+            1.0,
+            -616.1,
+            -587.0
+          ],
+          "name": "dipper actuator piston"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "48452.dat",
+          "index": 376,
+          "at": [
+            0.0,
+            -80.0,
+            -120.0
+          ],
+          "name": "turntable base (undercarriage)"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W4-03",
+      "confirmed_by": "confirmer-06",
+      "notes": "confirmer-06 (2026-12-04): confirmed. Page 42 upper arrow viewed. Checked: ring 278 forward on 270, 251, axle 250 to 266, 400, 396, CV joint, axle 466, universal joint, axle 472 into actuator 459. The file has CV male 397 about 28 LDU away from its socket 395 (the grab side twin 412/413 does meet): a file gap, the set itself is joined. | reader-W4-03 (2026-12-04): fixed, needs a second reader. Control moved to rear knob 295, the first hand-worked gear of this drive. Route: 295, axle 274 line to gear 238, gear 233, axle 232, joiner 234 and axle 235 to driving ring 278 on joiner 271. Selector: ring 278 engaged with clutch gear 270 (the front one, z 91); then 270, 251, axle 250, 260, 263, bevel 266, idler 400, bevel 396, joint 395/397, axle 466, universal joint 469 to 471, axle 472, actuator 459. The Power Functions motor is not in the file, and the selector lever was not traced. | Page 41, second curved arrow on the arm. Same caveats as 42006-1/01. Checker-A: Page corrected to 42. Left draft for the same control reason as row 01. reader-W1-09: not confirmed. Page 42 re-read: it shows the arm swinging at two joints (two curved arrows) and the grab closing, so the function is on the page. But the control named is the actuator base 62271, which only has an axle port facing x and is not a hand part; the book page is the Power Functions option page (motor, battery box, receiver), and the file's motor is just the bush 359 on a tilted axis. The likely hand input is the pair of 12 tooth double bevels at the rear of the body (295 and 296 on a z axis shaft by the transmission driving ring 278) but nothing links them to the actuators in this trace. Also not shown which of 360 or 459 is the boom. | reader-W2-04 (2026-12-03): not confirmed, left draft, same reason as row 01: page 42 shows the second arm arrow, but no hand-turned control was traced to actuator 459 and the boom/dipper identification rests on height only. | reader-W3-02 (2026-12-04): control moved from the actuator base to axle 472, the actuator's input shaft, which universal joint 469-471 drives from down the arm. Page 42 upper arrow. The route back to the motor's first gear is not traced."
+    },
+    {
+      "id": "42006-1/03",
+      "what": "Turning the grab actuator opens and closes the grab claws",
+      "kind": "linear actuator",
+      "where": {
+        "book": "6037218",
+        "page": 42,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "92695.dat",
+        "index": 653,
+        "at": [
+          1.0,
+          -213.2,
+          -740.3
+        ],
+        "name": "grab actuator axle"
+      },
+      "must_move": [
+        {
+          "part": "11953.dat",
+          "index": 649,
+          "at": [
+            58.8,
+            -102.4,
+            -740.3
+          ],
+          "name": "grab claw, right"
+        },
+        {
+          "part": "11953.dat",
+          "index": 650,
+          "at": [
+            -56.8,
+            -102.4,
+            -740.3
+          ],
+          "name": "grab claw, left"
+        },
+        {
+          "part": "92696.dat",
+          "index": 654,
+          "at": [
+            1.0,
+            -83.2,
+            -740.3
+          ],
+          "name": "grab actuator piston"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "48452.dat",
+          "index": 376,
+          "at": [
+            0.0,
+            -80.0,
+            -120.0
+          ],
+          "name": "turntable base (undercarriage)"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-A",
+      "confirmed_by": "checker-A",
+      "notes": "Page 41, close-up of the grab with inward arrows (PF demo). The claw indices are my pick of four claw parts in the file. Checker-A: Page corrected to 42: the grab close-up shows two inward arrows. Parts checked in the listing: 4x1x1 axle actuator input, its piston, and the claws (11953) at x +/-57 on the same actuator at z -740."
+    },
+    {
+      "id": "42006-1/04",
+      "what": "Driving a track sprocket runs that side's rubber track",
+      "kind": "chain or track",
+      "where": {
+        "book": "6037218",
+        "page": 38,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "57519.dat",
+        "index": 74,
+        "at": [
+          -150.0,
+          20.0,
+          60.0
+        ],
+        "name": "left rear track sprocket"
+      },
+      "must_move": [
+        {
+          "part": "57519.dat",
+          "index": 76,
+          "at": [
+            -150.0,
+            20.0,
+            -300.0
+          ],
+          "name": "left front track sprocket"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "48452.dat",
+          "index": 376,
+          "at": [
+            0.0,
+            -80.0,
+            -120.0
+          ],
+          "name": "turntable base (undercarriage)"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "drafter-A",
+      "confirmed_by": "",
+      "notes": "confirmer-06 (2026-12-04): kept draft. Pages 38, 41 and 42 show no arrow or demo for the tracks, and the drive to the sprocket is not traced. | Page 38 shows the finished tracks (no arrow, no demo). Not shown on page 41. Whether the left and right tracks are separate drives was not read from the book, so the right sprocket (index 111) is not listed as must_stay. Checker-A: Left draft: page 38 is a build step showing no track function arrow, and the drive path to the sprocket was not traced. reader-W1-09: pages 41 and 42 re-read: neither shows the tracks as a function. | reader-W2-04 (2026-12-03): not confirmed, left draft. Pages 41 and 42 re-read: page 41 is build step 10 (tracks finished, no arrow) and page 42 has no arrow on the tracks. The book never points the tracks out as a function, so the lead may want to delete this row; I did not because it carries no NOT A FUNCTION tag."
+    },
+    {
+      "id": "42006-1/05",
+      "what": "Turning the cab by hand spins the whole upper body on the turntable",
+      "kind": "turntable",
+      "where": {
+        "book": "6037218",
+        "page": 37,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "48168.dat",
+        "index": 377,
+        "at": [
+          0.0,
+          -80.0,
+          -120.0
+        ],
+        "name": "turntable top (cab side)"
+      },
+      "must_move": [
+        {
+          "part": "62272.dat",
+          "index": 361,
+          "at": [
+            0.0,
+            -306.9,
+            -311.2
+          ],
+          "name": "main boom actuator body"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "48452.dat",
+          "index": 376,
+          "at": [
+            0.0,
+            -80.0,
+            -120.0
+          ],
+          "name": "turntable base (undercarriage)"
+        },
+        {
+          "part": "57519.dat",
+          "index": 74,
+          "at": [
+            -150.0,
+            20.0,
+            60.0
+          ],
+          "name": "left rear track sprocket"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "drafter-A",
+      "confirmed_by": "",
+      "notes": "confirmer-06 (2026-12-04): kept draft. Pages 41 and 42 show no turntable arrow or demo. | No demo page. Page 37 shows the finished body over the undercarriage; I did not check that a turntable function is called out anywhere in the books. Checker-A: Left draft: no page in either book points out the turntable as a function. reader-W1-09: pages 41 and 42 re-read: neither points the turntable out as a function. | reader-W2-04 (2026-12-03): not confirmed, left draft. Pages 41 and 42 re-read: the turntable has no arrow or demo (page 42 arrows are on the arm and grab only). Likely not a function the book shows; lead to decide, no NOT A FUNCTION tag so I did not delete."
+    }
+  ]
+}

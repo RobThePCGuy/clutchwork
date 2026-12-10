@@ -1,0 +1,160 @@
+{
+  "set": "9391-1_Bulldozer",
+  "model": "models/omr/9391-1_Bulldozer.mpd",
+  "title": "Bulldozer",
+  "books": {
+    "6004568": "9391 model B book (Bulldozer)",
+    "9391_X_9391 Bulldozer": "same book as 6004568, extra download"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "9391-1_Bulldozer/01",
+      "what": "Turning the gear at the back raises and lowers the front blade",
+      "kind": "gear train",
+      "where": {
+        "book": "6004568",
+        "page": 28,
+        "step": 27
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 1,
+        "at": [
+          0.0,
+          60.0,
+          220.0
+        ],
+        "name": "crank gear at the back"
+      },
+      "must_move": [
+        {
+          "part": "33299.dat",
+          "index": 37,
+          "at": [
+            -80.0,
+            80.0,
+            120.0
+          ],
+          "name": "lift arm on the cross axle, left"
+        },
+        {
+          "part": "33299.dat",
+          "index": 44,
+          "at": [
+            80.0,
+            80.0,
+            120.0
+          ],
+          "name": "lift arm on the cross axle, right"
+        },
+        {
+          "part": "32525.dat",
+          "index": 159,
+          "at": [
+            0.0,
+            93.8,
+            -100.5
+          ],
+          "name": "blade beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 22,
+          "at": [
+            -20.0,
+            80.0,
+            100.0
+          ],
+          "name": "frame beam"
+        },
+        {
+          "part": "32523.dat",
+          "index": 56,
+          "at": [
+            60.0,
+            40.0,
+            100.0
+          ],
+          "name": "frame beam, right"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-AA",
+      "confirmed_by": "checker-AA",
+      "notes": "No demo page; page 28 shows the blade attached. Traced: bevel gear 1 and worm 7 are on axle 0; the worm meshes 8 tooth gear 40 on cross axle 36; the two arms 37 and 44 sit on that axle and their pins reach the long arm beams that hold the blade. The blade itself I identified by position (the front U frame), not by a page arrow. checker-AA: Checked. Gear 1, bush 2, 6 and worm 7 are on axle 0 (z 50 to 230); worm 7 meshes 8 tooth gear 40 (20 apart) on cross axle 36; lift arms 37 and 44 sit on its ends and axle pins 38 and 45 (x +-90, z 100) join them to the rear ends of the black blade arms 170 and 169 (x +-100, z -100 to 100), whose front ends carry blade beam 159 through pins 160 to 163. Page 28 step 27 shows the blade going on."
+    },
+    {
+      "id": "9391-1_Bulldozer/02",
+      "what": "Turning a track gear runs both rubber tracks round",
+      "kind": "chain or track",
+      "where": {
+        "book": "6004568",
+        "page": 22,
+        "step": 24
+      },
+      "action": "turn",
+      "control": {
+        "part": "94925.dat",
+        "index": 90,
+        "at": [
+          -60.0,
+          80.0,
+          0.0
+        ],
+        "name": "track gear, left front"
+      },
+      "must_move": [
+        {
+          "part": "3873.dat",
+          "index": 106,
+          "at": [
+            60.0,
+            99.0,
+            92.0
+          ],
+          "name": "track link"
+        },
+        {
+          "part": "3873.dat",
+          "index": 107,
+          "at": [
+            60.0,
+            99.0,
+            108.0
+          ],
+          "name": "track link"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 22,
+          "at": [
+            -20.0,
+            80.0,
+            100.0
+          ],
+          "name": "frame beam"
+        },
+        {
+          "part": "32523.dat",
+          "index": 56,
+          "at": [
+            60.0,
+            40.0,
+            100.0
+          ],
+          "name": "frame beam, right"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-AA",
+      "confirmed_by": "reader-W1-10",
+      "notes": "No demo page; step 24 (page 22) puts the 16 tooth gears on their axles. Gears 90 and 97 share axle 89, gears 96 and 98 share axle 93. checker-AA: Left draft. Parts check out: gears 90 and 97 are on one axle (89) and 96 and 98 on another (93), each tied to a side by track links (29 per side), so one gear runs both tracks. But no page shows the tracks turning or points at it as a function. reader-W1-10: confirmed. Page 22 step 24 builds the two track axles (axle 89 carries gears 90 and 97, axle 93 carries 96 and 98); one axle joins both sides, so turning a track gear runs both tracks. Beams 22 and 56 are frame. No demo arrow; the step page is the evidence."
+    }
+  ]
+}

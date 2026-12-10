@@ -1,0 +1,597 @@
+{
+  "set": "8110-1",
+  "model": "models/omr/8110-1.mpd",
+  "title": "Orange crane truck (8110)",
+  "books": {
+    "4646565": "Book 1 of 5 (8110_BI_BK1)",
+    "6013912": "Book 2 of 5 (8110_BI_BK2)",
+    "4646567": "Book 3 of 5 (8110_BI_BK3)",
+    "4648793": "Book 4 of 5 (8110_BI_BK4)",
+    "4660503": "Book 5 of 5 (8110_BI_BK5): pages 43 and 44 are the function demo pages",
+    "8110_01_BI_Build_Alt": "The alternative (snow plough) model, not this file"
+  },
+  "not_in_file": "Not checked in detail. The Power Functions battery box is in the file as a plain 9V box; lights are not listed as functions. Steering, the engine and the axle suspension are built in the books but no demo page points them out, so draft rows 07 to 09 were added by the checker.",
+  "functions": [
+    {
+      "id": "8110-1/01",
+      "what": "With the gearbox levers set to the winch, the motor winds the winch so the hook on the front rope goes up and down",
+      "kind": "winch",
+      "where": {
+        "book": "4660503",
+        "page": 43,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "3648b.dat",
+        "index": 241,
+        "at": [
+          140.0,
+          40.0,
+          60.0
+        ],
+        "name": "24 tooth gear on the motor output"
+      },
+      "must_move": [
+        {
+          "part": "30395.dat",
+          "index": 4061,
+          "at": [
+            10.0,
+            8.0,
+            612.0
+          ],
+          "name": "winch hook"
+        },
+        {
+          "part": "32012.dat",
+          "index": 4053,
+          "at": [
+            10.0,
+            -80.0,
+            560.0
+          ],
+          "name": "winch reel"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "40490.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "main frame beam"
+        },
+        {
+          "part": "60484.dat",
+          "index": 2150,
+          "at": [
+            -40.0,
+            0.0,
+            -580.0
+          ],
+          "name": "crane base beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-U",
+      "confirmed_by": "reader-W1-03",
+      "notes": "Page 43 top left picture: yellow lever up, red lever down, winch hook arrow. The control is the 24 tooth gear 241 that sits directly on the medium motor (index 61) output; the gearbox (gearbox-1 to 3) was not traced further, so the checker should try every lever position. The rope is not scorable, so the parts moved are the reel and the hook. [checker-TU] Left draft: page 43 top left shows the winch pictures (yellow lever up, red lever down, orange selector slid), but the gearbox path from the motor to the winch reel was not traced. [reader-W1-03] Confirmed. Page 43 top left picture shows the winch (levers set, hook arrow). Control checked in the listing: gear 241 sits on axle 242 (z 50) on the axis of the medium motor 61 (x 140, y 40), so it is the first part the motor turns. Reel 4053 and hook 4061 are the winch parts at z 560 to 612; frame beam 0 and crane base beam 2150 do not move with the winch. The gearbox route from motor to winch was not traced; the checker tries every lever position."
+    },
+    {
+      "id": "8110-1/02",
+      "what": "With the gearbox levers set to the crane, the motor turns the whole crane round on its turntable",
+      "kind": "turntable",
+      "where": {
+        "book": "4660503",
+        "page": 43,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "3648b.dat",
+        "index": 241,
+        "at": [
+          140.0,
+          40.0,
+          60.0
+        ],
+        "name": "24 tooth gear on the motor output"
+      },
+      "must_move": [
+        {
+          "part": "48168.dat",
+          "index": 2231,
+          "at": [
+            20.0,
+            -100.0,
+            -680.0
+          ],
+          "name": "turntable top"
+        },
+        {
+          "part": "32278.dat",
+          "index": 3164,
+          "at": [
+            -10.0,
+            -524.3,
+            -667.0
+          ],
+          "name": "second boom section beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "40490.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "main frame beam"
+        },
+        {
+          "part": "60484.dat",
+          "index": 2150,
+          "at": [
+            -40.0,
+            0.0,
+            -580.0
+          ],
+          "name": "crane base beam"
+        },
+        {
+          "part": "64178.dat",
+          "index": 2225,
+          "at": [
+            20.0,
+            -100.0,
+            -680.0
+          ],
+          "name": "crane base frame under the turntable"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W3-06",
+      "confirmed_by": "reader-W4-02",
+      "notes": "Page 43 top right picture: both levers up, big circular arrow around the crane base. The turntable (48452 base, 48168 top, index 2230 and 2231) and the worm gear 4716 in the crane base (index 2187) are the likely drive; the gearbox path from the motor was not traced, so which lever position selects it is not stated. [checker-TU] Left draft: page 43 top right shows crane turning with both levers up; gearbox path not traced. [reader-W1-03] Left draft. Control gear 241 on the motor axis checked (see row 01). Not confirmed: must_move beam 2225 shares the cranearm-1 sub-model with both halves of the turntable (2230 base, 2231 top) and I could not show which half it rides on, so I could not show it turns. [reader-W2-03] Left draft, not confirmed. Page 43 top right does show both levers up and a circular arrow around the crane base, so the function is real. Still missing: the chain from the motor gear 241 through the gearbox to the worm 4716, and which turntable half (2230 base or 2231 top) beam 2225 rides on. | reader-W3-06 (2026-12-04): traced the drive: motor gear 241, 24T 345, 16T 326/332, selected clutch gear 321, 16T 366, axle 365, joints 712/713/762/760, axle 770/772, 16T 773 and 2214, axle 2184 with worm 2187, clutch gear 2179 on vertical axle 2178, 8T 4013, teeth of turntable top 2231. Beam 2225 is the LOWER frame (pinned to the crane base cross blocks), so it must not turn: replaced it in must_move with turntable top 2231 and added it to must_stay. Page 43 top right shows both levers up and the circle arrow. | reader-W4-02 (2026-12-04): confirmed. Page 43 top right: both levers up, circle arrow. Gear and axle path to worm 2187, clutch gear 2179, 8 tooth 4013 and turntable top 2231 checked. The LDraw file has only one half of the universal joint between axle 365 and axle 713 (part 712, no mate or centre), so the file itself does not join the drive there; the real set does."
+    },
+    {
+      "id": "8110-1/03",
+      "what": "Operating the pneumatics, the large cylinder at the crane foot lifts and lowers the first boom section",
+      "kind": "pneumatics",
+      "where": {
+        "book": "4660503",
+        "page": 44,
+        "step": null
+      },
+      "action": "air",
+      "control": {
+        "part": "4695.dat",
+        "index": 2299,
+        "at": [
+          -175.2,
+          -91.4,
+          -600.0
+        ],
+        "name": "crane valve lever at the rear (first of three)"
+      },
+      "must_move": [
+        {
+          "part": "2796.dat",
+          "index": 2338,
+          "at": [
+            20.0,
+            -452.0,
+            -707.2
+          ],
+          "name": "piston rod of the boom cylinder"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "40490.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "main frame beam"
+        },
+        {
+          "part": "64178.dat",
+          "index": 2225,
+          "at": [
+            20.0,
+            -100.0,
+            -680.0
+          ],
+          "name": "crane platform beam on the turntable"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W1-03",
+      "confirmed_by": "reader-W2-03",
+      "notes": "Pages 43 (bottom pair) and 44 (right side) show five arm movements but I could not tell which picture belongs to which cylinder, and the hose runs (many hose pieces) from the pump and the three crane valves (levers index 2299, 2579, 3217; one more at index 834 on the truck) to each cylinder were not traced. So the control (the valve lever) is null. The cylinder (index 2336, 2x2x5) is the one nearest the crane foot. [checker-TU] Hoses traced from tube end positions: pneumaticHoseLQ-5 and LQ-6 run from the valve at z=-630 (lever 2299, z=-600) to the base and cap of cylinder 2336 (rod 2338); the pump (378 to 382) feeds valve-1 (lever 834) through LQ-1, valve-1 sends LQ-2 to the crane hose connector 808, and hoses 13, 12, 11 and T-pieces feed the three crane valves. Valve-1 (lever 834) must be set to the crane. Left draft: beam 2341 sits in the same sub-model (cranearm-3) as the cylinder body, so it may not move relative to the base; only the rod 2338 is certain. Page 44 right pictures show the three grey crane levers and the arm movements but which lever is which picture was not matched. [reader-W1-03] first drafted by drafter-U (control added by checker-TU), changed by reader-W1-03: dropped beam 2341 from must_move: it sits in the same sub-model as the cylinder body and beside its base pins (2339, 2340), so it probably rides with the base and does not move. Control checked by me from tube end positions: the three crane valves have their hose ports 30 LDU behind the lever (lever z -600, -660, -720; ports z -630, -690, -750). Hoses 5 and 6 leave the z -630 ports (tube ends 2478, 2343) and end at the base and cap of cylinder 2336 (ends 2477, 2342), so lever 2299 works cylinder 2336, the lowest cylinder at the crane foot. Left draft: which page 44 picture is which cylinder was not matched, so the boom lift reading rests on position only. [reader-W2-03] confirmed. Chain traced: lever 2299 (z -600) works the valve whose hose ports sit at z -630; hose ends 2478 and 2343 at that port run to cylinder 2336 ends 2477 (base, z -728.7) and 2342 (cap), rod 2338. The cylinder at the crane foot is the boom lift. Page 44 right side shows the three grey levers one at a time with the arm movements, the first lever moving the inner boom. Page changed from 43 to 44 (the lever pictures are on 44)."
+    },
+    {
+      "id": "8110-1/04",
+      "what": "Operating the pneumatics, the second large cylinder lifts and lowers the outer arm of the crane",
+      "kind": "pneumatics",
+      "where": {
+        "book": "4660503",
+        "page": 44,
+        "step": null
+      },
+      "action": "air",
+      "control": {
+        "part": "4695.dat",
+        "index": 2579,
+        "at": [
+          -175.2,
+          -91.4,
+          -660.0
+        ],
+        "name": "crane valve lever in the middle (second of three)"
+      },
+      "must_move": [
+        {
+          "part": "2796.dat",
+          "index": 2649,
+          "at": [
+            20.0,
+            -616.1,
+            -522.7
+          ],
+          "name": "piston rod of the outer arm cylinder"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "40490.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "main frame beam"
+        },
+        {
+          "part": "64178.dat",
+          "index": 2225,
+          "at": [
+            20.0,
+            -100.0,
+            -680.0
+          ],
+          "name": "crane platform beam on the turntable"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W1-03",
+      "confirmed_by": "reader-W2-03",
+      "notes": "Same limits as 8110-1/03: the picture and valve for this cylinder (index 2647, sub-model cranearm-4) were not matched, so the control is null. [checker-TU] Hoses LQ-7 and LQ-8 run from the valve at z=-690 (lever 2579, z=-660) to the base and cap of cylinder 2647 (rod 2649, sub-model cranearm-4). Control now the lever. Left draft for the same reason as row 03 (picture not matched, beam 2614 moving relative to the base not proven). [reader-W1-03] first drafted by drafter-U (control added by checker-TU), changed by reader-W1-03: dropped beam 2614 from must_move: pin 2615 at (40,-538,-653) sits at the base of cylinder 2647, so the beam probably belongs to the inner boom. Hose check: hoses 7 and 8 leave the z -690 ports of the lever 2579 valve (ends 2652, 2884) and end at the base and cap of cylinder 2647 (ends 2651, 2883), so the lever is right for that cylinder. Left draft: picture match and the outer-arm part to list as moving were not settled. [reader-W2-03] confirmed. Chain traced: lever 2579 (z -660), valve ports at z -690, hose ends 2652 and 2884 run to cylinder 2647 ends 2651 and 2883, rod 2649. Page 44 bottom left shows the second lever moving the outer arm at the elbow."
+    },
+    {
+      "id": "8110-1/05",
+      "what": "Operating the pneumatics, the small cylinder at the crane tip moves the grabber",
+      "kind": "pneumatics",
+      "where": {
+        "book": "4660503",
+        "page": 44,
+        "step": null
+      },
+      "action": "air",
+      "control": {
+        "part": "4695.dat",
+        "index": 3217,
+        "at": [
+          -175.2,
+          -91.4,
+          -720.0
+        ],
+        "name": "crane valve lever at the front (third of three)"
+      },
+      "must_move": [
+        {
+          "part": "2944.dat",
+          "index": 3185,
+          "at": [
+            68.0,
+            -336.6,
+            -223.2
+          ],
+          "name": "piston rod of the grabber cylinder"
+        },
+        {
+          "part": "32348.dat",
+          "index": 3179,
+          "at": [
+            67.4,
+            -337.5,
+            -243.2
+          ],
+          "name": "grabber jaw beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "40490.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "main frame beam"
+        },
+        {
+          "part": "64178.dat",
+          "index": 2225,
+          "at": [
+            20.0,
+            -100.0,
+            -680.0
+          ],
+          "name": "crane platform beam on the turntable"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-U",
+      "confirmed_by": "reader-W2-03",
+      "notes": "Page 44 bottom right picture shows the grabber turning or opening with a curved arrow; whether this 1x5 cylinder (index 3183, sub-model cranearm-6) opens the jaws or tilts the grabber was not read from the book. Control null: valve not matched. [checker-TU] Hoses LQ-9 and LQ-10 run from the valve at z=-750 (lever 3217, z=-720) to cylinder 3183 (rod 3185) at the crane tip. Control now the lever. Left draft: page 44 bottom right picture shows the grabber tilting or turning; whether this 1x5 cylinder tilts it or opens the jaws is not proven. [reader-W1-03] Hose check: hoses 9 and 10 leave the z -750 ports of the lever 3217 valve (ends 3223, 3569) and end at the two ends of cylinder 3183 (ends 3222, 3568), so the lever is right for that cylinder. Still draft: whether it tilts the grabber or opens the jaws was not settled from the page. [reader-W2-03] confirmed. Chain traced: lever 3217 (z -720), valve ports at z -750, hose ends 3223 and 3569 run to the ends 3222 and 3568 of cylinder 3183 (rod 3185). Beam 3179 sits on the same axle (3177) as the rod end, so it moves with it. Page 44 bottom right shows the third lever with a double arrow at the grabber. The page does not say whether it tilts or opens the jaws; the row only claims the grabber moves."
+    },
+    {
+      "id": "8110-1/06",
+      "what": "Turning the black gear on the left axle at the end of the crane base swings the left support leg (the right leg has its own gear)",
+      "kind": "linkage",
+      "where": {
+        "book": "4660503",
+        "page": 28,
+        "step": 58
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 2115,
+        "at": [
+          -120.0,
+          0.0,
+          -780.0
+        ],
+        "name": "left support leg gear"
+      },
+      "must_move": [
+        {
+          "part": "32524.dat",
+          "index": 2125,
+          "at": [
+            -176.3,
+            3.4,
+            -700.0
+          ],
+          "name": "left support leg beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "40490.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "main frame beam"
+        },
+        {
+          "part": "32524.dat",
+          "index": 2133,
+          "at": [
+            216.3,
+            3.4,
+            -700.0
+          ],
+          "name": "right support leg beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-02",
+      "confirmed_by": "confirmer-02",
+      "notes": "tracer-02: no demo page. Book 4660503 page 28 step 58 shows the red and white legs and the black gears at the end of the crane base; page 44's pictures are the gearbox and pump setting and do not show the legs. trace_drive from 2115: axle 2114, joiner 2119, axle 2094 to crank liftarm 2095. From there by position only (trace_drive does not follow links): pin 2096, link beam 2097, pin 2098 at the top of leg beam 2125. 2117 does the same for the right leg and has no row of its own. Earlier notes: UNTRACEABLE: the craneleg sub-model (parts 2120 to 2135) holds only beams, pins and stickers, with no cylinder, rack or knob I could trace to the lever; page 44 top left shows the lever and a leg arrow but the link between them is not in any listing I could follow. Keep the row (the page shows the function). Page 44 top left picture shows a red and white striped leg with a sideways arrow and a lever arrow. The file's legs (sub-model craneleg) have no cylinder or knob I could trace to the lever, and I am not sure the picture shows both legs moving, so control is null. [checker-TU] Left draft: page 44 top left shows a red knob pushed sideways and the support legs; no part path traced. | confirmer-02: checked page 28 step 58 (no demo) and shared holes: gear 2115, axles, crank 2095, pin 2096, link 2097, pin 2098, leg 2125."
+    },
+    {
+      "id": "8110-1/07",
+      "what": "Turning the black gear on the cab roof steers the front wheels through a rack on the front axle",
+      "kind": "steering",
+      "where": {
+        "book": "4648793",
+        "page": 15,
+        "step": 50
+      },
+      "action": "turn",
+      "control": {
+        "part": "8110 - 32269.dat",
+        "index": 1517,
+        "at": [
+          20.0,
+          -450.0,
+          20.0
+        ],
+        "name": "cab roof steering gear"
+      },
+      "must_move": [
+        {
+          "part": "87761.dat",
+          "index": 1088,
+          "at": [
+            20.0,
+            15.8,
+            222.8
+          ],
+          "name": "steering rack on the front axle"
+        },
+        {
+          "part": "44772.dat",
+          "index": 1450,
+          "at": [
+            -165.0,
+            100.7,
+            275.6
+          ],
+          "name": "front wheel rim on the steering hub, one side"
+        },
+        {
+          "part": "44772.dat",
+          "index": 1453,
+          "at": [
+            205.0,
+            100.7,
+            275.6
+          ],
+          "name": "front wheel rim on the steering hub, other side"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "40490.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "main frame beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "confirmer-02",
+      "confirmed_by": "final-02",
+      "notes": "tracer-02: no demo page; page cited shows the finished cab with the roof gear. trace_drive from 1517: axles down the cab (1515 to 1510) to knob wheel 1511, knob wheel 354 (possible), 286, 288, 289, spur gears 291, 294, 293, axle 271, universal joint 268/269, axle 267 into 1095 (male half of the CV joint). trace_drive stops there; 1095 sits at the same point as CV female 1094, which turns gear 1096 on rack 1088. The cab steering wheel 1856 sits on a lone pin and drives nothing. Earlier notes: UNTRACEABLE: the only steering wheel in the file is 2741 (index 1856, cab dashboard, on axle pin 1855) and the rack is 1088 with CV joint 1094, but the column between them was not traced (no axle or joint within 30 LDU of the wheel besides its pin). Added by the checker. Page 74 step 6 of book 4646567 builds the cab steering wheel (sub-steps 1 to 5) and step 36 on page 75 fits the dashboard; no page checked shows an arrow for steering. The shaft from the wheel to the rack (CV joint 1094 at the front, 760 at the back, long beam with a universal joint on book 6013912 pages 16 to 18) was not traced and books 4648793 and 4660503 and book 4646567 pages 76 to 84 were not searched, so control is null and the page is the best found, not proof. | confirmer-02: fixed must_move, left draft. 1084 is not a steering link: it runs from towball 1083 on the axle to towball 1180 on the chassis (a side-locating rod), so it was removed. Added the front wheel rims 1450/1453, pinned into steering hubs 1013/1036. Checked the chain 1517 to gear 1096 on rack 1088; the rack to hub linkage was not fully followed. | final-02 confirmed: Page 15 viewed (finished cab, no demo arrow); trace_drive 1517 to CV joint and gear 1096 on rack 1088. Rack block 1092 drives the left knuckle through axle 1093; tie rod 1074 with pins 1063/1065 carries the right knuckle. The file has no matching top joint pin on the right side."
+    },
+    {
+      "id": "8110-1/08",
+      "what": "Pushing the truck turns the wheels, which turn the four cylinder engine",
+      "kind": "piston engine",
+      "where": {
+        "book": "6013912",
+        "page": 55,
+        "step": 6
+      },
+      "action": "turn",
+      "control": {
+        "part": "92912.dat",
+        "index": 1455,
+        "at": [
+          205.0,
+          100.7,
+          -395.6
+        ],
+        "name": "rear road wheel tyre"
+      },
+      "must_move": [
+        {
+          "part": "2853.dat",
+          "index": 1142,
+          "at": [
+            20.0,
+            -80.0,
+            150.0
+          ],
+          "name": "engine crankshaft, front end"
+        },
+        {
+          "part": "2851.dat",
+          "index": 1144,
+          "at": [
+            20.0,
+            -130.0,
+            190.0
+          ],
+          "name": "engine piston"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "40490.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "main frame beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-02",
+      "confirmed_by": "confirmer-02",
+      "notes": "tracer-02: traced backwards from the engine. Crankshaft 1142 takes axle 1154 in its slot (by position: 8 LDU of overlap, trace_drive does not read the slot), gear 1155, gear 355, axles 284, 280, 279, gear 281, idler 276, which meshes the 16 tooth end of the centre differential 7 (by position: axes 40 LDU apart, same z; trace_drive does not mesh a differential casing). Differential outputs 9, universal joint 25/26, axles to pinion 593, rear differential 594 (593 to 594 by position, 40 LDU), portal gears to rear wheels. No arrow in the book shows this. Earlier notes: UNTRACEABLE: the engine parts exist (heads 1119 to 1128, crankshaft 1132) and the control would be a road wheel (tyres 1454 to 1457), but the drive path from the wheels to the crankshaft was not traced. Added by the checker. Book 6013912 page 54 step 5 builds the block, page 55 step 6 the crankshaft with pistons, page 56 steps 7 to 10 the output gear, page 57 main step 90 mounts the engine. No arrow shows the engine turning and the drive from the wheels or motor to it was not traced, so control is null. | confirmer-02: checked pages 55 and 56 and the path from the rear wheels; the differential 7 16 tooth end does overlap gear 276, and page 56 step 10 shows the axle entering the crank end."
+    },
+    {
+      "id": "8110-1/09",
+      "what": "Pressing the truck body down compresses the shock absorbers on the front and rear portal axles",
+      "kind": "shock absorber",
+      "where": {
+        "book": "4646565",
+        "page": 82,
+        "step": 19
+      },
+      "action": "press",
+      "control": {
+        "part": "40490.dat",
+        "index": 0,
+        "at": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "name": "main frame beam (the body that is pressed)"
+      },
+      "must_move": [
+        {
+          "part": "2909.dat",
+          "index": 693,
+          "at": [
+            105.3,
+            -40.6,
+            -474.4
+          ],
+          "name": "rear shock cylinder, right"
+        },
+        {
+          "part": "2909.dat",
+          "index": 1099,
+          "at": [
+            -57.2,
+            -35.7,
+            391.5
+          ],
+          "name": "front shock cylinder, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "92912.dat",
+          "index": 1455,
+          "at": [
+            205.0,
+            100.7,
+            -395.6
+          ],
+          "name": "rear right tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W2-03",
+      "confirmed_by": "reader-W3-06",
+      "notes": "Added by the checker. Book 4646565 page 82 step 19 puts two yellow shocks on an axle sub-assembly and page 83 steps 20 and 21 fix their ends; book 6013912 page 51 step 23 shows two more (page not checked at full size). The file has four 9L shocks (693 to 698 rear, 1099 to 1108 front). Which axle each page is was not confirmed; control null because there is no separate handle (the body is pressed). [reader-W1-03] first drafted by checker-TU, changed by reader-W1-03: gave it a control and swapped the lists to the convention the confirmed press rows use (control is a frame beam, must_move is the frame side of the shock, must_stay is the wheel side). In the listing the cylinders (y about -40) sit high and the piston rods (y about +65) low next to the hubs (y 100). Page 82 step 19 shows the two yellow shocks going onto the axle sub-assembly but not which end is on the frame, so left draft. [reader-W2-03] changed: must_stay now starts with a tyre (1455) as the press rule needs; the wheel hub moved out because must_stay holds at most 3 parts. Kept draft: geometry says the rod eye is pinned low on the axle (pin 688 and angle connector 689 at y 67.8) and the cylinder eye is pinned high (pins 700 and 701 at y -80), so cylinder = body side, but the book's step 19 to 21 pictures draw the assembly in a different orientation and I could not tie yellow cylinder to the frame side from them. Lead 2026-12-03: shock halves removed from must_stay (they tilt on their pins as the suspension works; FORMAT.md press rule). | reader-W3-06 (2026-12-04): confirmed. Book 4646565 pages 82 and 83 (steps 19 to 21) show the black rod eye pinned to the low beam of the swinging axle and the yellow cylinder end left high for the body; in the file the rod eyes sit on the axle beams (692, 612) and the cylinder eyes high above them."
+    }
+  ]
+}

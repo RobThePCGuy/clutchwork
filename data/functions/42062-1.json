@@ -1,0 +1,118 @@
+{
+  "set": "42062-1",
+  "model": "models/omr/42062-1.mpd",
+  "title": "Container Yard (container truck with trailer, and reach stacker)",
+  "books": {"6188504": "Container Yard, main model (88 pages)", "6195649": "Alternate model (helicopter), not in the file"},
+  "not_in_file": "Book 6195649 builds the alternate model, which is not in this LDraw file and was not used.",
+  "functions": [
+    {
+      "id": "42062-1/01",
+      "what": "Turning the knob on the roof of the truck cab steers the front wheels",
+      "kind": "steering",
+      "where": {"book": "6188504", "page": 85, "step": null},
+      "action": "turn",
+      "control": {"part": "32270.dat", "index": 116, "at": [-141.5, -256.3, -187.7], "name": "gear knob on the cab roof"},
+      "must_move": [
+        {"part": "55981.dat", "index": 183, "at": [-108.3, -40.0, -256.8], "name": "front wheel rim, one side"},
+        {"part": "55981.dat", "index": 186, "at": [-204.9, -40.0, -230.9], "name": "front wheel rim, other side"}
+      ],
+      "must_stay": [
+        {"part": "32525.dat", "index": 34, "at": [-135.9, -80.0, -166.6], "name": "truck chassis beam"},
+        {"part": "55982.dat", "index": 177, "at": [-66.8, -40.0, -102.3], "name": "rear wheel rim"}
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-G",
+      "confirmed_by": "checker-G",
+      "notes": "Demo page 85 (top right picture: turning arrow on the cab roof and the front pointing a different way). The book shows no step for this; the gear is the only turnable part on the cab roof in the file, but I did not trace its axle down to the front wheels. checker-G: page 85 top-right picture shows the turning arrow on the cab roof and the truck turning. Gear 116 is the only gear on the truck and sits on the top of a vertical axle (115). Rims 183 and 186 are the two 55981 rims at the truck front (z=-257 and -231, the truck is yawed in the file); 177 is a rear axlehole rim of the same truck. The linkage from the vertical axle to the front axle was not traced in the listing, so the link rests on the page demo."
+    },
+    {
+      "id": "42062-1/02",
+      "what": "Turning the knob at the back of the reach stacker steers it (the rear wheels swing)",
+      "kind": "steering",
+      "where": {"book": "6188504", "page": 85, "step": null},
+      "action": "turn",
+      "control": {"part": "32270.dat", "index": 508, "at": [519.6, -90.0, 301.4], "name": "lower rear knob gear (rear steering)"},
+      "must_move": [
+        {"part": "55981.dat", "index": 597, "at": [449.6, -50.0, 231.4], "name": "rear wheel rim, one side"},
+        {"part": "55981.dat", "index": 601, "at": [449.6, -50.0, 371.4], "name": "rear wheel rim, other side"}
+      ],
+      "must_stay": [
+        {"part": "32525.dat", "index": 337, "at": [269.6, -30.0, 241.4], "name": "chassis side beam"},
+        {"part": "55981.dat", "index": 603, "at": [169.6, -50.0, 211.4], "name": "front wheel rim"}
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-05",
+      "confirmed_by": "confirmer-05",
+      "notes": "confirmer-05 (2026-12-04): confirmed. Page 85 right middle pairs a turning arrow at the rear gear with a driving-away arrow, like the cab steering picture above it. Chain checked: gear 508, axle 421, connector 412, hub 410, ball joint 411 between bushes 404/405 on the tie bar, steering blocks 406/407 carrying wheel pins 596/600. | Traced by tracer-05 (2026-12-04): gear 508 and connector 412 are both keyed on axle 421, in the handlersteering sub-model with ball joint 411, between the rear rims; the linkage past connector 412 was not followed pin by pin. Gear 507 is the boom lift (row 03). Weak page evidence: the arrow on page 85 right middle can also be read as rolling. No selector. | Earlier notes: UNTRACEABLE: rear steering. The part-library geometry puts the lower rear gear 508 [519.6,-90,301.4] on axle 421 (Axle 8 with Stop, centre [459.6,-90,301.4], reaching x 379.6 to 539.6), and 421 belongs to the handlersteering sub-model with the ball joint 411 and cross block 415, so 508 is a candidate for the steering knob. But row 03 gives 508 to the boom, page 85's right-middle picture could equally show only rolling, and I could not settle it from the build steps (pages 73 to 81 show the handler body, not the gear ends), so no part is named. Earlier notes: Demo page 85 (right middle picture: turning arrow near the rear wheel and the machine driving off). The rear steering linkage is the handlersteering sub-model around x=409 to 470, z=301. I could not tell from the picture which axle end is the hand knob (rear gears at x=519.6 or the axle ends of that linkage), so no parts are named. checker-G: still null. Page 85 right-middle picture shows an arrow on a rear wheel that reads as rolling or steering; the book does not say which."
+    },
+    {
+      "id": "42062-1/03",
+      "what": "Turning a knob at the back of the reach stacker raises and lowers the boom",
+      "kind": "linear actuator",
+      "where": {"book": "6188504", "page": 85, "step": null},
+      "action": "turn",
+      "control": {"part": "32270.dat", "index": 507, "at": [519.6, -170.0, 301.4], "name": "upper rear knob gear (boom lift)"},
+      "must_move": [
+        {"part": "18940.dat", "index": 510, "at": [270.5, -253.6, 299.4], "name": "boom outer section"},
+        {"part": "18942.dat", "index": 511, "at": [108.9, -355.5, 299.4], "name": "boom extension section"},
+        {"part": "4519.dat", "index": 546, "at": [-97.5, -448.1, 299.4], "name": "axle at the boom tip"}
+      ],
+      "must_stay": [
+        {"part": "32525.dat", "index": 337, "at": [269.6, -30.0, 241.4], "name": "reach stacker chassis beam"},
+        {"part": "55981.dat", "index": 603, "at": [169.6, -50.0, 211.4], "name": "front wheel rim"}
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W3-04",
+      "confirmed_by": "reader-W4-03",
+      "notes": "reader-W4-03 (2026-12-04): confirmed. Page 85 bottom left shows the boom raising with the rear knob arrow. Gear 507, worm 447, 20 tooth 443, axle 433, cranks, links 439/440, axle 545 into the boom housing, pivot axle 509. | reader-W3-04 (2026-12-04): fixed, needs a second reader. The lift knob is the UPPER gear 507: axle 444, worm 447, 20 tooth gear 443 on axle 433, cranks 434/438, beam 436, links 439/440, axle 545 in a hole of boom housing 510, which pivots on axle 509. The lower gear 508 is on the steering axle (row 02). Page 85 bottom left is the boom raise (ghost boom lowered), not the spreader tipping. | Earlier notes: Demo page 85 (bottom left picture). Two gears sit at the back (index 507 above, 508 below); I assigned lift to the lower one and extend to the upper one by position only, and the two could be swapped. checker-G: left draft. The demo on page 85 pairs the boom raise (curled arrow at the boom base) with the extension double arrow in the bottom-middle picture; the bottom-left picture shows the spreader head tipping, so this row and row 04 may cite the wrong picture, and the spreader tilt may be a function nobody listed. I could not trace gears 507 and 508 through the build pages 64 to 81 to the rack or the boom pivot, so lift versus extend (and the tilt) is unsettled. reader-W1-05, not confirmed: I could not settle the pairing either. The two rear gears sit on different axles: the upper 507 [519.6,-170,301.4] is on axle 444 (Axle 6, centre [479.6,-170,301.4]) inside the armbase sub-model (the boom base), the lower 508 is on axle 421 inside the handlersteering sub-model. That fits 507 for the boom and 508 for steering, not for two boom functions, so row 03 (control 508) is probably wrong and row 04 (control 507) may be the boom lift; boom extension would then be one of the side axle ends 341 or 469 at x 149.6. No pinion gear for racks 510 and 511 shows up in the listing, which I also could not explain. Left draft. reader-W2-09 (2026-12-03), left draft: re-read page 85. Bottom left picture shows the spreader tipping with a turning arrow at the rear; bottom middle shows the boom raising (curled arrow at its base) with the in and out double arrow. Four rear knobs (boom lift, boom extend, spreader tilt, steering) cannot be matched to 507 or 508 without tracing the build pages; not done."
+    },
+    {
+      "id": "42062-1/04",
+      "what": "Pulling the end of the boom by hand slides it out and back",
+      "kind": "linkage",
+      "where": {"book": "6188504", "page": 85, "step": null},
+      "action": "turn",
+      "control": {"part": "18942.dat", "index": 511, "at": [108.9, -355.5, 299.4], "name": "boom extension section, pulled by hand"},
+      "must_move": [
+        {"part": "18942.dat", "index": 511, "at": [108.9, -355.5, 299.4], "name": "boom extension section"},
+        {"part": "32348.dat", "index": 544, "at": [10.0, -448.9, 299.4], "name": "liftarm at the boom tip"}
+      ],
+      "must_stay": [
+        {"part": "18940.dat", "index": 510, "at": [270.5, -253.6, 299.4], "name": "boom outer section"},
+        {"part": "32525.dat", "index": 337, "at": [269.6, -30.0, 241.4], "name": "reach stacker chassis beam"}
+      ],
+      "status": "draft",
+      "drafted_by": "reader-W3-04",
+      "confirmed_by": "",
+      "notes": "HAND MOVED: confirmer-05 (2026-12-04): HAND MOVED per the earlier trace (no pinion in the file); left draft because the control is also a must_move part. Open point: page 85 bottom middle also draws a curved arrow at the boom base, so the real set may have a gear for this that the file lacks. | Earlier notes: Lead: demoted, the control is also a must_move part so the row tests nothing. reader-W4-03 (2026-12-04): confirmed. Page 85 bottom middle has the in and out arrow. Book pages 68 to 74 (steps 72 to 87) slide the rack into the housing with no pinion, and the file has no gear on it. | reader-W3-04 (2026-12-04): fixed, needs a second reader. No knob drives the extension: the only two rear knobs are 507 (lift) and 508 (steering), and the file has no gear on either rack. The inner section 511 slides in housing 510 by hand. Page 85 bottom middle shows the in and out arrow; it also draws a curved arrow at the boom base that I read as the lift, not as a knob for the extension. The second reader should check that. | Earlier notes: Demo page 85 (bottom middle picture, double arrow along the boom and a turning arrow at its base). See row 03 about which rear gear does which job. checker-G: left draft for the same reason as row 03 (gear 507 versus 508 unproven). Also note the boom beams in must_move for row 03 are racks, which is only right if lift moves them. reader-W1-05, not confirmed: I could not settle the pairing either. The two rear gears sit on different axles: the upper 507 [519.6,-170,301.4] is on axle 444 (Axle 6, centre [479.6,-170,301.4]) inside the armbase sub-model (the boom base), the lower 508 is on axle 421 inside the handlersteering sub-model. That fits 507 for the boom and 508 for steering, not for two boom functions, so row 03 (control 508) is probably wrong and row 04 (control 507) may be the boom lift; boom extension would then be one of the side axle ends 341 or 469 at x 149.6. No pinion gear for racks 510 and 511 shows up in the listing, which I also could not explain. Left draft. reader-W2-09 (2026-12-03), left draft: re-read page 85. Bottom left picture shows the spreader tipping with a turning arrow at the rear; bottom middle shows the boom raising (curled arrow at its base) with the in and out double arrow. Four rear knobs (boom lift, boom extend, spreader tilt, steering) cannot be matched to 507 or 508 without tracing the build pages; not done."
+    },
+    {
+      "id": "42062-1/05",
+      "what": "Turning a knob rotates the container spreader at the end of the boom",
+      "kind": "gear train",
+      "where": {"book": "6188504", "page": 85, "step": null},
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-G",
+      "confirmed_by": "",
+      "notes": "UNTRACEABLE: page 85 bottom right shows a large curved arrow at the end of the spreader and small arrows closing in. No gear exists in the spreader, and axle ends 341 and 469 only carry side-frame beams (341 to 338 and 342, 469 to 466 and 470), so they are not shown to be knobs. The large arrow may be the claw lever of row 06 and not a separate turn. (tracer-05, 2026-12-04) | Earlier notes: UNTRACEABLE: Spreader turn. Page 85 bottom right picture shows the spreader turning and its arms closing with no knob marked. The side axle ends 341 [149.6,-110,251.4] and 469 [149.6,-110,351.4] are the only free hand ends left once the two rear gears are taken, but I could not tell which does which (or whether one feeds the boom extension), so no part is named. Earlier notes: Demo page 85 (bottom right picture, the spreader turning above a container). The spreader is the handlergrabber sub-model near x=-100 to -160, y=-390, z=300. The hand knob is probably one of the side axle ends (index 341 or 469, at x=149.6, z=251.4 and 351.4) but I could not match it to a step, so no parts are named. checker-G: still null. Page 85 bottom-right picture shows the spreader turning and its arms closing, with no knob marked."
+    },
+    {
+      "id": "42062-1/06",
+      "what": "Turning a knob closes and opens the spreader arms so they grip a container",
+      "kind": "linkage",
+      "where": {"book": "6188504", "page": 85, "step": null},
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-G",
+      "confirmed_by": "",
+      "notes": "UNTRACEABLE: the claws are hand linkage in handlergrabberclaw (parts 568 to 585; axle 574 with cranks 575 and 576, axle 580 with liftarms 582 and 583). No gear drives it, and the page 85 picture is too small to say which of these the hand moves. Axle ends 341 and 469 lead only to side-frame beams. (tracer-05, 2026-12-04) | Earlier notes: UNTRACEABLE: Spreader grip. Page 85 bottom right picture shows the spreader turning and its arms closing with no knob marked. The side axle ends 341 [149.6,-110,251.4] and 469 [149.6,-110,351.4] are the only free hand ends left once the two rear gears are taken, but I could not tell which does which (or whether one feeds the boom extension), so no part is named. Earlier notes: Demo page 85 (bottom right picture, small arrows pointing in on the spreader). The claws are the handlergrabberclaw sub-model. The hand knob is probably the other of the two side axle ends (index 341 or 469) but I could not tell, so no parts are named. checker-G: still null (see row 05)."
+    }
+  ]
+}

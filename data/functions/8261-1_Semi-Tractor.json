@@ -1,0 +1,80 @@
+{
+  "set": "8261-1_Semi-Tractor",
+  "model": "models/omr/8261-1_Semi-Tractor.mpd",
+  "title": "Rally Truck, Semi-Tractor B-model",
+  "books": {
+    "4548627": "Semi-Tractor, B-model book for 8261"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "8261-1_Semi-Tractor/01",
+      "what": "Turning the grey post behind the cab steers the front wheels through knob and bevel gears",
+      "kind": "steering",
+      "where": {
+        "book": "4548627",
+        "page": 12,
+        "step": 18
+      },
+      "action": "turn",
+      "control": {
+        "part": "59443.dat",
+        "index": 55,
+        "at": [
+          0.0,
+          -40.0,
+          -120.0
+        ],
+        "name": "grey axle joiner post behind the cab"
+      },
+      "must_move": [
+        {
+          "part": "56145.dat",
+          "index": 185,
+          "at": [
+            110.0,
+            40.0,
+            -200.0
+          ],
+          "name": "front wheel rim, right"
+        },
+        {
+          "part": "56145.dat",
+          "index": 188,
+          "at": [
+            -110.0,
+            40.0,
+            -200.0
+          ],
+          "name": "front wheel rim, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 5,
+          "at": [
+            -20.0,
+            0.0,
+            -140.0
+          ],
+          "name": "11-long frame beam"
+        },
+        {
+          "part": "56145.dat",
+          "index": 190,
+          "at": [
+            -110.0,
+            40.0,
+            80.0
+          ],
+          "name": "rear wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W3-04",
+      "confirmed_by": "reader-W4-01",
+      "notes": "reader-W3-04 (2026-12-04): fixed, needs a second reader. Control moved from buried gear 57 to the post a hand can reach: the axle joiner 55 standing behind the cab (page 11 step 16). Traced: joiner 55, axle 53, knob gear 58 meshing knob gear 59 (page 12 step 18), axle 56, gear 57, 20 tooth 82, axle 72, crank 73 whose pin is in tie beam 75; the wheel hubs 64 and 65 pivot at z -200 and join the tie beam at z -240. No demo arrow, so the second reader should check that the post is the intended knob. | Earlier notes: No demo picture. Page 12 step 17 puts the black gear on its vertical axle; page 16 step 21 adds the tan 20 tooth double bevel (index 82). The knob gears (index 58 and 59) and the same front-axle sub-model as the Rally Truck follow. Same reading as the Rally Truck row: the gear train to the front wheels was traced by part type and position, not step by step. checker-V: Not traced. Page 12 step 17 was not checked against the parts, and the chain to the front wheels is unverified. Left draft. reader-W1-07 left this draft after viewing book 4548627 pages 10 to 18 (contact sheet): page 12 step 17 puts the black gear on its vertical axle and page 16 step 21 puts the tan 20 tooth beside it. In the listing 12 tooth double bevel 57 (0,-20,-160) and 20 tooth double bevel 82 (0,-20,-200) are 40 LDU apart on parallel vertical axles, the right distance for that pair to mesh. Not checked: the link from 82's axle 72 through the front axle sub-model (arm 73, beams 74, 75, stubs 66, 69) to the two front rims. Also the knob gears 58 and 59 are a second path (axle 53 ends in joiner 55 at y -40 with nothing above it), so the chain is not only bevels. | reader-W2-06 (2026-12-03): left draft, not confirmed. Checked the first links in the listing: gear 57 (12 tooth double bevel at 0,-20,-160, axle 56 Axle 3 spans y -30 to 30) and gear 82 (20 tooth double bevel at 0,-20,-200, axle 72 Axle 6 spans y -50 to 70) are 40 LDU apart on parallel vertical axles, the right mesh distance for 12 plus 20 teeth. What happens at the bottom of axle 72 (y 40 to 70, beams 73, 74, 63 near it) and how that turns the stub axles 66/69 and the front rims 185/188 is still not traced, and the knob gears 58/59 are a second path. No demo picture exists, as noted. | reader-W4-01 (2026-12-04): confirmed. Pages 11, 12 and 31 to 33 viewed; the grey post stands behind the cab in the finished model. 55, knobs 58/59, 57, 82, axle 72, crank 73, tie beam 75, knuckles 64/65 holding the wheel axles. No demo arrow."
+    }
+  ]
+}

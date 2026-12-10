@@ -1,0 +1,193 @@
+{
+  "set": "8464-1",
+  "title": "Pneumatic Wheel Loader",
+  "books": {
+    "4163343": "The only book (100 pages); the main model is steps 1 to 44 on pages 4 to 49, the rest are alternate models and a motor add-on"
+  },
+  "not_in_file": "Nothing needed is missing.",
+  "model": "models/omr/8464-1.mpd",
+  "functions": [
+    {
+      "id": "8464-1/01",
+      "what": "The drive shaft joins the two differentials, so turning it drives both axles (four wheel drive)",
+      "kind": "differential",
+      "where": {
+        "book": "4163343",
+        "page": 15,
+        "step": 13
+      },
+      "action": "turn",
+      "control": {
+        "part": "4019.dat",
+        "index": 70,
+        "at": [
+          -125.0,
+          110.0,
+          -420.0
+        ],
+        "name": "16 tooth gear on the drive shaft"
+      },
+      "must_move": [
+        {
+          "part": "6573.dat",
+          "index": 15,
+          "at": [
+            -125.0,
+            150.0,
+            -320.0
+          ],
+          "name": "rear differential case"
+        },
+        {
+          "part": "6573.dat",
+          "index": 95,
+          "at": [
+            -125.0,
+            150.0,
+            -680.0
+          ],
+          "name": "front differential case"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "3702.dat",
+          "index": 0,
+          "at": [
+            -155.0,
+            140.0,
+            -200.0
+          ],
+          "name": "rear frame brick 1 x 8"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "reader-W3-04",
+      "confirmed_by": "",
+      "notes": "confirmer-05 (2026-12-04): not confirmed. The gear mesh from 70 to both differentials checks out (front pair 41.2 LDU apart), but page 15 step 13 only adds a 6 long axle (no arrow or demo, and it is not an axle of the traced drive line), so the cited page does not show this function. Lead to decide whether it stays. | reader-W3-04 (2026-12-04): fixed, needs a second reader. Control moved from one rear rim (an open differential lets that turn only the opposite wheel) to a gear on the shaft between the axles, and the movers are now the two differential cases, which must turn with it. Page changed to 15 (step 13), where the two chassis ends are joined by the shaft and universal joint. Traced: gear 70, axle 68, universal joint 69, axle 86, joiner 91, axle 128, crown 132, gear 126, front differential 95; and gear 70, gear 22, crown 31, gear 8, rear differential 15. No demo arrow. | Earlier notes: Step 3 (page 5) builds the first differential 15 (z -320) and the front one 95 (z -680) is built the same way later; a driveshaft with gears 22, 31, 70, 126, 132 joins them. Both differentials were seen in the parts listing and the wheel pairs sit on them, but the shaft between them was not followed step by step, and the page is the first differential only. No demo arrow. reader-W1-07 traced the drive in the parts listing by position: rear differential 15 (z -320) meshes 16 tooth gear 8 (z -360, 40 LDU) whose axle carries 24 tooth crown 31, which turns 16 tooth gear 22 (z -422); gear 22 meshes 16 tooth 70 (y 110, 40 LDU above); axle 68, universal joint 69 (z -500), axles 77/90/145, offset joiner 91 and axle 128 carry it forward to 24 tooth crown 132 (z -650), which turns 16 tooth gear 126, which meshes the front differential 95 (z -680). The wheel rims 590 and 592 sit on that differential. Page 5 step 3 shows only the rear differential being built (no demo arrow for four wheel drive); the front is built the same way later. Codex audit 2026-12-03 (read-only, LDraw geometry): turning one rear rim (586) alone can send all motion into the opposite rim through the open differential; the row needs both rear wheels turned together or one held. Demoted to draft by the lead; a new reader must confirm. | reader-W4-02 (2026-12-04): checked, not confirmed. The parts named are joined as described, but page 15 step 13 only builds the drive line: no arrow, demo or knob points it out, and gear 70 is an inside gear that nobody is shown turning. Suggest the lead decides whether this is a function at all. Also the front 16 tooth gear 126 sits 41.2 LDU from differential 95 (rear pair is exactly 40)."
+    },
+    {
+      "id": "8464-1/02",
+      "what": "Turning the steering wheel in the cab steers the loader",
+      "kind": "steering",
+      "where": {
+        "book": "4163343",
+        "page": 27,
+        "step": 26
+      },
+      "action": "turn",
+      "control": {
+        "part": "2819.dat",
+        "index": 300,
+        "at": [
+          -125.0,
+          -45.0,
+          -540.0
+        ],
+        "name": "steering wheel in the cab"
+      },
+      "must_move": [
+        {
+          "part": "2996.dat",
+          "index": 590,
+          "at": [
+            5.0,
+            150.0,
+            -680.0
+          ],
+          "name": "front wheel rim"
+        },
+        {
+          "part": "32030.dat",
+          "index": 578,
+          "at": [
+            -125.0,
+            170.0,
+            -787.0
+          ],
+          "name": "bucket"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "3702.dat",
+          "index": 0,
+          "at": [
+            -155.0,
+            140.0,
+            -200.0
+          ],
+          "name": "rear frame brick 1 x 8"
+        },
+        {
+          "part": "2996.dat",
+          "index": 586,
+          "at": [
+            -260.0,
+            150.0,
+            -320.0
+          ],
+          "name": "rear wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W3-04",
+      "confirmed_by": "reader-W4-02",
+      "notes": "reader-W3-04 (2026-12-04): fixed, needs a second reader. Page changed to 27 (step 26), where the cab unit is lowered onto the 40 tooth gear at the centre joint (steps on pages 25 to 27 build it). This is hinge steering: 40 tooth gear 228 is on axle 168, keyed to liftarm 169 on the front half; 8 tooth 277 on the rear half walks round it, driven by axle 276, 8 tooth 278 and bevel 304 on the steering wheel axle 298. The second reader should check the 304 to 278 pair: they sit 20 LDU apart on parallel axes, which is tighter than usual for these two parts. The tall column at z -400 (axles 264/266) is a second input to the same 40 tooth gear through 8 tooth 236 and 16 tooth 312. | Earlier notes: Page 49 (the function picture) shows the bucket tilting and the loader with the steering wheel; whether this is hinge steering (front half swings) or axle steering was not worked out from the pictures, so the front half is listed as what moves. Linkage from the wheel 300 (gear 304 and 8 tooth gears 277/278) was not traced. [checker-AB] Checked: page 49 shows the bucket tilt, two valve lever insets, the pneumatic diagram and the lift arms; it shows no steering. Page cited is wrong for steering; no page with a steering arrow found, so the function itself is unconfirmed. Also the bucket is not what a steering wheel moves directly. reader-W1-07 left this draft: page 49 and 48 show no steering, so the page is still wrong and no steering page was found. The drive shaft has a universal joint 69 at z -500 with changeover catches 51 and 52 beside it, which hints that the loader may steer by hinging in the middle, but I did not trace it. Steering wheel 300 is at the cab (-125,-45,-540). [reader-W2-03] Left draft, not confirmed. Looked at book 4163343 pages 46 to 54 at contact-sheet size and page 49 full size: page 48 shows pumping the pump 30 to 35 times, page 49 shows the bucket tilt, the two valve levers, the pneumatic diagram and the lift arms. No arrow or picture on them shows steering, so the cited page does not show the function and I found no other. Wheel 300 to the wheels was not traced either. | reader-W4-02 (2026-12-04): confirmed. Pages 25 to 27 build the cab unit and set it on the 40 tooth gear; no steering arrow. 12 tooth bevel 304 sits beside 8 tooth 278 as in the page 26 step 6 picture; 278, axle 276 and 277 turn together and 277 is 60 LDU from 40 tooth 228, which is keyed through axle 168 to liftarm 169 on the front half. So the front half swings against the rear."
+    },
+    {
+      "id": "8464-1/03",
+      "what": "Moving the left valve lever raises or lowers the loader arms (bucket lift) with the air from the tank",
+      "kind": "pneumatics",
+      "where": {
+        "book": "4163343",
+        "page": 49,
+        "step": null
+      },
+      "action": "air",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-AB",
+      "confirmed_by": "",
+      "notes": "Page 49 shows the arms and bucket raised with a pneumatic circuit inset. The model has two valves (levers 405 and 413) and three cylinders (201, 205 and 209), but I could not tell from the hose runs which valve works which cylinder. Left unscored. [checker-AB] Checked: page 49 shows lift (ghosted arm positions) and both lever insets. Cylinders by position: 201 and 205 (x -45 and -205, z -550) are the pair of arm cylinders, 209 (x -125, z -634) is the single bucket cylinder. Levers: 405 at x -175 and 413 at x -75. Which lever feeds which cylinder not found; left null. reader-W1-07: NO PART: the book draws the hoses between valves and cylinders (pages 13 to 18) but the LDraw file has no hose parts at all, so which valve lever works which cylinder cannot be read from the file. Levers 405 (x -175) and 413 (x -75) and cylinders 201, 205 (arm pair at z -550) and 209 (bucket, z -634) are all present. The words left lever and right lever in the row were the drafter's reading, not something page 49 states."
+    },
+    {
+      "id": "8464-1/04",
+      "what": "Moving the right valve lever tilts the bucket",
+      "kind": "pneumatics",
+      "where": {
+        "book": "4163343",
+        "page": 49,
+        "step": null
+      },
+      "action": "air",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-AB",
+      "confirmed_by": "",
+      "notes": "Same page and reason as the lift row: valve to cylinder pairing not traced. reader-W1-07: NO PART: the book draws the hoses between valves and cylinders (pages 13 to 18) but the LDraw file has no hose parts at all, so which valve lever works which cylinder cannot be read from the file. Levers 405 (x -175) and 413 (x -75) and cylinders 201, 205 (arm pair at z -550) and 209 (bucket, z -634) are all present. The words left lever and right lever in the row were the drafter's reading, not something page 49 states."
+    },
+    {
+      "id": "8464-1/05",
+      "what": "Pressing the pump knob on top fills the air tank",
+      "kind": "pneumatics",
+      "where": {
+        "book": "4163343",
+        "page": 48,
+        "step": 44
+      },
+      "action": "air",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-AB",
+      "confirmed_by": "",
+      "notes": "Page 48 shows a hand pressing the black pump knob 30 to 35 times. The pump piston 431 sits at the middle of the roof (z -320). Nothing else moves visibly, so there is no must-move part; left unscored. [checker-AB] Control candidate (not entered, the checker needs a must_move part and none exists): page 48 shows the hand pressing the black knob 30 to 35 times, and 2799 (piston with large knob handle, over pump 2 x 2 x 4 cylinder 427) is that knob. Left null: no must_move part (the air goes into the tank 488 to 490) and I am not the drafter. reader-W1-07: UNTRACEABLE as a scored row: page 48 (viewed) shows the hand pressing the black knob 30 to 35 times; the knob is 2799 at (-125,-116,-320) on pump cylinder 427, but nothing visible moves except the knob itself, and the key needs a must_move part. Control stays null."
+    }
+  ]
+}

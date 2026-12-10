@@ -1,0 +1,4128 @@
+{
+ "measured": "2026-12-04 17:49",
+ "commit": "557e73a",
+ "sets": 178,
+ "model_files": 235,
+ "confirmed": 477,
+ "drafts_not_scored": 101,
+ "confirmed_without_a_part_to_work": 9,
+ "count": {
+  "works": 232,
+  "partly": 47,
+  "no": 189
+ },
+ "results": [
+  {
+   "id": "41999-1/01",
+   "what": "Turning a road wheel by hand (or the remote driving the motor) turns all four wheels and drives the truck along",
+   "turned": "hinge 32123b/3713+ \u2194 32269/44772+",
+   "pieces_moved": 25,
+   "result": "partly",
+   "why": "did not move: rear right tyre, rear left tyre",
+   "model": "models/omr/41999-1.mpd"
+  },
+  {
+   "id": "41999-1/02",
+   "what": "Turning the remote's steering wheel steers the front wheels (and the rear ones, the file has a steering rack at each end)",
+   "turned": "hinge 42003 \u2194 32034/32270",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/41999-1.mpd"
+  },
+  {
+   "id": "41999-1/04",
+   "what": "Turning the red switch knob in the cab runs the winch motor, which pays the cable out and winds it back in at the front bumper",
+   "turned": "hinge 11954/2412b+ \u2194 32269",
+   "pieces_moved": 4,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/41999-1.mpd"
+  },
+  {
+   "id": "42000-1/01",
+   "what": "Turning a rear wheel by hand spins the V8 engine, so the eight pistons pump up and down",
+   "result": "no",
+   "why": "the control is held solid: the engine finds no joint that turns it",
+   "model": "models/omr/42000-1.mpd"
+  },
+  {
+   "id": "42004-1/01",
+   "what": "Turning the knob above the front arms lifts and lowers the loader arms and bucket",
+   "turned": "hinge 32184/32250+ \u2194 32123b/4716+",
+   "pieces_moved": 8,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42004-1.mpd"
+  },
+  {
+   "id": "42004-1/02",
+   "what": "Turning the knob on the backhoe raises and lowers the backhoe boom",
+   "turned": "slider 42003 \u2194 3713/4716+",
+   "pieces_moved": 9,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42004-1.mpd"
+  },
+  {
+   "id": "42004-1/03",
+   "what": "Turning the gear at the elbow of the backhoe swings the outer arm and its bucket in and out",
+   "turned": "hinge 32525 \u2194 32270/33299+",
+   "pieces_moved": 8,
+   "result": "partly",
+   "why": "moved but should stay still: backhoe boom beam",
+   "model": "models/omr/42004-1.mpd"
+  },
+  {
+   "id": "42004-1/04",
+   "what": "Turning the gear at the loader arm tilts the loader bucket",
+   "turned": "hinge 10928/32017+ \u2194 32123b/32270+",
+   "pieces_moved": 5,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42004-1.mpd"
+  },
+  {
+   "id": "42004-1_Telehandler/01",
+   "what": "Turning the gear on top of the cab steers the rear wheels",
+   "turned": "slider 30663/32013+ \u2194 32270/3713",
+   "pieces_moved": 8,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42004-1_Telehandler.mpd"
+  },
+  {
+   "id": "42004-1_Telehandler/02",
+   "what": "Turning the knob on the side of the loader opposite the cab raises and lowers the loader arms",
+   "turned": "slider 30663/32013+ \u2194 10928/32270+",
+   "pieces_moved": 12,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42004-1_Telehandler.mpd"
+  },
+  {
+   "id": "42006-1/01",
+   "what": "Raising the main boom with its big actuator lifts the whole arm and grab",
+   "turned": "hinge 32009/32140+ \u2194 32269/32270+",
+   "pieces_moved": 58,
+   "result": "works",
+   "why": "",
+   "setting": "with gear shift 2 in position 1",
+   "model": "models/omr/42006-1.mpd"
+  },
+  {
+   "id": "42006-1/02",
+   "what": "Extending the second actuator swings the dipper arm and grab in and out",
+   "turned": "hinge 32009/32140+ \u2194 32269/32270+",
+   "pieces_moved": 58,
+   "result": "works",
+   "why": "",
+   "setting": "with gear shift 2 in position 1",
+   "model": "models/omr/42006-1.mpd"
+  },
+  {
+   "id": "42006-1/03",
+   "what": "Turning the grab actuator opens and closes the grab claws",
+   "turned": "actuator drive 92694/92697 \u2194 6589/92695",
+   "pieces_moved": 30,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42006-1.mpd"
+  },
+  {
+   "id": "42020-1/01",
+   "what": "Turning one rotor by hand spins the other rotor too, because bevel gears and a long axle link them",
+   "turned": "hinge 87408 \u2194 32270/3713+",
+   "pieces_moved": 3,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42020-1.mpd"
+  },
+  {
+   "id": "42020-1/02",
+   "what": "Turning the other rotor by hand spins the first rotor too (the link works both ways)",
+   "turned": "hinge 87408 \u2194 32123b/3713+",
+   "pieces_moved": 3,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42020-1.mpd"
+  },
+  {
+   "id": "42020-1_Single-Rotor-Helicopter/01",
+   "what": "Turning the black gear on the side of the body spins the main rotor",
+   "turned": "hinge 87408 \u2194 32270/3713",
+   "pieces_moved": 2,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42020-1_Single-Rotor-Helicopter.mpd"
+  },
+  {
+   "id": "42021-1/01",
+   "what": "Turning the handlebar steers both skis left and right",
+   "turned": "hinge 14720/32039+ \u2194 32016/3713+",
+   "pieces_moved": 10,
+   "result": "partly",
+   "why": "The simulation first moved steering link, right after a blocking collision",
+   "model": "models/omr/42021-1.mpd"
+  },
+  {
+   "id": "42021-1/02",
+   "what": "Turning the track gears at the back runs the rubber track around",
+   "turned": "hinge 41239 \u2194 87407",
+   "pieces_moved": 2,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42021-1.mpd"
+  },
+  {
+   "id": "42021-1/03",
+   "what": "Pushing down on the body compresses the front shock absorbers",
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42021-1.mpd"
+  },
+  {
+   "id": "42021-1_Snow-Motorcycle/01",
+   "what": "Turning the handlebar steers the front ski on its shock absorber fork",
+   "turned": "hinge 32140/92907 \u2194 32016/32184+",
+   "pieces_moved": 5,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42021-1_Snow-Motorcycle.mpd"
+  },
+  {
+   "id": "42021-1_Snow-Motorcycle/02",
+   "what": "Turning the track gears runs the rubber track around",
+   "turned": "hinge 32054/32525+ \u2194 87407",
+   "pieces_moved": 2,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42021-1_Snow-Motorcycle.mpd"
+  },
+  {
+   "id": "42021-1_Snow-Motorcycle/03",
+   "what": "Pushing down on the body compresses the rear shock absorber between the body and the track unit",
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42021-1_Snow-Motorcycle.mpd"
+  },
+  {
+   "id": "42022-1/01",
+   "what": "Turning a rear wheel by hand spins the V6 engine, so the six pistons pump",
+   "turned": "hinge 2850/32013+ \u2194 15413/32123b+",
+   "pieces_moved": 19,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42022-1.mpd"
+  },
+  {
+   "id": "42022-1_Rally-Racer/01",
+   "what": "Turning a rear wheel by hand spins the engine at the back, so its six pistons pump",
+   "turned": "hinge 32013/32014+ \u2194 15413/32270+",
+   "pieces_moved": 17,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42022-1_Rally-Racer.mpd"
+  },
+  {
+   "id": "42023-1_Dump-Truck/01",
+   "what": "Turning the crosswise axle behind the cab tips the dump bed up and down through a bevel gear and a linear actuator",
+   "turned": "hinge 3023/32039+ \u2194 32198/3713+",
+   "pieces_moved": 15,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42023-1_Dump-Truck.mpd"
+  },
+  {
+   "id": "42023-1_Dump-Truck/02",
+   "what": "Turning the black knob on the cab roof steers the front wheels",
+   "turned": "hinge 32524 \u2194 32123b/32270+",
+   "pieces_moved": 9,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42023-1_Dump-Truck.mpd"
+  },
+  {
+   "id": "42023-1_Excavator/01",
+   "what": "Turning the sprocket wheel at the back of the left track drives the left track",
+   "turned": "hinge 41239 \u2194 87407",
+   "pieces_moved": 2,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42023-1_Excavator.mpd"
+  },
+  {
+   "id": "42023-1_Excavator/02",
+   "what": "Turning a knob rotates the whole upper body on the turntable",
+   "turned": "turntable drive 14720/32184+ \u2194 10928/3713+",
+   "pieces_moved": 33,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42023-1_Excavator.mpd"
+  },
+  {
+   "id": "42023-1_Excavator/03",
+   "what": "Turning a knob at the back of the cab raises and lowers the boom (the long red arm next to the cab)",
+   "turned": "hinge 87082 \u2194 59443/6589",
+   "pieces_moved": 12,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42023-1_Excavator.mpd"
+  },
+  {
+   "id": "42023-1_Wheel-Loader/01",
+   "what": "Turning the lower black knob behind the cab raises and lowers the lift arms and bucket",
+   "turned": "hinge 32009/32140+ \u2194 32123b/32270+",
+   "pieces_moved": 15,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42023-1_Wheel-Loader.mpd"
+  },
+  {
+   "id": "42023-1_Wheel-Loader/02",
+   "what": "Turning the upper black knob on top of the cab steers the loader by bending it at the middle hinge",
+   "turned": "hinge 32009/32140+ \u2194 10928/32123b+",
+   "pieces_moved": 17,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42023-1_Wheel-Loader.mpd"
+  },
+  {
+   "id": "42024-1/01",
+   "what": "With the selector set one way, turning the black gear on the side of the chassis swings the red arm that lifts the blue container up and over the back of the truck",
+   "turned": "hinge 32000/32009+ \u2194 32270/3713+",
+   "pieces_moved": 5,
+   "result": "no",
+   "why": "nothing it should move moved: red lifting arm beam 7 (left), blue container beam 15",
+   "model": "models/omr/42024-1.mpd"
+  },
+  {
+   "id": "42024-1/02",
+   "what": "With the selector set the other way, turning the black gear on the side of the chassis swings the red support legs at the back of the truck down to the ground",
+   "turned": "hinge 32000/32009+ \u2194 32270/3713+",
+   "pieces_moved": 5,
+   "result": "no",
+   "why": "nothing it should move moved: red rear support leg, left (bent beam 4 x 6), red rear support leg, right (bent beam 4 x 6)",
+   "model": "models/omr/42024-1.mpd"
+  },
+  {
+   "id": "42024-1/03",
+   "what": "Turning the yellow knob on the side of the chassis switches the roof crank between lifting the container and swinging the support legs",
+   "turned": "hinge 32000/32009+ \u2194 32039/59443+",
+   "pieces_moved": 4,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42024-1.mpd"
+  },
+  {
+   "id": "42024-1/04",
+   "what": "Turning the black gear on the cab roof steers the front wheels",
+   "turned": "hinge 32000/32009+ \u2194 32072/32269+",
+   "pieces_moved": 7,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42024-1.mpd"
+  },
+  {
+   "id": "42026-1/01",
+   "what": "Rolling the car backwards on its rear wheels winds the built-in pull-back motor, and letting go drives both rear wheels forward",
+   "turned": "hinge 11946/11947+ \u2194 6536",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42026-1.mpd"
+  },
+  {
+   "id": "42029-1/01",
+   "what": "With the selector in position 1, turning the crank gear reels the winch cable in and out",
+   "turned": "hinge 32140/32278+ \u2194 32123a/32198+",
+   "pieces_moved": 14,
+   "result": "partly",
+   "why": "The simulation first moved 24 tooth winch drum gear after a blocking collision",
+   "setting": "with gear shift 1 in position -1",
+   "model": "models/omr/42029-1.mpd"
+  },
+  {
+   "id": "42029-1/02",
+   "what": "With the selector in position 2, turning the crank gear tilts the pickup bed up and down",
+   "turned": "hinge 32140/32278+ \u2194 32123a/32198+",
+   "pieces_moved": 27,
+   "result": "no",
+   "why": "The simulation first moved bed floor panel, front (sub 093), bed side panel, left (sub 096), bed side panel, right (sub 096) after a blocking collision",
+   "setting": "with gear shift 1 in position 1",
+   "model": "models/omr/42029-1.mpd"
+  },
+  {
+   "id": "42031-1/01",
+   "what": "Turning the black gear at the back of the boom base drives a worm gear that raises and lowers the boom",
+   "turned": "hinge 32056/32123b+ \u2194 32123b/32270+",
+   "pieces_moved": 5,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42031-1.mpd"
+  },
+  {
+   "id": "42031-1_Tow-Truck/01",
+   "what": "Turning the black gear on top of the spring column raises and lowers the tow boom",
+   "turned": "hinge 11478/32013+ \u2194 32123a/32270+",
+   "pieces_moved": 8,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42031-1_Tow-Truck.mpd"
+  },
+  {
+   "id": "42032-1/01",
+   "what": "Turning the black gear at the back of the loader runs a worm gear that raises and lowers the lift arms and the bucket",
+   "turned": "hinge 11478/32009+ \u2194 32123b/32270+",
+   "pieces_moved": 14,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42032-1.mpd"
+  },
+  {
+   "id": "42032-1_Snow-Groomer/01",
+   "what": "Turning the black rod that stands up from the roof raises and lowers the front blade through a worm gear",
+   "turned": "slider 11478/32009+ \u2194 32123a/4716+",
+   "pieces_moved": 3,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42032-1_Snow-Groomer.mpd"
+  },
+  {
+   "id": "42033-1/01",
+   "what": "Rolling the car backwards winds up the pull-back motor, and letting go drives the rear wheels forward",
+   "turned": "hinge 11946/11947+ \u2194 2723/32123a+",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42033-1.mpd"
+  },
+  {
+   "id": "42034-1/01",
+   "what": "Rolling the quad backwards winds up the pull-back motor, and letting go drives the rear wheels forward",
+   "turned": "hinge 32039/32065+ \u2194 3713/55976+",
+   "pieces_moved": 2,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42034-1.mpd"
+  },
+  {
+   "id": "42035-1/01",
+   "what": "Turning the knob on the side of the truck tips the dump bed up and down",
+   "turned": "slider 32140/32184+ \u2194 11478/32270+",
+   "pieces_moved": 22,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42035-1.mpd"
+  },
+  {
+   "id": "42035-1/02",
+   "what": "The engine's piston moves up and down when the truck is rolled along",
+   "turned": "hinge 32009/32525+ \u2194 15413/32269+",
+   "pieces_moved": 6,
+   "result": "no",
+   "why": "The simulation first moved engine piston, engine crankshaft after a blocking collision",
+   "model": "models/omr/42035-1.mpd"
+  },
+  {
+   "id": "42035-1/03",
+   "what": "Turning the knob on top of the cab steers the front wheels",
+   "turned": "hinge 6536 \u2194 32072/32270+",
+   "pieces_moved": 8,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42035-1.mpd"
+  },
+  {
+   "id": "42036-1/01",
+   "what": "Turning the rear wheel by hand drives the chain and gears, so both pairs of engine pistons move up and down",
+   "turned": "hinge 88516/88517 \u2194 3648b/6590",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42036-1.mpd"
+  },
+  {
+   "id": "42036-1/02",
+   "what": "Pushing down on the bike compresses the front fork, which is sprung by two shock absorbers",
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42036-1.mpd"
+  },
+  {
+   "id": "42036-1/03",
+   "what": "Pushing down on the bike compresses the rear shock absorber, which swings the rear fork up on its pivot",
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42036-1.mpd"
+  },
+  {
+   "id": "42036-1/04",
+   "what": "Turning the handlebars steers the front wheel",
+   "turned": "hinge 62462 \u2194 11478/2909+",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42036-1.mpd"
+  },
+  {
+   "id": "42037-1/01",
+   "what": "Turning the black gear on top of the rear roll cage steers the front wheels through a rack",
+   "turned": "hinge 87408 \u2194 32123a/32270+",
+   "pieces_moved": 17,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42037-1.mpd"
+  },
+  {
+   "id": "42037-1/02",
+   "what": "Rolling the car turns the rear wheels, which drive the four-cylinder engine so its pistons move up and down",
+   "result": "no",
+   "why": "the control is held solid: the engine finds no joint that turns it",
+   "model": "models/omr/42037-1.mpd"
+  },
+  {
+   "id": "42037-1/03",
+   "what": "Pushing down on the front of the car compresses the two front shock absorbers",
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42037-1.mpd"
+  },
+  {
+   "id": "42037-1/04",
+   "what": "Pushing down on the back of the car compresses the two rear shock absorbers",
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42037-1.mpd"
+  },
+  {
+   "id": "42038-1/01",
+   "what": "With the selector on the tipper setting, turning the knob raises and lowers the tipper bed",
+   "turned": "hinge 6536 \u2194 32198/59443",
+   "pieces_moved": 146,
+   "result": "no",
+   "why": "The simulation first moved tipper linear actuator piston, tipper floor panel after a blocking collision; moved but should stay still: main frame beam, rear left track beam",
+   "setting": "with gear shift 1 in position -1",
+   "model": "models/omr/42038-1.mpd"
+  },
+  {
+   "id": "42038-1/02",
+   "what": "With the selector on the crane setting, turning the knob raises and lowers the crane arm",
+   "turned": "hinge 6536 \u2194 32198/59443",
+   "pieces_moved": 146,
+   "result": "no",
+   "why": "The simulation first moved crane lift actuator piston, crane arm beam, crane arm beam, rear after a blocking collision; moved but should stay still: main frame beam, turntable base, rear left track beam",
+   "setting": "with gear shift 1 in position -1",
+   "model": "models/omr/42038-1.mpd"
+  },
+  {
+   "id": "42038-1/03",
+   "what": "Turning the crane by hand swings the whole crane round on its turntable",
+   "turned": "hinge 32316/32526+ \u2194 32140/32316+",
+   "pieces_moved": 0,
+   "result": "no",
+   "why": "the control cannot turn: an actuator cannot move any further; an actuator reaches the end of its travel",
+   "model": "models/omr/42038-1.mpd"
+  },
+  {
+   "id": "42038-1/04",
+   "what": "The crane winch lets the hook with its weight go up and down",
+   "turned": "hinge 30395/4-4cyli+ \u2194 10928/32270",
+   "pieces_moved": 147,
+   "result": "no",
+   "why": "nothing it should move moved: winch reel; moved but should stay still: main frame beam, crane arm part",
+   "model": "models/omr/42038-1.mpd"
+  },
+  {
+   "id": "42038-1/05",
+   "what": "Pushing down on the rear of the truck compresses the rear shock absorbers",
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42038-1.mpd"
+  },
+  {
+   "id": "42038-1/06",
+   "what": "Pushing down on the front of the truck compresses the front shock absorbers",
+   "result": "no",
+   "why": "nothing it should move moved: front shock cylinder, right, front shock cylinder, left",
+   "model": "models/omr/42038-1.mpd"
+  },
+  {
+   "id": "42039-1/01",
+   "what": "Pushing the car along turns the rear wheels, which spin the V8 engine so its pistons pump",
+   "result": "no",
+   "why": "the control is held solid: the engine finds no joint that turns it",
+   "model": "models/omr/42039-1.mpd"
+  },
+  {
+   "id": "42039-1/02",
+   "what": "Turning the knob on the roof steers the front wheels",
+   "turned": "hinge 11478/15100+ \u2194 32034/32269+",
+   "pieces_moved": 7,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42039-1.mpd"
+  },
+  {
+   "id": "42039-1/04",
+   "what": "Turning the knob on the side of the car with the lever on one setting lifts the doors",
+   "turned": "hinge 41239 \u2194 32270/59443+",
+   "pieces_moved": 21,
+   "result": "partly",
+   "why": "did not move: door lift link, right side",
+   "setting": "with gear shift 1 in position 1",
+   "model": "models/omr/42039-1.mpd"
+  },
+  {
+   "id": "42039-1/05",
+   "what": "Turning the same knob with the lever on the other setting swings the rear hood up",
+   "turned": "hinge 41239 \u2194 32270/59443+",
+   "pieces_moved": 46,
+   "result": "works",
+   "why": "",
+   "setting": "with gear shift 1 in position -1",
+   "model": "models/omr/42039-1.mpd"
+  },
+  {
+   "id": "42039-1/06",
+   "what": "Pushing down on the car body compresses the rear shock absorbers",
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42039-1.mpd"
+  },
+  {
+   "id": "42039-1/07",
+   "what": "Pushing down on the front of the car compresses the front shock absorbers",
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42039-1.mpd"
+  },
+  {
+   "id": "42040-1/01",
+   "what": "Rolling the plane on its wheels spins the propeller and moves the engine's pistons through a bevel gear train",
+   "turned": "hinge 10197/11478+ \u2194 3713/42040 - 61254+",
+   "pieces_moved": 3,
+   "result": "no",
+   "why": "nothing it should move moved: propeller blade, propeller hub, engine piston",
+   "model": "models/omr/42040-1.mpd"
+  },
+  {
+   "id": "42041-1/01",
+   "what": "Pushing the truck along makes the V8 engine run: the rear drive turns the crankshaft and the eight pistons move",
+   "turned": "differential right side",
+   "pieces_moved": 24,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42041-1.mpd"
+  },
+  {
+   "id": "42041-1/02",
+   "what": "Turning the steering knob swings the front wheels left and right through a rack",
+   "turned": "hinge 2412b/2460+ \u2194 32072/32270+",
+   "pieces_moved": 7,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42041-1.mpd"
+  },
+  {
+   "id": "42042-1/01",
+   "what": "With the left lever in position A, the motor raises and lowers the boom",
+   "turned": "hinge 10095 \u2194 32053/59443",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42042-1.mpd"
+  },
+  {
+   "id": "42042-1/02",
+   "what": "With the right lever in position C, the motor turns the whole upper part of the crane (cab, boom, winch) round on the tracks",
+   "turned": "hinge 10095 \u2194 32053/59443",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42042-1.mpd"
+  },
+  {
+   "id": "42042-1/03",
+   "what": "With the left lever in position B, the motor drives both tracks so the whole crane drives along",
+   "turned": "hinge 10095 \u2194 32053/59443",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42042-1.mpd"
+  },
+  {
+   "id": "42042-1/04",
+   "what": "With the right lever in position D, the motor winds the winch so the grabber on the rope goes up and down",
+   "turned": "hinge 10095 \u2194 32053/59443",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42042-1.mpd"
+  },
+  {
+   "id": "42042-1/05",
+   "what": "The grabber opens and closes its claws",
+   "turned": "slider 11478/42003 \u2194 32198/32270+",
+   "pieces_moved": 22,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42042-1.mpd"
+  },
+  {
+   "id": "42042-1_Tower-Crane/01",
+   "what": "The motor winds the winch so the grabber hangs lower and rises again on its rope",
+   "turned": "hinge 10095 \u2194 32053/3713",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42042-1_Tower-Crane.mpd"
+  },
+  {
+   "id": "42042-1_Tower-Crane/02",
+   "what": "Turning the small gear on the side of the grabber opens and closes its claws",
+   "turned": "slider 11478/42003 \u2194 32198/32270+",
+   "pieces_moved": 22,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42042-1_Tower-Crane.mpd"
+  },
+  {
+   "id": "42042-1_Tower-Crane/03",
+   "what": "The motor drives both tracks so the whole tower crane drives forward and back",
+   "turned": "hinge 10095 \u2194 32053/3713",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42042-1_Tower-Crane.mpd"
+  },
+  {
+   "id": "42042-1_Tower-Crane/04",
+   "what": "The motor turns the tracks in opposite directions so the crane turns on the spot",
+   "turned": "hinge 10095 \u2194 32053/3713",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42042-1_Tower-Crane.mpd"
+  },
+  {
+   "id": "42043-1/01",
+   "what": "The motor tips the dump bed up and back down (motor slider moved to position A)",
+   "turned": "slider 10089c01/14720+ \u2194 10928/94925",
+   "pieces_moved": 31,
+   "result": "works",
+   "why": "",
+   "setting": "with gear shift 1 in position -1",
+   "model": "models/omr/42043-1.mpd"
+  },
+  {
+   "id": "42043-1/02",
+   "what": "The motor slides the front outrigger arms out sideways (position B)",
+   "turned": "slider 10089c01/14720+ \u2194 10928/94925",
+   "pieces_moved": 9,
+   "result": "no",
+   "why": "nothing it should move moved: one outrigger sliding rack, other outrigger sliding rack, leg beam at x +198, leg beam at x -198",
+   "model": "models/omr/42043-1.mpd"
+  },
+  {
+   "id": "42043-1/03",
+   "what": "The motor turns the whole crane round on its base, up to 180 degrees (position C)",
+   "turned": "slider 10089c01/14720+ \u2194 10928/94925",
+   "pieces_moved": 60,
+   "result": "works",
+   "why": "",
+   "setting": "with gear shift 2 in position -1",
+   "model": "models/omr/42043-1.mpd"
+  },
+  {
+   "id": "42043-1/04",
+   "what": "Moving the motor slider to the pump position switches the air pump on and off",
+   "result": "no",
+   "why": "the engine finds no air valve or cylinder control at this part",
+   "model": "models/omr/42043-1.mpd"
+  },
+  {
+   "id": "42043-1/05",
+   "what": "Pushing valve lever E makes the air cylinder at the end of the crane push the bucket in and out",
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42043-1.mpd"
+  },
+  {
+   "id": "42043-1/06",
+   "what": "Pushing valve lever F makes the middle crane section swing out and in",
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42043-1.mpd"
+  },
+  {
+   "id": "42043-1/07",
+   "what": "Pushing valve lever G makes the outer crane arm and bucket swing up and down",
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42043-1.mpd"
+  },
+  {
+   "id": "42043-1/08",
+   "what": "Pushing valve lever H opens and closes the bucket jaws",
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42043-1.mpd"
+  },
+  {
+   "id": "42043-1/09",
+   "what": "Turning the knob on top of the right front outrigger leg lowers the leg to the ground",
+   "turned": "hinge 32449/3713+ \u2194 32270/4716",
+   "pieces_moved": 6,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42043-1.mpd"
+  },
+  {
+   "id": "42043-1/10",
+   "what": "Turning the knob on top of the left front outrigger leg lowers the leg to the ground",
+   "turned": "hinge 32449/3713+ \u2194 32270/4716",
+   "pieces_moved": 6,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42043-1.mpd"
+  },
+  {
+   "id": "42043-1/11",
+   "what": "Lifting the cab tips it forward to show the engine",
+   "turned": "hinge 11946/11947+ \u2194 32054",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42043-1.mpd"
+  },
+  {
+   "id": "42043-1/12",
+   "what": "Turning the orange beacon on the cab roof steers the front two axles",
+   "turned": "slider 10089c01/14720+ \u2194 2654/32270+",
+   "pieces_moved": 39,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42043-1.mpd"
+  },
+  {
+   "id": "42044-1/01",
+   "what": "Turning the gear on the side of the body raises and lowers the landing gear (nose wheel and both main wheels move together)",
+   "turned": "hinge 11946/11947+ \u2194 32056/32270+",
+   "pieces_moved": 4,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42044-1.mpd"
+  },
+  {
+   "id": "42045-1/01",
+   "what": "Turning the propeller by hand runs the four-cylinder engine: the crankshaft turns and the four pistons move up and down",
+   "turned": "hinge 2654/32000+ \u2194 10928/6041",
+   "pieces_moved": 2,
+   "result": "no",
+   "why": "nothing it should move moved: piston, cylinder 1, piston, cylinder 2, piston, cylinder 3, piston, cylinder 4",
+   "model": "models/omr/42045-1.mpd"
+  },
+  {
+   "id": "42045-1/02",
+   "what": "Rolling the boat along on its small front wheels runs the engine (pistons move) and spins the propeller",
+   "turned": "hinge 32013/32039+ \u2194 2815/32123a+",
+   "pieces_moved": 4,
+   "result": "partly",
+   "why": "did not move: piston, cylinder 1, propeller at the back",
+   "model": "models/omr/42045-1.mpd"
+  },
+  {
+   "id": "42046-1/01",
+   "what": "Pulling the car back winds the pull-back motor through the rear axle; letting go drives the rear wheels forward",
+   "turned": "hinge 12782/12787+ \u2194 2723/3713+",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42046-1.mpd"
+  },
+  {
+   "id": "42047-1/01",
+   "what": "Pushing the car backwards by hand winds up the pull-back motor, and letting go makes the car drive forwards on its own",
+   "turned": "hinge 11946/11947+ \u2194 2723/3713+",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42047-1.mpd"
+  },
+  {
+   "id": "42048-1/01",
+   "what": "Moving the red gear lever beside the seat between 1, N and 2 shifts the rear gearbox into first gear, neutral or second gear",
+   "turned": "hinge 15458/32140+ \u2194 18948/32015+",
+   "pieces_moved": 4,
+   "result": "partly",
+   "why": "did not move: driving ring that slides between the two 16 tooth gears",
+   "model": "models/omr/42048-1.mpd"
+  },
+  {
+   "id": "42048-1/02",
+   "what": "Turning the steering wheel steers the two front wheels",
+   "turned": "hinge 32034 \u2194 15535/2741+",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42048-1.mpd"
+  },
+  {
+   "id": "42048-1/03",
+   "what": "Rolling the kart (turning the rear wheels) makes the single piston of the engine at the back go up and down",
+   "turned": "hinge 40490/42003+ \u2194 18947/18948+",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42048-1.mpd"
+  },
+  {
+   "id": "42049-1/01",
+   "what": "Turning the black knob on the cab roof steers the loader by bending it at the middle turntable",
+   "turned": "hinge 87408 \u2194 32270/3713",
+   "pieces_moved": 51,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42049-1.mpd"
+  },
+  {
+   "id": "42049-1/02",
+   "what": "Turning a small gear at the back of the loader, over the engine, works the worm drive that opens and closes the gripper claws",
+   "turned": "slider 14720/32039+ \u2194 32270/59443",
+   "pieces_moved": 25,
+   "result": "no",
+   "why": "The simulation first moved left gripper claw, right gripper claw after a blocking collision; moved but should stay still: front lever beam",
+   "model": "models/omr/42049-1.mpd"
+  },
+  {
+   "id": "42049-1/03",
+   "what": "Rolling the loader makes the two engine pistons pump and the fan at the back spin",
+   "turned": "hinge 14720/32039+ \u2194 32019/32123a+",
+   "pieces_moved": 10,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42049-1.mpd"
+  },
+  {
+   "id": "42050-1/01",
+   "what": "Rolling the car on its big rear wheels makes the eight pistons of the V8 engine pump",
+   "turned": "hinge 14720/15461+ \u2194 18450/32123a+",
+   "pieces_moved": 21,
+   "result": "no",
+   "why": "The simulation first moved engine piston, back cylinder of the left bank, engine piston, second cylinder of the right bank, engine crankshaft after a blocking collision",
+   "model": "models/omr/42050-1.mpd"
+  },
+  {
+   "id": "42050-1/02",
+   "what": "Turning the hand drive at the back works the linear actuator and the rear legs swing down to lift the nose of the car off the ground",
+   "turned": "hinge 14720/15461+ \u2194 59443/6589",
+   "pieces_moved": 6,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42050-1.mpd"
+  },
+  {
+   "id": "42052-1/01",
+   "what": "With the gearbox set to position A, the motor spins the two rotors on the roof in opposite directions",
+   "turned": "hinge 11478/14720+ \u2194 32123a/32270",
+   "pieces_moved": 29,
+   "result": "partly",
+   "why": "did not move: blade of the upper rotor",
+   "setting": "with gear shift 1 in position -1",
+   "model": "models/omr/42052-1.mpd"
+  },
+  {
+   "id": "42052-1/02",
+   "what": "With the gearbox set to position B, the motor raises and lowers the rear cargo ramp",
+   "turned": "hinge 11478/14720+ \u2194 32123a/32270",
+   "pieces_moved": 20,
+   "result": "works",
+   "why": "",
+   "setting": "with gear shift 1 in position 1",
+   "model": "models/omr/42052-1.mpd"
+  },
+  {
+   "id": "42052-1/03",
+   "what": "With the gearbox set to position C, the motor swings the orange belly cargo doors open and closed",
+   "turned": "hinge 11478/14720+ \u2194 32123a/32270",
+   "pieces_moved": 7,
+   "result": "no",
+   "why": "nothing it should move moved: orange belly door panel, left, orange belly door panel, right, orange 3 x 11 panel of the left belly door, orange 3 x 11 panel of the right belly door",
+   "model": "models/omr/42052-1.mpd"
+  },
+  {
+   "id": "42052-1/04",
+   "what": "With the gearbox set to position D, the motor winds the winch so the hook under the helicopter goes up and down",
+   "turned": "hinge 11478/14720+ \u2194 32123a/32270",
+   "pieces_moved": 7,
+   "result": "no",
+   "why": "nothing it should move moved: hook",
+   "model": "models/omr/42052-1.mpd"
+  },
+  {
+   "id": "42052-1/05",
+   "what": "Sliding the red lever on the helicopter's right side (the pilot's right) selects between two of the four motor functions (A or B on one side, C or D on the other)",
+   "turned": "hinge 32138/32523+ \u2194 6553/6641",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42052-1.mpd"
+  },
+  {
+   "id": "42052-1/06",
+   "what": "Sliding the red lever on the helicopter's left side (the pilot's left) selects between the other two of the four motor functions",
+   "turned": "hinge 32138/32523+ \u2194 6553/6641",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42052-1.mpd"
+  },
+  {
+   "id": "42053-1/02",
+   "what": "Sliding switch A at the back of the cab one way or the other raises and lowers the whole digging arm (the boom)",
+   "result": "no",
+   "why": "the engine finds no air valve or cylinder control at this part",
+   "model": "models/omr/42053-1.mpd"
+  },
+  {
+   "id": "42053-1/03",
+   "what": "Sliding switch B at the back of the cab one way or the other swings the stick (the second arm segment) with the grab on its end",
+   "result": "no",
+   "why": "the engine finds no air valve or cylinder control at this part",
+   "model": "models/omr/42053-1.mpd"
+  },
+  {
+   "id": "42053-1/04",
+   "what": "Sliding switch C at the back of the cab one way or the other opens and closes the two halves of the grab",
+   "result": "no",
+   "why": "the engine finds no air valve or cylinder control at this part",
+   "model": "models/omr/42053-1.mpd"
+  },
+  {
+   "id": "42053-1/05",
+   "what": "Turning the black knob on the roof of the cab raises and lowers the cab",
+   "turned": "slider 15100/15458+ \u2194 32123a/32270+",
+   "pieces_moved": 49,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42053-1.mpd"
+  },
+  {
+   "id": "42054-1/03",
+   "what": "Flipping the lower lever on the grey rear panel sets which way the cab swings (picture A)",
+   "turned": "hinge 10197/11478+ \u2194 41669/94925",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42054-1.mpd"
+  },
+  {
+   "id": "42054-1/04",
+   "what": "The whole rear section swings round (top view, picture A)",
+   "turned": "hinge 32316/58120+ \u2194 10928",
+   "pieces_moved": 10,
+   "result": "no",
+   "why": "nothing it should move moved: cab roof beam, cab frame beam",
+   "model": "models/omr/42054-1.mpd"
+  },
+  {
+   "id": "42056-1/01",
+   "what": "Turning the steering wheel steers the front wheels through a rack at the front axle",
+   "turned": "hinge 11478/11954+ \u2194 26287/2741+",
+   "pieces_moved": 2,
+   "result": "no",
+   "why": "nothing it should move moved: steering rack at the front axle, steering link, right front, steering link, left front",
+   "model": "models/omr/42056-1.mpd"
+  },
+  {
+   "id": "42056-1/04",
+   "what": "Pushing the body down compresses the front springs of the independent suspension",
+   "result": "partly",
+   "why": "moved but should stay still: rear right tyre",
+   "model": "models/omr/42056-1.mpd"
+  },
+  {
+   "id": "42057-1/01",
+   "what": "Turning the main rotor by hand makes the two engine pistons pump up and down",
+   "turned": "hinge 32034/99012 \u2194 32054/32123a+",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42057-1.mpd"
+  },
+  {
+   "id": "42057-1/02",
+   "what": "Turning the main rotor by hand spins the three-blade propeller at the back of the engine",
+   "turned": "hinge 32034/99012 \u2194 32054/32123a+",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42057-1.mpd"
+  },
+  {
+   "id": "42058-1/01",
+   "what": "Pulling the bike backwards turns the rear wheel, which winds the pull-back motor through three gears; letting go drives the wheel forwards",
+   "turned": "hinge 12782/12787+ \u2194 32123a/3713+",
+   "pieces_moved": 4,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42058-1.mpd"
+  },
+  {
+   "id": "42059-1/01",
+   "what": "Pushing the truck backward on the floor winds up the pull-back motor, and letting go sends it racing forward",
+   "turned": "hinge 12782/12787+ \u2194 3713/44309+",
+   "pieces_moved": 2,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42059-1.mpd"
+  },
+  {
+   "id": "42060-1/01",
+   "what": "Turning the axle end low on the side of the truck, just ahead of the rear wheel, tips the load bed up",
+   "turned": "hinge 11946/11947+ \u2194 42060 - 33299b/59443",
+   "pieces_moved": 6,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42060-1.mpd"
+  },
+  {
+   "id": "42060-1/02",
+   "what": "Turning the knob on top of the excavator's tall post raises and lowers the digging arm",
+   "turned": "hinge 11478/32039+ \u2194 32270/3713+",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42060-1.mpd"
+  },
+  {
+   "id": "42060-1/03",
+   "what": "Turning the axle at the elbow of the digging arm swings the stick and bucket in and out",
+   "turned": "hinge 32316 \u2194 42060 - 33299b/59443",
+   "pieces_moved": 9,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42060-1.mpd"
+  },
+  {
+   "id": "42061-1/01",
+   "what": "Turning a knob at the side of the body raises and lowers the telescopic boom",
+   "turned": "hinge 11478/11946+ \u2194 48989",
+   "pieces_moved": 7,
+   "result": "no",
+   "why": "nothing it should move moved: boom rack housing (outer boom), extension rack (inner boom), bucket",
+   "model": "models/omr/42061-1.mpd"
+  },
+  {
+   "id": "42061-1/02",
+   "what": "Turning the knob at the rear of the boom slides the boom out and back in",
+   "turned": "hinge 18940/18942+ \u2194 42061 - 27938/59443",
+   "pieces_moved": 2,
+   "result": "no",
+   "why": "nothing it should move moved: extension rack, bucket",
+   "model": "models/omr/42061-1.mpd"
+  },
+  {
+   "id": "42061-1/03",
+   "what": "Turning the upright red knob at the front of the boom tilts the bucket",
+   "turned": "hinge 18940/18942+ \u2194 4716/59443",
+   "pieces_moved": 2,
+   "result": "no",
+   "why": "nothing it should move moved: bucket",
+   "model": "models/omr/42061-1.mpd"
+  },
+  {
+   "id": "42061-1/04",
+   "what": "Turning the steering wheel steers the machine",
+   "turned": "hinge 11478/11946+ \u2194 32270/59443",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42061-1.mpd"
+  },
+  {
+   "id": "42062-1/01",
+   "what": "Turning the knob on the roof of the truck cab steers the front wheels",
+   "turned": "hinge 62519 \u2194 32123a/32270+",
+   "pieces_moved": 3,
+   "result": "no",
+   "why": "nothing it should move moved: front wheel rim, one side, front wheel rim, other side",
+   "model": "models/omr/42062-1.mpd"
+  },
+  {
+   "id": "42062-1/02",
+   "what": "Turning the knob at the back of the reach stacker steers it (the rear wheels swing)",
+   "turned": "slider 32034 \u2194 10197/32039+",
+   "pieces_moved": 2,
+   "result": "no",
+   "why": "nothing it should move moved: rear wheel rim, one side, rear wheel rim, other side",
+   "model": "models/omr/42062-1.mpd"
+  },
+  {
+   "id": "42062-1/03",
+   "what": "Turning a knob at the back of the reach stacker raises and lowers the boom",
+   "turned": "hinge 32017 \u2194 32123a/32270+",
+   "pieces_moved": 2,
+   "result": "no",
+   "why": "nothing it should move moved: boom outer section, boom extension section, axle at the boom tip",
+   "model": "models/omr/42062-1.mpd"
+  },
+  {
+   "id": "42063-1/01",
+   "what": "Turning the handlebars steers the front wheel",
+   "turned": "hinge 32016/32054+ \u2194 6536",
+   "pieces_moved": 13,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42063-1.mpd"
+  },
+  {
+   "id": "42063-1/02",
+   "what": "Turning the rear wheel (or rolling the bike) spins the pistons and crankshaft of the engine",
+   "turned": "hinge 11957/88517 \u2194 32123a/32198+",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42063-1.mpd"
+  },
+  {
+   "id": "42063-1/03",
+   "what": "Pressing down on the bike compresses the front shock absorber",
+   "result": "no",
+   "why": "nothing it should move moved: front shock cylinder, frame end; moved but should stay still: rear tyre",
+   "model": "models/omr/42063-1.mpd"
+  },
+  {
+   "id": "42063-1/04",
+   "what": "Pressing down on the bike compresses the rear shock absorber",
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42063-1.mpd"
+  },
+  {
+   "id": "42064-1/01",
+   "what": "Turning knob A on the roof of the ship raises and lowers the crane boom",
+   "turned": "hinge 11478/11946+ \u2194 32123a/32270+",
+   "pieces_moved": 27,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42064-1.mpd"
+  },
+  {
+   "id": "42064-1/02",
+   "what": "Turning knob B on the roof of the ship swings the crane left and right",
+   "turned": "hinge 11478/11946+ \u2194 32123a/32270+",
+   "pieces_moved": 25,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42064-1.mpd"
+  },
+  {
+   "id": "42064-1/03",
+   "what": "Turning knob C on the ship swings the two rudders at the stern to steer",
+   "turned": "hinge 11478/11946+ \u2194 32269/3713+",
+   "pieces_moved": 4,
+   "result": "no",
+   "why": "nothing it should move moved: rudder, rudder",
+   "model": "models/omr/42064-1.mpd"
+  },
+  {
+   "id": "42064-1/04",
+   "what": "Turning the gear at the bottom of the helicopter spins its rotor",
+   "turned": "hinge 18654 \u2194 10928/32123a+",
+   "pieces_moved": 3,
+   "result": "no",
+   "why": "nothing it should move moved: rotor hub, rotor drive axle",
+   "model": "models/omr/42064-1.mpd"
+  },
+  {
+   "id": "42064-1/05",
+   "what": "Turning the knob on top of the submersible opens and closes its two claws",
+   "turned": "slider 11478/11946+ \u2194 32123a/32270+",
+   "pieces_moved": 2,
+   "result": "no",
+   "why": "nothing it should move moved: claw hinge arm, one side, claw hinge arm, other side, claw arm axle, one side",
+   "model": "models/omr/42064-1.mpd"
+  },
+  {
+   "id": "42064-1/06",
+   "what": "Turning the other knob on top of the submersible spins its two propellers",
+   "turned": "hinge 11478/11946+ \u2194 32270/6589",
+   "pieces_moved": 4,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42064-1.mpd"
+  },
+  {
+   "id": "42065-1/03",
+   "what": "Driving only the right track makes the racer turn left",
+   "turned": "hinge 32056/32278+ \u2194 57519",
+   "pieces_moved": 2,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42065-1.mpd"
+  },
+  {
+   "id": "42065-1/04",
+   "what": "Driving only the left track makes the racer turn right",
+   "turned": "hinge 32523/32526+ \u2194 57519",
+   "pieces_moved": 2,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42065-1.mpd"
+  },
+  {
+   "id": "42066-1/01",
+   "what": "Turning the black gear at the tail between the two fins swings both red rudders together",
+   "turned": "hinge 11954/14720+ \u2194 32013/32123a+",
+   "pieces_moved": 11,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42066-1.mpd"
+  },
+  {
+   "id": "42066-1/02",
+   "what": "Turning the black gear behind the cockpit swings the nose wheel left and right for steering on the ground",
+   "turned": "hinge 32034 \u2194 32269/59443+",
+   "pieces_moved": 6,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42066-1.mpd"
+  },
+  {
+   "id": "42066-1/03",
+   "what": "Lifting the cockpit canopy by hand opens it",
+   "turned": "hinge 32523 \u2194 32015/32016+",
+   "pieces_moved": 4,
+   "result": "partly",
+   "why": "did not move: canopy frame, right side",
+   "model": "models/omr/42066-1.mpd"
+  },
+  {
+   "id": "42068-1/01",
+   "what": "Turning the tan gear on the roof steers the truck: front wheels turn up to 20 degrees and the rear wheels up to 12",
+   "turned": "hinge 10197/11946+ \u2194 18575/32123a+",
+   "pieces_moved": 24,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42068-1.mpd"
+  },
+  {
+   "id": "42068-1/02",
+   "what": "Turning the black gear at the very back with the yellow lever in one position raises and lowers the water boom",
+   "turned": "hinge 10197/11946+ \u2194 18947/18948+",
+   "pieces_moved": 19,
+   "result": "works",
+   "why": "",
+   "setting": "with gear shift 1 in position -1",
+   "model": "models/omr/42068-1.mpd"
+  },
+  {
+   "id": "42068-1/03",
+   "what": "Turning the same black gear at the back with the yellow lever in the other position swings the boom left and right",
+   "turned": "hinge 10197/11946+ \u2194 18947/18948+",
+   "pieces_moved": 19,
+   "result": "partly",
+   "why": "did not move: boom turntable, turning ring",
+   "setting": "with gear shift 1 in position -1",
+   "model": "models/omr/42068-1.mpd"
+  },
+  {
+   "id": "42068-1/04",
+   "what": "Turning the black gear at the base of the boom folds out the nozzle arm on the end of the boom",
+   "turned": "hinge 63869/87408 \u2194 32270/3713+",
+   "pieces_moved": 5,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42068-1.mpd"
+  },
+  {
+   "id": "42069-1/01",
+   "what": "Turning the black gear on the roof steers the front track units",
+   "turned": "hinge 10197/14720+ \u2194 18575/32123b+",
+   "pieces_moved": 61,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42069-1.mpd"
+  },
+  {
+   "id": "42069-1/03",
+   "what": "Turning the knob on the side of the body at the front winds the winch in and out",
+   "turned": "slider 10197/14720+ \u2194 32123b/32270+",
+   "pieces_moved": 8,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42069-1.mpd"
+  },
+  {
+   "id": "42069-1/04",
+   "what": "Turning the gear on the side of the body tilts the roof rack up",
+   "turned": "slider 10197/14720+ \u2194 18575/32123b+",
+   "pieces_moved": 2,
+   "result": "no",
+   "why": "nothing it should move moved: roof rack beam, roof side beam of the tilting top",
+   "model": "models/omr/42069-1.mpd"
+  },
+  {
+   "id": "42070-1/01",
+   "what": "With the remote control the crane boom swings left and right around the turntable",
+   "turned": "hinge 11478/14720+ \u2194 18947/18948",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42070-1.mpd"
+  },
+  {
+   "id": "42070-1/02",
+   "what": "With the remote control the hook goes up and down on its winch",
+   "turned": "hinge 32526/40490+ \u2194 94925",
+   "pieces_moved": 2,
+   "result": "no",
+   "why": "nothing it should move moved: winch reel",
+   "model": "models/omr/42070-1.mpd"
+  },
+  {
+   "id": "42070-1/03",
+   "what": "With the remote control the four outriggers (two front, two rear) extend and retract",
+   "turned": "hinge 11478/14720+ \u2194 18947/18948",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42070-1.mpd"
+  },
+  {
+   "id": "42070-1/04",
+   "what": "With the remote control the boom raises and lowers",
+   "turned": "hinge 32526/40490+ \u2194 94925",
+   "pieces_moved": 2,
+   "result": "no",
+   "why": "nothing it should move moved: boom lift actuator piston, boom beam 15",
+   "model": "models/omr/42070-1.mpd"
+  },
+  {
+   "id": "42071-1/01",
+   "what": "Turning the tall grey post (the chimney) behind the cab swings the front frame with the blade left and right around the middle joint, so the dozer steers by bending in the middle",
+   "turned": "hinge 15712/2412b+ \u2194 26287/32270+",
+   "pieces_moved": 13,
+   "result": "no",
+   "why": "nothing it should move moved: blade panel, orange blade arm beam, right; moved but should stay still: chassis beam 11, rear frame, cab roll cage",
+   "model": "models/omr/42071-1.mpd"
+  },
+  {
+   "id": "42071-1/02",
+   "what": "Turning the black bevel gear at the front of the cab raises and lowers the blade on its two orange lift arms",
+   "turned": "slider 32123b/32140+ \u2194 27938/32270+",
+   "pieces_moved": 2,
+   "result": "no",
+   "why": "nothing it should move moved: blade panel, left lift arm, 4x4 bent beam",
+   "model": "models/omr/42071-1.mpd"
+  },
+  {
+   "id": "42071-1_Articulated-Truck/01",
+   "what": "Turning the left grey post behind the cab bends the truck in the middle (articulated steering) so the rear half swings around the front half",
+   "turned": "turntable drive 32184/32524+ \u2194 18575/59443",
+   "pieces_moved": 21,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42071-1_Articulated-Truck.mpd"
+  },
+  {
+   "id": "42071-1_Articulated-Truck/02",
+   "what": "Turning the right grey post (the one above the turntable) tips the flat bed up",
+   "turned": "hinge 15100 \u2194 32270/59443",
+   "pieces_moved": 3,
+   "result": "no",
+   "why": "nothing it should move moved: tipper panel, tipper lift arm, bent beam",
+   "model": "models/omr/42071-1_Articulated-Truck.mpd"
+  },
+  {
+   "id": "42072-1/01",
+   "what": "Pulling the car backwards winds up the pull-back motor in the rear axle, and letting go launches the car forward",
+   "turned": "hinge 10197/11954+ \u2194 3713/44309+",
+   "pieces_moved": 2,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42072-1.mpd"
+  },
+  {
+   "id": "42073-1/01",
+   "what": "Pulling the car backwards winds up the pull-back motor in the rear axle, and letting go launches the car forward",
+   "turned": "hinge 12782/12787+ \u2194 3713/54087+",
+   "pieces_moved": 2,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42073-1.mpd"
+  },
+  {
+   "id": "42074-1/01",
+   "what": "Turning the small steering wheel at the back of the cabin swings the stern steering link, which steers the boat",
+   "turned": "hinge 32316 \u2194 2819/94925",
+   "pieces_moved": 5,
+   "result": "no",
+   "why": "nothing it should move moved: stern steering link beam, stern steering beam at the very back",
+   "model": "models/omr/42074-1.mpd"
+  },
+  {
+   "id": "42074-1/02",
+   "what": "Turning a knob beside the mast swings the sail boom from side to side through a rubber band, gears and a crank",
+   "turned": "hinge 10197/22961+ \u2194 60483",
+   "pieces_moved": 3,
+   "result": "no",
+   "why": "nothing it should move moved: boom beam, boom axle",
+   "model": "models/omr/42074-1.mpd"
+  },
+  {
+   "id": "42075-1/01",
+   "what": "Turning the steering wheel in the cab steers the front wheels",
+   "turned": "slider 87408 \u2194 32270/3713+",
+   "pieces_moved": 11,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42075-1.mpd"
+  },
+  {
+   "id": "42075-1/02",
+   "what": "Turning the crank gear on the front bumper winds the winch and pulls the hook and rope in",
+   "turned": "hinge 4-4cyli/61510 \u2194 32054/32270+",
+   "pieces_moved": 104,
+   "result": "partly",
+   "why": "did not move: winch reel; moved but should stay still: main chassis beam, front wheel rim, right",
+   "model": "models/omr/42075-1.mpd"
+  },
+  {
+   "id": "42075-1/03",
+   "what": "Pushing down on the truck compresses the suspension springs and shock absorbers",
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42075-1.mpd"
+  },
+  {
+   "id": "42076-1/01",
+   "what": "Turning the knob gear on the gantry crane raises and lowers the crane's vertical arm",
+   "turned": "hinge 10197/11946+ \u2194 10928/32270",
+   "pieces_moved": 2,
+   "result": "no",
+   "why": "nothing it should move moved: crane rack (the vertical arm)",
+   "model": "models/omr/42076-1.mpd"
+  },
+  {
+   "id": "42076-1/03",
+   "what": "The front ramp swings down and up; it is worked by the two linear actuators at the sides",
+   "turned": "slider 27940/32013+ \u2194 32270/42076 - 32198+",
+   "pieces_moved": 3,
+   "result": "no",
+   "why": "nothing it should move moved: ramp beam, ramp beam",
+   "model": "models/omr/42076-1.mpd"
+  },
+  {
+   "id": "42076-1/04",
+   "what": "Turning the knob swings both rear propellers left and right to steer the hovercraft",
+   "turned": "hinge 27940/32013+ \u2194 18948/32072+",
+   "pieces_moved": 4,
+   "result": "no",
+   "why": "nothing it should move moved: right propeller, left propeller",
+   "model": "models/omr/42076-1.mpd"
+  },
+  {
+   "id": "42076-1/05",
+   "what": "The orange truck steers when its roof gear is turned",
+   "turned": "hinge 25214/27940+ \u2194 32270/59443+",
+   "pieces_moved": 6,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42076-1.mpd"
+  },
+  {
+   "id": "42076-1/06",
+   "what": "Pushing down on the orange truck compresses its suspension",
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42076-1.mpd"
+  },
+  {
+   "id": "42077-1/01",
+   "what": "Turning the knob on the roof steers the front wheels",
+   "turned": "hinge 32270/42077 - 32198+ \u2194 18575/59443+",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42077-1.mpd"
+  },
+  {
+   "id": "42077-1/02",
+   "what": "Rolling the car turns the V engine under the hood, so its pistons pump",
+   "turned": "hinge 11950 \u2194 15038/44771+",
+   "pieces_moved": 2,
+   "result": "no",
+   "why": "nothing it should move moved: engine piston, engine piston, other bank",
+   "model": "models/omr/42077-1.mpd"
+  },
+  {
+   "id": "42077-1/03",
+   "what": "Pushing down on the car compresses all four suspension springs",
+   "result": "partly",
+   "why": "did not move: rear shock cylinder, right",
+   "model": "models/omr/42077-1.mpd"
+  },
+  {
+   "id": "42078-1/01",
+   "what": "Turning the knob on the back of the cab steers the front wheels",
+   "turned": "hinge 10247/11212+ \u2194 18575/32123b+",
+   "pieces_moved": 16,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42078-1.mpd"
+  },
+  {
+   "id": "42078-1_Dump-Truck/01",
+   "what": "Turning the knob on the front of the cab roof steers the front wheels",
+   "turned": "hinge 11478/14720+ \u2194 32526",
+   "pieces_moved": 0,
+   "result": "no",
+   "why": "the control cannot turn: the linkage cannot close any further",
+   "model": "models/omr/42078-1_Dump-Truck.mpd"
+  },
+  {
+   "id": "42078-1_Dump-Truck/02",
+   "what": "The front lifting arms raise the bin high over the cab",
+   "turned": "hinge 11478/14720+ \u2194 18575/32123b+",
+   "pieces_moved": 5,
+   "result": "no",
+   "why": "nothing it should move moved: lift arm beam, fork arm beam, lift actuator piston head",
+   "model": "models/omr/42078-1_Dump-Truck.mpd"
+  },
+  {
+   "id": "42078-1_Dump-Truck/04",
+   "what": "The compactor plate inside the body slides back and forth to squash the load",
+   "turned": "hinge 11478/14720+ \u2194 18575/32123b+",
+   "pieces_moved": 38,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42078-1_Dump-Truck.mpd"
+  },
+  {
+   "id": "42078-1_Dump-Truck/05",
+   "what": "Turning the knob on the top rear of the body opens and closes the tailgate",
+   "turned": "hinge 11478/15458+ \u2194 24505/32123b+",
+   "pieces_moved": 4,
+   "result": "no",
+   "why": "nothing it should move moved: tailgate actuator piston, tailgate beam",
+   "model": "models/omr/42078-1_Dump-Truck.mpd"
+  },
+  {
+   "id": "42079-1/01",
+   "what": "Turning the orange beacon on the cab roof raises and lowers the fork on the mast",
+   "turned": "hinge 87408 \u2194 15535/26287+",
+   "pieces_moved": 14,
+   "result": "no",
+   "why": "The simulation first moved fork carriage beam, fork tine beam, right, fork tine beam, left after a blocking collision",
+   "model": "models/omr/42079-1.mpd"
+  },
+  {
+   "id": "42079-1/02",
+   "what": "Turning the handle on the side of the body tilts the mast and fork forward and back",
+   "turned": "hinge 11946/11947+ \u2194 32123b/41677+",
+   "pieces_moved": 23,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42079-1.mpd"
+  },
+  {
+   "id": "42079-1/03",
+   "what": "Turning the grey post at the back of the body steers the rear wheels",
+   "turned": "hinge 11946/11947+ \u2194 15535/26287+",
+   "pieces_moved": 6,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42079-1.mpd"
+  },
+  {
+   "id": "42079-1/04",
+   "what": "Pushing the forklift along turns the engine and the two pistons move up and down under the hood",
+   "turned": "differential left side",
+   "pieces_moved": 10,
+   "result": "partly",
+   "why": "did not move: engine piston, second",
+   "model": "models/omr/42079-1.mpd"
+  },
+  {
+   "id": "42080-1/04",
+   "what": "With the pump running, turning the valve gear on one side of the cab raises and lowers the arm",
+   "result": "no",
+   "why": "the engine finds no air valve or cylinder control at this part",
+   "model": "models/omr/42080-1.mpd"
+  },
+  {
+   "id": "42080-1/05",
+   "what": "With the pump running, turning the valve gear on the other side of the cab opens and closes the grabber head",
+   "result": "no",
+   "why": "the engine finds no air valve or cylinder control at this part",
+   "model": "models/omr/42080-1.mpd"
+  },
+  {
+   "id": "42081-1/01",
+   "what": "Turning the knob on the roof steers all four wheels",
+   "turned": "hinge 11478/11954+ \u2194 18575/26287+",
+   "pieces_moved": 22,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42081-1.mpd"
+  },
+  {
+   "id": "42081-1/02",
+   "what": "Turning the knob by the bucket arm tips the bucket forward and back",
+   "turned": "hinge 18945/32271+ \u2194 32270/42081 - 32198+",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42081-1.mpd"
+  },
+  {
+   "id": "42081-1/03",
+   "what": "Turning the knob near the front wheel raises and lowers the whole loader arm with the bucket",
+   "turned": "hinge 32140/41677+ \u2194 32270/3713+",
+   "pieces_moved": 38,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42081-1.mpd"
+  },
+  {
+   "id": "42081-1/04",
+   "what": "Turning the lowest side knob raises and lowers the rear of the body over the back wheels",
+   "turned": "hinge 11478/11954+ \u2194 21755/32123b+",
+   "pieces_moved": 3,
+   "result": "no",
+   "why": "nothing it should move moved: rear steering rack on the rear axle, rear arm beam",
+   "model": "models/omr/42081-1.mpd"
+  },
+  {
+   "id": "42081-1/06",
+   "what": "Turning the knob at the top rear slides the rear body out and back",
+   "turned": "rack drive 18940/32140+ \u2194 27938/32270+",
+   "pieces_moved": 4,
+   "result": "no",
+   "why": "nothing it should move moved: beam carrying the knob axle, sliding body, rack housing on the sliding body",
+   "model": "models/omr/42081-1.mpd"
+  },
+  {
+   "id": "42082-1/01",
+   "what": "Pushing the crane along turns the wheels, which turn the V8 engine so its pistons pump and the orange fan spins",
+   "turned": "hinge 32140/32291+ \u2194 15038/24505+",
+   "pieces_moved": 10,
+   "result": "no",
+   "why": "nothing it should move moved: engine piston, engine crankshaft, orange fan at the back of the engine",
+   "model": "models/omr/42082-1.mpd"
+  },
+  {
+   "id": "42082-1/02",
+   "what": "Turning the small tyre knob at the engine end of the chassis steers the wheels on both axles",
+   "turned": "hinge 32291/32526+ \u2194 32123b/32270+",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42082-1.mpd"
+  },
+  {
+   "id": "42082-1/04",
+   "what": "With the motor running and the gearbox set to the outrigger position, the four outrigger legs swing out and their feet go down (and back up the other way)",
+   "turned": "slider 10095 \u2194 18947/18948+",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42082-1.mpd"
+  },
+  {
+   "id": "42082-1/05",
+   "what": "With the motor running and the gearbox set to the boom position, the boom raises and lowers on its two big linear actuators",
+   "turned": "slider 10095 \u2194 18947/18948+",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42082-1.mpd"
+  },
+  {
+   "id": "42082-1/06",
+   "what": "With the motor running and the gearbox set to the extend position, the boom telescopes out and back in",
+   "turned": "slider 10095 \u2194 18947/18948+",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42082-1.mpd"
+  },
+  {
+   "id": "42082-1/07",
+   "what": "With the motor running and the gearbox set to the hook position, the load hook winds up and down on its rope",
+   "turned": "slider 10095 \u2194 18947/18948+",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42082-1.mpd"
+  },
+  {
+   "id": "42082-1/08",
+   "what": "With the motor running and the gearbox set to the slewing position, the whole red upper body turns a full circle on the turntable",
+   "turned": "slider 10095 \u2194 18947/18948+",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42082-1.mpd"
+  },
+  {
+   "id": "42082-1/09",
+   "what": "Moving the red lever on the outrigger side panel away from N picks whether the outriggers go up or down",
+   "turned": "hinge 15100/15461+ \u2194 18948/41669+",
+   "pieces_moved": 679,
+   "result": "partly",
+   "why": "The simulation first moved lower gearbox driving ring after a blocking collision in the range checked so far; moved but should stay still: chassis frame beam, the other side lever",
+   "model": "models/omr/42082-1.mpd"
+  },
+  {
+   "id": "42082-1/10",
+   "what": "Moving the upper red lever on the superstructure switches the gearbox between the chassis functions (outriggers, turntable) and the boom functions (raise, extend, hook)",
+   "turned": "hinge 15100 \u2194 16646/59443+",
+   "pieces_moved": 2,
+   "result": "no",
+   "why": "The simulation first moved changeover catch on that lever after a blocking collision; did not move: driving ring it shifts",
+   "model": "models/omr/42082-1.mpd"
+  },
+  {
+   "id": "42082-1/12",
+   "what": "Moving the red slider on the superstructure up or down picks the direction of the boom raise, boom extend and hook functions",
+   "turned": "slider 11478/32140+ \u2194 3713/6641",
+   "pieces_moved": 2,
+   "result": "no",
+   "why": "The simulation first moved changeover catch under the knob after a blocking collision; did not move: driving ring it shifts",
+   "model": "models/omr/42082-1.mpd"
+  },
+  {
+   "id": "42083-1/01",
+   "what": "Turning the steering wheel steers the front wheels",
+   "turned": "hinge 11211/11212+ \u2194 18948/2741+",
+   "pieces_moved": 28,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42083-1.mpd"
+  },
+  {
+   "id": "42083-1/02",
+   "what": "Pushing the car along turns the W16 engine so its pistons move up and down",
+   "turned": "hinge 32316 \u2194 11950/23799+",
+   "pieces_moved": 8,
+   "result": "no",
+   "why": "nothing it should move moved: engine piston, left bank, engine piston, middle bank, engine piston, lower left bank",
+   "model": "models/omr/42083-1.mpd"
+  },
+  {
+   "id": "42083-1/05",
+   "what": "Pressing the body down compresses the front and rear suspension on its shock absorbers",
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42083-1.mpd"
+  },
+  {
+   "id": "42084-1/01",
+   "what": "Turning the gear at the back of the chassis by hand tips the grey container up at the rear",
+   "turned": "hinge 32525/32526+ \u2194 10928/32270",
+   "pieces_moved": 8,
+   "result": "no",
+   "why": "The simulation first moved container side panel, other container side panel after a blocking collision",
+   "model": "models/omr/42084-1.mpd"
+  },
+  {
+   "id": "42084-1/03",
+   "what": "Turning the same rear gear further slides the container back off the truck on the hook arm, and the other way drags it on again",
+   "turned": "hinge 32525/32526+ \u2194 10928/32270",
+   "pieces_moved": 8,
+   "result": "no",
+   "why": "The simulation first moved container side panel, container floor beam after a blocking collision",
+   "model": "models/omr/42084-1.mpd"
+  },
+  {
+   "id": "42088-1/01",
+   "what": "Turning the small grey gear at the back of the boom frame raises and lowers the boom with the basket on its end",
+   "turned": "hinge 32056/32123a+ \u2194 32123a/32270+",
+   "pieces_moved": 5,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42088-1.mpd"
+  },
+  {
+   "id": "42088-1_Tow-Truck/01",
+   "what": "Turning the black gear on top of the upright axle raises and lowers the tow boom",
+   "turned": "hinge 11478/32013+ \u2194 32123a/32270+",
+   "pieces_moved": 8,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42088-1_Tow-Truck.mpd"
+  },
+  {
+   "id": "42092-1/01",
+   "what": "Turning the gear on the side of the cabin winds the winch so the hook and stretcher go up and down",
+   "turned": "hinge 11946/11947+ \u2194 6589",
+   "pieces_moved": 3,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42092-1.mpd"
+  },
+  {
+   "id": "42092-1/02",
+   "what": "Turning the gear spins the main rotor and the tail rotor together",
+   "turned": "hinge 11946/11947+ \u2194 18575/32123b+",
+   "pieces_moved": 5,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42092-1.mpd"
+  },
+  {
+   "id": "42093-1/01",
+   "what": "Turning the steering wheel in the cabin steers the two front wheels",
+   "turned": "hinge 32140/41678+ \u2194 2819",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42093-1.mpd"
+  },
+  {
+   "id": "42093-1/02",
+   "what": "Pushing the car along turns the rear wheels, which drive the engine so its pistons pump",
+   "turned": "differential right side",
+   "pieces_moved": 5,
+   "result": "no",
+   "why": "nothing it should move moved: engine piston, left bank, engine piston, right bank, engine piston, right bank third",
+   "model": "models/omr/42093-1.mpd"
+  },
+  {
+   "id": "42094-1/02",
+   "what": "The winch at the back winds the rope so the hook goes up and down",
+   "turned": "hinge 14720/32009+ \u2194 18947/18948+",
+   "pieces_moved": 72,
+   "result": "no",
+   "why": "nothing it should move moved: winch reel, hook on the rope; moved but should stay still: track frame beam",
+   "model": "models/omr/42094-1.mpd"
+  },
+  {
+   "id": "42094-1/03",
+   "what": "The whole cab turns round on the tracks",
+   "turned": "hinge 32034 \u2194 32123b/32270+",
+   "pieces_moved": 33,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42094-1.mpd"
+  },
+  {
+   "id": "42094-1/05",
+   "what": "Turning the rear top knob on the engine cover works the linear actuator at the base of the loader arm, which raises and lowers the arm",
+   "turned": "hinge 22961/32034+ \u2194 18575/32123b+",
+   "pieces_moved": 23,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42094-1.mpd"
+  },
+  {
+   "id": "42095-1/01",
+   "what": "The left motor drives the left track, so the racer turns that side forward or back",
+   "turned": "hinge 10089c01/14720+ \u2194 94925",
+   "pieces_moved": 3,
+   "result": "partly",
+   "why": "did not move: left track link",
+   "model": "models/omr/42095-1.mpd"
+  },
+  {
+   "id": "42095-1/02",
+   "what": "The right motor drives the right track, so the racer turns that side forward or back",
+   "turned": "hinge 10089c01/14720+ \u2194 94925",
+   "pieces_moved": 3,
+   "result": "partly",
+   "why": "did not move: right track link",
+   "model": "models/omr/42095-1.mpd"
+  },
+  {
+   "id": "42096-1/01",
+   "what": "Turning the steering wheel in the cabin steers the two front wheels",
+   "turned": "hinge 15100 \u2194 2741/3068b+",
+   "pieces_moved": 28,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42096-1.mpd"
+  },
+  {
+   "id": "42096-1/02",
+   "what": "Pushing the car along turns the rear wheels, which drive the six cylinder boxer engine so its pistons move",
+   "result": "no",
+   "why": "the control is held solid: the engine finds no joint that turns it",
+   "model": "models/omr/42096-1.mpd"
+  },
+  {
+   "id": "42096-1/03",
+   "what": "The left door (driver side) swings open by hand",
+   "turned": "hinge 10197/11478+ \u2194 32054/32123b+",
+   "pieces_moved": 7,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42096-1.mpd"
+  },
+  {
+   "id": "42096-1/05",
+   "what": "Pressing the body down compresses the suspension, and it springs back up",
+   "result": "partly",
+   "why": "moved but should stay still: front wheel rim, right",
+   "model": "models/omr/42096-1.mpd"
+  },
+  {
+   "id": "42096-1/06",
+   "what": "The right door swings open by hand",
+   "turned": "hinge 10197/11478+ \u2194 32054/32123b+",
+   "pieces_moved": 7,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42096-1.mpd"
+  },
+  {
+   "id": "42099-1/01",
+   "what": "Driving the front XL motor turns the two front wheels",
+   "turned": "hinge 3713/42099 - 39793+ \u2194 42099 - 18575/42099 - 40940",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42099-1.mpd"
+  },
+  {
+   "id": "42099-1/02",
+   "what": "Driving the rear XL motor turns the two rear wheels",
+   "turned": "hinge 32140/99773 \u2194 42099 - 18575/42099 - 40940",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42099-1.mpd"
+  },
+  {
+   "id": "42099-1/03",
+   "what": "Driving the steering motor slides the steering rack so the front wheels turn left and right",
+   "turned": "rack drive 18938/32009+ \u2194 32270/41677+",
+   "pieces_moved": 101,
+   "result": "partly",
+   "why": "The simulation first moved steering gear rack after a blocking collision",
+   "model": "models/omr/42099-1.mpd"
+  },
+  {
+   "id": "42099-1/04",
+   "what": "Pushing down on the front of the body compresses the two front spring shock absorbers",
+   "result": "partly",
+   "why": "did not move: front shock cylinder, right",
+   "model": "models/omr/42099-1.mpd"
+  },
+  {
+   "id": "42099-1/05",
+   "what": "Pushing down on the rear of the body compresses the two rear spring shock absorbers",
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42099-1.mpd"
+  },
+  {
+   "id": "42100-1/01",
+   "what": "Driving the left track motor runs the left chain track",
+   "turned": "hinge 1-4chrd/23816a+ \u2194 32270/42100 - 40940",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42100-1.mpd"
+  },
+  {
+   "id": "42100-1/02",
+   "what": "Driving the right track motor runs the right chain track",
+   "turned": "hinge 1-4chrd/23816a+ \u2194 32270/42100 - 40940",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42100-1.mpd"
+  },
+  {
+   "id": "42100-1/03",
+   "what": "Driving the turntable motor swings the whole upper house, cab and arm round on the tracks",
+   "turned": "hinge 18939/32034+ \u2194 18938",
+   "pieces_moved": 144,
+   "result": "no",
+   "why": "nothing it should move moved: upper house frame beam above the turntable, arm base beam; moved but should stay still: left track frame beam, right track frame beam",
+   "model": "models/omr/42100-1.mpd"
+  },
+  {
+   "id": "42100-1/04",
+   "what": "Driving the boom motor extends two linear actuators that raise and lower the main boom",
+   "turned": "slider 10197/11478+ \u2194 32270/42100 - 40940",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42100-1.mpd"
+  },
+  {
+   "id": "42100-1/05",
+   "what": "Driving one arm motor extends two actuators that raise and lower the stick (middle arm section)",
+   "turned": "slider 10197/15458+ \u2194 32270/42100 - 40940",
+   "pieces_moved": 107,
+   "result": "no",
+   "why": "The simulation first moved stick beam, one side, stick beam, other side, stick actuator piston head after a blocking collision",
+   "model": "models/omr/42100-1.mpd"
+  },
+  {
+   "id": "42100-1/06",
+   "what": "Driving the other motor in the arm extends the two actuators that tilt the bucket",
+   "turned": "hinge 10197/15458+ \u2194 32270/42100 - 40940+",
+   "pieces_moved": 2,
+   "result": "no",
+   "why": "nothing it should move moved: rear bucket half H beam, rear bucket half panel, bucket actuator piston head",
+   "model": "models/omr/42100-1.mpd"
+  },
+  {
+   "id": "42101-1/01",
+   "what": "Turning the gear knob on the roll cage steers the front wheels",
+   "turned": "hinge 11946/11947+ \u2194 32123b/32270+",
+   "pieces_moved": 6,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42101-1.mpd"
+  },
+  {
+   "id": "42101-1/02",
+   "what": "Pushing down on the buggy compresses the rear shock absorber while the rear swing arms rise",
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42101-1.mpd"
+  },
+  {
+   "id": "42101-1_Race-Car/01",
+   "what": "Turning the gear knob on top steers the front wheels",
+   "turned": "hinge 11946/11947+ \u2194 32270/59443+",
+   "pieces_moved": 6,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42101-1_Race-Car.mpd"
+  },
+  {
+   "id": "42102-1/01",
+   "what": "Rolling the tractor forward on its front wheels spins the two round mower discs at the front",
+   "turned": "hinge 32526 \u2194 32123b/32198+",
+   "pieces_moved": 10,
+   "result": "no",
+   "why": "The simulation first moved mower disc, right, mower disc, left after a blocking collision",
+   "model": "models/omr/42102-1.mpd"
+  },
+  {
+   "id": "42102-1/02",
+   "what": "Turning the knob on the cab roof steers the tractor",
+   "turned": "hinge 32524/48989 \u2194 32270/3713+",
+   "pieces_moved": 9,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42102-1.mpd"
+  },
+  {
+   "id": "42102-1_Harvester/01",
+   "what": "Rolling the harvester forward on its front wheels spins the two round cutter discs at the front",
+   "turned": "hinge 11478/32140+ \u2194 32198/3713+",
+   "pieces_moved": 9,
+   "result": "no",
+   "why": "nothing it should move moved: cutter disc, right, cutter disc, left",
+   "model": "models/omr/42102-1_Harvester.mpd"
+  },
+  {
+   "id": "42105-1/01",
+   "what": "Turning the handle on the right hull lowers and raises that hull's keel",
+   "turned": "hinge 32140/32291+ \u2194 27938/42105 - 33299b",
+   "pieces_moved": 2,
+   "result": "no",
+   "why": "nothing it should move moved: right hull keel rack, right keel liftarm",
+   "model": "models/omr/42105-1.mpd"
+  },
+  {
+   "id": "42105-1/02",
+   "what": "Turning the handle on the left hull lowers and raises that hull's keel",
+   "turned": "hinge 32140/32291+ \u2194 27938/42105 - 33299b",
+   "pieces_moved": 2,
+   "result": "no",
+   "why": "nothing it should move moved: left hull keel rack, left keel liftarm",
+   "model": "models/omr/42105-1.mpd"
+  },
+  {
+   "id": "42105-1/04",
+   "what": "Turning the gear at the back of the deck swings both rudders",
+   "turned": "hinge 11946/11947+ \u2194 18948/32270+",
+   "pieces_moved": 2,
+   "result": "no",
+   "why": "nothing it should move moved: rudder blade, positive x side, rudder blade, negative x side",
+   "model": "models/omr/42105-1.mpd"
+  },
+  {
+   "id": "42105-1_Race-Power-Boat/01",
+   "what": "Turning the gear at the back of the deck swings both outboard motors out and back",
+   "turned": "hinge 32014/32140+ \u2194 32270/32316+",
+   "pieces_moved": 4,
+   "result": "no",
+   "why": "nothing it should move moved: left outboard motor worm gear, right outboard motor worm gear",
+   "model": "models/omr/42105-1_Race-Power-Boat.mpd"
+  },
+  {
+   "id": "42106-1/01",
+   "what": "Turning the black knob on the cab roof steers the front wheels",
+   "turned": "hinge 10197/22961+ \u2194 26287/32270+",
+   "pieces_moved": 10,
+   "result": "partly",
+   "why": "did not move: front steering hub, right, front steering hub, left",
+   "model": "models/omr/42106-1.mpd"
+  },
+  {
+   "id": "42106-1/02",
+   "what": "Pulling the bike back by its rear wheel winds the pull-back motor, and letting go sends the bike forward",
+   "turned": "hinge 6629 \u2194 32123b/3713+",
+   "pieces_moved": 4,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42106-1.mpd"
+  },
+  {
+   "id": "42106-1/03",
+   "what": "Turning the small gear under the trailer swings the front legs, which lets the deck tip down into a ramp for the bike",
+   "turned": "hinge 15100 \u2194 32270/32449+",
+   "pieces_moved": 48,
+   "result": "partly",
+   "why": "moved but should stay still: trailer deck panel",
+   "model": "models/omr/42106-1.mpd"
+  },
+  {
+   "id": "42107-1/01",
+   "what": "Turning the handlebars steers the front fork and wheel",
+   "turned": "hinge 32016/32054+ \u2194 32140/32348+",
+   "pieces_moved": 14,
+   "result": "partly",
+   "why": "did not move: front fork bent liftarm",
+   "model": "models/omr/42107-1.mpd"
+  },
+  {
+   "id": "42107-1/02",
+   "what": "Pushing down on the bike compresses the front suspension",
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42107-1.mpd"
+  },
+  {
+   "id": "42107-1/03",
+   "what": "Pushing down on the bike compresses the rear shock absorber and swings the rear fork up",
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42107-1.mpd"
+  },
+  {
+   "id": "42107-1/04",
+   "what": "Moving the gear shift lever on the left side selects neutral, 1 or 2 in the gearbox",
+   "turned": "hinge 11478/11946+ \u2194 32072/32123b+",
+   "pieces_moved": 3,
+   "result": "partly",
+   "why": "did not move: transmission driving ring",
+   "model": "models/omr/42107-1.mpd"
+  },
+  {
+   "id": "42107-1/05",
+   "what": "Turning the rear wheel drives the chain and spins the engine, so the pistons move",
+   "turned": "hinge 10197/11478+ \u2194 32123b/6589+",
+   "pieces_moved": 3,
+   "result": "no",
+   "why": "nothing it should move moved: engine crankshaft, engine piston, engine piston",
+   "model": "models/omr/42107-1.mpd"
+  },
+  {
+   "id": "42108-1/01",
+   "what": "Turning the left front knob on the crane body raises and lowers the boom",
+   "turned": "slider 32123b/32526+ \u2194 15535/2654+",
+   "pieces_moved": 3,
+   "result": "no",
+   "why": "nothing it should move moved: boom lift actuator piston, actuator piston head, boom base beam",
+   "model": "models/omr/42108-1.mpd"
+  },
+  {
+   "id": "42108-1/02",
+   "what": "Turning the left rear knob on the crane body winds the hook up and down (hoist)",
+   "turned": "slider 11954/15461+ \u2194 15535/2654+",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42108-1.mpd"
+  },
+  {
+   "id": "42108-1/03",
+   "what": "Turning the knob on the right side of the crane body extends and retracts the telescopic boom",
+   "turned": "hinge 32524 \u2194 15535/2654+",
+   "pieces_moved": 5,
+   "result": "no",
+   "why": "nothing it should move moved: boom rack, outer end, boom tip beam",
+   "model": "models/omr/42108-1.mpd"
+  },
+  {
+   "id": "42108-1/04",
+   "what": "Turning an orange beacon on the cab roof steers the wheels",
+   "turned": "hinge 32316/48496 \u2194 15535/26287+",
+   "pieces_moved": 38,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42108-1.mpd"
+  },
+  {
+   "id": "42108-1/05",
+   "what": "Turning the black gear at the rear of the chassis swings the rear outrigger on that side down and up",
+   "turned": "hinge 11954/14720+ \u2194 32270/42108 - 33299b",
+   "pieces_moved": 4,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42108-1.mpd"
+  },
+  {
+   "id": "42108-1/06",
+   "what": "The whole crane body turns a full circle (360 degrees) on the turntable",
+   "turned": "hinge 18939 \u2194 18938",
+   "pieces_moved": 168,
+   "result": "no",
+   "why": "nothing it should move moved: boom base beam, boom lift knob on the body; moved but should stay still: rear left tyre rim",
+   "model": "models/omr/42108-1.mpd"
+  },
+  {
+   "id": "42109-1/01",
+   "what": "The XL motor drives the rear wheels, so the car drives forward and backward",
+   "turned": "hinge 11946/11947+ \u2194 32498",
+   "pieces_moved": 2,
+   "result": "no",
+   "why": "nothing it should move moved: rear left wheel rim, rear right wheel rim, rear differential housing",
+   "model": "models/omr/42109-1.mpd"
+  },
+  {
+   "id": "42109-1/02",
+   "what": "The L motor steers the front wheels left and right",
+   "turned": "rack drive 32316/60484 \u2194 32270/74695",
+   "pieces_moved": 9,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42109-1.mpd"
+  },
+  {
+   "id": "42110-1/01",
+   "what": "Turning the steering wheel in the cab steers the two front wheels",
+   "turned": "hinge 6536 \u2194 2741/3068b+",
+   "pieces_moved": 5,
+   "result": "no",
+   "why": "nothing it should move moved: steering rack on the front axle, front wheel spindle, right, front wheel spindle, left",
+   "model": "models/omr/42110-1.mpd"
+  },
+  {
+   "id": "42110-1/02",
+   "what": "Pushing the car along turns the six pistons of the engine under the bonnet up and down",
+   "turned": "hinge 62519 \u2194 32494/3713+",
+   "pieces_moved": 11,
+   "result": "no",
+   "why": "nothing it should move moved: engine camshaft, 12 long axle, engine piston stem, cylinder 5 (axle 3 with caps), engine piston stem, cylinder 4, engine piston stem, cylinder 3",
+   "model": "models/omr/42110-1.mpd"
+  },
+  {
+   "id": "42110-1/03",
+   "what": "Pushing down on the body compresses the front and rear shock absorbers (four wheel suspension)",
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42110-1.mpd"
+  },
+  {
+   "id": "42110-1/04",
+   "what": "Turning the winch gear in the engine bay winds the winch reel at the front, so the hook goes in and out",
+   "turned": "hinge 32013/32123b \u2194 32270/3713+",
+   "pieces_moved": 5,
+   "result": "partly",
+   "why": "did not move: winch hook",
+   "model": "models/omr/42110-1.mpd"
+  },
+  {
+   "id": "42110-1/05",
+   "what": "Lifting the lid of the roof box swings it up on its hinge",
+   "turned": "slider 11211/11458+ \u2194 3713/74695+",
+   "pieces_moved": 8,
+   "result": "no",
+   "why": "nothing it should move moved: roof box lid slope",
+   "model": "models/omr/42110-1.mpd"
+  },
+  {
+   "id": "42110-1/06",
+   "what": "Opening the lid of the side case on the roof rack",
+   "turned": "hinge 11212/18677+ \u2194 11211/11458+",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42110-1.mpd"
+  },
+  {
+   "id": "42110-1/08",
+   "what": "Lifting the bonnet swings it up",
+   "turned": "hinge 15068/3034+ \u2194 32054",
+   "pieces_moved": 5,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42110-1.mpd"
+  },
+  {
+   "id": "42110-1/10",
+   "what": "Moving the gear selector chooses Drive, Neutral or Reverse",
+   "turned": "hinge 11211/11458+ \u2194 6536/6641",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42110-1.mpd"
+  },
+  {
+   "id": "42110-1/11",
+   "what": "Moving the second lever chooses low or high range (LO, HI)",
+   "turned": "hinge 11211/11458+ \u2194 32270/6641",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42110-1.mpd"
+  },
+  {
+   "id": "42110-1/12",
+   "what": "The + and - paddles at the top step through the four sequential gears",
+   "turned": "hinge 11211/11458+ \u2194 14769/32034+",
+   "pieces_moved": 3,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42110-1.mpd"
+  },
+  {
+   "id": "42111-1/01",
+   "what": "Turning the black gear on the rear deck behind the cab steers the two front wheels",
+   "turned": "hinge 42111 - 39793/48496 \u2194 18575/32123b+",
+   "pieces_moved": 20,
+   "result": "partly",
+   "why": "The simulation first moved steering rack at the front after a blocking collision",
+   "model": "models/omr/42111-1.mpd"
+  },
+  {
+   "id": "42111-1/02",
+   "what": "Rolling the car along turns the eight engine pistons and the red supercharger pulley on the front of the engine",
+   "turned": "differential right side",
+   "pieces_moved": 4,
+   "result": "no",
+   "why": "nothing it should move moved: engine piston, engine piston, red supercharger pulley gear at the front",
+   "model": "models/omr/42111-1.mpd"
+  },
+  {
+   "id": "42111-1/03",
+   "what": "Pushing down on the car compresses the front shock absorbers",
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42111-1.mpd"
+  },
+  {
+   "id": "42111-1/04",
+   "what": "Pushing down on the car compresses the rear shock absorbers",
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42111-1.mpd"
+  },
+  {
+   "id": "42111-1/05",
+   "what": "Lifting the long hood swings it up on its hinge to show the engine",
+   "turned": "hinge 15458/32316+ \u2194 15100",
+   "pieces_moved": 0,
+   "result": "no",
+   "why": "the control cannot turn: the linkage cannot close any further",
+   "model": "models/omr/42111-1.mpd"
+  },
+  {
+   "id": "42111-1/06",
+   "what": "Lifting the boot lid swings it up on its hinge",
+   "turned": "hinge 64782 \u2194 15100",
+   "pieces_moved": 0,
+   "result": "no",
+   "why": "the control cannot turn: the linkage cannot close any further",
+   "model": "models/omr/42111-1.mpd"
+  },
+  {
+   "id": "42111-1/07",
+   "what": "Pulling the bar under the car swings it down, like a stand with small wheels",
+   "turned": "hinge 14720/32526 \u2194 32525",
+   "pieces_moved": 9,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42111-1.mpd"
+  },
+  {
+   "id": "42112-1/01",
+   "what": "Turning the steering wheel in the cab steers the front four wheels",
+   "turned": "hinge 32013/32140+ \u2194 22961/2819",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42112-1.mpd"
+  },
+  {
+   "id": "42112-1/02",
+   "what": "With the side lever pushed one way, driving the truck turns the mixer drum one way (mixing)",
+   "turned": "differential 1 left side",
+   "pieces_moved": 10,
+   "result": "no",
+   "why": "nothing it should move moved: mixer drum turntable, top, 36 tooth double bevel gear under the drum",
+   "model": "models/omr/42112-1.mpd"
+  },
+  {
+   "id": "42112-1/03",
+   "what": "With the side lever pushed the other way, the drum turns the opposite way (emptying the concrete)",
+   "turned": "differential 1 left side",
+   "pieces_moved": 10,
+   "result": "no",
+   "why": "nothing it should move moved: mixer drum turntable, top, 36 tooth double bevel gear under the drum",
+   "model": "models/omr/42112-1.mpd"
+  },
+  {
+   "id": "42114-1/01",
+   "what": "The big motor drives all six wheels so the hauler drives forwards and backwards",
+   "turned": "slider 15461/32009+ \u2194 10928/59443+",
+   "pieces_moved": 146,
+   "result": "partly",
+   "why": "moved but should stay still: main frame beam, dump body panel",
+   "model": "models/omr/42114-1.mpd"
+  },
+  {
+   "id": "42114-1/02",
+   "what": "A motor changes the gearbox between its speeds and reverse (the app shows 1, 2, 3 and R)",
+   "turned": "hinge 15461/32009+ \u2194 26287/35188+",
+   "pieces_moved": 2,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42114-1.mpd"
+  },
+  {
+   "id": "42114-1/04",
+   "what": "A motor raises the dump body to tip the load out at the back and lowers it again",
+   "turned": "slider 15461/32009+ \u2194 10928/59443+",
+   "pieces_moved": 146,
+   "result": "partly",
+   "why": "moved but should stay still: gearbox frame",
+   "model": "models/omr/42114-1.mpd"
+  },
+  {
+   "id": "42115-1/01",
+   "what": "Turning the steering wheel in the cockpit steers the two front wheels",
+   "turned": "hinge 11458/11477+ \u2194 2741/3713+",
+   "pieces_moved": 15,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42115-1.mpd"
+  },
+  {
+   "id": "42115-1/02",
+   "what": "Pushing the car along turns the V12 engine: the crankshaft and connecting rods move as the front wheels turn",
+   "turned": "hinge 3713/42115 - 23801+ \u2194 23799/2540+",
+   "pieces_moved": 94,
+   "result": "no",
+   "why": "The simulation first moved crankshaft centre, connecting rod after a blocking collision in the range checked so far",
+   "setting": "with gear shift 3 in position -1",
+   "model": "models/omr/42115-1.mpd"
+  },
+  {
+   "id": "42116-1/01",
+   "what": "Turning the gear on top of the cab raises and lowers the lift arm with the bucket",
+   "turned": "hinge 32140/42116 - 65489 \u2194 32270/59443",
+   "pieces_moved": 2,
+   "result": "no",
+   "why": "nothing it should move moved: lift arm lower beam, lift arm upper beam, bucket",
+   "model": "models/omr/42116-1.mpd"
+  },
+  {
+   "id": "42116-1/02",
+   "what": "Turning the gear at the back right tips the bucket up and down",
+   "turned": "hinge 60484 \u2194 32270/33299a+",
+   "pieces_moved": 6,
+   "result": "partly",
+   "why": "moved but should stay still: lift arm lower beam",
+   "model": "models/omr/42116-1.mpd"
+  },
+  {
+   "id": "42116-1_Hot-Rod/01",
+   "what": "Turning the gear at the back steers the front wheels left and right",
+   "turned": "hinge 32056/41239+ \u2194 32270/59443",
+   "pieces_moved": 8,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42116-1_Hot-Rod.mpd"
+  },
+  {
+   "id": "42120-1/01",
+   "what": "Turning the knob on top of the cabin spins both rear fans",
+   "turned": "hinge 27940/59900 \u2194 3713/59443+",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42120-1.mpd"
+  },
+  {
+   "id": "42120-1/02",
+   "what": "Pushing the hovercraft along on its rubber rollers spins both rear fans",
+   "turned": "slider 32034/32140 \u2194 2815/32123b+",
+   "pieces_moved": 17,
+   "result": "no",
+   "why": "The simulation first moved rear right fan, rear left fan after a blocking collision",
+   "model": "models/omr/42120-1.mpd"
+  },
+  {
+   "id": "42121-1/01",
+   "what": "Turning the gear at the back of the cab raises and lowers the main boom",
+   "turned": "hinge 39793 \u2194 32123b/32270+",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42121-1.mpd"
+  },
+  {
+   "id": "42121-1/02",
+   "what": "Turning the gear on the left side of the cab swings the stick and bucket in and out",
+   "turned": "slider 42121 - 32526 \u2194 26287/32123b+",
+   "pieces_moved": 47,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42121-1.mpd"
+  },
+  {
+   "id": "42121-1/03",
+   "what": "The whole cab and arm turn 360 degrees on the turntable",
+   "turned": "hinge 18939 \u2194 42121 - 65304",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/42121-1.mpd"
+  },
+  {
+   "id": "42121-1_Tracked-Tractor/01",
+   "what": "Turning the gear in the cab swings the backhoe arm up and down",
+   "turned": "hinge 11478/32009+ \u2194 32270/62520",
+   "pieces_moved": 23,
+   "result": "partly",
+   "why": "The simulation first moved arm base actuator piston after a blocking collision",
+   "model": "models/omr/42121-1_Tracked-Tractor.mpd"
+  },
+  {
+   "id": "42121-1_Tracked-Tractor/02",
+   "what": "Turning the gear low at the rear of the cab extends the stick and bucket",
+   "turned": "actuator drive 92694/92697 \u2194 32270/3713+",
+   "pieces_moved": 10,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42121-1_Tracked-Tractor.mpd"
+  },
+  {
+   "id": "42122-1/01",
+   "what": "Turning the gear at the back of the car spools the winch at the front so the hook pays out and winds in",
+   "turned": "hinge 62519 \u2194 26287/32270+",
+   "pieces_moved": 114,
+   "result": "partly",
+   "why": "did not move: hook; moved but should stay still: rear right wheel rim, chassis beam 13 at the winch",
+   "model": "models/omr/42122-1.mpd"
+  },
+  {
+   "id": "42122-1/03",
+   "what": "Pressing the body down compresses the suspension on its shock absorbers",
+   "result": "partly",
+   "why": "did not move: chassis beam",
+   "model": "models/omr/42122-1.mpd"
+  },
+  {
+   "id": "42123-1/02",
+   "what": "Rolling the car moves the engine pistons up and down in the V8",
+   "turned": "hinge 32034/6536 \u2194 32123b/3713+",
+   "pieces_moved": 4,
+   "result": "no",
+   "why": "nothing it should move moved: piston, left bank, first, piston, left bank, second, piston, right bank, first, piston, right bank, second",
+   "model": "models/omr/42123-1.mpd"
+  },
+  {
+   "id": "42123-1/03",
+   "what": "One door swings up and forward when lifted by hand",
+   "turned": "hinge 11947/32015+ \u2194 11946/32524",
+   "pieces_moved": 0,
+   "result": "no",
+   "why": "the control cannot turn: the linkage cannot close any further",
+   "model": "models/omr/42123-1.mpd"
+  },
+  {
+   "id": "42123-1/04",
+   "what": "The opposite door swings up and forward when lifted by hand",
+   "turned": "hinge 11946/32015+ \u2194 11947/32524",
+   "pieces_moved": 0,
+   "result": "no",
+   "why": "the control cannot turn: the linkage cannot close any further",
+   "model": "models/omr/42123-1.mpd"
+  },
+  {
+   "id": "42124-1/01",
+   "what": "The rear motor, run from the app, drives the buggy forward and back on its rear wheels",
+   "turned": "hinge 32524 \u2194 32498",
+   "pieces_moved": 9,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42124-1.mpd"
+  },
+  {
+   "id": "42124-1/02",
+   "what": "The front motor, run from the app, steers the two front wheels left and right",
+   "turned": "hinge 23816c01/23816c02+ \u2194 42124 - 60483",
+   "pieces_moved": 19,
+   "result": "partly",
+   "why": "The simulation first moved steering link, right, steering link, left after a blocking collision",
+   "model": "models/omr/42124-1.mpd"
+  },
+  {
+   "id": "42125-1/01",
+   "what": "Turning the steering wheel in the cockpit steers the front wheels",
+   "turned": "hinge 11478/32034+ \u2194 2741/3068b+",
+   "pieces_moved": 31,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42125-1.mpd"
+  },
+  {
+   "id": "42125-1/02",
+   "what": "Rolling the car on its rear wheels runs the V8 engine, so the eight pistons move",
+   "turned": "hinge 11950/42125 - 49294+ \u2194 42125 - 42924",
+   "pieces_moved": 2,
+   "result": "no",
+   "why": "nothing it should move moved: piston, first of the eight, piston, other bank, first row, piston, second row, piston, other bank, second row",
+   "model": "models/omr/42125-1.mpd"
+  },
+  {
+   "id": "42125-1/03",
+   "what": "Each front wheel can swing up and down on its own spring and shock absorber",
+   "result": "works",
+   "why": "",
+   "model": "models/omr/42125-1.mpd"
+  },
+  {
+   "id": "42129-1/01",
+   "what": "Driving the two big motors turns all four wheels, so the truck drives along",
+   "turned": "hinge 42129 - 32523 \u2194 3648b",
+   "pieces_moved": 11,
+   "result": "no",
+   "why": "nothing it should move moved: rear wheel hub, one side, rear wheel hub, other side, front wheel hub, one side, front wheel hub, other side",
+   "model": "models/omr/42129-1.mpd"
+  },
+  {
+   "id": "42129-1/02",
+   "what": "The front steering motor slides the steering rack so the front wheels turn left and right",
+   "turned": "rack drive 32316/42129 - 65489 \u2194 32270",
+   "pieces_moved": 2,
+   "result": "no",
+   "why": "nothing it should move moved: steering rack, front wheel hub, one side, front wheel hub, other side",
+   "model": "models/omr/42129-1.mpd"
+  },
+  {
+   "id": "42131-1/01",
+   "what": "One drive motor at the back turns the track on its side so the bulldozer drives or turns",
+   "turned": "differential left side",
+   "pieces_moved": 2169,
+   "result": "no",
+   "why": "nothing it should move moved: track drive sprocket, x -230 side, axle of that sprocket; moved but should stay still: chassis beam 7 x 5, one side",
+   "model": "models/omr/42131-1.mpd"
+  },
+  {
+   "id": "42131-1/02",
+   "what": "The other drive motor at the back turns the track on the opposite side",
+   "turned": "differential right side",
+   "pieces_moved": 2169,
+   "result": "no",
+   "why": "nothing it should move moved: track drive sprocket, x 230 side, axle of that sprocket; moved but should stay still: chassis beam 7 x 5, one side",
+   "model": "models/omr/42131-1.mpd"
+  },
+  {
+   "id": "8049-1/01",
+   "what": "Turning the amber knob on the cab roof steers the front wheels",
+   "turned": "hinge 32034 \u2194 2654/32072+",
+   "pieces_moved": 2,
+   "result": "no",
+   "why": "nothing it should move moved: steering rack, steering arm, left, steering arm, right",
+   "model": "models/omr/8049-1.mpd"
+  },
+  {
+   "id": "8049-1/02",
+   "what": "With the pump pushed in, moving the lower valve lever (the one at the back of the pair) raises and lowers the loader arm",
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8049-1.mpd"
+  },
+  {
+   "id": "8049-1/03",
+   "what": "With the pump pushed in, moving the other valve lever (the front one of the pair) swings the outer arm in and out",
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8049-1.mpd"
+  },
+  {
+   "id": "8049-1/04",
+   "what": "Turning the gear on the back end of the shaft swings the whole crane round on its turntable",
+   "turned": "hinge 2555/3023+ \u2194 32123b/32270+",
+   "pieces_moved": 20,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8049-1.mpd"
+  },
+  {
+   "id": "8049-1/05",
+   "what": "Turning the red axle end at the right of the grab opens and closes the two jaws",
+   "turned": "slider 2905/6536 \u2194 32270/3713+",
+   "pieces_moved": 3,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8049-1.mpd"
+  },
+  {
+   "id": "8049-1_Log-Handler/01",
+   "what": "Turning the amber knob on the cab roof steers the front wheels",
+   "turned": "hinge 3020/3023+ \u2194 2654/32072+",
+   "pieces_moved": 3,
+   "result": "no",
+   "why": "nothing it should move moved: steering rack, steering arm, right, steering arm, left",
+   "model": "models/omr/8049-1_Log-Handler.mpd"
+  },
+  {
+   "id": "8049-1_Log-Handler/02",
+   "what": "With the pump pushed in, moving the cab valve lever raises and lowers the main boom",
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8049-1_Log-Handler.mpd"
+  },
+  {
+   "id": "8049-1_Log-Handler/03",
+   "what": "With the pump pushed in, moving the arm valve lever opens and closes the claw jaws",
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8049-1_Log-Handler.mpd"
+  },
+  {
+   "id": "8049-1_Log-Handler/04",
+   "what": "Turning the black gear on top of the claw rotates the claw",
+   "turned": "turntable drive 32056/32123b+ \u2194 11955/32123b+",
+   "pieces_moved": 11,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8049-1_Log-Handler.mpd"
+  },
+  {
+   "id": "8063-1/01",
+   "what": "Turning a bevel gear at the side of the trailer's front crossbar tips the green load bed up",
+   "turned": "hinge 32526 \u2194 32198/32269+",
+   "pieces_moved": 12,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8063-1.mpd"
+  },
+  {
+   "id": "8063-1/02",
+   "what": "Turning the steering input on the tractor turns the front wheels through a gear and rack",
+   "turned": "hinge 2431pc0/2825+ \u2194 32072/32123b+",
+   "pieces_moved": 12,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8063-1.mpd"
+  },
+  {
+   "id": "8063-1/03",
+   "what": "Pushing the tractor along turns the four cylinder engine under the hood (crankshaft and pistons move)",
+   "turned": "hinge 6573 \u2194 3713/44772+",
+   "pieces_moved": 3,
+   "result": "no",
+   "why": "nothing it should move moved: engine crankshaft, first piston",
+   "model": "models/omr/8063-1.mpd"
+  },
+  {
+   "id": "8063-1_Sower/01",
+   "what": "Turning a bevel gear at the side of the sowing machine's crossbar works the actuator that tips the green seed container",
+   "turned": "hinge 30104k01/3069bps7+ \u2194 32198/32269+",
+   "pieces_moved": 12,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8063-1_Sower.mpd"
+  },
+  {
+   "id": "8081-1/01",
+   "what": "Pushing the car along turns the wheels, which spin the V8 engine so its pistons pump",
+   "turned": "differential right side",
+   "pieces_moved": 19,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8081-1.mpd"
+  },
+  {
+   "id": "8081-1/02",
+   "what": "Turning the gear on the roof steers the front wheels",
+   "turned": "hinge 2412b/2431+ \u2194 32072/32269+",
+   "pieces_moved": 12,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8081-1.mpd"
+  },
+  {
+   "id": "8081-1/04",
+   "what": "Pushing down on the car body compresses the rear shock absorbers",
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8081-1.mpd"
+  },
+  {
+   "id": "8081-1/06",
+   "what": "Lifting the hood opens it to show the engine",
+   "turned": "hinge 41677/59443+ \u2194 40490/64682",
+   "pieces_moved": 3,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8081-1.mpd"
+  },
+  {
+   "id": "8081-1_Hot-Rod/01",
+   "what": "Pushing the car along turns the wheels, which spin the V8 engine so its pistons pump",
+   "turned": "differential right side",
+   "pieces_moved": 19,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8081-1_Hot-Rod.mpd"
+  },
+  {
+   "id": "8081-1_Hot-Rod/02",
+   "what": "Turning the gear on the roof steers the front wheels",
+   "turned": "hinge 2850a/3022+ \u2194 32034/32072+",
+   "pieces_moved": 17,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8081-1_Hot-Rod.mpd"
+  },
+  {
+   "id": "8081-1_Hot-Rod/04",
+   "what": "Pushing down on the car body compresses the rear shock absorbers",
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8081-1_Hot-Rod.mpd"
+  },
+  {
+   "id": "8081-1_Hot-Rod/05",
+   "what": "Pushing down on the car body compresses the front spring",
+   "result": "partly",
+   "why": "moved but should stay still: front left tyre",
+   "model": "models/omr/8081-1_Hot-Rod.mpd"
+  },
+  {
+   "id": "8110-1/01",
+   "what": "With the gearbox levers set to the winch, the motor winds the winch so the hook on the front rope goes up and down",
+   "turned": "hinge 165/166+ \u2194 3648b",
+   "pieces_moved": 3,
+   "result": "no",
+   "why": "nothing it should move moved: winch hook, winch reel",
+   "model": "models/omr/8110-1.mpd"
+  },
+  {
+   "id": "8110-1/02",
+   "what": "With the gearbox levers set to the crane, the motor turns the whole crane round on its turntable",
+   "turned": "hinge 165/166+ \u2194 3648b",
+   "pieces_moved": 3,
+   "result": "no",
+   "why": "nothing it should move moved: turntable top, second boom section beam",
+   "model": "models/omr/8110-1.mpd"
+  },
+  {
+   "id": "8110-1/03",
+   "what": "Operating the pneumatics, the large cylinder at the crane foot lifts and lowers the first boom section",
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8110-1.mpd"
+  },
+  {
+   "id": "8110-1/04",
+   "what": "Operating the pneumatics, the second large cylinder lifts and lowers the outer arm of the crane",
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8110-1.mpd"
+  },
+  {
+   "id": "8110-1/05",
+   "what": "Operating the pneumatics, the small cylinder at the crane tip moves the grabber",
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8110-1.mpd"
+  },
+  {
+   "id": "8110-1/06",
+   "what": "Turning the black gear on the left axle at the end of the crane base swings the left support leg (the right leg has its own gear)",
+   "turned": "hinge 32034/32278+ \u2194 32054/32270+",
+   "pieces_moved": 4,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8110-1.mpd"
+  },
+  {
+   "id": "8110-1/07",
+   "what": "Turning the black gear on the cab roof steers the front wheels through a rack on the front axle",
+   "turned": "hinge 165/166+ \u2194 32072/32123b+",
+   "pieces_moved": 29,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8110-1.mpd"
+  },
+  {
+   "id": "8110-1/08",
+   "what": "Pushing the truck turns the wheels, which turn the four cylinder engine",
+   "turned": "hinge 32123b/32278+ \u2194 44772/92909+",
+   "pieces_moved": 6,
+   "result": "no",
+   "why": "nothing it should move moved: engine crankshaft, front end, engine piston",
+   "model": "models/omr/8110-1.mpd"
+  },
+  {
+   "id": "8110-1/09",
+   "what": "Pressing the truck body down compresses the shock absorbers on the front and rear portal axles",
+   "result": "partly",
+   "why": "did not move: front shock cylinder, left",
+   "model": "models/omr/8110-1.mpd"
+  },
+  {
+   "id": "8204-1/01",
+   "what": "Rolling the plane along on its wheels spins the propeller",
+   "turned": "hinge 3139 \u2194 32123b/3713",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/8204-1.mpd"
+  },
+  {
+   "id": "8217-1/01",
+   "what": "Rolling the helicopter along on its wheels turns the main rotor through a pair of bevel gears",
+   "turned": "hinge 32009/32015+ \u2194 4288/6589",
+   "pieces_moved": 2,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8217-1.mpd"
+  },
+  {
+   "id": "8256-1/01",
+   "what": "Turning the steering wheel steers the two front wheels",
+   "turned": "hinge 2825/32016+ \u2194 2819/3713+",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/8256-1.mpd"
+  },
+  {
+   "id": "8256-1/02",
+   "what": "Pushing the go-kart along turns the rear wheels, which turn the engine so its piston moves up and down",
+   "turned": "hinge 2825/32039+ \u2194 3713/4019+",
+   "pieces_moved": 4,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8256-1.mpd"
+  },
+  {
+   "id": "8256-1_Lawn-Mover/01",
+   "what": "Turning the steering wheel steers the two front wheels",
+   "turned": "hinge 2825/32039+ \u2194 2819/32039+",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/8256-1_Lawn-Mover.mpd"
+  },
+  {
+   "id": "8258-1/01",
+   "what": "With the lever set for the outriggers, the motor pushes the four outrigger legs out to the sides and pulls them back in",
+   "turned": "hinge 32524/58121+ \u2194 4019",
+   "pieces_moved": 7,
+   "result": "no",
+   "why": "nothing it should move moved: front outrigger beam, right, rear outrigger beam, right",
+   "model": "models/omr/8258-1.mpd"
+  },
+  {
+   "id": "8258-1/02",
+   "what": "With the lever set for the crane arm, the motor raises and lowers the first crane arm on its actuator",
+   "turned": "hinge 32524/58121+ \u2194 4019",
+   "pieces_moved": 48,
+   "result": "works",
+   "why": "",
+   "setting": "with gear shift 1 in position 1",
+   "model": "models/omr/8258-1.mpd"
+  },
+  {
+   "id": "8258-1/03",
+   "what": "With the lever set for the crane turn, the motor swings the whole crane round on the turntable",
+   "turned": "hinge 32524/58121+ \u2194 4019",
+   "pieces_moved": 48,
+   "result": "works",
+   "why": "",
+   "setting": "with gear shift 1 in position 1",
+   "model": "models/omr/8258-1.mpd"
+  },
+  {
+   "id": "8258-1/04",
+   "what": "With the lever set for the upper crane arm, the motor folds and unfolds the end of the crane arm on its second actuator",
+   "turned": "hinge 32524/58121+ \u2194 4019",
+   "pieces_moved": 48,
+   "result": "works",
+   "why": "",
+   "setting": "with gear shift 1 in position 1",
+   "model": "models/omr/8258-1.mpd"
+  },
+  {
+   "id": "8259-1/01",
+   "what": "Pushing the bulldozer along turns the track sprockets, so both tracks run round",
+   "turned": "hinge 32140/32316+ \u2194 4019",
+   "pieces_moved": 2,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8259-1.mpd"
+  },
+  {
+   "id": "8259-1/02",
+   "what": "The worm gear drive raises and lowers the dozer blade",
+   "turned": "hinge 32140/32316+ \u2194 3713/4716+",
+   "pieces_moved": 22,
+   "result": "partly",
+   "why": "did not move: blade plate; moved but should stay still: frame beam, frame beam 7",
+   "model": "models/omr/8259-1.mpd"
+  },
+  {
+   "id": "8259-1_Excavator/01",
+   "what": "Turning the yellow knob on the back of the excavator raises and lowers the digging arm through a worm gear",
+   "turned": "hinge 32140/32184+ \u2194 32123b/4716+",
+   "pieces_moved": 9,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8259-1_Excavator.mpd"
+  },
+  {
+   "id": "8259-1_Excavator/02",
+   "what": "Pushing the excavator along turns the track sprockets, so both tracks run round",
+   "turned": "hinge 42003 \u2194 32123b/4019",
+   "pieces_moved": 2,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8259-1_Excavator.mpd"
+  },
+  {
+   "id": "8260-1/01",
+   "what": "Turning the red knob at the back raises and lowers the front loader arms",
+   "turned": "hinge 3062b/32034+ \u2194 3713/4716+",
+   "pieces_moved": 2,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8260-1.mpd"
+  },
+  {
+   "id": "8261-1/01",
+   "what": "Turning the black gear on the roof steers the front wheels through a chain of bevel and knob gears",
+   "turned": "hinge 2817/3004+ \u2194 32270/59443+",
+   "pieces_moved": 13,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8261-1.mpd"
+  },
+  {
+   "id": "8261-1/02",
+   "what": "Pushing the body down compresses the rear shock absorber on its spring",
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8261-1.mpd"
+  },
+  {
+   "id": "8261-1_Semi-Tractor/01",
+   "what": "Turning the grey post behind the cab steers the front wheels through knob and bevel gears",
+   "turned": "hinge 2817/3004+ \u2194 32072/32123b+",
+   "pieces_moved": 9,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8261-1_Semi-Tractor.mpd"
+  },
+  {
+   "id": "8270-1/01",
+   "what": "Turning the small gear on the right side of the crane winds the string on the reel and raises or lowers the hook",
+   "turned": "hinge 2825/2905+ \u2194 3647",
+   "pieces_moved": 2,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8270-1.mpd"
+  },
+  {
+   "id": "8270-1/02",
+   "what": "Turning the gear at the back of the crane raises and lowers the boom",
+   "turned": "hinge 2825/2905+ \u2194 32123a/32270+",
+   "pieces_moved": 2,
+   "result": "no",
+   "why": "nothing it should move moved: boom (yellow arm), boom extension beam",
+   "model": "models/omr/8270-1.mpd"
+  },
+  {
+   "id": "8270-1_Tower-Crane/01",
+   "what": "Turning the small gear at the top of the crane winds the string on its drum and raises or lowers the hook",
+   "turned": "hinge 30395/32249+ \u2194 32270/3647+",
+   "pieces_moved": 2,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8270-1_Tower-Crane.mpd"
+  },
+  {
+   "id": "8270-1_Tower-Crane/02",
+   "what": "Turning the knob at the back of the base turns the tower and crane round on the wheeled base",
+   "turned": "hinge 2825/32123a+ \u2194 32123a/32270+",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/8270-1_Tower-Crane.mpd"
+  },
+  {
+   "id": "8272-1/01",
+   "what": "Pushing the snowmobile along turns the rubber track round on its wheels",
+   "turned": "hinge 32138/32140+ \u2194 32123b/4185+",
+   "pieces_moved": 3,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8272-1.mpd"
+  },
+  {
+   "id": "8272-1/02",
+   "what": "Pushing down on the snowmobile compresses its shock absorbers",
+   "result": "partly",
+   "why": "moved but should stay still: left ski runner (ground side)",
+   "model": "models/omr/8272-1.mpd"
+  },
+  {
+   "id": "8272-1_Bulldozer/01",
+   "what": "Lifting and lowering the blade by hand swings it on its arms against the two yellow shock absorbers",
+   "turned": "hinge 44352 \u2194 32054",
+   "pieces_moved": 2,
+   "result": "no",
+   "why": "nothing it should move moved: blade panel, right, upright beam of the blade, left, shock piston rod, left (blade arm end)",
+   "model": "models/omr/8272-1_Bulldozer.mpd"
+  },
+  {
+   "id": "8273-1/01",
+   "what": "Turning the gear on the cab roof steers the front wheels",
+   "turned": "hinge 2412b/2431+ \u2194 32072/32269+",
+   "pieces_moved": 7,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8273-1.mpd"
+  },
+  {
+   "id": "8273-1/02",
+   "what": "Turning the gear on the front bumper winds the cable on the front winch reel, letting the hook out or pulling it in",
+   "turned": "hinge 2412b/2431+ \u2194 3647",
+   "pieces_moved": 2,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8273-1.mpd"
+  },
+  {
+   "id": "8273-1/04",
+   "what": "Turning a knob raises and lowers the crane arm",
+   "turned": "hinge 2412b/2431+ \u2194 32270/3713+",
+   "pieces_moved": 19,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8273-1.mpd"
+  },
+  {
+   "id": "8273-1/07",
+   "what": "Turning a knob tips the load bed up for dumping",
+   "turned": "hinge 2412b/2431+ \u2194 32184/32270+",
+   "pieces_moved": 25,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8273-1.mpd"
+  },
+  {
+   "id": "8273-1_Utility-Cargo-Truck/01",
+   "what": "Turning the gear on the cab roof steers the front wheels",
+   "turned": "hinge 2412b/32013+ \u2194 32072/32269+",
+   "pieces_moved": 2,
+   "result": "no",
+   "why": "nothing it should move moved: front wheel rim, right, front wheel rim, left, steering gear rack",
+   "model": "models/omr/8273-1_Utility-Cargo-Truck.mpd"
+  },
+  {
+   "id": "8273-1_Utility-Cargo-Truck/02",
+   "what": "Turning the gear on the winch reel winds the rope that raises or lowers the hook",
+   "turned": "hinge 32009/32056+ \u2194 32012/32123b+",
+   "pieces_moved": 2,
+   "result": "partly",
+   "why": "did not move: crane hook",
+   "model": "models/omr/8273-1_Utility-Cargo-Truck.mpd"
+  },
+  {
+   "id": "8274-1/01",
+   "what": "Turning the gear on top of the combine steers the rear wheels",
+   "turned": "hinge 32034/32184+ \u2194 32072/32269+",
+   "pieces_moved": 7,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8274-1.mpd"
+  },
+  {
+   "id": "8274-1/02",
+   "what": "Turning a knob raises and lowers the cutter header on the front",
+   "turned": "hinge 32034/32054 \u2194 32072/32269+",
+   "pieces_moved": 152,
+   "result": "no",
+   "why": "nothing it should move moved: header beam, one side, header beam, other side; moved but should stay still: frame beam, rear wheel rim",
+   "model": "models/omr/8274-1.mpd"
+  },
+  {
+   "id": "8274-1/04",
+   "what": "Turning the shaft end on the side swings the grain unloading auger out",
+   "turned": "slider 2905/32123b+ \u2194 32123b/4716+",
+   "pieces_moved": 12,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8274-1.mpd"
+  },
+  {
+   "id": "8274-1_Dragstar/01",
+   "what": "Turning the steering wheel in the cockpit steers the front wheels",
+   "turned": "rack drive 32034/32039+ \u2194 2819/3647+",
+   "pieces_moved": 6,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8274-1_Dragstar.mpd"
+  },
+  {
+   "id": "8275-1/01",
+   "what": "The right track is driven by an XL motor so the bulldozer drives and turns",
+   "turned": "hinge 2412b/2850a+ \u2194 4019",
+   "pieces_moved": 21,
+   "result": "partly",
+   "why": "The simulation first moved front sprocket of the right track (x -160) after a blocking collision",
+   "model": "models/omr/8275-1.mpd"
+  },
+  {
+   "id": "8275-1/02",
+   "what": "A Medium motor raises and lowers the blade",
+   "turned": "slider 2412b/2850a+ \u2194 3647",
+   "pieces_moved": 15,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8275-1.mpd"
+  },
+  {
+   "id": "8275-1/03",
+   "what": "The engine pistons move up and down while the tracks run",
+   "turned": "hinge 2412b/2850a+ \u2194 4019",
+   "pieces_moved": 21,
+   "result": "no",
+   "why": "The simulation first moved engine piston, engine piston, other bank after a blocking collision",
+   "model": "models/omr/8275-1.mpd"
+  },
+  {
+   "id": "8281-1/01",
+   "what": "Pushing the tractor along spins the three round saw gears on the rear mower",
+   "turned": "hinge 30663/32034+ \u2194 2695/2696+",
+   "pieces_moved": 11,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8281-1.mpd"
+  },
+  {
+   "id": "8281-1/03",
+   "what": "Pushing the red knob on the side toward the front raises the rear mower arm",
+   "turned": "hinge 43857 \u2194 32054",
+   "pieces_moved": 11,
+   "result": "partly",
+   "why": "moved but should stay still: rear right tyre",
+   "model": "models/omr/8281-1.mpd"
+  },
+  {
+   "id": "8283-1/01",
+   "what": "Turning the yellow knob on top of the cab steers the front wheels",
+   "turned": "hinge 2412b/2905+ \u2194 2654/32034+",
+   "pieces_moved": 8,
+   "result": "partly",
+   "why": "did not move: front steering arm",
+   "model": "models/omr/8283-1.mpd"
+  },
+  {
+   "id": "8283-1/02",
+   "what": "Turning the black tube with the white ring at the tip of the boom tilts the bucket up and down",
+   "turned": "hinge 32123a/32316+ \u2194 32123a/4716+",
+   "pieces_moved": 2,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8283-1.mpd"
+  },
+  {
+   "id": "8283-1_Front-End-Loader/01",
+   "what": "Turning the yellow knob on top of the cab steers the rear wheels",
+   "turned": "hinge 2905/32009+ \u2194 2654/32123a+",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/8283-1_Front-End-Loader.mpd"
+  },
+  {
+   "id": "8283-1_Front-End-Loader/02",
+   "what": "Turning the knob on the right of the cab raises and lowers the loader arm",
+   "turned": "slider 2905/32009+ \u2194 32123a/32270+",
+   "pieces_moved": 13,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8283-1_Front-End-Loader.mpd"
+  },
+  {
+   "id": "8283-1_Front-End-Loader/03",
+   "what": "Turning the other knob tilts the bucket up and down",
+   "turned": "slider 2905/32009+ \u2194 32270/3713+",
+   "pieces_moved": 13,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8283-1_Front-End-Loader.mpd"
+  },
+  {
+   "id": "8285-1/01",
+   "what": "Pushing the truck along turns the V8 engine in the nose, so its six pistons move",
+   "turned": "differential right side",
+   "pieces_moved": 22,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8285-1.mpd"
+  },
+  {
+   "id": "8285-1/02",
+   "what": "Turning the black knob on the cab roof steers the front wheels",
+   "turned": "hinge 2412b/2850a+ \u2194 2654/32270+",
+   "pieces_moved": 2,
+   "result": "no",
+   "why": "nothing it should move moved: steering rack at the front, front tyre",
+   "model": "models/omr/8285-1.mpd"
+  },
+  {
+   "id": "8285-1/03",
+   "what": "Working the valve lever and the pump raises and lowers the rear frames (page 3 pictures with the down and up arrows)",
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8285-1.mpd"
+  },
+  {
+   "id": "8285-1/04",
+   "what": "Pushing the pump handle in sends air through the valve to the rear frame cylinder, which swings the rear frames",
+   "result": "no",
+   "why": "the engine finds no air valve or cylinder control at this part",
+   "model": "models/omr/8285-1.mpd"
+  },
+  {
+   "id": "8285-1/05",
+   "what": "Turning the hook knob lowers and raises the hook on its rope",
+   "turned": "hinge 2905/32017+ \u2194 2654/32034+",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/8285-1.mpd"
+  },
+  {
+   "id": "8285-1/06",
+   "what": "Turning a crane knob extends and retracts the boom",
+   "turned": "hinge 2412b/2850a+ \u2194 2654/32270+",
+   "pieces_moved": 243,
+   "result": "partly",
+   "why": "moved but should stay still: outer boom beam, chassis beam",
+   "model": "models/omr/8285-1.mpd"
+  },
+  {
+   "id": "8289-1/01",
+   "what": "Turning the gear at the back of the truck steers the front wheels",
+   "turned": "rack drive 3068b/32009+ \u2194 32034/32123a+",
+   "pieces_moved": 6,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8289-1.mpd"
+  },
+  {
+   "id": "8289-1/02",
+   "what": "Turning a side knob raises and lowers the ladder",
+   "turned": "hinge 32524/32526 \u2194 32072/32270+",
+   "pieces_moved": 14,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8289-1.mpd"
+  },
+  {
+   "id": "8289-1/03",
+   "what": "Turning the ladder round on the turntable",
+   "turned": "hinge 32523/32524+ \u2194 32123a/32270+",
+   "pieces_moved": 15,
+   "result": "no",
+   "why": "The simulation first moved turntable top, ladder beam 15 after a blocking collision",
+   "model": "models/omr/8289-1.mpd"
+  },
+  {
+   "id": "8289-1_Tow-Truck/01",
+   "what": "Turning the gear knob on the cab roof steers the front wheels",
+   "turned": "hinge 2431/32009+ \u2194 32034/32072+",
+   "pieces_moved": 7,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8289-1_Tow-Truck.mpd"
+  },
+  {
+   "id": "8289-1_Tow-Truck/02",
+   "what": "Turning the side knob raises the tow arm at the back, and turning it the other way lowers it",
+   "turned": "hinge 32523 \u2194 32072/32270+",
+   "pieces_moved": 14,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8289-1_Tow-Truck.mpd"
+  },
+  {
+   "id": "8416-1/01",
+   "what": "Turning the yellow beacon knob on the roof steers the rear wheels",
+   "turned": "hinge 2905/3023+ \u2194 2654/32034+",
+   "pieces_moved": 7,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8416-1.mpd"
+  },
+  {
+   "id": "8416-1/02",
+   "what": "Turning the crank at the back of the truck raises and lowers the forks on the mast",
+   "turned": "hinge 2905/3023+ \u2194 32269/33299+",
+   "pieces_moved": 11,
+   "result": "no",
+   "why": "nothing it should move moved: left fork beam 11, right fork beam 11, mast gear rack, right, mast gear rack, left",
+   "model": "models/omr/8416-1.mpd"
+  },
+  {
+   "id": "8416-1_Tractor/01",
+   "what": "The two arms at the back close on the log and open again when the worm gear on top is turned",
+   "turned": "slider 2905/32123a+ \u2194 3713/4716+",
+   "pieces_moved": 3,
+   "result": "no",
+   "why": "The simulation first moved clamp arm beam 4 x 6, one jaw, clamp arm beam 4 x 6, other jaw after a blocking collision",
+   "model": "models/omr/8416-1_Tractor.mpd"
+  },
+  {
+   "id": "8416-1_Tractor/02",
+   "what": "Turning the yellow beacon knob on the roof steers the tractor by swivelling the whole rear axle block",
+   "turned": "hinge 3713/6536+ \u2194 2654/3712+",
+   "pieces_moved": 24,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8416-1_Tractor.mpd"
+  },
+  {
+   "id": "8418-1/01",
+   "what": "Turning the gear knob on top at the back raises and lowers the loader arm and bucket",
+   "turned": "hinge 32009/32063+ \u2194 32270/3713+",
+   "pieces_moved": 2,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8418-1.mpd"
+  },
+  {
+   "id": "8418-1_B-Model/01",
+   "what": "Turning the gear knob on top raises and lowers the loader arm and bucket",
+   "turned": "hinge 32123a/32449+ \u2194 32270/3713+",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/8418-1_B-Model.mpd"
+  },
+  {
+   "id": "8419-1/01",
+   "what": "Turning the whole upper body by hand swings the cab, arm and bucket round on the turntable",
+   "turned": "hinge 48168 \u2194 2825/32009+",
+   "pieces_moved": 10,
+   "result": "no",
+   "why": "nothing it should move moved: upper body beam 11, boom beam 7; moved but should stay still: tracks frame beam 13",
+   "model": "models/omr/8419-1.mpd"
+  },
+  {
+   "id": "8419-1/02",
+   "what": "Turning the rear knob gear with the worm behind it swings the boom up and down",
+   "turned": "slider 2825/32009+ \u2194 32123a/32269+",
+   "pieces_moved": 2,
+   "result": "no",
+   "why": "nothing it should move moved: bent boom beam, curved boom side beam",
+   "model": "models/omr/8419-1.mpd"
+  },
+  {
+   "id": "8419-1/03",
+   "what": "Turning the other rear knob gear pushes the bucket arm out and pulls it back",
+   "turned": "hinge 2825/32009+ \u2194 32269/6538b",
+   "pieces_moved": 20,
+   "result": "partly",
+   "why": "moved but should stay still: bent boom beam",
+   "model": "models/omr/8419-1.mpd"
+  },
+  {
+   "id": "8419-1_Dozer/01",
+   "what": "Turning the rear knob on the roof swings the digger bucket at the back up and down",
+   "turned": "hinge 32009/32056+ \u2194 4716/6538b",
+   "pieces_moved": 5,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8419-1_Dozer.mpd"
+  },
+  {
+   "id": "8419-1_Dozer/02",
+   "what": "Turning the front knob raises and lowers the blade at the front",
+   "turned": "hinge 32009/32056+ \u2194 4716/6538b",
+   "pieces_moved": 6,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8419-1_Dozer.mpd"
+  },
+  {
+   "id": "8448-1/01",
+   "what": "Turning the steering wheel steers the two front wheels",
+   "turned": "hinge 22749/22973+ \u2194 2741/3712",
+   "pieces_moved": 17,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8448-1.mpd"
+  },
+  {
+   "id": "8448-1/02",
+   "what": "Pushing the car along turns the wheels, which runs the engine: the pistons pump and the yellow fan spins",
+   "turned": "differential right side",
+   "pieces_moved": 35,
+   "result": "works",
+   "why": "",
+   "setting": "with gear shift 1 in position -1",
+   "model": "models/omr/8448-1.mpd"
+  },
+  {
+   "id": "8448-1/03",
+   "what": "Turning one rear wheel is shared across the rear axle by the differential, so the two rear wheels can turn at different speeds in a corner",
+   "turned": "differential right side",
+   "pieces_moved": 13,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8448-1.mpd"
+  },
+  {
+   "id": "8448-1/04",
+   "what": "A gear shift lever slides to change the gearbox between its two positions",
+   "turned": "slider 22749/22973+ \u2194 3713/6641",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/8448-1.mpd"
+  },
+  {
+   "id": "8448-1/05",
+   "what": "Turning the shaft along the frame carries drive from one end of the chassis to the other through bevel gears",
+   "turned": "hinge 22749/22973+ \u2194 32034/32198+",
+   "pieces_moved": 13,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8448-1.mpd"
+  },
+  {
+   "id": "8448-1_Concept-Car/01",
+   "what": "Turning the steering wheel steers the two front wheels",
+   "turned": "hinge 22749/22750+ \u2194 2741/3712",
+   "pieces_moved": 16,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8448-1_Concept-Car.mpd"
+  },
+  {
+   "id": "8448-1_Concept-Car/02",
+   "what": "Pushing the car along turns the wheels, which runs the engine: the pistons pump and the yellow fan spins",
+   "turned": "differential right side",
+   "pieces_moved": 35,
+   "result": "works",
+   "why": "",
+   "setting": "with gear shift 1 in position -1",
+   "model": "models/omr/8448-1_Concept-Car.mpd"
+  },
+  {
+   "id": "8448-1_Concept-Car/03",
+   "what": "Turning one rear wheel is shared across the rear axle by the differential, so the two rear wheels can turn at different speeds in a corner",
+   "turned": "differential right side",
+   "pieces_moved": 13,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8448-1_Concept-Car.mpd"
+  },
+  {
+   "id": "8448-1_Concept-Car/04",
+   "what": "A gear shift lever slides to change the gearbox between its two positions",
+   "turned": "slider 22749/22750+ \u2194 3713/6641",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/8448-1_Concept-Car.mpd"
+  },
+  {
+   "id": "8448-1_Concept-Car/05",
+   "what": "Turning the shaft along the frame carries drive from one end of the chassis to the other through bevel gears",
+   "turned": "hinge 22749/22750+ \u2194 32034/32198+",
+   "pieces_moved": 13,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8448-1_Concept-Car.mpd"
+  },
+  {
+   "id": "8448-1_Hot-Rod/01",
+   "what": "Turning the steering wheel steers the two front wheels",
+   "turned": "hinge 22972/22973+ \u2194 2741/3712",
+   "pieces_moved": 16,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8448-1_Hot-Rod.mpd"
+  },
+  {
+   "id": "8448-1_Hot-Rod/02",
+   "what": "Pushing the car along turns the wheels, which runs the engine: the pistons pump and the yellow fan spins",
+   "turned": "differential right side",
+   "pieces_moved": 35,
+   "result": "works",
+   "why": "",
+   "setting": "with gear shift 1 in position -1",
+   "model": "models/omr/8448-1_Hot-Rod.mpd"
+  },
+  {
+   "id": "8448-1_Hot-Rod/03",
+   "what": "Turning one rear wheel is shared across the rear axle by the differential, so the two rear wheels can turn at different speeds in a corner",
+   "turned": "differential right side",
+   "pieces_moved": 13,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8448-1_Hot-Rod.mpd"
+  },
+  {
+   "id": "8448-1_Hot-Rod/04",
+   "what": "A gear shift lever slides to change the gearbox between its two positions",
+   "turned": "slider 22972/22973+ \u2194 3713/6641",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/8448-1_Hot-Rod.mpd"
+  },
+  {
+   "id": "8448-1_Hot-Rod/05",
+   "what": "Turning the shaft along the frame carries drive from one end of the chassis to the other through bevel gears",
+   "turned": "hinge 22972/22973+ \u2194 32034/32198+",
+   "pieces_moved": 13,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8448-1_Hot-Rod.mpd"
+  },
+  {
+   "id": "8448-1_Racer/01",
+   "what": "Turning the steering wheel steers the two front wheels",
+   "turned": "hinge 22749/22750+ \u2194 2741/3712",
+   "pieces_moved": 16,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8448-1_Racer.mpd"
+  },
+  {
+   "id": "8448-1_Racer/02",
+   "what": "Pushing the car along turns the wheels, which runs the engine: the pistons pump and the yellow fan spins",
+   "turned": "differential right side",
+   "pieces_moved": 35,
+   "result": "works",
+   "why": "",
+   "setting": "with gear shift 1 in position -1",
+   "model": "models/omr/8448-1_Racer.mpd"
+  },
+  {
+   "id": "8448-1_Racer/03",
+   "what": "Turning one rear wheel is shared across the rear axle by the differential, so the two rear wheels can turn at different speeds in a corner",
+   "turned": "differential right side",
+   "pieces_moved": 13,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8448-1_Racer.mpd"
+  },
+  {
+   "id": "8448-1_Racer/04",
+   "what": "A gear shift lever slides to change the gearbox between its two positions",
+   "turned": "slider 22749/22750+ \u2194 3713/6641",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/8448-1_Racer.mpd"
+  },
+  {
+   "id": "8448-1_Racer/05",
+   "what": "Turning the shaft along the frame carries drive from one end of the chassis to the other through bevel gears",
+   "turned": "hinge 22749/22750+ \u2194 32034/32198+",
+   "pieces_moved": 13,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8448-1_Racer.mpd"
+  },
+  {
+   "id": "8448-1_Wing-Doors/01",
+   "what": "Turning the steering wheel steers the two front wheels",
+   "turned": "hinge 22749/22973+ \u2194 2741/3712",
+   "pieces_moved": 17,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8448-1_Wing-Doors.mpd"
+  },
+  {
+   "id": "8448-1_Wing-Doors/02",
+   "what": "Pushing the car along turns the wheels, which runs the engine: the pistons pump and the yellow fan spins",
+   "turned": "differential right side",
+   "pieces_moved": 35,
+   "result": "works",
+   "why": "",
+   "setting": "with gear shift 1 in position -1",
+   "model": "models/omr/8448-1_Wing-Doors.mpd"
+  },
+  {
+   "id": "8448-1_Wing-Doors/03",
+   "what": "Turning one rear wheel is shared across the rear axle by the differential, so the two rear wheels can turn at different speeds in a corner",
+   "turned": "differential right side",
+   "pieces_moved": 13,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8448-1_Wing-Doors.mpd"
+  },
+  {
+   "id": "8448-1_Wing-Doors/04",
+   "what": "A gear shift lever slides to change the gearbox between its two positions",
+   "turned": "slider 22749/22973+ \u2194 3713/6641",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/8448-1_Wing-Doors.mpd"
+  },
+  {
+   "id": "8448-1_Wing-Doors/05",
+   "what": "Turning the shaft along the frame carries drive from one end of the chassis to the other through bevel gears",
+   "turned": "hinge 22749/22973+ \u2194 32034/32198+",
+   "pieces_moved": 13,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8448-1_Wing-Doors.mpd"
+  },
+  {
+   "id": "8448-1_Wing-Doors/06",
+   "what": "The left door swings up and out on its hinge, wing style",
+   "turned": "hinge 22749/22973+ \u2194 32014/32015+",
+   "pieces_moved": 4,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8448-1_Wing-Doors.mpd"
+  },
+  {
+   "id": "8448-1_Wing-Doors/07",
+   "what": "The right door swings up and out on its hinge, wing style",
+   "turned": "hinge 22749/22973+ \u2194 32014/32015+",
+   "pieces_moved": 4,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/8448-1_Wing-Doors.mpd"
+  },
+  {
+   "id": "8464-1/02",
+   "what": "Turning the steering wheel in the cab steers the loader",
+   "turned": "hinge 4265a/6536+ \u2194 2819/4265a+",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/8464-1.mpd"
+  },
+  {
+   "id": "8466-1/01",
+   "what": "Turning the large steering wheel steers the front wheels",
+   "turned": "hinge 32009/32039+ \u2194 2741/3712",
+   "pieces_moved": 5,
+   "result": "no",
+   "why": "nothing it should move moved: front tyre, right, front tyre, left",
+   "model": "models/omr/8466-1.mpd"
+  },
+  {
+   "id": "8466-1/02",
+   "what": "Pushing the car along turns all four wheels through the three differentials and spins the engine",
+   "result": "no",
+   "why": "the control is held solid: the engine finds no joint that turns it",
+   "model": "models/omr/8466-1.mpd"
+  },
+  {
+   "id": "8466-1/03",
+   "what": "Pressing down on the body compresses the shock absorbers on all four wheels",
+   "result": "no",
+   "why": "nothing it should move moved: front shock cylinder, body end, left, rear shock cylinder, body end, right",
+   "model": "models/omr/8466-1.mpd"
+  },
+  {
+   "id": "9390-1/01",
+   "what": "Turning the gear at the end of the winch axle winds the reel, which raises and lowers the hook on the tow arm",
+   "turned": "hinge 2412b/2905+ \u2194 32270/3647+",
+   "pieces_moved": 3,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/9390-1.mpd"
+  },
+  {
+   "id": "9391-1/01",
+   "what": "Turning the gear at the right end of the winch axle winds the reel, which raises and lowers the hook on the boom",
+   "turned": "slider 3021/3022+ \u2194 2585/32123a+",
+   "pieces_moved": 2,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/9391-1.mpd"
+  },
+  {
+   "id": "9391-1/02",
+   "what": "Turning the gear at the back, on top, drives the worm that raises and lowers the boom",
+   "turned": "hinge 3021/3022+ \u2194 32270/3713+",
+   "pieces_moved": 6,
+   "result": "no",
+   "why": "The simulation first moved boom tip piece after a blocking collision; did not move: boom main beam",
+   "model": "models/omr/9391-1.mpd"
+  },
+  {
+   "id": "9391-1/03",
+   "what": "Turning the gear at the back, low down, turns the whole upper crane round on its turntable",
+   "turned": "turntable drive 32525/63869+ \u2194 32270/3713+",
+   "pieces_moved": 23,
+   "result": "no",
+   "why": "The simulation first moved turntable top after a blocking collision; did not move: boom main beam",
+   "model": "models/omr/9391-1.mpd"
+  },
+  {
+   "id": "9391-1/04",
+   "what": "Turning a track gear runs the rubber track round",
+   "turned": "hinge 32525/63869+ \u2194 94925",
+   "pieces_moved": 2,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/9391-1.mpd"
+  },
+  {
+   "id": "9391-1_Bulldozer/01",
+   "what": "Turning the gear at the back raises and lowers the front blade",
+   "turned": "hinge 32184 \u2194 32270/3713+",
+   "pieces_moved": 8,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/9391-1_Bulldozer.mpd"
+  },
+  {
+   "id": "9391-1_Bulldozer/02",
+   "what": "Turning a track gear runs both rubber tracks round",
+   "turned": "hinge 32056/32123a+ \u2194 32123a/3713+",
+   "pieces_moved": 2,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/9391-1_Bulldozer.mpd"
+  },
+  {
+   "id": "9392-1/01",
+   "what": "Turning the handlebar steers the front wheels",
+   "turned": "hinge 87082 \u2194 32016/32039+",
+   "pieces_moved": 8,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/9392-1.mpd"
+  },
+  {
+   "id": "9392-1/02",
+   "what": "Pushing down on the front compresses the two front shock absorbers",
+   "result": "works",
+   "why": "",
+   "model": "models/omr/9392-1.mpd"
+  },
+  {
+   "id": "9392-1/03",
+   "what": "Pushing down on the rear compresses the rear shock absorber",
+   "result": "works",
+   "why": "",
+   "model": "models/omr/9392-1.mpd"
+  },
+  {
+   "id": "9392-1/04",
+   "what": "Pushing the quad along turns a one cylinder engine, so its piston goes up and down (the chain drive sits between the axles)",
+   "turned": "hinge 43857 \u2194 32123a/3713+",
+   "pieces_moved": 6,
+   "result": "no",
+   "why": "The simulation first moved engine piston, engine connecting rod, engine crankshaft after a blocking collision",
+   "model": "models/omr/9392-1.mpd"
+  },
+  {
+   "id": "9392-1_Buggy/01",
+   "what": "Turning the steering gear on top of the cab steers the front wheels",
+   "turned": "hinge 2905/32016+ \u2194 32123a/59443+",
+   "pieces_moved": 13,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/9392-1_Buggy.mpd"
+  },
+  {
+   "id": "9392-1_Buggy/02",
+   "what": "Pushing down on the front compresses the two front shock absorbers",
+   "result": "partly",
+   "why": "moved but should stay still: front left tyre",
+   "model": "models/omr/9392-1_Buggy.mpd"
+  },
+  {
+   "id": "9392-1_Buggy/03",
+   "what": "Pushing down on the rear compresses the rear shock absorber",
+   "result": "works",
+   "why": "",
+   "model": "models/omr/9392-1_Buggy.mpd"
+  },
+  {
+   "id": "9393-1/01",
+   "what": "Turning the gear on top of the cab steers the front wheels",
+   "turned": "hinge 32009/32013+ \u2194 32072/32123b+",
+   "pieces_moved": 7,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/9393-1.mpd"
+  },
+  {
+   "id": "9393-1/02",
+   "what": "Turning the worm drive raises and lowers the rear lift arms (the hitch)",
+   "turned": "hinge 32009/32013+ \u2194 4716/59443",
+   "pieces_moved": 17,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/9393-1.mpd"
+  },
+  {
+   "id": "9394-1/01",
+   "what": "Moving the joystick in the cockpit tilts the tail stabilisers",
+   "turned": "hinge 6553/6632 \u2194 32034/32123a+",
+   "pieces_moved": 8,
+   "result": "no",
+   "why": "The simulation first moved left tail stabiliser panel, right tail stabiliser panel after a blocking collision",
+   "model": "models/omr/9394-1.mpd"
+  },
+  {
+   "id": "9394-1/02",
+   "what": "Turning the big wheel rim at the tail tilts the wings",
+   "turned": "hinge 2905/32013+ \u2194 32123a/3648b+",
+   "pieces_moved": 12,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/9394-1.mpd"
+  },
+  {
+   "id": "9394-1/03",
+   "what": "Turning the knob underneath the belly folds the landing gear up and down",
+   "turned": "slider 2905/32013+ \u2194 32123a/3713+",
+   "pieces_moved": 10,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/9394-1.mpd"
+  },
+  {
+   "id": "9394-1/04",
+   "what": "Turning the knob on the roof opens and closes the canopy",
+   "turned": "slider 2825/32123a+ \u2194 32270/3713+",
+   "pieces_moved": 11,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/9394-1.mpd"
+  },
+  {
+   "id": "9394-1_Propeller-Plane/01",
+   "what": "Turning the propeller at the nose spins its axle",
+   "turned": "hinge 32278 \u2194 32054/3648b+",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/9394-1_Propeller-Plane.mpd"
+  },
+  {
+   "id": "9395-1/01",
+   "what": "Turning the black gear on top of the cab steers the front wheels",
+   "turned": "hinge 2905/32009+ \u2194 32072/32270+",
+   "pieces_moved": 8,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/9395-1.mpd"
+  },
+  {
+   "id": "9395-1/02",
+   "what": "Pushing the truck along turns the V8 engine so the pistons move",
+   "turned": "differential left side",
+   "pieces_moved": 17,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/9395-1.mpd"
+  },
+  {
+   "id": "9395-1/04",
+   "what": "The winch hook at the back is wound in and out",
+   "turned": "hinge 2905/32009+ \u2194 32072/32123a+",
+   "pieces_moved": 9,
+   "result": "partly",
+   "why": "did not move: winch hook",
+   "setting": "with gear shift 1 in position -1",
+   "model": "models/omr/9395-1.mpd"
+  },
+  {
+   "id": "9396-1/01",
+   "what": "Turning the main rotor spins the tail rotor",
+   "turned": "hinge 42003/6553+ \u2194 99013p01",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/9396-1.mpd"
+  },
+  {
+   "id": "9396-1/03",
+   "what": "The winch hook is lowered and raised",
+   "turned": "slider 2825/32009+ \u2194 32123b/32198+",
+   "pieces_moved": 10,
+   "result": "no",
+   "why": "nothing it should move moved: winch reel, winch hook",
+   "model": "models/omr/9396-1.mpd"
+  },
+  {
+   "id": "9396-1_Twin-Rotor-Helicopter/01",
+   "what": "Turning the main rotor spins the tail rotor",
+   "turned": "hinge 42003/6553+ \u2194 3713",
+   "pieces_moved": 1,
+   "result": "no",
+   "why": "turning it moves nothing else: in this file it spins free on its own axle",
+   "model": "models/omr/9396-1_Twin-Rotor-Helicopter.mpd"
+  },
+  {
+   "id": "9397-1_Snowplow/01",
+   "what": "Turning the black gear on top, behind the cab, steers the front wheels",
+   "turned": "hinge 2850a/32017+ \u2194 32072/32270+",
+   "pieces_moved": 10,
+   "result": "works",
+   "why": "",
+   "model": "models/omr/9397-1_Snowplow.mpd"
+  },
+  {
+   "id": "9397-1_Snowplow/02",
+   "what": "Pushing the truck along turns the V8 engine so its pistons move",
+   "turned": "differential right side",
+   "pieces_moved": 10,
+   "result": "partly",
+   "why": "did not move: engine piston, engine crankshaft centre",
+   "model": "models/omr/9397-1_Snowplow.mpd"
+  },
+  {
+   "id": "9397-1_Snowplow/03",
+   "what": "The motor and the 8 x 2 x 2 linear actuator tip the container up",
+   "turned": "slider 32525/58120 \u2194 3713/6538a+",
+   "pieces_moved": 23,
+   "result": "partly",
+   "why": "The simulation first moved 8 x 2 x 2 actuator piston head after a blocking collision",
+   "setting": "with gear shift 2 in position -1",
+   "model": "models/omr/9397-1_Snowplow.mpd"
+  },
+  {
+   "id": "9397-1_Snowplow/04",
+   "what": "The snowplow at the front is raised and lowered with the small linear actuator",
+   "turned": "slider 32525/58120 \u2194 3713/6538a+",
+   "pieces_moved": 31,
+   "result": "works",
+   "why": "",
+   "setting": "with gear shift 1 in position -1",
+   "model": "models/omr/9397-1_Snowplow.mpd"
+  }
+ ]
+}

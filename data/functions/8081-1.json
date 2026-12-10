@@ -1,0 +1,289 @@
+{
+  "set": "8081-1",
+  "model": "models/omr/8081-1.mpd",
+  "title": "Extreme Cruiser",
+  "books": {
+    "4646559": "Book 1 of 3",
+    "4646560": "Book 2 of 3",
+    "4648253": "Book 3 of 3"
+  },
+  "not_in_file": "The model has no motor. Doors on both sides (panel08 and panel12) were not pointed out by an arrow in the pages seen.",
+  "functions": [
+    {
+      "id": "8081-1/01",
+      "what": "Pushing the car along turns the wheels, which spin the V8 engine so its pistons pump",
+      "kind": "piston engine",
+      "where": {
+        "book": "4646559",
+        "page": 33,
+        "step": 25
+      },
+      "action": "turn",
+      "control": {
+        "part": "56908.dat",
+        "index": 590,
+        "at": [
+          150.0,
+          10.2,
+          378.3
+        ],
+        "name": "rear right wheel rim"
+      },
+      "must_move": [
+        {
+          "part": "2851.dat",
+          "index": 165,
+          "at": [
+            38.0,
+            -110.4,
+            7.7
+          ],
+          "name": "engine piston"
+        },
+        {
+          "part": "2851.dat",
+          "index": 166,
+          "at": [
+            25.2,
+            -100.3,
+            -32.1
+          ],
+          "name": "engine piston, other bank"
+        },
+        {
+          "part": "2853.dat",
+          "index": 158,
+          "at": [
+            0.0,
+            -81.4,
+            -31.7
+          ],
+          "name": "engine crankshaft"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -1.9,
+            -0.2
+          ],
+          "name": "main frame beam"
+        },
+        {
+          "part": "2850a.dat",
+          "index": 152,
+          "at": [
+            52.8,
+            -121.0,
+            -32.5
+          ],
+          "name": "engine cylinder head"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-Z",
+      "confirmed_by": "checker-Z",
+      "notes": "No demo page; the engine is built on book 1 pages 28 to 31 (step 24 page 32 fits it in the frame, step 25 page 33). Traced: rear wheels, differential (94, with bevel 97 and the double bevel 81), universal joint 124 to 126, driveshaft axles 7/10, then gear 8 meshes gear 60 meshes engine gear 187 on the crankshaft axle (gears 16 tooth, 40 LDU apart = meshing). Unsure: gear 60 is a 16 tooth clutch gear whose position lines up with the long steering axle 59, so whether it spins freely on it was not settled from the pictures. Checked by checker-Z: book 1 page 31 step 8 puts the 16 tooth gear on the crank end and page 33 step 25 shows the engine fitted in the frame (no demo). Traced from the file: differential 94 with 20 tooth double bevel 81 on axle 79, universal joint 124 to 126, axle 38, joiners 11 and 9 with axles 10 and 7, gear 8 (axle hole, fixed to the driveshaft) meshes gear 60 meshes gear 187 on the crank axle 177 (each pair 40 LDU apart, 16 tooth to 16 tooth). Settled the open question: gear 60 is part 6542a, whose library shape has a round bush hole and no axle hole, so it spins free on the 12 long steering axle 59 that passes through it (gear 187 and gear 8 are 94925 with an axle hole, so they are fixed). The steering shaft does not drive the engine."
+    },
+    {
+      "id": "8081-1/02",
+      "what": "Turning the gear on the roof steers the front wheels",
+      "kind": "steering",
+      "where": {
+        "book": "4646560",
+        "page": 39,
+        "step": 30
+      },
+      "action": "turn",
+      "control": {
+        "part": "32269.dat",
+        "index": 416,
+        "at": [
+          0.0,
+          -267.6,
+          294.8
+        ],
+        "name": "roof gear"
+      },
+      "must_move": [
+        {
+          "part": "6574.dat",
+          "index": 222,
+          "at": [
+            0.0,
+            -25.7,
+            -120.7
+          ],
+          "name": "steering rack"
+        },
+        {
+          "part": "56908.dat",
+          "index": 588,
+          "at": [
+            154.2,
+            10.0,
+            -100.0
+          ],
+          "name": "front right wheel rim"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -1.9,
+            -0.2
+          ],
+          "name": "main frame beam"
+        },
+        {
+          "part": "56908.dat",
+          "index": 590,
+          "at": [
+            150.0,
+            10.2,
+            378.3
+          ],
+          "name": "rear right wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-Z",
+      "confirmed_by": "checker-Z",
+      "notes": "No demo page. Traced through the pictures: step 30 on book 2 page 39 puts the 20 tooth roof gear on its axle; the vertical axle (146, joiner 49, axle 47) ends in knob gear 48 which meshes knob gear 52; axle 51, joiner 53, axle 9 (57), joiner 56 and the 12 long axle 59 run forward to the 8 tooth gear 225 that drives the rack 222 (book 1 page 36 builds the front axle, page 37 step 26 adds the 8 tooth gear). Rack moves the steering arms and the front wheels. Checked by checker-Z: book 2 page 39 step 30 puts the roof gear on its axle. Whole chain read from the file: roof gear 416, axle 3 with stud 415, angle connector 349, joiner 246, axle 146, joiner 49, axle 47, knob gear 48 meshing knob gear 52 (28 LDU apart at right angles), axle 51, joiner 53, axle 9 (57), joiner 56, axle 12 (59), 8 tooth gear 225 on the rack 222. Gear 60 on that axle is a free round-hole gear so the shaft passes through it. Front right rim 588 and rear right rim 590 match their names."
+    },
+    {
+      "id": "8081-1/04",
+      "what": "Pushing down on the car body compresses the rear shock absorbers",
+      "kind": "shock absorber",
+      "where": {
+        "book": "4646559",
+        "page": 22,
+        "step": 11
+      },
+      "action": "press",
+      "control": {
+        "part": "64179.dat",
+        "index": 0,
+        "at": [
+          0.0,
+          -1.9,
+          -0.2
+        ],
+        "name": "main frame beam"
+      },
+      "must_move": [
+        {
+          "part": "4255.dat",
+          "index": 128,
+          "at": [
+            80.0,
+            -90.3,
+            438.3
+          ],
+          "name": "rear shock cylinder, right"
+        },
+        {
+          "part": "4255.dat",
+          "index": 131,
+          "at": [
+            -80.0,
+            -90.3,
+            438.3
+          ],
+          "name": "rear shock cylinder, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "61480.dat",
+          "index": 591,
+          "at": [
+            150.0,
+            10.2,
+            378.3
+          ],
+          "name": "rear right tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W2-09",
+      "confirmed_by": "reader-W3-05",
+      "notes": "No demo page; the finished car with both rear shock absorbers fitted is on book 3 page 34 (step 19). Rod ends sit at wheel height (y 15.5 against wheel y 10.2), cylinders high on the frame side (y -90), so the cylinders go with the body and the rods stay with the axle. checker-Z left this draft: page 34 step 19 shows the car with its wheels going on; the shock absorbers are not visible there, so the cited page does not show this function. Part positions look right. reader-W1-04: left draft. Geometry agrees with the row (rods 127 and 130 low at y 15.5, cylinders 128 and 131 high at y -90, springs between, so a vertical shock at each rear wheel), but page 34 (viewed) is the last step with wheels going on and shows no shock; I did not find the page in books 1 to 3 that shows them (book 1 pages 10 to 18 build the red frame and the middle axle only). Page needs fixing before anyone confirms. | reader-W2-09 (2026-12-03): Fixed, left draft for a third reader. Page: book 4646559 (the first of the three books) page 22 step 11 builds the two shock absorbers (2x) onto the tan rear axle housing; the old cite (book 3 page 34) shows no shock. Press order fixed: must_stay now starts with a tyre (ground side), then the two rods. Traced in the listing: each rod (127, 130, at y 15.5) ends in cross block 122 on the rear axle assembly (sub-model frame19, z 378..408) that carries the tyres 591 and 593 at z 378; each cylinder (128, 131, y -90) is pinned to the frame beam 78 at y -90 (sub-model frame17), so the cylinders go down with the body and the rods stay with the axle. No demo page (assembly step only). Lead 2026-12-03: shock halves removed from must_stay (they tilt on their pins as the suspension works; FORMAT.md press rule). | reader-W3-05 (2026-12-04): page 22 step 11 viewed: both shocks are built onto the rear axle housing. Listing agrees: rod pins sit in cross blocks 120/122 on the axle, cylinder pins in frame beams 66/78. No demo page."
+    },
+    {
+      "id": "8081-1/06",
+      "what": "Lifting the hood opens it to show the engine",
+      "kind": "other",
+      "where": {
+        "book": "4648253",
+        "page": 33,
+        "step": 18
+      },
+      "action": "turn",
+      "control": {
+        "part": "64682.dat",
+        "index": 526,
+        "at": [
+          -60.0,
+          -167.6,
+          28.8
+        ],
+        "name": "hood panel, left"
+      },
+      "must_move": [
+        {
+          "part": "64392.dat",
+          "index": 536,
+          "at": [
+            60.0,
+            -167.6,
+            28.8
+          ],
+          "name": "hood panel, right"
+        },
+        {
+          "part": "40490.dat",
+          "index": 529,
+          "at": [
+            -40.0,
+            -158.4,
+            -50.6
+          ],
+          "name": "hood frame beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -1.9,
+            -0.2
+          ],
+          "name": "main frame beam"
+        },
+        {
+          "part": "2850a.dat",
+          "index": 152,
+          "at": [
+            52.8,
+            -121.0,
+            -32.5
+          ],
+          "name": "engine cylinder head"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-Z",
+      "confirmed_by": "checker-Z",
+      "notes": "Book 3 page 33, step 18: curved arrow shows the hood swinging up. The hood is sub-models panel15 and panel16 (two panels over the engine, pinned to the frame at z -130 by the angle connector 531 and axle pins 530 and 532; the pivot end was not read from the picture). Hand-swung part, no turning knob; counted because the page points it out with an arrow. Checked by checker-Z: book 3 page 33 step 18 shows a curved arrow lifting the hood over the engine. In the file the hood is two panels (panel15 part 526 left, panel16 part 536 right) joined at the front by angle connector 531 with axle pins 530 and 532 at z -130, over the engine head 152, so they lift as one piece; frame beam 0 and the cylinder head stay. The beam 529 is the left panel's own beam."
+    }
+  ]
+}

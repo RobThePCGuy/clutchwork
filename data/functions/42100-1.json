@@ -1,0 +1,436 @@
+{
+  "set": "42100-1",
+  "model": "models/omr/42100-1.mpd",
+  "title": "Liebherr R 9800 Excavator",
+  "books": {
+    "6324103": "Book 1 (steps up to 485)",
+    "6324716": "Book 2 (finishes the model, with the Control+ app page)"
+  },
+  "not_in_file": "Control+ hubs, the app and wiring are not modelled; the pneumatic-looking hoses are decoration only.",
+  "functions": [
+    {
+      "id": "42100-1/01",
+      "what": "Driving the left track motor runs the left chain track",
+      "kind": "chain or track",
+      "where": {
+        "book": "6324103",
+        "page": 180,
+        "step": 222
+      },
+      "action": "turn",
+      "control": {
+        "part": "99008.dat",
+        "index": 300,
+        "at": [
+          -230.0,
+          -100.0,
+          20.0
+        ],
+        "name": "axle on the left track motor output"
+      },
+      "must_move": [
+        {
+          "part": "88323.dat",
+          "index": 1391,
+          "at": [
+            -260.0,
+            -100.0,
+            349.1
+          ],
+          "name": "left chain tread link"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 0,
+          "at": [
+            -180.0,
+            -40.0,
+            0.0
+          ],
+          "name": "left track frame beam"
+        },
+        {
+          "part": "64179.dat",
+          "index": 8,
+          "at": [
+            -160.0,
+            -80.0,
+            140.0
+          ],
+          "name": "left track frame"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W3-03",
+      "confirmed_by": "reader-W4-01",
+      "notes": "Control+ app only, no hand control. Page 364 is the app page, not a drive demo; the step that builds the track drive was not located in the 700+ pages, so the page needs correcting by the checker. Motor is inside the track1 sub-model, the chain is technicchaintread38reinforcedclosed (x -260). checker-KN: Control replaced by checker-KN: the motor body is fixed, the first part it turns is the axle 300 (with 12 tooth double bevel 301 at x -240) beside the output at x -210. Route to the track not traced, page still the app page. reader-W1-12: left draft, not confirmed. Page 364 (viewed) is the Control+ app page (phone pictures only); no page I looked at in either book shows the track drive working, so the cited page cannot be confirmed. The step page that builds the drive was not found. | reader-W2-06 (2026-12-03): left draft, not confirmed. Viewed pages 361 to 369 of book 6324716: page 364 is the Control+ app page (four phone pictures, one arrow on a phone screen) and no page there shows this mechanism working. I did not find the build step for this drive in either book and did not trace the motor to the output, so neither the page nor the route is confirmed. | reader-W3-03 (2026-12-04): Traced from part positions: motor output axle 300, gear 301, 20 tooth 316, 317, 320, 321, 322, two-piece coupling 313/312, 12 tooth 113, 36 tooth 306, 28 tooth 46372 (309) on the same axle, 36 tooth 324, axle 323, sprocket 42529 (328), which carries the chain. Right side is not this row. Page repointed from the app page 364 to book 6324103 page 180 step 222, which shows both track drives and motor wiring (no drive arrow). Which printed side build is left or right was not checked against the pictures. Needs a second reader. | reader-W4-01 (2026-12-04): confirmed. Page 180 viewed (both track gear trains). Gear pairs 301-316, 317-320, 321-322, 113-306, 309-324 are at pitch distance and the axles share holes through to sprocket 328. Left and right follow the key's usual reading (-x is left); with the cab at +x and the arm at -z, a driver in the seat would call them the other way round."
+    },
+    {
+      "id": "42100-1/02",
+      "what": "Driving the right track motor runs the right chain track",
+      "kind": "chain or track",
+      "where": {
+        "book": "6324103",
+        "page": 180,
+        "step": 222
+      },
+      "action": "turn",
+      "control": {
+        "part": "99008.dat",
+        "index": 1137,
+        "at": [
+          230.0,
+          -100.0,
+          20.0
+        ],
+        "name": "axle on the right track motor output"
+      },
+      "must_move": [
+        {
+          "part": "88323.dat",
+          "index": 1443,
+          "at": [
+            260.0,
+            -100.0,
+            349.1
+          ],
+          "name": "right chain tread link"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 837,
+          "at": [
+            180.0,
+            -40.0,
+            0.0
+          ],
+          "name": "right track frame beam"
+        },
+        {
+          "part": "64179.dat",
+          "index": 845,
+          "at": [
+            160.0,
+            -80.0,
+            140.0
+          ],
+          "name": "right track frame"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W3-03",
+      "confirmed_by": "reader-W4-01",
+      "notes": "Control+ app only, no hand control. Same caveats as the left track row. checker-KN: Control replaced by checker-KN: axle 1137 with double bevel 1138 at x 240, mirror of the left track. Route to the track not traced. reader-W1-12: left draft, not confirmed. Same as the left track: page 364 is the app page and shows nothing of this function. | reader-W2-06 (2026-12-03): left draft, not confirmed. Viewed pages 361 to 369 of book 6324716: page 364 is the Control+ app page (four phone pictures, one arrow on a phone screen) and no page there shows this mechanism working. I did not find the build step for this drive in either book and did not trace the motor to the output, so neither the page nor the route is confirmed. | reader-W3-03 (2026-12-04): Right track mirrors the left: motor output axle 1137, gears 1138, 1153, 1154, 1157, 1158, 1159, coupling 1150/1149, 950, 1143, 1146, 1161, axle 1160, sprocket 1165. Page repointed from the app page 364 to book 6324103 page 180 step 222, which shows both track drives and motor wiring (no drive arrow). Which printed side build is left or right was not checked against the pictures. Needs a second reader. | reader-W4-01 (2026-12-04): confirmed. Mirror of row 01 checked in the listing (1137 to sprocket 1165, same positions at +x). Left and right follow the key's usual reading (-x is left); with the cab at +x and the arm at -z, a driver in the seat would call them the other way round."
+    },
+    {
+      "id": "42100-1/03",
+      "what": "Driving the turntable motor swings the whole upper house, cab and arm round on the tracks",
+      "kind": "turntable",
+      "where": {
+        "book": "6324103",
+        "page": 96,
+        "step": 116
+      },
+      "action": "turn",
+      "control": {
+        "part": "32062.dat",
+        "index": 736,
+        "at": [
+          -30.0,
+          -160.0,
+          -60.0
+        ],
+        "name": "axle on the turntable motor output"
+      },
+      "must_move": [
+        {
+          "part": "64179.dat",
+          "index": 1519,
+          "at": [
+            0.0,
+            -260.0,
+            -140.0
+          ],
+          "name": "upper house frame beam above the turntable"
+        },
+        {
+          "part": "32525.dat",
+          "index": 3141,
+          "at": [
+            0.0,
+            -601.4,
+            -141.4
+          ],
+          "name": "arm base beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 0,
+          "at": [
+            -180.0,
+            -40.0,
+            0.0
+          ],
+          "name": "left track frame beam"
+        },
+        {
+          "part": "41239.dat",
+          "index": 837,
+          "at": [
+            180.0,
+            -40.0,
+            0.0
+          ],
+          "name": "right track frame beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W3-03",
+      "confirmed_by": "reader-W4-01",
+      "notes": "Control+ app only, no hand control. Motor is the L motor in the turntable sub-model; gear train (turntablegears) not traced to the ring. Page is the app page, step page not located. checker-KN: Control replaced by checker-KN: axle 736 on the motor output with double bevel 737 at x -20 and another 739 at x 0 (axle 738). Route to the turntable ring not traced. reader-W1-12: left draft, not confirmed. Same as the left track: page 364 is the app page and shows nothing of this function. | reader-W2-06 (2026-12-03): left draft, not confirmed. Viewed pages 361 to 369 of book 6324716: page 364 is the Control+ app page (four phone pictures, one arrow on a phone screen) and no page there shows this mechanism working. I did not find the build step for this drive in either book and did not trace the motor to the output, so neither the page nor the route is confirmed. | reader-W3-03 (2026-12-04): Traced: motor output axle 736, gears 737, 739, 750, 751, 748, 768, 767, 755, 765, coupling 763/762, 535, 547, axle 546, 20 tooth 548, 60 tooth turntable (530/531). Page repointed to book 6324103 page 96 step 116 (turntable gear train). Replaced mover 493: it sits below the turntable top (y -200), so it looks like part of the undercarriage. | reader-W4-01 (2026-12-04): confirmed. Page 96 step 116 viewed (turntable gearbox with its clutch piece). Chain 736 to 548 and the 60 tooth turntable checked pair by pair."
+    },
+    {
+      "id": "42100-1/04",
+      "what": "Driving the boom motor extends two linear actuators that raise and lower the main boom",
+      "kind": "linear actuator",
+      "where": {
+        "book": "6324103",
+        "page": 224,
+        "step": 286
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 1803,
+        "at": [
+          0.0,
+          -300.0,
+          -40.0
+        ],
+        "name": "12 tooth double bevel gear on the boom motor output"
+      },
+      "must_move": [
+        {
+          "part": "62274.dat",
+          "index": 1548,
+          "at": [
+            80.0,
+            -667.5,
+            -275.9
+          ],
+          "name": "boom actuator piston head, right"
+        },
+        {
+          "part": "62274.dat",
+          "index": 1571,
+          "at": [
+            -81.0,
+            -667.5,
+            -275.9
+          ],
+          "name": "boom actuator piston head, left"
+        },
+        {
+          "part": "32525.dat",
+          "index": 3141,
+          "at": [
+            0.0,
+            -601.4,
+            -141.4
+          ],
+          "name": "boom base beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 0,
+          "at": [
+            -180.0,
+            -40.0,
+            0.0
+          ],
+          "name": "left track frame beam"
+        },
+        {
+          "part": "48989.dat",
+          "index": 493,
+          "at": [
+            0.0,
+            -200.0,
+            100.0
+          ],
+          "name": "cross block below the turntable"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W3-03",
+      "confirmed_by": "reader-W4-01",
+      "notes": "Control+ app only, no hand control. Page 364 picture 4 shows the arm raising with an arrow, from the app one-touch control. The XL motor sits in linac1motor with gears driving the two actuators linac1a and linac1b (axle 4 with gears 16T at x +-80). Gear path read from the parts list only. checker-KN: Control replaced by checker-KN: gear 1803 is the first gear beside the boom motor output (z -9). Route to the two actuators not traced. reader-W1-12: left draft, not confirmed. Page 364 picture 4 shows a hand on a phone with a lifting arrow on the arm, which is the app, not the mechanism. The route from the boom motor to the actuators was not traced. | reader-W2-06 (2026-12-03): left draft, not confirmed. Viewed pages 361 to 369 of book 6324716: page 364 is the Control+ app page (four phone pictures, one arrow on a phone screen) and no page there shows this mechanism working. I did not find the build step for this drive in either book and did not trace the motor to the output, so neither the page nor the route is confirmed. | reader-W3-03 (2026-12-04): Traced: motor output axle 1624, gear 1803, 20 tooth 1619/1620, 16 tooth 1606/1607 and 1601/1600, bevels 1603/1602, 1582/1559, 1575/1552, the two large linear actuators, piston heads 1548/1571. Page repointed to book 6324103 page 224 step 286 (boom motor and gears being fitted). The app page 364 picture 4 has an arm arrow but the phone highlights another arm section. | reader-W4-01 (2026-12-04): confirmed. Page 224 step 286 viewed (boom motor, gears, two actuators). Chain 1803 to the bevels 1552/1575 on the actuator inputs checked."
+    },
+    {
+      "id": "42100-1/05",
+      "what": "Driving one arm motor extends two actuators that raise and lower the stick (middle arm section)",
+      "kind": "linear actuator",
+      "where": {
+        "book": "6324716",
+        "page": 364,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 3132,
+        "at": [
+          40.0,
+          -587.3,
+          -127.2
+        ],
+        "name": "12 tooth gear on the first arm motor output"
+      },
+      "must_move": [
+        {
+          "part": "32278.dat",
+          "index": 3503,
+          "at": [
+            -60.0,
+            -629.7,
+            -622.1
+          ],
+          "name": "stick beam, one side"
+        },
+        {
+          "part": "32278.dat",
+          "index": 3509,
+          "at": [
+            60.0,
+            -629.7,
+            -622.1
+          ],
+          "name": "stick beam, other side"
+        },
+        {
+          "part": "62274.dat",
+          "index": 4003,
+          "at": [
+            40.0,
+            -653.0,
+            -518.0
+          ],
+          "name": "stick actuator piston head"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 0,
+          "at": [
+            -180.0,
+            -40.0,
+            0.0
+          ],
+          "name": "track frame beam"
+        },
+        {
+          "part": "40490.dat",
+          "index": 3124,
+          "at": [
+            0.0,
+            -573.1,
+            -113.1
+          ],
+          "name": "boom beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "confirmer-05",
+      "confirmed_by": "final-03",
+      "notes": "final-03 (2026-12-04): confirmed. Chain re-run: motor 2711, axle 3081, gear 3132, 20 tooth 3131, 16 tooth train, universal joints, actuator inputs 4000/4008; pistons 4003/4011 pinned to arm3, which carries the bucket. Page 364 is the app arm page. | Earlier notes: confirmer-05 (2026-12-04): geometry checked (motor 2711, gear 3132 to 3131, 16 tooth train, universal joints, actuator inputs 4000/4008, pistons 4003/4011 pinned to the stick). Fixed the sentence: one motor drives both stick actuators. Needs a second reader. | TRACED (tracer-04): motor 2711, axle 3081, 12 tooth gear 3132, which meshes 20 tooth gear 3131 (40 LDU apart, trace_drive misses it), axle 3099, 16 tooth 3114, 3113 and 3115, 3119 and 3118, axles 3117 and 3116, universal joints, axles 3991 and 3992, the two linac3 actuators. Their piston heads 4003/4011 pin to arm3 (pin 3488), the stick. No gearbox selector. CHECK: the row says 'motors'; the file shows ONE motor (2711) driving both stick actuators. The app page 364 does not say which motor is which. | Earlier notes: UNTRACEABLE: reader-W1-12 looked again. Each arm motor (2711 at x 40, 2895 at x -40) has an axle with stop 3116 or 3117 at (+-40,-523.6,-120.2) and a 16 tooth gear 3118 or 3119 about 7 LDU from it, which is the real first gear (the output is further from the motor body than the earlier search radius). The gears then run through 3115, 3114 and the axles at x +-100 toward the actuator gears 3922 to 3925, but I could not follow it to one actuator, so which motor extends which actuator is not known. No page shows it either. Earlier notes: Two L motors sit in arm1 (index 2711 at x 40 and 2895 at x -40) beside linac2gears, with a pair of actuators (piston heads 3938 and 3957). I could not tell which motor drives which actuator, so no control is given. Page is the app page. checker-KN: checker-KN: tried the two arm motor outputs (2711, 2895): no gear or axle sits near either output in the listing, so no control could be found."
+    },
+    {
+      "id": "42100-1/06",
+      "what": "Driving the other motor in the arm extends the two actuators that tilt the bucket",
+      "kind": "linear actuator",
+      "where": {
+        "book": "6324716",
+        "page": 364,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 3388,
+        "at": [
+          -40.0,
+          -728.7,
+          -268.6
+        ],
+        "name": "12 tooth gear driven by the second arm motor"
+      },
+      "must_move": [
+        {
+          "part": "14720.dat",
+          "index": 3766,
+          "at": [
+            40.0,
+            -488.3,
+            -707.0
+          ],
+          "name": "rear bucket half H beam"
+        },
+        {
+          "part": "15458.dat",
+          "index": 3751,
+          "at": [
+            0.0,
+            -474.1,
+            -721.1
+          ],
+          "name": "rear bucket half panel"
+        },
+        {
+          "part": "62274.dat",
+          "index": 3938,
+          "at": [
+            80.0,
+            -502.4,
+            -608.0
+          ],
+          "name": "bucket actuator piston head"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 0,
+          "at": [
+            -180.0,
+            -40.0,
+            0.0
+          ],
+          "name": "track frame beam"
+        },
+        {
+          "part": "32278.dat",
+          "index": 3503,
+          "at": [
+            -60.0,
+            -629.7,
+            -622.1
+          ],
+          "name": "stick beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "confirmer-05",
+      "confirmed_by": "final-03",
+      "notes": "final-03 (2026-12-04): confirmed. Motor 2895, axle 3082 and joiners, gear 3388, 3380, 16 tooth train, bevels, actuator input 3954 (piston 3957), pistons pinned to the bucket back (pin 3810). File flaw: bevel 3942 in the other actuator (linac2a, piston 3938) sits off its axle 3940, so the file only connects one of the two drives; the real set drives both. | Earlier notes: confirmer-05 (2026-12-04): geometry checked (motor 2895, gear 3388 to 3380, 16 tooth train and bevels to the linac2 actuators, piston 3938 pinned to the bucket back). Fixed the sentence: two actuators, and 'last arm motor' was not backed. Needs a second reader. | TRACED (tracer-04): motor 2895, axle 3082, joiners and axles to axle 3385, 12 tooth gear 3388, which meshes 20 tooth gear 3380 (40 LDU, trace_drive misses it), axle 3220, 16 tooth 3381, 3931, 3932/3933, 3925/3924, bevels, linac2a and linac2b actuators. Their piston heads pin to the bucketback sub-model (pin 3810 by 3938). Control is 3388, the gear in this chain that meshes; the motor's own first part is axle 3082. CHECK: the row text says 'last arm motor' and one actuator; by the file it is motor 2895 and TWO actuators (x +-80), not motor 3226 / linac3 (linac3 is the stick, row 05). Motor 3226 is not traced and probably works the small 4x1x1 actuators 3845-3855, which has no row. | Earlier notes: UNTRACEABLE: reader-W1-12 did not trace this further. The bucket motor 3226 sits in arm2 and the single actuator is in linac3 (piston head 4003); the first gear of the motor is not identified and no page shows the function. Earlier notes: L motor at index 3226 sits in arm2 with a single actuator in linac3 (piston head 4003). Whether it tilts the bucket or opens it was not established. Page is the app page, no step page located. checker-KN: checker-KN: tried the bucket motor output (3226): the nearest gear is 3380 at (0,-729,-269), 40 LDU from the output, not enough to call it the first gear."
+    }
+  ]
+}

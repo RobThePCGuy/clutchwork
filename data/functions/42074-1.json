@@ -1,0 +1,200 @@
+{
+  "set": "42074-1",
+  "model": "models/omr/42074-1.mpd",
+  "title": "Racing Yacht",
+  "books": {
+    "6220557": "Book 1 of 2",
+    "6234172": "Book 2 of 2"
+  },
+  "not_in_file": "The rubber band that links the two side knob pulleys to the centre pulley of the sail drive, and the sail rigging cords. The sail itself is two decal-only parts.",
+  "functions": [
+    {
+      "id": "42074-1/01",
+      "what": "Turning the small steering wheel at the back of the cabin swings the stern steering link, which steers the boat",
+      "kind": "steering",
+      "where": {
+        "book": "6220557",
+        "page": 81,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "2819.dat",
+        "index": 40,
+        "at": [
+          -31.4,
+          -81.3,
+          -46.0
+        ],
+        "name": "small steering wheel"
+      },
+      "must_move": [
+        {
+          "part": "32316.dat",
+          "index": 95,
+          "at": [
+            20.0,
+            -20.0,
+            160.0
+          ],
+          "name": "stern steering link beam"
+        },
+        {
+          "part": "32523.dat",
+          "index": 98,
+          "at": [
+            20.0,
+            0.0,
+            180.0
+          ],
+          "name": "stern steering beam at the very back"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32524.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "hull beam"
+        },
+        {
+          "part": "32278.dat",
+          "index": 303,
+          "at": [
+            20.0,
+            -560.0,
+            -360.0
+          ],
+          "name": "mast beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-J",
+      "confirmed_by": "checker-JO",
+      "notes": "Page 80 (book 1) is the demo page: three insets with turning arrows; the first shows the steering wheel and the stern link swinging. Traced in the file: wheel 40 sits on the 3 long axle 38 with the 16 tooth gear 39; 39 meshes 16 tooth 37 (centres 40 LDU apart), 37 meshes 16 tooth 33 on the 8 long axle 32; axle 32 joins axle 88 (axle joiner 89), whose 12 tooth bevel 90 meshes the bevel 32198 (index 93) on the vertical steering shaft; beam 94 sits on that shaft and links to beam 95 and beam 98 at the back. The picture of the exact swinging part was not zoomed, so the checker may need to change which of 95 or 98 is the true mover. Build steps are book 1 pages 8-9 (steps 14-17). checker-JO: the insets of the demo are on book 1 page 81 (page 80 shows only the boat and the callout lines), so where.page is now 81. Page 81 top right inset shows the small wheel turning and the rear grey link with the tan bevel gear swinging; build steps 13-17 (pages 8-9) show wheel, three gear train and axle. Beams 95 and 98 are pinned together at pins 96 and 97, so they move as one unit. Not run in the engine."
+    },
+    {
+      "id": "42074-1/02",
+      "what": "Turning a knob beside the mast swings the sail boom from side to side through a rubber band, gears and a crank",
+      "kind": "linkage",
+      "where": {
+        "book": "6234172",
+        "page": 70,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "60483.dat",
+        "index": 160,
+        "at": [
+          -60.0,
+          -80.0,
+          -140.0
+        ],
+        "name": "side knob arm on a band pulley"
+      },
+      "must_move": [
+        {
+          "part": "32278.dat",
+          "index": 275,
+          "at": [
+            20.0,
+            -180.0,
+            -200.0
+          ],
+          "name": "boom beam"
+        },
+        {
+          "part": "60485.dat",
+          "index": 283,
+          "at": [
+            20.0,
+            -160.0,
+            -200.0
+          ],
+          "name": "boom axle"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32524.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "hull beam"
+        },
+        {
+          "part": "32278.dat",
+          "index": 303,
+          "at": [
+            20.0,
+            -560.0,
+            -360.0
+          ],
+          "name": "mast beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W3-04",
+      "confirmed_by": "reader-W4-01",
+      "notes": "reader-W3-04 (2026-12-04): fixed, needs a second reader. Control moved from axle 149 (hidden under crank 159) to a side knob. Book 2 page 11 step 20 loops a rubber band round both side pulleys and the centre pulley 123; page 13 step 22 puts the knobs on the side pulleys. The band drives pulley 123, 8 tooth 124, 24 tooth 150, axle 149 and crank 159, and the crank's end is pinned (285) to a connector that slides on the boom's yellow axle (page 58 step 76). So the boom is moved by a crank, not by strings. The band is not in the LDraw file, so the knob cannot reach the boom there. The other side knob (liftarm 161) does the same; which one the page 70 picture shows was not settled. | Earlier notes: Book 2 page 70 left inset shows the knob turning and the sail swinging. Traced: the knob axle 149 carries the 24 tooth gear 150 (sailgear sub-model); 150 meshes the 8 tooth gear 124 (centres 40 LDU apart) on axle 122 with the string reel 123. Book 2 pages 55-57 (steps 72-76) build the boom with red strings running to the reels, and step 77 pins it to the mast. The strings are not in the file, so the engine may not be able to move the boom from the knob. checker-JO: left draft. Book 1 page 81 bottom inset and book 2 page 70 show the turn arrows around black parts (colour 0, e.g. the black 2 long liftarms 60483 at x=60 and x=-20 in the sailgear sub-model on axles 147/148), not the brown 24316 axle 149 the drafter picked; axle 149 and its 24 tooth gear could not be tied to the shown knob. Control needs tracing through book 2 steps 72-77. Confirmed by reader-W1-06: book 2 page 70 left inset re-read, it shows a curved arrow on the small knob at the base of the mast and the sail swinging. Parts checked against the listing: axle 149 (Axle 3 with Stop, y -98) carries the yellow bush 151 above and the 24 tooth gear 150 at y -80 on one shaft, so any of them is the knob; 150 meshes the 8 tooth gear 124 (centres 40 LDU apart, the right distance for 24 and 8 tooth) on the reel axle 122 with reel 123. The two beams 157 and 158 (black) the earlier checker worried about sit on two short axles (147 and 148) either side of the gear and mesh nothing, so they look like the support under the gear, not the knob. The boom (sub-model boom, hinge pin 276 at z -340 next to the mast foot, beam 275, axle 283) swings out sideways; the mast beam 303 and hull beam 0 stay. The strings are not in the file. Codex audit 2026-12-03 (read-only, LDraw geometry): the reel 123 turns, but the file has no rope from the reel to the boom, so the last link is not in the LDraw file. Demoted to draft by the lead; a new reader must confirm. | reader-W4-01 (2026-12-04): confirmed. Pages 11 (band round the three pulleys), 58 (crank pinned into the boom) and 70 (arrows) viewed. The rubber band is not in the LDraw file, so the file alone cannot carry the knob to the boom; the row describes the real set."
+    },
+    {
+      "id": "42074-1/03",
+      "what": "The folding frame at the back of the hull swings up and down on its arms",
+      "kind": "linkage",
+      "where": {
+        "book": "6234172",
+        "page": 70,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [
+        {
+          "part": "32056.dat",
+          "index": 12,
+          "at": [
+            55.0,
+            0.0,
+            60.0
+          ],
+          "name": "bent liftarm at the back, right"
+        },
+        {
+          "part": "32056.dat",
+          "index": 17,
+          "at": [
+            -15.0,
+            0.0,
+            60.0
+          ],
+          "name": "bent liftarm at the back, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32524.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "hull beam"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "drafter-J",
+      "confirmed_by": "",
+      "notes": "NO PART: tracer-06. Page 70 right inset shows a yellow frame behind the hulls with grey connectors. The file's stern ends in the steering assembly (steer2, parts 88 to 98) and bent liftarms 12 and 17; it holds no yellow frame beams there. Earlier notes: UNTRACEABLE: book 2 page 70 right inset shows a yellow frame (a parallelogram of yellow beams with light grey bent beams at the corners) swinging up and down at the stern, moved by hand. In the file only the steering assembly (steer2) and a few parts at z 40 to 200 sit behind z 20, and I cannot find the yellow frame as a set of yellow beams anywhere. The two grey bent liftarms 12 and 17 (z 60, colour 71) are the only candidates, and they are not shown to be its arms. It may also be that the file leaves the frame out; I cannot tell which from the listing. Earlier notes: Book 2 page 70 right inset shows a yellow frame with double arrows (a parallelogram swinging by hand, no knob). I could not match the frame's arms to parts in the file with confidence; the must_move parts are a best guess near the stern and must be checked by a confirmer. Control is null because it is moved by hand and the exact arm parts are not identified. checker-JO: left draft. Page and inset are right, but there is no yellow part at the stern in the file at all (the only yellow part past z=20 is axle 88), so the frame in the picture is not matched to parts here, and the liftarms 12 and 17 at z=60 are not shown to be the frame arms."
+    }
+  ]
+}

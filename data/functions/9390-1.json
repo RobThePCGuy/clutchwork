@@ -1,0 +1,81 @@
+{
+  "set": "9390-1",
+  "model": "models/omr/9390-1.mpd",
+  "title": "Mini Tow Truck",
+  "books": {
+    "6002087": "Book 1 of 2 (Tow Truck)",
+    "6008153": "Book 2 of 2 (Tow Truck)"
+  },
+  "not_in_file": "The winch string is drawn in the book; the file has no string part, so the hook does not follow the reel in the file.",
+  "functions": [
+    {
+      "id": "9390-1/01",
+      "what": "Turning the gear at the end of the winch axle winds the reel, which raises and lowers the hook on the tow arm",
+      "kind": "winch",
+      "where": {
+        "book": "6008153",
+        "page": 10,
+        "step": 28
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 94,
+        "at": [
+          40.0,
+          -60.0,
+          140.0
+        ],
+        "name": "winch crank gear at the end of the reel axle"
+      },
+      "must_move": [
+        {
+          "part": "61510.dat",
+          "index": 92,
+          "at": [
+            0.0,
+            -60.0,
+            140.0
+          ],
+          "name": "winch reel"
+        },
+        {
+          "part": "3647.dat",
+          "index": 91,
+          "at": [
+            -40.0,
+            -60.0,
+            140.0
+          ],
+          "name": "8 tooth gear on the reel axle"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32316.dat",
+          "index": 491,
+          "at": [
+            0.0,
+            20.0,
+            0.0
+          ],
+          "name": "chassis beam"
+        },
+        {
+          "part": "55982.dat",
+          "index": 521,
+          "at": [
+            70.0,
+            40.0,
+            160.0
+          ],
+          "name": "rear wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-AA",
+      "confirmed_by": "checker-AA",
+      "notes": "No demo page. Traced: step 28 (page 10) adds the 12 tooth bevel gear to the reel axle, and the parts listing puts gear 94, bush 93, reel 92 and 8 tooth gear 91 on one axle (axle 90, same line). Gear 91 meshes a second 8 tooth gear (index 89) on a pin, which is an idler. The 12 tooth gear on the cab roof (index 13) meshes nothing in the file and no page shows a function for it, so it has no row. The hook (index 97) hangs on string the file does not have. checker-AA: Checked. Gear 94, bush 93, reel 92 and 8 tooth gear 91 all sit on axle 90 (5.5 long, x -48 to 62), so a hand on the end gear turns the reel. Page 10 step 28 shows that gear going onto the axle end; page 12 step 30 shows the hook on the line. Chassis beam 491 and rear rim 521 are fixed to the truck."
+    }
+  ]
+}

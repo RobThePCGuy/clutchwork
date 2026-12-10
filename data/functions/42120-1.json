@@ -1,0 +1,305 @@
+{
+  "set": "42120-1",
+  "model": "models/omr/42120-1.mpd",
+  "title": "Rescue Hovercraft",
+  "books": {
+    "6351874": "The only book for the main model (42120_01_Build_Alt is the B-model book)"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "42120-1/01",
+      "what": "Pushing the hovercraft along on its rubber rollers spins the blue beacon on top of the cabin",
+      "kind": "gear train",
+      "where": {
+        "book": "6351874",
+        "page": 120,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "2815.dat",
+        "index": 54,
+        "at": [
+          35.0,
+          -38.0,
+          60.0
+        ],
+        "name": "right rubber roller tyre on the drive shaft"
+      },
+      "must_move": [
+        {
+          "part": "27940.dat",
+          "index": 549,
+          "at": [
+            0.0,
+            -178.0,
+            60.0
+          ],
+          "name": "beacon bar on top of the cabin"
+        },
+        {
+          "part": "59900.dat",
+          "index": 550,
+          "at": [
+            38.0,
+            -178.0,
+            60.0
+          ],
+          "name": "blue beacon lamp"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 58,
+          "at": [
+            -80.0,
+            -18.0,
+            60.0
+          ],
+          "name": "hull beam 11"
+        },
+        {
+          "part": "32525.dat",
+          "index": 28,
+          "at": [
+            0.0,
+            -58.0,
+            140.0
+          ],
+          "name": "chassis beam 11"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-H1",
+      "confirmed_by": "reader-H2",
+      "notes": "reader-H1 (2026-12-04): corrected. The earlier row read the beacon as a hand knob that spins the rear fans. Part 549 is the blue beacon bar (lamps 550 and 551, added at step 159, page 108). It sits by its round middle hole on the friction pin end of 458, so it is not keyed to the shaft. 458 is keyed through joiner 291 to axle 289 and 12 tooth bevel 292, which meshes 20 tooth bevel 57 on the roller axle 50. So the rollers drive the beacon, by pin friction at the last joint. Page 120 shows the ring arrow round the beacon together with the white arrows for the boat moving along. The rear fans are driven from the same roller axle (row 02). tools/trace_drive.py stops before 549 because it does not carry drive across a friction pin in a round hole. | reader-H2 (2026-12-04): confirmed. Page 120 rings the beacon with the hull-moving arrows; step 159 (page 108) adds bar 549 and lamps. Geometry: tyre 54, axle 50, bevel 57, bevel 292, axle 289, joiner 291, lower axle end of 458; the friction pin end of 458 points up into the round middle hole of 549. The last joint is friction only, not keyed."
+    },
+    {
+      "id": "42120-1/02",
+      "what": "Pushing the hovercraft along on its rubber rollers spins both rear fans",
+      "kind": "gear train",
+      "where": {
+        "book": "6351874",
+        "page": 120,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "2815.dat",
+        "index": 54,
+        "at": [
+          35.0,
+          -38.0,
+          60.0
+        ],
+        "name": "right rubber roller tyre on the drive shaft"
+      },
+      "must_move": [
+        {
+          "part": "42120 - 92842.dat",
+          "index": 580,
+          "at": [
+            100.0,
+            -138.0,
+            300.0
+          ],
+          "name": "rear right fan"
+        },
+        {
+          "part": "42120 - 92842.dat",
+          "index": 581,
+          "at": [
+            -100.0,
+            -138.0,
+            300.0
+          ],
+          "name": "rear left fan"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 58,
+          "at": [
+            -80.0,
+            -18.0,
+            60.0
+          ],
+          "name": "hull beam 11"
+        },
+        {
+          "part": "32525.dat",
+          "index": 28,
+          "at": [
+            0.0,
+            -58.0,
+            140.0
+          ],
+          "name": "chassis beam 11"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-Q",
+      "confirmed_by": "checker-Q",
+      "notes": "Page 120 shows the white arrows for the boat moving along while the rear fans spin. The two wedge belt wheels with rubber tyres (51 to 54) sit on the same shaft (axle 50) as the 20 tooth gear 57 that feeds the fan train described in row 1, so rolling them turns the fans. Whether the real model touches the ground with these rollers was not confirmed from the pictures. checker-Q: Page 120 shows white arrows for the hull moving, small rollers under the skirt, and spin arrows on the rear fans. Rollers 51 to 54 sit on axle 50 with the 20 tooth bevel 57 that feeds the fan chain. | reader-H1 (2026-12-04): the fan train formerly written in row 01 belongs here: rollers on axle 50, bevel 57 to 49, back along the boat to gear 8, bevels 18 and 27, gears 17 and 26, bevels 136 and 137, vertical axles 134 and 135, bevels 562 and 557, gears 561 and 556, then the fans. Row 01 is now the beacon, which shares axle 50; the cab-top beacon is not a knob."
+    },
+    {
+      "id": "42120-1/03",
+      "what": "Turning the gear at the top front of the cabin spins the front lift fan in the nose",
+      "kind": "gear train",
+      "where": {
+        "book": "6351874",
+        "page": 102,
+        "step": 150
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "reader-W3-02",
+      "confirmed_by": "",
+      "notes": "Page 120 shows the cabin top; the front fan is only visible on the cover and page 119. The vertical shaft under gear 461 (axle 459, axle 96, joiner 420) leads forward through the deck axles (229, 227, 294, joiner 119) towards the fan 583, but how the drive turns from vertical to the fan was not traced part by part. Draft, low confidence. checker-Q: where repointed to step 150 (page 102) where the top gear on its axle is added; page 120 never shows the front fan. Left draft: the drive from gear 461 down its vertical shaft to fan 583 changes direction several times and was not followed to the fan. | reader-W2-06 (2026-12-03): left draft, not confirmed, and the route looks broken in the listing: gear 461 (12 tooth double bevel at 0,-198,-20) has no gear meshing with it within 60 LDU, and the vertical shaft below it (axle 459, joiner 420, axle 96, ends near y -28) has no gear at its lower end to turn toward the fan axle line (axle 99 at 0,-18,-80 runs along z and is 10 LDU off the shaft). I did not find a step page that shows this shaft driving the fan. Without a mesh at both ends this is not a traced function; it may be a gear that only the hand or an add-on turns. | reader-W3-02 (2026-12-04): control removed. The front fan 583 and its rim sit on their own mount at x 0, z -220 with no gear, belt or axle drive near them, and gear 461 meshes nothing. Pages 100-108 and 118-120 show no arrow on the front fan (the arrows are on the rear fans and the cab-top ring). Recommend the lead delete this row. | reader-H1 (2026-12-04): gear 461 is the steering control (rows 04 and 05); its shaft 96 carries crank 125. It is not a front fan drive. Still recommend deleting this row."
+    },
+    {
+      "id": "42120-1/04",
+      "what": "Turning the black gear on top of the front of the cabin swings the two rear fans left and right to steer",
+      "kind": "steering",
+      "where": {
+        "book": "6351874",
+        "page": 120,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 461,
+        "at": [
+          0.0,
+          -198.0,
+          -20.0
+        ],
+        "name": "black steering gear on top of the cabin"
+      },
+      "must_move": [
+        {
+          "part": "42120 - 92842.dat",
+          "index": 580,
+          "at": [
+            100.0,
+            -138.0,
+            300.0
+          ],
+          "name": "rear right fan"
+        },
+        {
+          "part": "42120 - 92842.dat",
+          "index": 581,
+          "at": [
+            -100.0,
+            -138.0,
+            300.0
+          ],
+          "name": "rear left fan"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 58,
+          "at": [
+            -80.0,
+            -18.0,
+            60.0
+          ],
+          "name": "hull beam 11"
+        },
+        {
+          "part": "32525.dat",
+          "index": 28,
+          "at": [
+            0.0,
+            -58.0,
+            140.0
+          ],
+          "name": "chassis beam 11"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-H1",
+      "confirmed_by": "reader-H2",
+      "notes": "reader-H1 (2026-12-04): the page 120 inset is a view from above (not the underside). It rings the black toothed gear forward of the beacon, which is 461 (added at step 150, page 102), and shows both rear fans swinging. Traced: 461, axle 459, joiner 420, axle 96, crank 125, then link 126 to the underside wheels (row 05). The linkage from there back to the fan mounts was NOT traced, so the file may or may not carry this movement to the fans. The control and what moves rest on the page 120 picture. | reader-H2 (2026-12-04): confirmed, and the linkage to the fans is now traced (this replaces the NOT traced remark above). 461, 459, 420, 96, white crank 125, pin 124, beam 120 (turns about 96), pins 121 and 123, long links 140 and 145, pins 141 and 146, T beams 144 and 149 (pivot on axles 134 and 135), pins 553 and 552 into fan mounts 559 and 554, which pivot on the same axles. Tie beam 152 also joins the two T beams. Page 120 inset rings gear 461 and shows both fans swinging."
+    },
+    {
+      "id": "42120-1/05",
+      "what": "Turning the black gear on top of the cabin also steers the pair of small wheels under the hull",
+      "kind": "steering",
+      "where": {
+        "book": "6351874",
+        "page": 32,
+        "step": 51
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 461,
+        "at": [
+          0.0,
+          -198.0,
+          -20.0
+        ],
+        "name": "black steering gear on top of the cabin"
+      },
+      "must_move": [
+        {
+          "part": "50951.dat",
+          "index": 115,
+          "at": [
+            60.0,
+            -18.0,
+            -100.0
+          ],
+          "name": "right underside wheel tyre"
+        },
+        {
+          "part": "50951.dat",
+          "index": 116,
+          "at": [
+            -60.0,
+            -18.0,
+            -100.0
+          ],
+          "name": "left underside wheel tyre"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 58,
+          "at": [
+            -80.0,
+            -18.0,
+            60.0
+          ],
+          "name": "hull beam 11"
+        },
+        {
+          "part": "32525.dat",
+          "index": 28,
+          "at": [
+            0.0,
+            -58.0,
+            140.0
+          ],
+          "name": "chassis beam 11"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-H1",
+      "confirmed_by": "reader-H2",
+      "notes": "reader-H1 (2026-12-04): no demo picture. Steps 39 to 51 (pages 26 to 32) build the swivelling wheel pair on a vertical axle and join it by the red 5 long link to a crank on the brown axle (step 37). In the file: gear 461, axle 459, joiner 420, axle 96, crank 125, pin 122, link 126, pin 118, connector 117 on axle 110. This chain was read from part positions; trace_drive.py stops at axle 96. | reader-H2 (2026-12-04): confirmed from steps 37 to 51 and the file. One correction to the chain above: crank 125 joins beam 120 by pin 124; pin 122 is on beam 120 and drives link 126. So: 461, 459, 420, 96, 125, 124, 120, 122, 126, 118, connector 117, axle 110, cross block 105 in the wheel carriage. Page 32 shows the link being fitted; the black gear itself arrives at step 150 (page 102). No demo picture of the wheels turning."
+    }
+  ]
+}

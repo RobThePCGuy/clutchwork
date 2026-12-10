@@ -1,0 +1,38 @@
+{
+ "model": "models/omr/8094-1_Mobile-Crane.mpd",
+ "corrections": [
+  {
+   "what": "Technic Gear 24 Tooth Crown Type 1 sits 4.0 LDU off the line of Technic Axle 4, which real parts cannot do, so the two do not join",
+   "parts": [
+    {
+     "part": "3650a.dat",
+     "index": 371,
+     "at": [
+      -104.0,
+      -30.0,
+      0.0
+     ]
+    }
+   ],
+   "move": [
+    4.0,
+    0.0,
+    0.0
+   ],
+   "joins": {
+    "part": "3705.dat",
+    "index": 370,
+    "at": [
+     -100.0,
+     -48.0,
+     0.0
+    ]
+   },
+   "found_by": "tools/find_corrections.py",
+   "status": "proposed",
+   "confirmed_by": "",
+   "where": null,
+   "notes": "Left proposed by checker-corrections: no LEGO instruction book for this set is on disk (instructions/8094 has no PDFs, the LEGO page listed none), so the join could not be seen on a page."
+  }
+ ]
+}

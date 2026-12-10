@@ -1,0 +1,81 @@
+{
+  "set": "8418",
+  "model": "models/omr/8418-1.mpd",
+  "title": "Mini Loader",
+  "books": {
+    "4505204": "Mini Loader book (cover 8418, the main model)",
+    "4505206": "B-model book (own file)"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "8418-1/01",
+      "what": "Turning the gear knob on top at the back raises and lowers the loader arm and bucket",
+      "kind": "linear actuator",
+      "where": {
+        "book": "4505204",
+        "page": 22,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 21,
+        "at": [
+          0.0,
+          -60.0,
+          140.0
+        ],
+        "name": "12 tooth double bevel gear knob at the rear top"
+      },
+      "must_move": [
+        {
+          "part": "30394.dat",
+          "index": 57,
+          "at": [
+            0.0,
+            -15.3,
+            -72.7
+          ],
+          "name": "bucket"
+        },
+        {
+          "part": "44294.dat",
+          "index": 45,
+          "at": [
+            -50.0,
+            -68.9,
+            20.8
+          ],
+          "name": "arm axle 7, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32009.dat",
+          "index": 0,
+          "at": [
+            -20.0,
+            0.0,
+            120.0
+          ],
+          "name": "rear body beam"
+        },
+        {
+          "part": "30648.dat",
+          "index": 59,
+          "at": [
+            50.0,
+            0.0,
+            -40.0
+          ],
+          "name": "tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-X",
+      "confirmed_by": "checker-X",
+      "notes": "Page 22 (the finished loader, no step number) shows a big red arrow up and down at the bucket and a small red arrow at the rear gear. Traced by position: knob 21 sits on Axle 6 (20) with the worm gear 22, which meshes the 8 tooth gear 39 on axle 38; that axle drives the cams 16 and 37 and the arm axles 45 and 54. The cam to arm link was followed by position only. checker-X: page 22 shows the arrow on the bucket and a small arrow at the rear top gear; knob 21 is the 12T bevel at the rear top. Cam to arm link by position only. (id was 8418/01 until 2026-12-03)"
+    }
+  ]
+}

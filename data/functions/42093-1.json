@@ -1,0 +1,159 @@
+{
+  "set": "42093-1",
+  "model": "models/omr/42093-1.mpd",
+  "title": "Chevrolet Corvette ZR1",
+  "books": {
+    "6270469": "Chevrolet Corvette ZR1, the only book for the main model (42093_X_Hot Rod is the B-model book)"
+  },
+  "not_in_file": "Nothing noted. The book has no function demo pages, so every row cites the step that builds the mechanism.",
+  "functions": [
+    {
+      "id": "42093-1/01",
+      "what": "Turning the steering wheel in the cabin steers the two front wheels",
+      "kind": "steering",
+      "where": {
+        "book": "6270469",
+        "page": 72,
+        "step": 109
+      },
+      "action": "turn",
+      "control": {
+        "part": "2819.dat",
+        "index": 293,
+        "at": [
+          58.0,
+          -115.0,
+          -26.0
+        ],
+        "name": "steering wheel"
+      },
+      "must_move": [
+        {
+          "part": "56904.dat",
+          "index": 568,
+          "at": [
+            128.0,
+            -55.0,
+            -220.0
+          ],
+          "name": "front wheel rim, right"
+        },
+        {
+          "part": "56904.dat",
+          "index": 575,
+          "at": [
+            -132.0,
+            -55.0,
+            -220.0
+          ],
+          "name": "front wheel rim, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64178.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -55.0,
+            160.0
+          ],
+          "name": "rear chassis beam"
+        },
+        {
+          "part": "56904.dat",
+          "index": 571,
+          "at": [
+            130.0,
+            -55.0,
+            160.0
+          ],
+          "name": "rear wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-M",
+      "confirmed_by": "checker-LM",
+      "notes": "Page 72 step 109 puts the steering wheel on the orange axles of the dashboard column; the steps before it (pages 64-71) build the front steering knuckles. I did not trace the axle run from the column to the steering rack part by part, so a checker should confirm that this wheel is the only steering input. No demo picture. checker-LM: confirmed. Page 72 step 109 mounts the only steering wheel (small, in the dashboard) on the column axles; rims 568 and 575 are the two front rims, 571 a rear rim. Axle run from column to rack was not walked step by step."
+    },
+    {
+      "id": "42093-1/02",
+      "what": "Pushing the car along turns the rear wheels, which drive the engine so its pistons pump",
+      "kind": "piston engine",
+      "where": {
+        "book": "6270469",
+        "page": 82,
+        "step": 118
+      },
+      "action": "turn",
+      "control": {
+        "part": "56904.dat",
+        "index": 571,
+        "at": [
+          130.0,
+          -55.0,
+          160.0
+        ],
+        "name": "rear wheel rim"
+      },
+      "must_move": [
+        {
+          "part": "24316.dat",
+          "index": 320,
+          "at": [
+            -24.7,
+            -122.2,
+            -140.0
+          ],
+          "name": "engine piston, left bank"
+        },
+        {
+          "part": "24316.dat",
+          "index": 331,
+          "at": [
+            20.7,
+            -122.2,
+            -140.0
+          ],
+          "name": "engine piston, right bank"
+        },
+        {
+          "part": "24316.dat",
+          "index": 336,
+          "at": [
+            20.7,
+            -122.2,
+            -180.0
+          ],
+          "name": "engine piston, right bank third"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64178.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -55.0,
+            160.0
+          ],
+          "name": "rear chassis beam"
+        },
+        {
+          "part": "32526.dat",
+          "index": 374,
+          "at": [
+            78.0,
+            -61.9,
+            105.6
+          ],
+          "name": "right door beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-M",
+      "confirmed_by": "checker-LM",
+      "notes": "Page 82 step 118 builds the eight pistons (the brown 3 long axles with yellow caps, the 8 in the file are the 24316 axles at y -122). The drive path is the differential at the rear axle (index 10) to the 20 tooth and 12 tooth bevels (6, 7) and the gears in chassis2 running forward to the engine axle; I followed it by position, not step by step. Wheel is the control because a push on the car is the only input. No demo picture. checker-LM: confirmed. Page 82 step 118 builds the eight brown pistons with yellow caps (the 24316 axles at y -122). I swapped the crank axle (it only spins in place) for a third piston so every must_move part visibly translates. Rear rim as control and the rear differential at index 10 are right by position; drive path to the engine not walked step by step."
+    }
+  ]
+}

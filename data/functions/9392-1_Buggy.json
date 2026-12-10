@@ -1,0 +1,199 @@
+{
+  "set": "9392-1_Buggy",
+  "model": "models/omr/9392-1_Buggy.mpd",
+  "title": "Race Buggy",
+  "books": {
+    "6002926": "9392 model B book (Race Buggy)",
+    "9392_X_9392 Race Buggy": "same book as 6002926, extra download"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "9392-1_Buggy/01",
+      "what": "Turning the steering gear on top of the cab steers the front wheels",
+      "kind": "steering",
+      "where": {
+        "book": "6002926",
+        "page": 50,
+        "step": 35
+      },
+      "action": "turn",
+      "control": {
+        "part": "94925.dat",
+        "index": 133,
+        "at": [
+          20.0,
+          -151.0,
+          159.4
+        ],
+        "name": "steering gear on top"
+      },
+      "must_move": [
+        {
+          "part": "55976.dat",
+          "index": 156,
+          "at": [
+            165.3,
+            7.2,
+            20.0
+          ],
+          "name": "front right tyre"
+        },
+        {
+          "part": "55976.dat",
+          "index": 157,
+          "at": [
+            -125.3,
+            7.2,
+            20.0
+          ],
+          "name": "front left tyre"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "55976.dat",
+          "index": 158,
+          "at": [
+            160.0,
+            7.0,
+            357.6
+          ],
+          "name": "rear right tyre"
+        },
+        {
+          "part": "40490.dat",
+          "index": 3,
+          "at": [
+            20.0,
+            17.1,
+            41.6
+          ],
+          "name": "frame beam 9"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-AA",
+      "confirmed_by": "reader-W3-05",
+      "notes": "No demo page; step 35 (page 50) builds the gear and 8 chain links that act as a flexible rack. Traced: gear 133 and gear 99 share axle 95. The chain-to-steering-link part was not traced; steering links 49 and 50 and arms 42 and 44 sit at the front. checker-AA: Left draft. Correction to the earlier note: the 8 chain links (134 to 141) form a ring around gear 133 in the flat plane, so it is the steering wheel rim, not a flexible rack. Traced: gear 133 sits on the column (axle 106, joiner 105, axle 95 with gear 99), gear 99 meshes gear 98 on axle 97, ending near axle 61. Not traced: from there to the front slider beam 46, ball pins 47 and 48 and steering links 49 and 50. reader-W1-11: Second look (2026-12-03), left draft. Page 50 step 35 shows 8 chain links closed round a 16 tooth gear to make the steering wheel rim, which fits control 133. Column and gears as the earlier readers traced: 133 (z=159) to axle 95 and gear 99, which meshes gear 98 on axle 97 (40 LDU apart). Likely rest of the path: boss beam 110 (20,-76,129.6), Beam 5 (130, z=67.5), boss beam 109 (20,-62,30.5) and the front slider Beam 3 (46) with ball pins 47 and 48 and steering links 49 and 50. I could not show that 110 is turned by axle 97 (110 sits 30 LDU above it), so the link is not proven. | reader-W2-04 (2026-12-03): not confirmed, left draft. Page 50 step 35 re-read: it fits the chain ring on the 16 tooth gear (the steering wheel rim) and shows a curved arrow on a front suspension arm, not a turn arrow on the wheel, so the page builds the control but is not a demo. Listing: gear 133 on axle 106 (z 160.8), joiner 105, axle 104, cross block 101 and axle 95 down to gear 99 (y -42, z 174.8), which meshes gear 98 (z 135.1, 40 LDU away, 16 tooth each): that part holds. From axle 97 (gear 98) to the front steering links 49 and 50 nothing in the listing or on pages 46 to 54 shows what turns the slider beam 46: boss beam 110 sits 30 LDU above axle 97 and may not touch it. | reader-W3-05 (2026-12-04): traced the missing link: gear 133, gear 99, gear 98, axle 97, crank 110 on top of axle 97; T beam 108 joins the pins of crank 110 and crank 109; crank 109 turns axle 9, whose connector 11 and pin 13 slide beam 46 with the two steering links. Page 50 step 35 builds the control; there is no demo."
+    },
+    {
+      "id": "9392-1_Buggy/02",
+      "what": "Pushing down on the front compresses the two front shock absorbers",
+      "kind": "shock absorber",
+      "where": {
+        "book": "6002926",
+        "page": 10,
+        "step": 12
+      },
+      "action": "press",
+      "control": {
+        "part": "32271.dat",
+        "index": 124,
+        "at": [
+          40.0,
+          -124.0,
+          125.8
+        ],
+        "name": "upper frame beam"
+      },
+      "must_move": [
+        {
+          "part": "4254.dat",
+          "index": 32,
+          "at": [
+            88.0,
+            -95.1,
+            5.6
+          ],
+          "name": "front shock rod, right"
+        },
+        {
+          "part": "4254.dat",
+          "index": 35,
+          "at": [
+            -48.0,
+            -95.1,
+            5.6
+          ],
+          "name": "front shock rod, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "55976.dat",
+          "index": 156,
+          "at": [
+            165.3,
+            7.2,
+            20.0
+          ],
+          "name": "front right tyre"
+        },
+        {
+          "part": "55976.dat",
+          "index": 157,
+          "at": [
+            -125.3,
+            7.2,
+            20.0
+          ],
+          "name": "front left tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-AA",
+      "confirmed_by": "reader-W1-11",
+      "notes": "Page 56 shows a hand pressing on the front with a close-up circle. Control beam picked by position. checker-AA: Left draft. Page 56 (step 39) does not show a press: the finger pushes a bush onto the wheel axle end. Front shock parts exist (rods 32 and 35, cylinders 33 and 37) but the cited page is wrong and the control beam is a position pick. | reader-W1-11 confirmed (2026-12-03). Page corrected from 56 (a finger pushing a bush on, checker-AA was right) to page 10, sub-step 12 (2x), which builds the two front shock absorbers: the grey cylinder sits on the lower wheel arm and the black spring and rod end on the upper black frame beam. This matches the file: rods 32 and 35 at y=-95 (frame side), cylinders 33 and 37 at y=13.5 (wheel arm side). Control 124 (32271.dat, orange, y=-124) is one of the two orange upper beams of the body, so pushing it down moves the frame and rods down while the tyres stay. No demo page exists in this book; the page shows the shocks being built."
+    },
+    {
+      "id": "9392-1_Buggy/03",
+      "what": "Pushing down on the rear compresses the rear shock absorber",
+      "kind": "shock absorber",
+      "where": {
+        "book": "6002926",
+        "page": 23,
+        "step": 6
+      },
+      "action": "press",
+      "control": {
+        "part": "32271.dat",
+        "index": 111,
+        "at": [
+          0.0,
+          -124.0,
+          125.8
+        ],
+        "name": "upper rear frame beam"
+      },
+      "must_move": [
+        {
+          "part": "4255.dat",
+          "index": 70,
+          "at": [
+            20.0,
+            -94.5,
+            270.4
+          ],
+          "name": "rear shock cylinder"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "55976.dat",
+          "index": 158,
+          "at": [
+            160.0,
+            7.0,
+            357.6
+          ],
+          "name": "rear right tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-AA",
+      "confirmed_by": "reader-W1-11",
+      "notes": "No demo page. One rear shock at the back centre (parts 69 to 71). Control beam picked by position. checker-AA: Left draft. Same page problem as 02 (page 56 is a bush push). Rear shock parts 69 to 71 exist; control beam is a position pick. | reader-W1-11 confirmed (2026-12-03). Page corrected from 56 to page 23, sub-step 6, which fits the single rear shock into the swing arm: the grey cylinder end stays up (open eye for the body) and the black spring end sits on the swing arm. This matches the file: cylinder 70 at y=-94.5 (body side, moves with the frame), rod 69 at y=10.5 (axle side, stays). Control 111 is the orange upper beam (colour 25) of the body at y=-124. No demo page exists in this book. Lead 2026-12-03: shock halves removed from must_stay (they tilt on their pins as the suspension works; FORMAT.md press rule)."
+    }
+  ]
+}

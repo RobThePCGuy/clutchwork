@@ -1,0 +1,160 @@
+{
+  "set": "9393-1",
+  "model": "models/omr/9393-1.mpd",
+  "title": "Tractor",
+  "books": {
+    "6015593": "Book 1 of 2",
+    "6015594": "Book 2 of 2"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "9393-1/01",
+      "what": "Turning the gear on top of the cab steers the front wheels",
+      "kind": "steering",
+      "where": {
+        "book": "6015594",
+        "page": 73,
+        "step": 59
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 72,
+        "at": [
+          0.0,
+          -338.0,
+          -40.4
+        ],
+        "name": "gear on top of the cab"
+      },
+      "must_move": [
+        {
+          "part": "55976.dat",
+          "index": 285,
+          "at": [
+            110.0,
+            -72.4,
+            -305.0
+          ],
+          "name": "front right tyre"
+        },
+        {
+          "part": "55976.dat",
+          "index": 287,
+          "at": [
+            -110.0,
+            -72.4,
+            -305.0
+          ],
+          "name": "front left tyre"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "61480.dat",
+          "index": 281,
+          "at": [
+            -110.0,
+            -87.6,
+            -24.7
+          ],
+          "name": "rear right tyre"
+        },
+        {
+          "part": "61480.dat",
+          "index": 283,
+          "at": [
+            110.0,
+            -87.6,
+            -24.7
+          ],
+          "name": "rear left tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-AA",
+      "confirmed_by": "reader-W2-05",
+      "notes": "Page 73 shows curved arrows on both front wheels. Traced: bevel gear 12 meshes the steering rack 31 at the front (parts listing, 20 LDU apart); the steering wheel to gear 12 axle path was not followed step by step. checker-AA: Control changed by checker-AA, row left draft. The small steering wheel (index 220) sits on an axle pin and joins no axle in the file, so it is decoration. Page 73 shows a ring arrow at the top of the vehicle and curved arrows on the front wheel. Traced: gear 72, axle 64, joiner 65, vertical axle 66, knob gear 67, knob gear 45 (20 and 20 apart, crossed axes), axle 44, joiner 11, axle 10, joiner 9, axle 8, gear 12 on rack 31 (20 apart). Not traced: rack 31 to the front hubs. [reader-W1-03] Chain re-read in the listing and holds up to the rack: gear 72 (y -338), axle 64, joiner 65, vertical axle 66 (x 0, z -42), knob gear 67 meshing knob gear 45 (20 apart in y and z), axle 44, joiner 11, axle 10, joiner 9, axle 8, gear 12 (z -264) 20 LDU above rack 31. Still draft: how the rack moves the front wheels was not shown (sub-model steering holds rack 31, beam 22 and two cross blocks 25 and 26 at x +-60 carrying the wheel axles 27 and 28, no joint I could trace). reader-W2-05 confirmed: gear 72 on axle 64, joiner 65, Axle 8 (66), knob gear 67 meshes knob gear 45 (28 LDU, crossed axes), axle 44, joiner 11, axle 10, joiner 9, axle 8, gear 12 meshes rack 31. Rack 31 and beam 22 are both pinned by the vertical pins of cross blocks 25 and 26 (checked: block 25 pin passes through the rack hole at x 60 and the beam hole at x 60), the blocks carry axles 28 and 27 under rims 284 and 286 and tyres 285 and 287, so sliding the rack swings the knuckles. Page 73 step 59 shows the ring arrow on top and the turn arrows on the front wheels."
+    },
+    {
+      "id": "9393-1/02",
+      "what": "Turning the worm drive raises and lowers the rear lift arms (the hitch)",
+      "kind": "linkage",
+      "where": {
+        "book": "6015593",
+        "page": 32,
+        "step": 29
+      },
+      "action": "turn",
+      "control": {
+        "part": "59443.dat",
+        "index": 132,
+        "at": [
+          0.0,
+          -216.6,
+          37.6
+        ],
+        "name": "upright joiner on top of the worm shaft at the rear (hand knob)"
+      },
+      "must_move": [
+        {
+          "part": "6632.dat",
+          "index": 143,
+          "at": [
+            25.0,
+            -166.3,
+            56.7
+          ],
+          "name": "crank arm on the worm wheel shaft"
+        },
+        {
+          "part": "6632.dat",
+          "index": 142,
+          "at": [
+            -25.0,
+            -166.3,
+            56.7
+          ],
+          "name": "crank arm on the worm wheel shaft"
+        },
+        {
+          "part": "32140.dat",
+          "index": 93,
+          "at": [
+            -40.0,
+            -70.8,
+            136.8
+          ],
+          "name": "lower lift arm"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 150,
+          "at": [
+            40.0,
+            -68.6,
+            -85.0
+          ],
+          "name": "chassis side beam"
+        },
+        {
+          "part": "55976.dat",
+          "index": 285,
+          "at": [
+            110.0,
+            -72.4,
+            -305.0
+          ],
+          "name": "front tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "confirmer-06",
+      "confirmed_by": "final-03",
+      "notes": "final-03 (2026-12-04): confirmed. Page 32 step 29 viewed (arrows on the top joiner and rear arms). Joiner 132, axle 129, worm 130, gear 149, axle 141, arms 142/143, links 166/167, lower arms 93/138. | Earlier notes: confirmer-06 (2026-12-04): fixed, needs a second reader. Page was in book 6015594, which builds the other (buggy) model. Book 6015593 page 32 step 29 adds links 166 and 167 with a turning arrow on the top joiner and an up and down arrow on the rear arms. Kind was linear actuator; it is a worm and lever linkage. Chain 132, 129, worm 130, gear 149, axle 141, arms 142 and 143, towball axles, 6L links, pins on lower arms checked by position and length. | Traced by tracer-06: joiner 132, connector 131, axle 129, worm 130, 8 tooth gear 149, axle 141 with arms 142 and 143. Arms carry towball axles 145 and 146 level with the 6L links 166 and 167, which hang over towball pins 152 and 153 on the lower lift arms 93 and 138 (link ends matched by position, not by trace_drive). Book 2 step 31 (page 36) adds the brown worm axle and connector; no page with a demo arrow for the hitch was found. Changed where (was: {\"book\": \"6015594\", \"page\": 73, \"step\": 59}). Earlier notes: UNTRACEABLE: worm gear 130 meshing 8 tooth gear 149 and bevels 328 and 330 exist at the rear but no page I read names what they move. The file has a worm gear 130 meshing 8 tooth gear 149 and a power take off with 12 tooth bevels 328 and 330 at the rear. No page names what they move; control left null. checker-AA: Renumbered from 03 after the old row 02 (roof gear) was removed as a duplicate of the steering row 01. Parts 130, 149, 328 and 330 not traced by the checker either."
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "set": "42129-1",
+  "model": "models/omr/42129-1.mpd",
+  "title": "Mercedes-Benz Zetros Trial Truck",
+  "books": {
+    "6381993": "Mercedes-Benz Zetros 4x4, the only book (384 pages)"
+  },
+  "not_in_file": "The Control+ hub, battery and all cables except as listed are not in the file in a usable way; the motors are present. Lights and sounds are in the app only.",
+  "functions": [
+    {
+      "id": "42129-1/01",
+      "what": "Driving the two big motors turns all four wheels, so the truck drives along",
+      "kind": "gear train",
+      "where": {
+        "book": "6381993",
+        "page": 13,
+        "step": 16
+      },
+      "action": "turn",
+      "control": {
+        "part": "3648b.dat",
+        "index": 486,
+        "at": [
+          60.0,
+          -180.0,
+          40.0
+        ],
+        "name": "first gear on one drive motor's output axle"
+      },
+      "must_move": [
+        {
+          "part": "46434.dat",
+          "index": 1017,
+          "at": [
+            170.0,
+            -102.0,
+            338.4
+          ],
+          "name": "rear wheel hub, one side"
+        },
+        {
+          "part": "46434.dat",
+          "index": 1057,
+          "at": [
+            -170.0,
+            -102.0,
+            338.4
+          ],
+          "name": "rear wheel hub, other side"
+        },
+        {
+          "part": "46434.dat",
+          "index": 1363,
+          "at": [
+            170.0,
+            -104.0,
+            -421.6
+          ],
+          "name": "front wheel hub, one side"
+        },
+        {
+          "part": "46434.dat",
+          "index": 1367,
+          "at": [
+            -170.0,
+            -104.0,
+            -421.6
+          ],
+          "name": "front wheel hub, other side"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 916,
+          "at": [
+            0.0,
+            -260.0,
+            -460.0
+          ],
+          "name": "front chassis beam"
+        },
+        {
+          "part": "87761.dat",
+          "index": 1421,
+          "at": [
+            0.0,
+            -164.0,
+            -361.6
+          ],
+          "name": "steering rack"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-S",
+      "confirmed_by": "checker-RS",
+      "notes": "App driven (Control+), no demo page in the book. Page 8 step 9 and step 10 fit the two large motors (the model has two, at x 60 and x -60). Traced from the file: each motor's output axle (index 484 / 483) carries a 24 tooth gear (486 / 485) that sits 60 LDU from the 24 tooth gear on the centre differential (index 470), which feeds a bevel gear to the front and to the rear. Both motors feed the same differential, so one row covers both. Wheel hubs are the planetary hubs. The book does not say which way each motor is wired. Checker-RS: where repointed from page 8 step 9 (which only fits the two motors) to page 13 step 16, which shows the two 24 tooth gears going onto the two 5 long axles beside the red differential, one per motor. Parts checked: indexes 484/486 sit at the motor output (x 60, axle spans z -10 to 90) and the differential 6573 puts its 24 tooth ring at z 40 (local +30, flipped), 60 LDU from the gear, so it meshes. 46434 is the wheel hub part itself (u9477 shaft and u9476/46490 body halves are separate). Not run, not engine-checked."
+    },
+    {
+      "id": "42129-1/02",
+      "what": "The front steering motor slides the steering rack so the front wheels turn left and right",
+      "kind": "steering",
+      "where": {
+        "book": "6381993",
+        "page": 162,
+        "step": 275
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 1730,
+        "at": [
+          0.0,
+          -184.0,
+          -361.6
+        ],
+        "name": "12 tooth gear on the steering motor's axle"
+      },
+      "must_move": [
+        {
+          "part": "87761.dat",
+          "index": 1421,
+          "at": [
+            0.0,
+            -164.0,
+            -361.6
+          ],
+          "name": "steering rack"
+        },
+        {
+          "part": "46434.dat",
+          "index": 1363,
+          "at": [
+            170.0,
+            -104.0,
+            -421.6
+          ],
+          "name": "front wheel hub, one side"
+        },
+        {
+          "part": "46434.dat",
+          "index": 1367,
+          "at": [
+            -170.0,
+            -104.0,
+            -421.6
+          ],
+          "name": "front wheel hub, other side"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 916,
+          "at": [
+            0.0,
+            -260.0,
+            -460.0
+          ],
+          "name": "front chassis beam"
+        },
+        {
+          "part": "46434.dat",
+          "index": 1017,
+          "at": [
+            170.0,
+            -102.0,
+            338.4
+          ],
+          "name": "rear wheel hub"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-S",
+      "confirmed_by": "checker-RS",
+      "notes": "App driven, no demo page. Page 161 step 272 fits the steering motor (the third large motor, in the front axle) and step 274 its tan axle; step 275 on page 162 is the gear that goes on it. Traced from the file: the motor body (index 1497) sits on axle 1729, which carries the 12 tooth gear 1730; that gear is 20 LDU above the rack (1421), the right spacing for a 12 tooth gear on a rack. The wheel hubs only turn about their steering pivots, so the checker should look at rotation, not position. Page 162 not opened at full size; the step number comes from the contact sheet. Checker-RS: page 162 step 275 opened at full size, it shows the small bevel gear going onto the tan axle of the large motor (pages 161 steps 272-274 build the motor and axle); step 277 on page 163 puts the motor into the front axle. 46434 hubs verified as the wheel hub parts. Gear to rack spacing 20 LDU matches a 12 tooth gear on a rack."
+    },
+    {
+      "id": "42129-1/03",
+      "what": "The small motor locks and unlocks the rear differential",
+      "kind": "gear shift",
+      "where": {
+        "book": "6381993",
+        "page": 25,
+        "step": 32
+      },
+      "action": "turn",
+      "control": {
+        "part": "59426.dat",
+        "index": 732,
+        "at": [
+          -60.0,
+          -260.0,
+          13.0
+        ],
+        "name": "axle 5.5 on the differential lock motor"
+      },
+      "must_move": [
+        {
+          "part": "35188.dat",
+          "index": 1075,
+          "at": [
+            20.0,
+            -102.0,
+            298.4
+          ],
+          "name": "changeover rotary catch on the rear axle lock"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 916,
+          "at": [
+            0.0,
+            -260.0,
+            -460.0
+          ],
+          "name": "front chassis beam"
+        },
+        {
+          "part": "87761.dat",
+          "index": 1421,
+          "at": [
+            0.0,
+            -164.0,
+            -361.6
+          ],
+          "name": "steering rack"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "drafter-S",
+      "confirmed_by": "",
+      "notes": "App driven. Page 25 step 32 fits the small (medium) motor with a 5.5 long axle, in the model's diflockmotor sub-model. The motor's axle (732) carries a 16 tooth gear (744) that meshes the 16 tooth gear 745 beside it. NOT fully traced: the gears after that were not followed to the rear axle lock (sub-model rearaxlelock, catch index 1075), so whether this motor shifts that catch is the sub-model name and the position of the only changeover catch in the file, not a followed path. Confirmer should trace it. The catch moves along its axle, it may not change position much. Checker-RS (left draft): page 25 step 32 verified, its parts box (T beam 3x3, plate 2x2 with holes, five connector pegs, medium motor, 5.5 axle) matches the diflockmotor sub-model. Traced from the file: motor axle 732 -> 16T 744 -> 16T 745 -> 8T 541 -> 24T 535 (axle 534) -> 16T 536 -> 16T 539 (axle 537) -> 16T 545 -> 16T clutch gear 546 -> 20T double bevel 18575 on axle 737 at (80,-180,100) -> clutch 46834/46835 at z 160, running rearward. The last gears into the rear sub-model rearaxlelock (12T double bevel 1077 on the catch axle 1072 at x 60) were not found meshing with anything in the listing, so the link to catch 1075 is not proven. The model also has a second changeover catch, 519 at (0,-220,140), working a driving ring 515 on the centre drive line, so the file has two lock catches and the page does not say which one this motor moves. Needs a trace of rear steps or a demo page. | reader-W1-11 second look (2026-12-03), left draft: I did not repeat checker-RS trace; the link from the last gears to catch 1075 is still unproven and the file has a second changeover catch (519). | reader-W3-05 (2026-12-04): left draft. Followed the line at x 80 further: 737, axle 1314, CV joints 832/833/1153, 16 tooth gears 1158/1139, axle 1125, 12 tooth 1126 and 1112 on the rear axle. Catch 1075 sits on axle 1072 with 12 tooth gear 1077 (and lever 1089), 40 LDU in y and z from gear 1112, with no gear or link found between them. The catch does sit beside the rear differential's driving ring 1034, so it is the rear lock; the drive into it is still unproven. | confirmer-02: left draft. No drive found from gear 1112 into catch axle 1072 (gear 1077), and the file has a second catch (519)."
+    }
+  ]
+}

@@ -1,0 +1,287 @@
+{
+  "set": "42037-1",
+  "model": "models/omr/42037-1.mpd",
+  "title": "Formula Off-Roader",
+  "books": {
+    "6112296": "Formula Off-Roader, the model's book (the other book for this set, 6129796, is the B-model and is not covered)"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "42037-1/01",
+      "what": "Turning the black gear on top of the rear roll cage steers the front wheels through a rack",
+      "kind": "steering",
+      "where": {
+        "book": "6112296",
+        "page": 47,
+        "step": 25
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 355,
+        "at": [
+          0.0,
+          -393.0,
+          218.4
+        ],
+        "name": "black 12 tooth gear on top of the rear roll cage"
+      },
+      "must_move": [
+        {
+          "part": "87761.dat",
+          "index": 54,
+          "at": [
+            0.0,
+            -120.6,
+            -280.7
+          ],
+          "name": "gear rack of the steering"
+        },
+        {
+          "part": "2739a.dat",
+          "index": 90,
+          "at": [
+            150.9,
+            -98.99,
+            -278.9
+          ],
+          "name": "steering link, right"
+        },
+        {
+          "part": "2739a.dat",
+          "index": 91,
+          "at": [
+            -150.9,
+            -98.8,
+            -281.9
+          ],
+          "name": "steering link, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64178.dat",
+          "index": 142,
+          "at": [
+            0.0,
+            -123.9,
+            0.0
+          ],
+          "name": "11 x 5 beam with open centre, the middle of the chassis"
+        },
+        {
+          "part": "45982.dat",
+          "index": 495,
+          "at": [
+            200.9,
+            -102.4,
+            242.6
+          ],
+          "name": "rear right tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W2-05",
+      "confirmed_by": "reader-W3-01",
+      "notes": "No demo page. Page 20 step 28 (red circle) shows the finished front axle with its steering arms; the rack and its gear are built on pages 22 to 24 and the column on page 47. I could not find the page that fits the steering wheel yoke, so the link from the cockpit wheel to the rack (the long 10 axle at z=-132.9 and the bevel gear at z=-282) is my reading of the parts, not something I saw in a step. Checker-C left this draft: the steering wheel yoke (index 444) is held by a single axle pin (index 443) to a 3 long beam, and the column axle 10 (index 34, along z at x=0) ends near z=-33 and z=-232, with the chain of angle connectors and axles running at about y=-170, 80 LDU lower than the wheel at y=-249. No part joins the wheel to that column, so the wheel may be decorative. Page 20 is also the front axle only, not the steering. reader-W1-10: read pages 19-27 and 64-72 of 6112296, no demo page or arrow for this function; checker-C's doubts were not resolved, left draft. reader-W2-05 left draft: control changed. The cockpit steering wheel (index 444) is held only by an axle pin (443) in a 3 long beam (442) and touches no axle or gear, so it is decoration; it was the old control. Traced in the parts listing (axles through axle holes, joiners, gear meshes at the pitch distance): gear 355 on axle 350, joiner 349, axle 348, joiner 300, axle 299, double bevel 303, which meshes the 12 tooth bevel 306 on axle 304 (Axle 7), joiner 313, axle 165, joiner 161, axle 156 (it passes through the round hole of idler gear 158, so the engine gears are not turned), joiner 43, axle 34 (Axle 10), joiner 35, axle 36, double bevel 38, which meshes rack 54. Rack 54 carries towball pins 55 and 56 at x +-60; steering links 90 and 91 (6L, ball end at x +-60, y -140) sit on them, and their other ends sit on the rear ball sockets of the steering bearings 66 and 76 that carry the front hubs. Page 47 step 25 builds the vertical shaft and drops the black gear on its top at the rear. There is no demo page or arrow in the book, so the page cited is the step that builds the control. Needs a second reader to confirm (the drafter changed here). | reader-W3-01 (2026-12-04): CONFIRMED. Page 47 step 25 shows the black gear fitted on the upright shaft. Re-traced by hole axes: 355, 350, 349, 348, 300, 299, bevel 303 to 306, axle 304, 313, 165, 161, 156, 43, axle 34, 35, 36, gear 38 on rack 54."
+    },
+    {
+      "id": "42037-1/02",
+      "what": "Rolling the car turns the rear wheels, which drive the four-cylinder engine so its pistons move up and down",
+      "kind": "piston engine",
+      "where": {
+        "book": "6112296",
+        "page": 19,
+        "step": 7
+      },
+      "action": "turn",
+      "control": {
+        "part": "45982.dat",
+        "index": 495,
+        "at": [
+          200.9,
+          -102.4,
+          242.6
+        ],
+        "name": "rear right tyre"
+      },
+      "must_move": [
+        {
+          "part": "2851.dat",
+          "index": 130,
+          "at": [
+            0.0,
+            -239.4,
+            -180.2
+          ],
+          "name": "piston of the rear-most cylinder"
+        },
+        {
+          "part": "2851.dat",
+          "index": 133,
+          "at": [
+            0.0,
+            -229.4,
+            -59.0
+          ],
+          "name": "piston of the front-most cylinder"
+        },
+        {
+          "part": "2854.dat",
+          "index": 119,
+          "at": [
+            0.0,
+            -191.2,
+            -156.1
+          ],
+          "name": "crankshaft centre piece"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64178.dat",
+          "index": 142,
+          "at": [
+            0.0,
+            -123.9,
+            0.0
+          ],
+          "name": "11 x 5 beam with open centre, the middle of the chassis"
+        },
+        {
+          "part": "64179.dat",
+          "index": 27,
+          "at": [
+            0.0,
+            -143.9,
+            -242.5
+          ],
+          "name": "7 x 5 beam with open centre at the front of the chassis"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-C",
+      "confirmed_by": "reader-W2-05",
+      "notes": "No demo page. Page 19 step 7 shows the crankshaft and pistons being built; the drive from the rear axle to the engine is in steps 29 to 34 (pages 23 to 26). I did not follow every gear between the rear differential and the crankshaft, so that the pistons follow the wheels is my reading of the book. Checker-C left this draft: only partly traced. Gear 16 tooth train at x=0 (indices 157, 158, 140, 40 LDU apart) links up toward the engine, but the link from the rear differential through the 20 tooth bevel (218) to that train, and the crank itself, were not traced. reader-W1-10: read pages 19-27 and 64-72 of 6112296, no demo page or arrow for this function; checker-C's doubts were not resolved, left draft. reader-W2-05 confirmed: chain traced in the parts listing. Rear right tyre 495 on rim 494, hub driver 248, drive shaft (Axle 3, index 252) to driver 247, constant velocity joint 228 into the differential 229 (side gears 230 and 232, ring gear meshed by 20 tooth double bevel 218), axle 216, joiner 217, axle 164, joiner 143, Axle 8 (139) carrying 16 tooth gear 140, which meshes idler 158 (round hole, free on the steering shaft), which meshes 16 tooth gear 157 on engine axle 125, into crankshaft piece 124; the crank pieces and connecting rods are one line along the same tilted axis. Page 19 step 7 shows the crank with pistons and the long axle; pages 22 to 26 show the axle and gears fitted at the back of the engine. No demo page."
+    },
+    {
+      "id": "42037-1/03",
+      "what": "Pushing down on the front of the car compresses the two front shock absorbers",
+      "kind": "shock absorber",
+      "where": {
+        "book": "6112296",
+        "page": 20,
+        "step": 28
+      },
+      "action": "press",
+      "control": {
+        "part": "64179.dat",
+        "index": 27,
+        "at": [
+          0.0,
+          -143.9,
+          -242.5
+        ],
+        "name": "7 x 5 beam with open centre at the front of the chassis"
+      },
+      "must_move": [
+        {
+          "part": "4255.dat",
+          "index": 97,
+          "at": [
+            52.0,
+            -267.4,
+            -252.8
+          ],
+          "name": "front shock cylinder, right"
+        },
+        {
+          "part": "4255.dat",
+          "index": 100,
+          "at": [
+            -52.0,
+            -267.4,
+            -252.8
+          ],
+          "name": "front shock cylinder, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "45982.dat",
+          "index": 497,
+          "at": [
+            200.9,
+            -102.4,
+            -239.0
+          ],
+          "name": "front right tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-C",
+      "confirmed_by": "reader-W2-05",
+      "notes": "No demo page or arrow. The yellow shock cylinders are visible on page 20 step 28. The control is a chassis beam chosen by position, as the 'body' that is pushed. Checker-C left this draft: could not show beam 27 (64179 at the front) is on the chassis rather than part of the front axle housing; both shocks and this beam are in the main model with no sub-model name to tell them apart. reader-W1-10: read pages 19-27 and 64-72 of 6112296, no demo page or arrow for this function; checker-C's doubts were not resolved, left draft. reader-W2-05 confirmed: press row follows the rule. Shock cylinder 97 is on axle pin 95 held in bent beam 11, which is pinned to chassis beam 27 by pin 26, so cylinder and control are body side. Rod 96 is on axle 93 in suspension arm 63, which pivots on beam 27 and carries the front hub, so the rod and the tyre (497) are wheel side. The left shock mirrors it. Page 20 step 28 shows the yellow front shocks in the inset. Lead 2026-12-03: shock halves removed from must_stay (they tilt on their pins as the suspension works; FORMAT.md press rule)."
+    },
+    {
+      "id": "42037-1/04",
+      "what": "Pushing down on the back of the car compresses the two rear shock absorbers",
+      "kind": "shock absorber",
+      "where": {
+        "book": "6112296",
+        "page": 37,
+        "step": 11
+      },
+      "action": "press",
+      "control": {
+        "part": "64178.dat",
+        "index": 142,
+        "at": [
+          0.0,
+          -123.9,
+          0.0
+        ],
+        "name": "11 x 5 beam with open centre, the middle of the chassis"
+      },
+      "must_move": [
+        {
+          "part": "4255.dat",
+          "index": 293,
+          "at": [
+            60.0,
+            -243.5,
+            230.9
+          ],
+          "name": "rear shock cylinder, right"
+        },
+        {
+          "part": "4255.dat",
+          "index": 296,
+          "at": [
+            -60.0,
+            -243.5,
+            230.9
+          ],
+          "name": "rear shock cylinder, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "45982.dat",
+          "index": 495,
+          "at": [
+            200.9,
+            -102.4,
+            242.6
+          ],
+          "name": "rear right tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-C",
+      "confirmed_by": "reader-W2-05",
+      "notes": "No demo page or arrow. Page 37 steps 10 to 12 show the yellow shocks going onto the rear axle. The control is a chassis beam chosen by position. Checker-C left this draft: the rear shock cylinders and piston rods are both inside the rearaxle sub-model, so which side is the sprung chassis cannot be told from the listing; the control beam (142) is in the main model. reader-W1-10: read pages 19-27 and 64-72 of 6112296, no demo page or arrow for this function; checker-C's doubts were not resolved, left draft. reader-W2-05 confirmed: press row follows the rule. Cylinder 293 hangs from bent beam 291, joined by axle holes through axles 274, 268 and beam 271 to cross block 282, which is pegged to the chassis (beams 215 and 377 up to beam 142); rod 294 sits in the portal housing beams (257 and its mates), which hinge on the same axle 268 and carry the hub, so the rod and the rear tyre (495) are wheel side. Mirrored on the left. Page 37 step 11 shows the yellow rear shocks being fitted. Lead 2026-12-03: shock halves removed from must_stay (they tilt on their pins as the suspension works; FORMAT.md press rule)."
+    }
+  ]
+}

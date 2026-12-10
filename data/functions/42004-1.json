@@ -1,0 +1,317 @@
+{
+  "set": "42004-1",
+  "model": "models/omr/42004-1.mpd",
+  "title": "Mini Backhoe Loader",
+  "books": {
+    "6033738": "Mini Backhoe Loader, the only book for this model"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "42004-1/01",
+      "what": "Turning the knob above the front arms lifts and lowers the loader arms and bucket",
+      "kind": "linear actuator",
+      "where": {
+        "book": "6033738",
+        "page": 71,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "55013.dat",
+        "index": 40,
+        "at": [
+          20.0,
+          -110.0,
+          -120.0
+        ],
+        "name": "loader arm knob axle (worm gear below it)"
+      },
+      "must_move": [
+        {
+          "part": "32526.dat",
+          "index": 194,
+          "at": [
+            -40.0,
+            -87.3,
+            -167.3
+          ],
+          "name": "loader arm beam, left"
+        },
+        {
+          "part": "32526.dat",
+          "index": 216,
+          "at": [
+            80.0,
+            -87.3,
+            -167.3
+          ],
+          "name": "loader arm beam, right"
+        },
+        {
+          "part": "2951.dat",
+          "index": 229,
+          "at": [
+            20.0,
+            -17.3,
+            -288.6
+          ],
+          "name": "loader bucket"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "main chassis beam"
+        },
+        {
+          "part": "32525.dat",
+          "index": 12,
+          "at": [
+            40.0,
+            0.0,
+            0.0
+          ],
+          "name": "second chassis beam"
+        },
+        {
+          "part": "30394.dat",
+          "index": 177,
+          "at": [
+            20.0,
+            -20.7,
+            260.2
+          ],
+          "name": "backhoe bucket"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-A",
+      "confirmed_by": "checker-A",
+      "notes": "Page 71 is the function demo: arrows lift the loader arm. The worm gear (index 42) driving an 8 tooth gear (index 51) at the loader arm pivot is my reading of the build; I did not check the knob against its step picture. Checker-A: Page 71 checked (demo with arrows on loader arm and bucket). Traced in the listing: the tall axle 8 (the black pipe at the front, sub-model exhaust) carries a worm gear that meshes an 8 tooth gear on the arm pivot axle (axle 7 at the front arm); the arm beams and bucket sit on that pivot."
+    },
+    {
+      "id": "42004-1/02",
+      "what": "Turning the knob on the backhoe raises and lowers the backhoe boom",
+      "kind": "linear actuator",
+      "where": {
+        "book": "6033738",
+        "page": 71,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "55013.dat",
+        "index": 147,
+        "at": [
+          20.0,
+          -90.0,
+          100.0
+        ],
+        "name": "backhoe boom knob axle (worm gear below it)"
+      },
+      "must_move": [
+        {
+          "part": "32525.dat",
+          "index": 159,
+          "at": [
+            20.0,
+            -106.6,
+            190.0
+          ],
+          "name": "backhoe boom beam"
+        },
+        {
+          "part": "40490.dat",
+          "index": 169,
+          "at": [
+            40.0,
+            -96.9,
+            270.9
+          ],
+          "name": "backhoe dipper beam"
+        },
+        {
+          "part": "30394.dat",
+          "index": 177,
+          "at": [
+            20.0,
+            -20.7,
+            260.2
+          ],
+          "name": "backhoe bucket"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "main chassis beam"
+        },
+        {
+          "part": "32525.dat",
+          "index": 12,
+          "at": [
+            40.0,
+            0.0,
+            0.0
+          ],
+          "name": "second chassis beam"
+        },
+        {
+          "part": "2951.dat",
+          "index": 229,
+          "at": [
+            20.0,
+            -17.3,
+            -288.6
+          ],
+          "name": "loader bucket"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-A",
+      "confirmed_by": "checker-A",
+      "notes": "Page 71, left pictures: the backhoe arm swings up and down. Worm gear index 149 with 8 tooth gear index 158 is my reading; unsure whether it lifts the boom or swings the whole backhoe. Checker-A: Page 71 checked (backhoe arrows). Traced: the tall axle 8 at the rear carries a worm gear that meshes an 8 tooth gear on axle 4 at the boom pivot (z=120); boom beam 159 sits on that pivot, dipper and bucket ride on it. This is the boom lift, not the swing."
+    },
+    {
+      "id": "42004-1/03",
+      "what": "Turning the gear at the elbow of the backhoe swings the outer arm and its bucket in and out",
+      "kind": "linkage",
+      "where": {
+        "book": "6033738",
+        "page": 71,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 171,
+        "at": [
+          80.0,
+          -158.6,
+          220.0
+        ],
+        "name": "gear at the backhoe elbow"
+      },
+      "must_move": [
+        {
+          "part": "40490.dat",
+          "index": 169,
+          "at": [
+            40.0,
+            -96.9,
+            270.9
+          ],
+          "name": "outer arm beam"
+        },
+        {
+          "part": "30394.dat",
+          "index": 177,
+          "at": [
+            20.0,
+            -20.7,
+            260.2
+          ],
+          "name": "backhoe bucket"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "main chassis beam"
+        },
+        {
+          "part": "32525.dat",
+          "index": 159,
+          "at": [
+            20.0,
+            -106.6,
+            190.0
+          ],
+          "name": "backhoe boom beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W3-04",
+      "confirmed_by": "reader-W4-03",
+      "notes": "reader-W4-03 (2026-12-04): confirmed. Page 71 top left shows the stick swinging at the black elbow gear. Gear 171, axle 168 and boss liftarm 170 are keyed and the liftarm lies along stick beam 169, so the gear turns the stick on boom 159; link 179 and the bucket carrier follow as a four bar. | reader-W3-04 (2026-12-04): fixed, needs a second reader. Gear 171, axle 168 and the boss liftarm 170 are one keyed piece; the liftarm's far pin sits in stick beam 169, and the axle only turns in boom beam 159. So the knob swings the stick (outer arm) on the boom, with the bucket linkage (169, 174, 179) going with it; it is not a separate bucket curl. Page 71 top left shows that swing. | Earlier notes: Page 71, bottom left: the bucket curls with a second arrow. The 12 tooth gear is the only loose gear near the backhoe bucket; this match is a guess from position, so check it first. Checker-A: Left draft: the 12 tooth bevel gear (index 171) has no meshing partner anywhere within 45 LDU in the listing, so I cannot show it drives the bucket. Page 71 does show the bucket curl arrows. reader-W1-11: Second look (2026-12-03), left draft. The 12 tooth bevel gear (index 171, x=80) sits on Axle 4 with Stop (168, x=50) at the elbow of the stick, with a 3x0.5 boss beam (170) between; --near within 70 LDU finds only those three parts, so no gear meshes it and it works as a turning knob. Page 71 shows a black gear at the boom-to-stick joint, which matches. What the book does not show (and the file cannot tell me) is whether turning it swings the stick or curls the bucket: page 71 bottom left has two arrows, one for each. Not confirmed. | reader-W2-09 (2026-12-03): Looked again, still draft. Page 71 bottom left shows a black gear at the boom to stick elbow with two arrows (stick swings, bucket curls). In the listing gear 171 sits on a pivot axle (Axle 4 with Stop 168) with only a boss beam beside it, nothing within 60 LDU meshes it, so it looks like a gear used as a pivot cap (the loose arm is moved by hand), not a knob that drives the bucket. No chain from the gear to the bucket was found."
+    },
+    {
+      "id": "42004-1/04",
+      "what": "Turning the gear at the loader arm tilts the loader bucket",
+      "kind": "gear train",
+      "where": {
+        "book": "6033738",
+        "page": 71,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 227,
+        "at": [
+          100.0,
+          -82.0,
+          -256.6
+        ],
+        "name": "loader bucket gear"
+      },
+      "must_move": [
+        {
+          "part": "2951.dat",
+          "index": 229,
+          "at": [
+            20.0,
+            -17.3,
+            -288.6
+          ],
+          "name": "loader bucket"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "main chassis beam"
+        },
+        {
+          "part": "32525.dat",
+          "index": 12,
+          "at": [
+            40.0,
+            0.0,
+            0.0
+          ],
+          "name": "second chassis beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-A",
+      "confirmed_by": "reader-W3-04",
+      "notes": "Page 71, right pictures: the loader bucket tilts. Match of the gear to the bucket is a guess from position (it sits on the loader arm next to the bucket pivot). The roof gear (index 108) is also turnable by hand; I could not tell what it drives. Checker-A: Left draft: the 12 tooth bevel gear (index 227) has no meshing partner within 45 LDU in the listing, so its link to the loader bucket is untraced. Page 71 does show the bucket tilt arrows. reader-W1-11: Second look (2026-12-03), left draft. The 12 tooth gear (index 227, x=100) is the knob end of the Axle 3 (214) through the loader arm, with nothing meshing it within 70 LDU. Page 71 right shows the bucket tilting, but I cannot show from the file that this axle (rather than the pivot) is what tilts it. Not confirmed. | reader-W2-09 (2026-12-03): Looked again, still draft. Gear 227 (12 tooth) is on the end of Axle 3 (214) at the loader arm pivot with beams 213 and bush 215 beside it and nothing within 60 LDU meshing it: it reads as a pivot cap gear, and page 71 right shows the bucket tilting by a hand swing arrow only. No chain found from the gear to the bucket. | reader-W3-04 (2026-12-04): confirmed. Traced: gear 227 and axle 214 are keyed to crank liftarm 213 (the axle only turns in arm beam 216); axle 211 in the crank's other end carries link beam 212, which is pinned to the bucket's upper holes by 232, while the bucket's lower holes ride axle 228 at the arm end. A crank and link, not a gear mesh (kind would be better as linkage). Page 71 right shows the tilt."
+    }
+  ]
+}

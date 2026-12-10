@@ -1,0 +1,150 @@
+{
+  "set": "8416",
+  "model": "models/omr/8416-1_Tractor.mpd",
+  "title": "Tractor (8416 model B)",
+  "books": {
+    "4280298": "Tractor book (B-model of 8416; no function demo page)",
+    "4280297": "Forklift book (main model, own file)"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "8416-1_Tractor/01",
+      "what": "The two arms at the back close on the log and open again when the worm gear on top is turned",
+      "kind": "other",
+      "where": {
+        "book": "4280298",
+        "page": 2,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "6538b.dat",
+        "index": 454,
+        "at": [
+          0.0,
+          -378.8,
+          403.4
+        ],
+        "name": "joiner on top of the worm shaft, the hand grip"
+      },
+      "must_move": [
+        {
+          "part": "6629.dat",
+          "index": 470,
+          "at": [
+            40.0,
+            -308.8,
+            423.4
+          ],
+          "name": "clamp arm beam 4 x 6, one jaw"
+        },
+        {
+          "part": "6629.dat",
+          "index": 472,
+          "at": [
+            40.0,
+            -308.8,
+            383.4
+          ],
+          "name": "clamp arm beam 4 x 6, other jaw"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 63,
+          "at": [
+            0.0,
+            20.0,
+            140.0
+          ],
+          "name": "chassis beam 13"
+        },
+        {
+          "part": "41893.dat",
+          "index": 524,
+          "at": [
+            155.0,
+            0.0,
+            120.0
+          ],
+          "name": "rear tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "confirmer-07",
+      "confirmed_by": "final-02",
+      "notes": "TRACED (tracer-04): joiner 454 (nothing above it), axle 453, worm 456, 8 tooth gears 462 and 466 (20 LDU from the worm axis), axles 461/465, grab arms 470-473. Page 2 picture shows the log grab. | Earlier notes: UNTRACEABLE: No demo page; page 2 shows the finished tractor with a wooden log held in the grab at the back. Parts: worm gear 456 (z 403) sits between two 8 tooth gears 462 and 466 (20 LDU either side) with bent beams 470 to 473 on each; the worm shaft top ends in an axle joiner 454 with nothing in the file above it. What a hand turns to drive the worm (the cab wheel 359, the beacon brick 398, or a crank) could not be traced, so control is null. The same applies to the arms: the picture suggests a grab but that is read from the model, not from a printed arrow. checker-X: left null and draft, no page evidence found for a grab at the back. reader-W1-10: not re-traced; the tractor book has no demo page (like the forklift book), so no page evidence either. (id was 8416/01 until 2026-12-03) | confirmer-07 (2026-12-04): must_move fixed: 470 and 471 are both on axle 461 (the same jaw); now one beam from each jaw (470 on 461, 472 on 465). Chain joiner 454, worm 456, gears 462/466 checked. No demo arrow; page 2 shows the finished grab. | final-02 confirmed: Page 2 viewed (no demo arrow); joiner, worm 456, gears 462/466 and one jaw beam on each gear axle checked by trace_drive and positions."
+    },
+    {
+      "id": "8416-1_Tractor/02",
+      "what": "Turning the yellow beacon knob on the roof steers the tractor by swivelling the whole rear axle block",
+      "kind": "steering",
+      "where": {
+        "book": "4280298",
+        "page": 12,
+        "step": 11
+      },
+      "action": "turn",
+      "control": {
+        "part": "6143.dat",
+        "index": 398,
+        "at": [
+          0.0,
+          -325.9,
+          -7.1
+        ],
+        "name": "beacon knob on the roof"
+      },
+      "must_move": [
+        {
+          "part": "41239.dat",
+          "index": 63,
+          "at": [
+            0.0,
+            20.0,
+            140.0
+          ],
+          "name": "rear axle block beam 13"
+        },
+        {
+          "part": "41893.dat",
+          "index": 524,
+          "at": [
+            155.0,
+            0.0,
+            120.0
+          ],
+          "name": "rear tyre"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 98,
+          "at": [
+            -40.0,
+            -60.0,
+            -110.0
+          ],
+          "name": "main frame beam 15"
+        },
+        {
+          "part": "41893.dat",
+          "index": 520,
+          "at": [
+            155.0,
+            0.0,
+            -310.0
+          ],
+          "name": "front tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "confirmer-07",
+      "confirmed_by": "final-02",
+      "notes": "TRACED (tracer-04): beacon 398, axle 329, universal joint 290/292/291, axle 288, joiner 287, axle 286, 20 tooth 285, 12 tooth 141, vertical axle 95, pin with axle hole 4. Pin 4 is pinned into beams 0 and 10 of the rear axle block, which book steps 11 (pages 11-12 of the PDF) put on that vertical axle, so the whole rear axle block swivels: rear-axle steering. No demo arrow. CONFIRMER PLEASE CHECK that nothing else ties the rear block (wheels at z=120) to the frame. trace_drive stops at the universal joint (4L ends 3712 not paired). must_move/must_stay replaced: the old ones listed the knob itself and a tyre that turns with the axle block. | Earlier notes: UNTRACEABLE: The roof beacon 398 and dish 399 (z -7) lead through axle 329 and universal joints 290, 292 and 291 downward, like the forklift's steering knob, but no steering rack or other output could be found in the file with confidence, and the tractor tyres at z -310 and 120 have no steering parts beside them. What this knob does is not established, so the row is a placeholder with control null and a second reader should look at the build steps. checker-X: left null and draft, function not established. reader-W1-10: not re-traced; the tractor book has no demo page (like the forklift book), so no page evidence either. (id was 8416/02 until 2026-12-03) | confirmer-07 (2026-12-04): Sentence and page fixed: page 12 step 11 puts the wheel-axle block on vertical axle 95. Chain 398 to pin 4 checked by trace_drive and positions (universal joint by position). A pin and hole sweep from beam 63 and from frame beam 98, leaving out the drive line, found two separate groups with no bridging pin; the sweep is rough (it misses some joints). | final-02 confirmed: Pages 11 and 12 viewed; beacon to gears 285/141 to vertical axle 95; double pin 4 locks that axle to beams 0 and 10 of the rear block. The grab boom attaches only to the rear block (z 100 and up)."
+    }
+  ]
+}

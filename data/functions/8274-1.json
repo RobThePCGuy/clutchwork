@@ -1,0 +1,237 @@
+{
+  "set": "8274-1",
+  "model": "models/omr/8274-1.mpd",
+  "title": "Combine Harvester",
+  "books": {
+    "4518937": "Book 1 of 2 (demo page 2)",
+    "4520317": "Book 2 of 2"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "8274-1/01",
+      "what": "Turning the gear on top of the combine steers the rear wheels",
+      "kind": "steering",
+      "where": {
+        "book": "4518937",
+        "page": 3,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32269.dat",
+        "index": 539,
+        "at": [
+          60.0,
+          -300.0,
+          220.0
+        ],
+        "name": "20 tooth gear on top of the combine, above the rear axle line"
+      },
+      "must_move": [
+        {
+          "part": "56145.dat",
+          "index": 964,
+          "at": [
+            200.0,
+            0.0,
+            320.0
+          ],
+          "name": "small rear wheel rim, right"
+        },
+        {
+          "part": "56145.dat",
+          "index": 966,
+          "at": [
+            -80.0,
+            0.0,
+            320.0
+          ],
+          "name": "small rear wheel rim, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41896.dat",
+          "index": 968,
+          "at": [
+            220.0,
+            -40.0,
+            -120.0
+          ],
+          "name": "big front wheel rim, right"
+        },
+        {
+          "part": "41896.dat",
+          "index": 970,
+          "at": [
+            -100.0,
+            -40.0,
+            -120.0
+          ],
+          "name": "big front wheel rim, left"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W3-05",
+      "confirmed_by": "reader-W4-02",
+      "notes": "Page 2 inset has a curved arrow above the cab. Book 2 page 6 step 39 shows the steering wheel in the cab with a turn arrow. Which axle steers was not traced; the combine's big wheels at z -120 are the drive wheels and the small ones at z 320 are assumed to steer. A confirmer should check. Checker-W: pages 2 and 3 (the demo spread) show no steering arrow; the curved arrow above the cab is on page 3 at the top of the front view. Book 4520317 page 6 shows a red turn arrow beside the steering wheel, but the wheel sits on axle pin 569 in cross block 566 at [60,-246,-210], and the only rack (237 at [60,-46,280]) is far to the rear with no shaft traced to the wheel. Left draft, not confirmed. reader-W1-08 checked, left draft: book 4520317 page 6 (cited step 39 page) has a red arrow, but it is the arrow that says flip the whole model over, not a steering arrow. The steering wheel (570) sits on a pin (569) in a cross block (566) at the top of a stalk; I found no axle from it to the rack at the rear (237) and no steering arrow at the wheel on pages 2 and 3. The only candidate is the double curved arrow above the cab on page 3 (front view). Not confirmed. reader-W2-08: not confirmed. Re-read book 4518937 pages 2 and 3: page 2 has a rotating arrow on the header crank (top right), not a steering wheel; page 3 front view has a double arc above the cab, which may be steering but is not drawn on the wheel. The steering wheel 570 to rack 237 axle run is not traced, and the rear wheels at z 320 being the steering ones is an assumption. Left draft. | reader-W3-05 (2026-12-04): fixed, left draft. The cab steering wheel 570 only spins on a pin (nothing joins it). Traced instead: roof gear 539, joiners 538/265, axle 264, joiner 255, 4 knob gears 257 and 260, axle 259, 8 tooth 261, rack 237 on tie beam 230, which is pinned to knuckle blocks 221/226 carrying the rear wheel axles. Page 3 front view has the double curved arrow above the combine. Row 05 is probably this same arrow (not in my batch). | reader-W4-02 (2026-12-04): confirmed. Page 3 front view has the double curved arrow above the combine. Traced 539 to knob gears 257/260, 8 tooth 261, rack 237 on beam 230, which takes pins of knuckle blocks 221 and 226 carrying the rear wheels. The file has a second 20 tooth gear on the roof (405); the book does not say which one the arrow means, the steering link rests on the geometry."
+    },
+    {
+      "id": "8274-1/02",
+      "what": "Turning a knob raises and lowers the cutter header on the front",
+      "kind": "linkage",
+      "where": {
+        "book": "4518937",
+        "page": 3,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32269.dat",
+        "index": 405,
+        "at": [
+          60.0,
+          -300.0,
+          -40.0
+        ],
+        "name": "20 tooth gear on top of the combine, header lift knob"
+      },
+      "must_move": [
+        {
+          "part": "41239.dat",
+          "index": 1133,
+          "at": [
+            400.0,
+            -80.0,
+            -340.0
+          ],
+          "name": "header beam, one side"
+        },
+        {
+          "part": "41239.dat",
+          "index": 1138,
+          "at": [
+            -280.0,
+            -80.0,
+            -340.0
+          ],
+          "name": "header beam, other side"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 452,
+          "at": [
+            40.0,
+            -240.0,
+            120.0
+          ],
+          "name": "frame beam"
+        },
+        {
+          "part": "56145.dat",
+          "index": 964,
+          "at": [
+            200.0,
+            0.0,
+            320.0
+          ],
+          "name": "rear wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "confirmer-01",
+      "confirmed_by": "final-03",
+      "notes": "final-03 (2026-12-04): confirmed. Page 3 up arrows. Gear 405 to knob gears 141/31, worm 34, 24 tooth 45, axle 44, rear arms 38/39, pushrods 146/149, front arms 111/113 pinned rigidly with bent beams 80/104, which pivot on the 6558 pins through links 76/77 and carry the header. | Earlier notes: confirmer-01 (fixed, needs a second reader): chain 405 to bent liftarms 38/39, pins, long beams 146/149 and carrier pins 112/114 checks out. Kind was 'linear actuator' but there is no actuator: it is a worm turning a linkage. The up arrows are on page 3. | Earlier notes: Traced by tracer-05 (2026-12-04): gear 405, axle run 404-181-180-140-139, knob wheel 141 meets knob wheel 31, axle 30, worm 34, 24 tooth gear 45, axle 44 turns the bent liftarms 38 and 39. Long beams 146 and 149 run from pins 40 and 41 at the back to pins 112 and 114 at the header carrier (pushrods, read from positions, not from trace_drive). Page 3 up arrows. No selector. | Earlier notes: Page 2 shows the header lowered, raised and swung up with big arrows. Not traced to a knob; the file has gear rack and worm parts (237, 34, 302) but I could not match them to this function. Checker-W: page 3 inset has two up arrows over the header ends, which matches this row. Control not traced, left draft. UNTRACEABLE: reader-W1-08 could not tell which hand part raises the header. Page 3 shows two up arrows at the header ends. The file has worm gears (34 at z 40 and 302 at z 160) and knob-wheel gears (32072) in the same sub-models, but the model's sub-models have no readable names (m-1c, m-1ca, m-1mh) and I could not follow an axle from any knob to the header arms."
+    },
+    {
+      "id": "8274-1/03",
+      "what": "Pushing the combine along spins the reel and cutter on the header",
+      "kind": "gear train",
+      "where": {
+        "book": "4518937",
+        "page": 2,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-W",
+      "confirmed_by": "",
+      "notes": "UNTRACEABLE: the hand knob (tyres 1084 and 1085, shaft parts 1072, 1073, 1078, 1081) sits at height y -20 in a round hole and joins no gear or axle of the reel, whose line is y -40. Backwards from the reel the chain is gears 1060 and 1064, axle 1062, 1022, 999, knob wheels 1002 and 90, universal joint ends 91 and 92, knob wheels 99 and 122, 24 tooth gear 123, where it stops. So neither a push drive nor the knob drive is established. (tracer-05, 2026-12-04) | Earlier notes: Page 2 inset: curved arrows along the header reel. A drive line of universal joints (91, 92, 93) runs forward at x 60, z -320 to -260, and 24 tooth gears 1060 and 1064 sit on the header at x 485. The link from the wheels was not traced. Checker-W: page 2 inset actually shows a hand knob at the header end with a curved turn arrow, and page 3 shows curved arrows along the reel and cutter bar; so this is hand-turned at the header knob, not pushed along (what says push is unverified). Control not traced, left draft. UNTRACEABLE: reader-W1-08 found a hand-turn knob made of two tyres on an axle at the right end of the header (parts 1078 to 1085, x 560, z -380) which is probably the knob on the page 2 inset, and 24 tooth gears at the same end (1060, 1064, x 485), but no gear or axle links the knob to those gears in the listing, so the control is not named. Drafter's guess that pushing the combine along drives it is not supported by the page 2 inset, which shows a hand knob."
+    },
+    {
+      "id": "8274-1/04",
+      "what": "Turning the shaft end on the side swings the grain unloading auger out",
+      "kind": "other",
+      "where": {
+        "book": "4518937",
+        "page": 3,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "6538b.dat",
+        "index": 329,
+        "at": [
+          -30.0,
+          -160.0,
+          160.0
+        ],
+        "name": "red axle joiner on the side, free end of the auger swing shaft"
+      },
+      "must_move": [
+        {
+          "part": "32278.dat",
+          "index": 919,
+          "at": [
+            541.9,
+            -411.6,
+            -60.0
+          ],
+          "name": "unloading auger beam"
+        },
+        {
+          "part": "32278.dat",
+          "index": 927,
+          "at": [
+            301.7,
+            -312.0,
+            -80.0
+          ],
+          "name": "unloading auger beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 452,
+          "at": [
+            40.0,
+            -240.0,
+            120.0
+          ],
+          "name": "frame beam"
+        },
+        {
+          "part": "56145.dat",
+          "index": 964,
+          "at": [
+            200.0,
+            0.0,
+            320.0
+          ],
+          "name": "rear wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-05",
+      "confirmed_by": "confirmer-01",
+      "notes": "confirmer-01: checked the page 3 curved arrow (page was 2) and the chain: 329, axle 299, worm 302, 24T 309, axle 307, liftarm 316, arms 393/395/399, towball 401, link 403 to towball 942 on the auger. | Traced by tracer-05 (2026-12-04): joiner 329, axle 299, worm 302, 24 tooth gear 309, upright axle 307, bent liftarm 316; from there beam 393, arm parts 395, 399, towball 401 and steering link 403 reach the auger (linkage read from positions, not from trace_drive). The joiner is the only free end found on that shaft; the book's inset arrow does not mark it. No selector. | Earlier notes: Page 2 inset shows the long white auger with a curved arrow. Not traced. Checker-W: page 3 shows a curved arrow beside the white unloading auger tube; matches. Not traced. UNTRACEABLE: reader-W1-08 could not find the knob that swings the auger. Page 3 shows a curved arrow by the white unloading auger tube; no sub-model is named for the auger and no axle run was followed to it."
+    }
+  ]
+}

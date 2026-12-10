@@ -1,0 +1,366 @@
+{
+  "set": "42066-1",
+  "model": "models/omr/42066-1.mpd",
+  "title": "Air Race Jet",
+  "books": {
+    "6196569": "Air Race Jet, the main book (the other book in the folder builds the Private Jet model)"
+  },
+  "not_in_file": "The nose wheels are custom parts. The motor is present in the file but its output was not matched to any hand control.",
+  "functions": [
+    {
+      "id": "42066-1/01",
+      "what": "Turning the black gear at the tail between the two fins swings both red rudders together",
+      "kind": "linkage",
+      "where": {
+        "book": "6196569",
+        "page": 246,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32269.dat",
+        "index": 1167,
+        "at": [
+          0.0,
+          -359.6,
+          406.1
+        ],
+        "name": "black 20 tooth bevel gear between the tail fins"
+      },
+      "must_move": [
+        {
+          "part": "40490.dat",
+          "index": 1199,
+          "at": [
+            -147.1,
+            -417.7,
+            505.4
+          ],
+          "name": "red rudder, left fin"
+        },
+        {
+          "part": "40490.dat",
+          "index": 1233,
+          "at": [
+            147.1,
+            -417.7,
+            505.4
+          ],
+          "name": "red rudder, right fin"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "18945.dat",
+          "index": 1198,
+          "at": [
+            -151.6,
+            -436.2,
+            425.2
+          ],
+          "name": "black left tail fin panel"
+        },
+        {
+          "part": "60484.dat",
+          "index": 0,
+          "at": [
+            -20.0,
+            -218.2,
+            287.8
+          ],
+          "name": "fuselage frame, 3x3 T beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-H",
+      "confirmed_by": "checker-H",
+      "notes": "Page 246, top left picture: curved arrows on both red rudders and a turn arrow on the gear. Gear chosen by position (the only black 20 tooth bevel on the tail centre line); not checked against the build steps (steps 319 to 335, pages 235 to 244). Checked: page 246 top-left shows the turn arrow on the black gear and swing arrows on both red rudders; build steps 321-334 (pages 236-243) show the red 9-hole beam rudders and the gear between the fins; only one black double bevel gear sits on the tail centre line."
+    },
+    {
+      "id": "42066-1/02",
+      "what": "Turning the black gear behind the cockpit swings the nose wheel left and right for steering on the ground",
+      "kind": "steering",
+      "where": {
+        "book": "6196569",
+        "page": 246,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32269.dat",
+        "index": 626,
+        "at": [
+          0.0,
+          -351.0,
+          -313.9
+        ],
+        "name": "black 20 tooth bevel gear behind the cockpit"
+      },
+      "must_move": [
+        {
+          "part": "44294.dat",
+          "index": 515,
+          "at": [
+            0.0,
+            -110.8,
+            -311.0
+          ],
+          "name": "nose wheel strut axle 7"
+        },
+        {
+          "part": "4519.dat",
+          "index": 527,
+          "at": [
+            0.0,
+            -30.7,
+            -310.1
+          ],
+          "name": "nose wheel axle 3"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "60484.dat",
+          "index": 0,
+          "at": [
+            -20.0,
+            -218.2,
+            287.8
+          ],
+          "name": "fuselage frame, 3x3 T beam"
+        },
+        {
+          "part": "55982.dat",
+          "index": 403,
+          "at": [
+            -150.0,
+            -38.7,
+            275.2
+          ],
+          "name": "main wheel rim, left"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-H",
+      "confirmed_by": "checker-H",
+      "notes": "Page 246, middle picture: turn arrow on the cockpit gear, wheel swings. Shaft read from the file: gear at x=0, z=-314 straight above a universal joint and the nose strut at z=-311. The nose wheel hubs are custom parts the key cannot name, so the strut axle stands in for them. Checked: page 246 middle picture shows the black gear behind the cockpit turning and the nose wheel swinging; listing shows the gear directly above the nose strut (axle 7) and the wheel axle 3 sits in the swivelling wheel fork. Strut axle stands in for the custom nose hubs."
+    },
+    {
+      "id": "42066-1/03",
+      "what": "Lifting the cockpit canopy by hand opens it",
+      "kind": "other",
+      "where": {
+        "book": "6196569",
+        "page": 246,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32192.dat",
+        "index": 996,
+        "at": [
+          0.4,
+          -293.8,
+          -548.3
+        ],
+        "name": "canopy front bow (windscreen frame)"
+      },
+      "must_move": [
+        {
+          "part": "32013.dat",
+          "index": 1007,
+          "at": [
+            -78.0,
+            -290.6,
+            -448.6
+          ],
+          "name": "canopy frame, left side"
+        },
+        {
+          "part": "32013.dat",
+          "index": 1008,
+          "at": [
+            78.7,
+            -290.7,
+            -448.1
+          ],
+          "name": "canopy frame, right side"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "60484.dat",
+          "index": 0,
+          "at": [
+            -20.0,
+            -218.2,
+            287.8
+          ],
+          "name": "fuselage frame, 3x3 T beam"
+        },
+        {
+          "part": "41239.dat",
+          "index": 469,
+          "at": [
+            -60.0,
+            -170.0,
+            -391.7
+          ],
+          "name": "cockpit side beam (cabin sub-model)"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W1-01",
+      "confirmed_by": "reader-W3-01",
+      "notes": "first drafted by drafter-H, traced by reader-W1-01. Page 246 bottom picture shows the canopy lifted on a curved arrow, hinged at the back (the arrow starts at the nose end). The canopy is the windscreen sub-model (index 996 to 1017: the black flex-axle hoop with angle connectors, pins at the back end near z -343), the cockpit seat, dashboard and side beams are the separate cabin sub-model that stays. Control is the front bow of the hoop, which is what a hand lifts. I did not find the hinge pin itself in the listing, so left draft. Control left null. Page 246 bottom picture shows a big arrow lifting the canopy. It is a hand-swung hatch with no knob; the canopy frame sits in the windscreen sub-model (parts near x=0, y=-290, z=-545) but I did not pick a part for it. reader-W2-01: left draft. Listing checked around the windscreen sub-model (index 1005 to 1017): pins 1015 and 1016 (axle pin with friction, z -343) at x +-80 are the likely hinge but I could not show them joined to the cabin side, and the front bow is a flex axle sub-model. Hinge not proven. | reader-W3-01 (2026-12-04): CONFIRMED. Hinge found: pins 1015 and 1016 sit with the axle end in canopy joiners 1013/1014 and the pin end in round holes of cabin beams 587/591, at the back, matching the page 246 arrow. Front bow 996 is joined to the hoop sides. Control is set (older \"control left null\" text is out of date)."
+    },
+    {
+      "id": "42066-1/04",
+      "what": "With the Power Functions motor, one red lever's function lifts the flap on top, drops the belly hatches and turns the exhaust nozzle",
+      "kind": "gear shift",
+      "where": {
+        "book": "6196569",
+        "page": 247,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "44294.dat",
+        "index": 21,
+        "at": [
+          0.0,
+          -197.9,
+          268.0
+        ],
+        "name": "first axle turned by the motor"
+      },
+      "must_move": [
+        {
+          "part": "32525.dat",
+          "index": 683,
+          "at": [
+            -40.0,
+            -336.6,
+            -193.5
+          ],
+          "name": "top flap beam"
+        },
+        {
+          "part": "32524.dat",
+          "index": 735,
+          "at": [
+            40.0,
+            -151.9,
+            -231.5
+          ],
+          "name": "belly hatch beam"
+        },
+        {
+          "part": "32524.dat",
+          "index": 722,
+          "at": [
+            -40.0,
+            -151.9,
+            -231.5
+          ],
+          "name": "belly hatch beam, other side"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "60484.dat",
+          "index": 0,
+          "at": [
+            -20.0,
+            -218.2,
+            287.8
+          ],
+          "name": "frame beam"
+        },
+        {
+          "part": "58090.dat",
+          "index": 415,
+          "at": [
+            150.0,
+            -38.7,
+            275.2
+          ],
+          "name": "right main wheel tyre"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "tracer-02",
+      "confirmed_by": "",
+      "notes": "tracer-02: motor 22 turns axle 21. trace_drive from 21: gears 138, clutch gear 135, 140, 142, axle 141 and on through CV joint 458 to the gearbox, where gears 825/829/806 and 802 give both turning directions to driving rings 811 and 812, on to worms 1119 and 1120 and 24 tooth gears 160 and 161 on two separate shafts (19 and 20). The two red levers (catches 1098, 1099) switch the rings. Which ring and lever side works this function was not established: the linkages after 160/161 are outside trace_drive and were not followed, so the moving parts come from the page 247 picture. The nozzle is not listed in must_move: its parts were not picked out. Earlier notes: UNTRACEABLE: the motor (58120, index 22, at [0,-201.6,317.5]) is in the file, but the gearbox that the two red levers switch (sub-model gearbox, z -73 to 137, driving rings 811 and 812, gears 802 to 814) is about 400 LDU forward of it and the axles between were not followed. Likely first axle is Axle 7 index 21 at [0,-197.9,268], not proven. Control left null. Page 247 orange picture 1 (arrows up at the canopy, down at the belly, curved at the exhaust). The gearbox choice is made by the two red changeover levers on top of the body (page 247 top right picture; parts 6641.dat at x=-40 and x=+40, z=46). The motor and the exact input axle were not matched to the page. This row and the next one are the two gearbox positions. Checker-H: motor 58120 is at index 22; the axle at index 21 (44294.dat, axle 7, [0,-197.9,268]) sits directly at its output end and is the likely first axle, but I did not trace it through the gearbox steps, so control stays null. | confirmer-02: left draft. Chain from motor axle 21 stops at gears 160/161; the links from there to the flap, hatches and nozzle, and which lever and ring side belongs to this function, are not established."
+    },
+    {
+      "id": "42066-1/05",
+      "what": "With the Power Functions motor, the other red lever's function retracts and extends the landing gear (nose and both main legs)",
+      "kind": "gear shift",
+      "where": {
+        "book": "6196569",
+        "page": 247,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "44294.dat",
+        "index": 21,
+        "at": [
+          0.0,
+          -197.9,
+          268.0
+        ],
+        "name": "first axle turned by the motor"
+      },
+      "must_move": [
+        {
+          "part": "58090.dat",
+          "index": 415,
+          "at": [
+            150.0,
+            -38.7,
+            275.2
+          ],
+          "name": "right main wheel tyre"
+        },
+        {
+          "part": "58090.dat",
+          "index": 404,
+          "at": [
+            -150.0,
+            -38.7,
+            275.2
+          ],
+          "name": "left main wheel tyre"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "60484.dat",
+          "index": 0,
+          "at": [
+            -20.0,
+            -218.2,
+            287.8
+          ],
+          "name": "frame beam"
+        },
+        {
+          "part": "32525.dat",
+          "index": 683,
+          "at": [
+            -40.0,
+            -336.6,
+            -193.5
+          ],
+          "name": "top flap beam"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "tracer-02",
+      "confirmed_by": "",
+      "notes": "tracer-02: motor 22 turns axle 21. trace_drive from 21: gears 138, clutch gear 135, 140, 142, axle 141 and on through CV joint 458 to the gearbox, where gears 825/829/806 and 802 give both turning directions to driving rings 811 and 812, on to worms 1119 and 1120 and 24 tooth gears 160 and 161 on two separate shafts (19 and 20). The two red levers (catches 1098, 1099) switch the rings. Which ring and lever side works this function was not established: the linkages after 160/161 are outside trace_drive and were not followed, so the moving parts come from the page 247 picture.  Earlier notes: UNTRACEABLE: same motor and gearbox as row 04, second driving-ring position; not traced. Control left null. Page 247 orange picture 2 (curved arrows at both main legs and the nose leg). The file holds the main wheels at the extended height. See the note on the previous row for the lever positions. | confirmer-02: left draft. Chain from motor axle 21 stops at gears 160/161; the links from there to the landing legs, and which lever and ring side belongs to this function, are not established."
+    }
+  ]
+}

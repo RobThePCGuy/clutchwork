@@ -1,0 +1,198 @@
+{
+  "set": "8466-1",
+  "title": "4x4 Off-Roader",
+  "books": {
+    "4164096": "The only book, 244 pages (steps run in sections; page 243 shows the finished chassis with wheels)"
+  },
+  "not_in_file": "Nothing needed is missing; the springs of the shock absorbers are mesh shapes.",
+  "model": "models/omr/8466-1.mpd",
+  "functions": [
+    {
+      "id": "8466-1/01",
+      "what": "Turning the large steering wheel steers the front wheels",
+      "kind": "steering",
+      "where": {
+        "book": "4164096",
+        "page": 95,
+        "step": 17
+      },
+      "action": "turn",
+      "control": {
+        "part": "2741.dat",
+        "index": 1018,
+        "at": [
+          110.0,
+          -211.7,
+          -32.7
+        ],
+        "name": "large steering wheel"
+      },
+      "must_move": [
+        {
+          "part": "32298.dat",
+          "index": 695,
+          "at": [
+            248.0,
+            40.0,
+            -341.1
+          ],
+          "name": "front tyre, right"
+        },
+        {
+          "part": "32298.dat",
+          "index": 716,
+          "at": [
+            -248.0,
+            40.0,
+            -341.1
+          ],
+          "name": "front tyre, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "33299.dat",
+          "index": 0,
+          "at": [
+            -180.0,
+            -25.6,
+            105.8
+          ],
+          "name": "boss beam on the frame"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-AB",
+      "confirmed_by": "reader-W1-08",
+      "notes": "No demo page; page 243 (step 40) shows the finished chassis with its wheels. Front steering arms 696/712 and 6L steering links 827/828 are at the front axle (z -341). Steering arms 1085/1103 and links 1167 to 1170 also sit on the rear axle, so the model may steer front and rear (or have a switch); that was not traced, so no rear wheel is listed as must-stay. The path from the wheel 1018 to the arms was not followed step by step. [checker-AB] Checked: page 243 (step 40) shows no steering wheel and no arrow; it cannot be cited as evidence for steering. Left draft. Confirmed by reader-W1-08. Where fixed from page 243 (no wheel, no arrow) to page 95 step 17, which is a function-arrow page: a yellow double arrow at the front hub and the steering wheel in the cab (no arrow drawn on the wheel itself). Traced in the parts listing: wheel 1018, axle 1019, universal joints 1020 and 1186 (sub-model x1, the column shaft), axle 1183, universal joint 1184 at [41,-30,-198], 8 tooth gear 757 on axle 771 meshing rack 744 at z -283, then the front steering links 827/828 to the steering arms 696/712 on the front tyres 695/716. The shaft gap between joint 1184 and gear 757 is about 75 LDU and I did not find the part that spans it, so the last link is by position. Rear steering arms 1085/1103 exist; whether the rear steers is not settled, so no rear part is must_stay."
+    },
+    {
+      "id": "8466-1/02",
+      "what": "Pushing the car along turns all four wheels through the three differentials and spins the engine",
+      "kind": "piston engine",
+      "where": {
+        "book": "4164096",
+        "page": 243,
+        "step": 40
+      },
+      "action": "turn",
+      "control": {
+        "part": "32298.dat",
+        "index": 1089,
+        "at": [
+          252.0,
+          40.0,
+          359.8
+        ],
+        "name": "rear tyre, right"
+      },
+      "must_move": [
+        {
+          "part": "2851.dat",
+          "index": 435,
+          "at": [
+            37.6,
+            -151.9,
+            -282.1
+          ],
+          "name": "engine piston"
+        },
+        {
+          "part": "2851.dat",
+          "index": 436,
+          "at": [
+            24.8,
+            -140.0,
+            -321.4
+          ],
+          "name": "engine piston"
+        },
+        {
+          "part": "2853.dat",
+          "index": 457,
+          "at": [
+            0.0,
+            -123.7,
+            -280.5
+          ],
+          "name": "engine crankshaft"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "33299.dat",
+          "index": 0,
+          "at": [
+            -180.0,
+            -25.6,
+            105.8
+          ],
+          "name": "boss beam on the frame"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-AB",
+      "confirmed_by": "reader-W3-05",
+      "notes": "No demo arrow; page 243 shows the engine with its yellow cylinder heads at the front. Differentials 1056 (rear axle), 841 (centre) and 673 (front axle) are in the parts listing; the shaft from the centre differential to the crankshaft at z -280 was not traced, so the pistons are named by position. [checker-AB] Checked: page 243 shows the engine at the front but no arrow; link wheels to crankshaft not traced, left draft. reader-W1-08 checked, left draft: page 243 shows no arrow; the shaft from the centre differential 841 to the engine at z -280 is not traced and the engine is built much later in the book (sub-model teng), so I could not check that pushing the car turns it. reader-W2-05 left draft: second reader found the engine end: crank 457, Axle 4 (422), 8 tooth gear 402 meshing 24 tooth gear 419, and on through axles and gears (849 to 854, 975 to 1000) to 16 tooth gear 851, which is 50 LDU from centre differential 841 (the pitch distance for 16 and its 24 tooth gear). NOT confirmed: wheel rim 1088 has no axle port in the listing so the half shafts to differential 1056 were not traced, nor the link from the rear differential to 841. | reader-W3-05 (2026-12-04): traced the path the earlier readers lacked: tyre, spindle driver 1087, axle 1041, universal joint 1063, differential 1056, 16 tooth 1133, bevels 1135 and 1123, axle 1122, 16 tooth pair 1124/1125, joiner 865, axle 846, centre differential 841, 16 tooth 851, gearbox gears 854/852/853/979/992, axle 983, joiner 405, 24 tooth 419, 8 tooth 402, crankshaft 457. The file lacks the gearbox axle joiner between axles 983 and 976 (inside driving ring 994) and draws the rings mid-way; the real set has the joiner. Page 243 shows no arrow."
+    },
+    {
+      "id": "8466-1/03",
+      "what": "Pressing down on the body compresses the shock absorbers on all four wheels",
+      "kind": "shock absorber",
+      "where": {
+        "book": "4164096",
+        "page": 100,
+        "step": 5
+      },
+      "action": "press",
+      "control": {
+        "part": "6087.dat",
+        "index": 830,
+        "at": [
+          50.0,
+          -43.0,
+          -45.5
+        ],
+        "name": "chassis bracket (the body being pressed)"
+      },
+      "must_move": [
+        {
+          "part": "2909.dat",
+          "index": 1187,
+          "at": [
+            -100.0,
+            -59.8,
+            -346.8
+          ],
+          "name": "front shock cylinder, body end, left"
+        },
+        {
+          "part": "2909.dat",
+          "index": 1172,
+          "at": [
+            128.9,
+            -57.7,
+            354.2
+          ],
+          "name": "rear shock cylinder, body end, right"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32298.dat",
+          "index": 695,
+          "at": [
+            248.0,
+            40.0,
+            -341.1
+          ],
+          "name": "front tyre, right"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W2-05",
+      "confirmed_by": "reader-W3-05",
+      "notes": "Four damped shocks 285-294 and 9L shocks 1172-1194 are in the file and visible (yellow springs) on pages 240 to 243. A control for a push-down is not a single part, so left unscored. reader-W1-08 changed: control was null; now a chassis bracket (index 830, base sub-model) as the body being pressed, as in other press rows. The front 9L shock cylinders (1187, 1192, at y -60) hang from the chassis and their piston rods (1188, 1193, at y 20) go to the front suspension arms (686, 687); rear cylinder 1172 and rod 1173 sit the same way in the rear axle sub-model (n). Not checked: that bracket 830 is rigid with the cylinders' mount, and that the rear axle sub-model pivots against the frame. Yellow shock springs show at both ends on page 100 step 5 (checked on the page). No demo arrow for pressing the body (the red arrows on page 95 are pin-insert arrows). (first drafted by drafter-AB). reader-W2-05 left draft: press rule fix: must_stay now starts with the front right tyre (it was last). Cylinder 1187 sits on axle 3 (1191, y -80, reaches the base frame by pegs and pins) and rod 1188 hangs at y 20 near the wheel, but no part joined rod 1188 to the suspension arm in the listing, so the wheel side was not shown. Needs a second reader. Lead 2026-12-03: shock halves removed from must_stay (they tilt on their pins as the suspension works; FORMAT.md press rule). | reader-W3-05 (2026-12-04): traced both ends: front shock tops on axle 1191 in beams 815/816, pinned to the front tower 813/814; front rod eye on axle 823 held by suspension arm 704 (right side 819 in arm 686); rear top on axle 1178 held on the frame bricks; rear rod eye on axle 1159 in arm 1077. Page 100 step 5 shows the shocks fitted; no demo."
+    }
+  ]
+}

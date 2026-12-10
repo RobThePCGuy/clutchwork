@@ -1,0 +1,267 @@
+{
+  "set": "42023-1",
+  "model": "models/omr/42023-1_Excavator.mpd",
+  "title": "Excavator (model 2 of 3 in set 42023)",
+  "books": {
+    "6099637": "Excavator book (60 pages)",
+    "6079641": "Dump Truck book (76 pages)",
+    "6079643": "Wheel Loader book (60 pages)",
+    "42023_X_42023 Scraper": "Scraper B-model book (no file for it in this task)"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "42023-1_Excavator/01",
+      "what": "Turning the sprocket wheel at the back of the left track drives the left track",
+      "kind": "chain or track",
+      "where": {
+        "book": "6099637",
+        "page": 57,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "87407.dat",
+        "index": 86,
+        "at": [
+          -120.0,
+          20.0,
+          100.0
+        ],
+        "name": "left track sprocket at the front end (20 tooth bevel gear with peg hole)"
+      },
+      "must_move": [
+        {
+          "part": "15379.dat",
+          "index": 91,
+          "at": [
+            -110.0,
+            44.0,
+            89.0
+          ],
+          "name": "chain tread link, left track"
+        },
+        {
+          "part": "15379.dat",
+          "index": 112,
+          "at": [
+            -110.0,
+            -14.7,
+            -114.2
+          ],
+          "name": "chain tread link, left track, other side"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "lower frame beam 13"
+        },
+        {
+          "part": "41239.dat",
+          "index": 49,
+          "at": [
+            60.0,
+            -60.0,
+            -40.0
+          ],
+          "name": "upper body beam 13"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-B",
+      "confirmed_by": "checker-B",
+      "notes": "Checked by checker-B. Demo page 57 shows a long arrow along the ground at the tracks: the model rolls on its tracks, so the sprockets turn and run the treads. No hand knob drives the tracks; the sprocket stands for pushing the model along. Original drafter called index 86 the 'rear' sprocket; the bucket is at +z so z=100 is the FRONT end (the file has an identical sprocket at z=-140). Tread link 91 is on the lower run and 112 on the upper run of the left track (chain of 15379 links x=-110). (id was 42023-1/01 until 2026-12-03)"
+    },
+    {
+      "id": "42023-1_Excavator/02",
+      "what": "Turning a knob rotates the whole upper body on the turntable",
+      "kind": "turntable",
+      "where": {
+        "book": "6099637",
+        "page": 57,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "59443.dat",
+        "index": 199,
+        "at": [
+          -40.0,
+          -162.0,
+          -40.0
+        ],
+        "name": "black axle joiner on top of the vertical turntable axle (the knob on the cab roof)"
+      },
+      "must_move": [
+        {
+          "part": "41239.dat",
+          "index": 49,
+          "at": [
+            60.0,
+            -60.0,
+            -40.0
+          ],
+          "name": "upper body beam 13 (red)"
+        },
+        {
+          "part": "2950.dat",
+          "index": 234,
+          "at": [
+            0.0,
+            -86.7,
+            318.8
+          ],
+          "name": "bucket"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "lower frame beam 13"
+        },
+        {
+          "part": "15379.dat",
+          "index": 145,
+          "at": [
+            110.0,
+            44.0,
+            -145.0
+          ],
+          "name": "chain tread link, right track"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-B",
+      "confirmed_by": "checker-B",
+      "notes": "Completed and checked by checker-B. Vertical knob: sub03 joiners 198/199 with the red notched axle 200 between them on axle 5.5 (196), whose bottom 8 tooth gear (195) meshes the 28 tooth turntable ring (10/11). Step 36 on page 46 places the black knob on top of this axle; demo page 57 shows the round arrow at the turntable. Part positions checked against the listing (red parts at y above -20 are on the turning top). (id was 42023-1/02 until 2026-12-03)"
+    },
+    {
+      "id": "42023-1_Excavator/03",
+      "what": "Turning a knob at the back of the cab raises and lowers the boom (the long red arm next to the cab)",
+      "kind": "linear actuator",
+      "where": {
+        "book": "6099637",
+        "page": 57,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "59443.dat",
+        "index": 206,
+        "at": [
+          0.0,
+          -60.0,
+          -210.0
+        ],
+        "name": "black axle joiner at the rear end of the long axle under the back of the body (the rear knob)"
+      },
+      "must_move": [
+        {
+          "part": "32271.dat",
+          "index": 216,
+          "at": [
+            -20.0,
+            -227.5,
+            192.7
+          ],
+          "name": "boom bent beam, left (red)"
+        },
+        {
+          "part": "32525.dat",
+          "index": 220,
+          "at": [
+            -20.0,
+            -185.5,
+            301.5
+          ],
+          "name": "stick beam 11 (dark grey)"
+        },
+        {
+          "part": "2950.dat",
+          "index": 234,
+          "at": [
+            0.0,
+            -86.7,
+            318.8
+          ],
+          "name": "bucket"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "lower frame beam 13"
+        },
+        {
+          "part": "41239.dat",
+          "index": 49,
+          "at": [
+            60.0,
+            -60.0,
+            -40.0
+          ],
+          "name": "upper body beam 13 (red)"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-B",
+      "confirmed_by": "checker-B",
+      "notes": "Completed and checked by checker-B. Shaft along z at y=-60 (axle 3 at z=20, axle 5 at z=-60 and -160, joiners at z=-10, -110, -210); its 12 tooth bevel (207, z=33) meshes the 20 tooth bevel (268) on axle 7 (264) which carries the 12 tooth bevel (263) on the linear actuator (259 to 262) under the boom. Step 36 (page 46) adds the black knob at the rear; demo page 57 shows the boom arrow. The rear knob is the only control of the one actuator in the file. Boom up carries the stick and bucket with it. (id was 42023-1/03 until 2026-12-03)"
+    },
+    {
+      "id": "42023-1_Excavator/04",
+      "what": "Moving the stick (the long dark arm on the end of the boom) in and out",
+      "kind": "linkage",
+      "where": {
+        "book": "6099637",
+        "page": 57,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-B",
+      "confirmed_by": "",
+      "notes": "UNTRACEABLE: page 57 arrow shows the stick moved by hand. It is a posed joint with no gear or actuator, so there is no control separate from the part that moves. Real function, cannot be scored as a turn. (tracer-05, 2026-12-04) | Earlier notes: UNTRACEABLE: page 57 shows an arrow for the stick; both are hand-posed joints with no gear or knob in the file, only one lever set (sub12, idx 235 to 237). There is no hand-turnable control to name, so the row cannot be scored as a turn. The lead should decide whether hand-posed joints stay in the key. Read by reader-W1-02. Earlier notes: Checked by checker-B: left draft, control null. Demo page 57 shows two separate arrows at the far end, one for the stick and one for the bucket, so the drafter's one row is split into two (this and id 05). Steps 38 (page 50) and 39 (page 51) each add a black handle part on the boom; in the file the only matching black handle parts are in sub12 (indexes 235 to 237: axle 4 with stop, black connector, black beam with boss), one set. These look like hand levers pushed by hand, not knobs turned, and the file has no gears or actuator for the stick or bucket, so the action field does not fit and I could not tell which lever is which. A third reader should decide the control and action. (id was 42023-1/04 until 2026-12-03)"
+    },
+    {
+      "id": "42023-1_Excavator/05",
+      "what": "Moving the bucket in and out at the end of the stick",
+      "kind": "linkage",
+      "where": {
+        "book": "6099637",
+        "page": 57,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "checker-B",
+      "confirmed_by": "",
+      "notes": "UNTRACEABLE: page 57 arrow shows the bucket moved by hand. It is a posed joint with no gear or actuator, so there is no control separate from the part that moves. Real function, cannot be scored as a turn. (tracer-05, 2026-12-04) | Earlier notes: UNTRACEABLE: page 57 shows an arrow for the bucket; both are hand-posed joints with no gear or knob in the file, only one lever set (sub12, idx 235 to 237). There is no hand-turnable control to name, so the row cannot be scored as a turn. The lead should decide whether hand-posed joints stay in the key. Read by reader-W1-02. Earlier notes: Added by checker-B, left draft with control null. Second arrow at the bucket on demo page 57; step 39 (page 51) adds a second black handle on the boom. See the note on id 04: the file shows one lever set only (sub12, indexes 235 to 237) and no mechanism, so the control could not be named. Hand-posed lever, not a turn. (id was 42023-1/05 until 2026-12-03)"
+    }
+  ]
+}

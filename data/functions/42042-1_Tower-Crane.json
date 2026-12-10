@@ -1,0 +1,91 @@
+{
+  "set": "42042-1",
+  "model": "models/omr/42042-1_Tower-Crane.mpd",
+  "title": "Mobile Tower Crane",
+  "books": {"42042_X_Mobile Tower Crane": "Mobile Tower Crane, the B-model book (270 pages)"},
+  "not_in_file": "The Power Functions battery box and wiring are not in the file; only the large motor is.",
+  "functions": [
+    {
+      "id": "42042-1_Tower-Crane/01",
+      "what": "The motor winds the winch so the grabber hangs lower and rises again on its rope",
+      "kind": "winch",
+      "where": {"book": "42042_X_Mobile Tower Crane", "page": 264, "step": null},
+      "action": "turn",
+      "control": {"part": "10095.dat", "index": 514, "at": [-60.0, -230.0, 150.0], "name": "large motor output hub"},
+      "must_move": [
+        {"part": "11953.dat", "index": 1944, "at": [0.0, -519.2, -747.8], "name": "grabber claw"},
+        {"part": "92694.dat", "index": 1948, "at": [0.0, -660.0, -690.0], "name": "grabber actuator body"}
+      ],
+      "must_stay": [
+        {"part": "64178.dat", "index": 0, "at": [0.0, -110.0, 0.0], "name": "main frame beam"},
+        {"part": "32278.dat", "index": 878, "at": [60.0, -650.0, 60.0], "name": "tower beam"}
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-D",
+      "confirmed_by": "checker-D",
+      "notes": "Page 264 right picture: yellow vertical arrows beside the grabber and a ghost grabber at another height. The motor has no hand knob; one motor and a shift plate pick the function (the checker tries every position)."
+    },
+    {
+      "id": "42042-1_Tower-Crane/02",
+      "what": "Turning the small gear on the side of the grabber opens and closes its claws",
+      "kind": "linear actuator",
+      "where": {"book": "42042_X_Mobile Tower Crane", "page": 264, "step": null},
+      "action": "turn",
+      "control": {"part": "32270.dat", "index": 2008, "at": [0.0, -660.0, -790.0], "name": "12 tooth gear on the grabber's side axle"},
+      "must_move": [
+        {"part": "11953.dat", "index": 1946, "at": [57.8, -519.2, -690.0], "name": "grabber claw"},
+        {"part": "11953.dat", "index": 1947, "at": [-57.8, -519.2, -690.0], "name": "grabber claw, other side"},
+        {"part": "92696.dat", "index": 1951, "at": [0.0, -500.0, -690.0], "name": "grabber actuator piston"}
+      ],
+      "must_stay": [
+        {"part": "64178.dat", "index": 0, "at": [0.0, -110.0, 0.0], "name": "main frame beam"},
+        {"part": "32278.dat", "index": 878, "at": [60.0, -650.0, 60.0], "name": "tower beam"}
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-D",
+      "confirmed_by": "checker-D",
+      "notes": "Page 264 left picture: yellow arrows on the claws and a turning arrow on the small gear at the side of the grabber top. Checker-D changed the control from the motor to that gear (index 2008): it is turned by hand, no motor path reaches it, and the file has it on an 8 long axle with the 20 tooth bevel (2005) that drives the actuator."
+    },
+    {
+      "id": "42042-1_Tower-Crane/03",
+      "what": "The motor drives both tracks so the whole tower crane drives forward and back",
+      "kind": "chain or track",
+      "where": {"book": "42042_X_Mobile Tower Crane", "page": 265, "step": null},
+      "action": "turn",
+      "control": {"part": "10095.dat", "index": 514, "at": [-60.0, -230.0, 150.0], "name": "large motor output hub"},
+      "must_move": [
+        {"part": "57518.dat", "index": 374, "at": [210.0, -70.0, -310.0], "name": "track link"},
+        {"part": "57518.dat", "index": 375, "at": [210.0, -98.6, -301.0], "name": "track link"},
+        {"part": "57519.dat", "index": 142, "at": [210.0, -70.0, 260.0], "name": "track drive sprocket at the rear"}
+      ],
+      "must_stay": [
+        {"part": "64178.dat", "index": 0, "at": [0.0, -110.0, 0.0], "name": "main frame beam"},
+        {"part": "32278.dat", "index": 878, "at": [60.0, -650.0, 60.0], "name": "tower beam"}
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-D",
+      "confirmed_by": "checker-D",
+      "notes": "Page 265 left picture: yellow arrows along the tracks with a ghost crane further back. Checker-D changed the sprocket from index 141 (front end) to 142: the rear sprocket shares an axle with the 24 tooth drive gear (index 147 in the A-model listing)."
+    },
+    {
+      "id": "42042-1_Tower-Crane/04",
+      "what": "The motor turns the tracks in opposite directions so the crane turns on the spot",
+      "kind": "chain or track",
+      "where": {"book": "42042_X_Mobile Tower Crane", "page": 265, "step": null},
+      "action": "turn",
+      "control": {"part": "10095.dat", "index": 514, "at": [-60.0, -230.0, 150.0], "name": "large motor output hub"},
+      "must_move": [
+        {"part": "57518.dat", "index": 374, "at": [210.0, -70.0, -310.0], "name": "track link, right track"},
+        {"part": "57518.dat", "index": 419, "at": [-210.0, -70.0, -300.0], "name": "track link, left track"}
+      ],
+      "must_stay": [
+        {"part": "64178.dat", "index": 0, "at": [0.0, -110.0, 0.0], "name": "main frame beam"},
+        {"part": "32278.dat", "index": 878, "at": [60.0, -650.0, 60.0], "name": "tower beam"}
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-D",
+      "confirmed_by": "checker-D",
+      "notes": "Page 265 right picture: two big yellow arrows, one on each track, pointing opposite ways, so the crane pivots on its tracks. Checker-D decided: this is track steering, not the tower turning on its turntable (no turning arrow on the tower or turntable anywhere on pages 264 and 265), so no turntable row is added. Left track link added to must_move because the tracks move oppositely."
+    }
+  ]
+}

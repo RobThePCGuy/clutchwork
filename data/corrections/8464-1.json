@@ -1,0 +1,71 @@
+{
+ "model": "models/omr/8464-1.mpd",
+ "corrections": [
+  {
+   "what": "Technic Brick 1 x 2 with Hole sits 4.0 LDU off the line of Technic Axle 4, which real parts cannot do, so the two do not join",
+   "parts": [
+    {
+     "part": "3700.dat",
+     "index": 133,
+     "at": [
+      -175.0,
+      84.0,
+      -560.0
+     ]
+    }
+   ],
+   "move": [
+    0.0,
+    -4.0,
+    0.0
+   ],
+   "joins": {
+    "part": "3705.dat",
+    "index": 85,
+    "at": [
+     -125.0,
+     90.0,
+     -560.0
+    ]
+   },
+   "found_by": "tools/find_corrections.py",
+   "status": "proposed",
+   "confirmed_by": "",
+   "where": null,
+   "notes": "Left proposed. Book 4163343 is image-only; page 58 (step 15) shows a yellow 1x2 hole brick pushed onto the end of the front axle, so a brick on that axle end is plausible, but the file builds two stacked bricks (index 130 and 133, 24 LDU apart, on a plate) per side and the book shows one brick per side in that step. Moving this brick up 4 would break its stud stack with the brick below (index 130), and the axle (index 85) is on-line with its cross block. Cannot tell which part is off."
+  },
+  {
+   "what": "Technic Brick 1 x 2 with Hole sits 4.0 LDU off the line of Technic Axle 4, which real parts cannot do, so the two do not join",
+   "parts": [
+    {
+     "part": "3700.dat",
+     "index": 140,
+     "at": [
+      -75.0,
+      84.0,
+      -560.0
+     ]
+    }
+   ],
+   "move": [
+    0.0,
+    -4.0,
+    0.0
+   ],
+   "joins": {
+    "part": "3705.dat",
+    "index": 85,
+    "at": [
+     -125.0,
+     90.0,
+     -560.0
+    ]
+   },
+   "found_by": "tools/find_corrections.py",
+   "status": "proposed",
+   "confirmed_by": "",
+   "where": null,
+   "notes": "Left proposed, same reasons as the other brick: page 58 step 15 shows a brick on the axle end, but the file has a second stacked brick under this one and a 4 LDU upward move would break that stack. Axle index 85 is on-line with its cross block. Cannot tell which part is off."
+  }
+ ]
+}

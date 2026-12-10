@@ -1,0 +1,150 @@
+{
+  "set": "8270-1",
+  "model": "models/omr/8270-1_Tower-Crane.mpd",
+  "title": "Tower Crane (B model)",
+  "books": {
+    "4533053": "B model, book 1 of 2",
+    "4533055": "B model, book 2 of 2"
+  },
+  "not_in_file": "The string is only drawn as short cylinders.",
+  "functions": [
+    {
+      "id": "8270-1_Tower-Crane/01",
+      "what": "Turning the small gear at the top of the crane winds the string on its drum and raises or lowers the hook",
+      "kind": "winch",
+      "where": {
+        "book": "4533055",
+        "page": 16,
+        "step": 12
+      },
+      "action": "turn",
+      "control": {
+        "part": "3647.dat",
+        "index": 88,
+        "at": [
+          40.0,
+          -461.0,
+          24.0
+        ],
+        "name": "8 tooth gear on the winch axle at the top of the boom"
+      },
+      "must_move": [
+        {
+          "part": "3706.dat",
+          "index": 77,
+          "at": [
+            -10.0,
+            -461.0,
+            24.0
+          ],
+          "name": "winch axle"
+        },
+        {
+          "part": "32270.dat",
+          "index": 76,
+          "at": [
+            -60.0,
+            -461.0,
+            24.0
+          ],
+          "name": "12 tooth bevel on the winch axle"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32184.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "base cross block"
+        },
+        {
+          "part": "30391.dat",
+          "index": 37,
+          "at": [
+            -100.0,
+            20.0,
+            -80.0
+          ],
+          "name": "tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-W",
+      "confirmed_by": "checker-W",
+      "notes": "Page 16 step 12 shows a turning arrow on the top gear and arrows for the hook going down. Traced by position: 88, 78, 79, 77 and 76 all lie on one line (y -461, z 24) and 90, the blue pin gear added in step 11, sits 20 LDU away and meshes with 88. No demo page for this model. Checker-W: page 16 step 12 shows the turning arrow on the top gear at the winch axle end (88) and the hook arrow; confirmed."
+    },
+    {
+      "id": "8270-1_Tower-Crane/02",
+      "what": "Turning the knob at the back of the base turns the tower and crane round on the wheeled base",
+      "kind": "turntable",
+      "where": {
+        "book": "4533055",
+        "page": 3,
+        "step": 10
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 17,
+        "at": [
+          0.0,
+          0.0,
+          50.0
+        ],
+        "name": "12 tooth bevel on the rear knob axle, meshes the 36 tooth gear"
+      },
+      "must_move": [
+        {
+          "part": "32498.dat",
+          "index": 63,
+          "at": [
+            0.0,
+            -20.0,
+            0.0
+          ],
+          "name": "36 tooth gear on the tower"
+        },
+        {
+          "part": "57779.dat",
+          "index": 50,
+          "at": [
+            0.0,
+            -260.0,
+            -18.0
+          ],
+          "name": "tower beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32184.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "base cross block"
+        },
+        {
+          "part": "30391.dat",
+          "index": 37,
+          "at": [
+            -100.0,
+            20.0,
+            -80.0
+          ],
+          "name": "tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-W",
+      "confirmed_by": "checker-W",
+      "notes": "Page 3 step 10 mounts the 36 tooth gear that the base gear 17 (12 tooth bevel at [0,0,50]) turns; both axes meet at the base centre. Book 4533053 page 10 step 8 builds the knob axle (gear at one end, worm at the other). I could not confirm from the pictures which end is the hand knob, and there is no demo page, so a confirmer should check control 22 versus 17. Checker-W: bevel 17 and worm 22 sit on one axle 18 (z 100, 6 long), so they turn together. Only the bevel meshes the 36 tooth gear 63 (nothing else sits near the worm in the file), so control changed from the worm to bevel 17. Book 4533053 page 10-11 step 8 shows the bevel and worm built on one axle; 4533055 page 3 step 10 shows the 36 tooth gear added."
+    }
+  ]
+}

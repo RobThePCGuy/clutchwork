@@ -1,0 +1,209 @@
+{
+  "set": "8283-1",
+  "model": "models/omr/8283-1_Front-End-Loader.mpd",
+  "title": "Front End Loader (8283 model B)",
+  "books": {
+    "4504632": "Book 2, the Front End Loader (cover reads 8283-2)",
+    "4504630": "Book 1 is the Telehandler, not this model"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "8283-1_Front-End-Loader/01",
+      "what": "Turning the yellow knob on top of the cab steers the rear wheels",
+      "kind": "steering",
+      "where": {
+        "book": "4504632",
+        "page": 2,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "6143.dat",
+        "index": 236,
+        "at": [
+          -25.0,
+          -184.0,
+          0.0
+        ],
+        "name": "yellow cab-top knob (trans yellow round brick)"
+      },
+      "must_move": [
+        {
+          "part": "32069.dat",
+          "index": 120,
+          "at": [
+            -55.0,
+            40.0,
+            10.0
+          ],
+          "name": "rear steering arm"
+        },
+        {
+          "part": "6595.dat",
+          "index": 246,
+          "at": [
+            -134.0,
+            40.0,
+            10.0
+          ],
+          "name": "rear wheel"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 4,
+          "at": [
+            -25.0,
+            40.0,
+            -20.0
+          ],
+          "name": "chassis beam 13"
+        },
+        {
+          "part": "6595.dat",
+          "index": 242,
+          "at": [
+            84.0,
+            40.0,
+            -280.0
+          ],
+          "name": "front wheel"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-X",
+      "confirmed_by": "checker-X",
+      "notes": "Page 2 top view: the arrows are on the two wheels at the end away from the bucket, with an arrow next to the yellow knob, so the rear wheels steer. Traced: knob 236 sits on axle 192/186 down the cab (x -25, z 0), through the crank beams 190 and 191 at z 30 to beam 128 at z 50 and the steering arms 120 and 125 at z 10 (rear). The final link was followed by position only; there is no demo with the arrows beyond page 2. checker-X: page 2 top view shows arrows on the two wheels at the end away from the bucket plus an arrow from the yellow knob; knob 236, steering arms 120/125 at z 10 and rear wheel 246 match; front wheel 242 (z -280) is the bucket end. (id was 8283-1/01 until 2026-12-03)"
+    },
+    {
+      "id": "8283-1_Front-End-Loader/02",
+      "what": "Turning the knob on the right of the cab raises and lowers the loader arm",
+      "kind": "linear actuator",
+      "where": {
+        "book": "4504632",
+        "page": 2,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 96,
+        "at": [
+          35.0,
+          -100.0,
+          -180.0
+        ],
+        "name": "12-tooth double bevel knob on the worm shaft at x 35"
+      },
+      "must_move": [
+        {
+          "part": "32525.dat",
+          "index": 57,
+          "at": [
+            -45.0,
+            -60.0,
+            -300.0
+          ],
+          "name": "loader arm beam 11"
+        },
+        {
+          "part": "2951.dat",
+          "index": 229,
+          "at": [
+            -25.0,
+            -23.3,
+            -384.1
+          ],
+          "name": "bucket"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 4,
+          "at": [
+            -25.0,
+            40.0,
+            -20.0
+          ],
+          "name": "chassis beam 13"
+        },
+        {
+          "part": "6595.dat",
+          "index": 242,
+          "at": [
+            84.0,
+            40.0,
+            -280.0
+          ],
+          "name": "front wheel"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-X",
+      "confirmed_by": "checker-X",
+      "notes": "Page 2 right hand pictures show the arm going up with the left-hand knob picture and the bucket tilting with the other; which knob is which is NOT stated clearly, so this assignment is from the build. Traced by position: bevel 96 turns Axle 8 (95) with the worm gear 101, which meshes the 24-tooth gear 85 (40 LDU) on axle 45 that cranks the arm through the beams of sub-model 14. checker-X settled lift vs tilt from the build: 24-tooth gear 85 (driven by worm 101 on knob 96) sits on axle 45 in sub-model 14, whose crank beams 40/46 and link beams 42/43 end in long pin 44 through both loader arm beams 57/69 at z -280, so knob 96 swings the arm (the page shows both knobs only as small icons). Final geometry from positions, not rendered step pictures. (id was 8283-1/02 until 2026-12-03)"
+    },
+    {
+      "id": "8283-1_Front-End-Loader/03",
+      "what": "Turning the other knob tilts the bucket up and down",
+      "kind": "linkage",
+      "where": {
+        "book": "4504632",
+        "page": 2,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 134,
+        "at": [
+          -85.0,
+          -100.0,
+          -180.0
+        ],
+        "name": "12-tooth double bevel knob on the worm shaft at x -85"
+      },
+      "must_move": [
+        {
+          "part": "2951.dat",
+          "index": 229,
+          "at": [
+            -25.0,
+            -23.3,
+            -384.1
+          ],
+          "name": "bucket"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 4,
+          "at": [
+            -25.0,
+            40.0,
+            -20.0
+          ],
+          "name": "chassis beam 13"
+        },
+        {
+          "part": "6595.dat",
+          "index": 242,
+          "at": [
+            84.0,
+            40.0,
+            -280.0
+          ],
+          "name": "front wheel"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-X",
+      "confirmed_by": "reader-W3-02",
+      "notes": "Page 2 right hand picture with the curved arrow at the bucket. Traced by position: bevel 134 turns Axle 8 (133) with worm gear 136, which meshes the 8-tooth gear 54 (22 LDU) on axle 53; the link on to the bucket through the arm sub-model 20 was not followed step by step. The arm beam is not listed under must_stay because the arm may swing with the linkage. Swap with the lift row if a checker finds them the other way round. checker-X: left draft. By elimination knob 134 (8-tooth gear 54 on axle 53) should be the bucket tilt, but the link from that axle to the bucket rods (beams 62/67 in sub-model 20) was not traced end to end. Row 02 above is settled as the arm lift. reader-W1-06 (checked, not confirmed): page 2 re-read, it has the bucket tilt picture (upper right, curved arrow) but does not say which knob does it. Worm 136 (x -85) meshes the 8 tooth gear 54 on Axle 6 (index 53); the push rods are the two Beam 7 (62, 67) in sub20 running from z -200 to z -320 to the bucket angle connectors 66 and 65. The link between axle 53 and the rod end at (-25, -100, -200) is not clear (the 3 x 0.5 beams 58 and 59 sit at y -100, 40 LDU above the axle, with nothing joining them in the listing), so it stays untraced. Left draft. reader-W2-01: left draft. Not re-traced beyond the earlier readers: the link from axle 53 to the bucket rods is still not shown. (id was 8283-1/03 until 2026-12-03) | reader-W3-02 (2026-12-04): confirmed. Page 2 viewed: the tilt picture points at the knob on the vehicle's right (-x). The missing link is traced: thin beams 58 and 59 have axle holes on both axle 53 and axle 70, so they are a crank that moves push rods 62/67; the rods drive axle 61, link 66-64-65 and the bucket's axle 235."
+    }
+  ]
+}

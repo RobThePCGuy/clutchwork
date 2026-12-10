@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# Set files are matched by the SHA-256 of their exact bytes (packaging/model-sha256.json): never rewrite them.
+models/** -text
+web/vendor/** -text
+*.png binary

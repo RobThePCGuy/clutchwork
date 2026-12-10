@@ -1,0 +1,8 @@
+{
+  "set": "42043-1_Flatbed-Trailer",
+  "model": "models/omr/42043-1_Flatbed-Trailer.mpd",
+  "title": "Mercedes-Benz Arocs 3245 with flatbed trailer",
+  "books": {},
+  "not_in_file": "No instruction book in instructions/42043 is for this model. The set's books cover the Arocs 3245 (6208382) and the Articulated Construction Truck B model; none builds a flatbed trailer.",
+  "functions": []
+}

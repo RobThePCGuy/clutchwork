@@ -1,0 +1,99 @@
+{
+  "set": "8274-1",
+  "model": "models/omr/8274-1_Dragstar.mpd",
+  "title": "Dragster (B model, 8274-2)",
+  "books": {
+    "4515176": "Book 1 of 2 (demo pages 2 and 3)",
+    "4525524": "Book 2 of 2"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "8274-1_Dragstar/01",
+      "what": "Turning the steering wheel in the cockpit steers the front wheels",
+      "kind": "steering",
+      "where": {
+        "book": "4515176",
+        "page": 3,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "2819.dat",
+        "index": 531,
+        "at": [
+          0.0,
+          -48.6,
+          589.9
+        ],
+        "name": "steering wheel in the cockpit"
+      },
+      "must_move": [
+        {
+          "part": "56145.dat",
+          "index": 532,
+          "at": [
+            140.0,
+            31.4,
+            20.5
+          ],
+          "name": "front wheel rim, right"
+        },
+        {
+          "part": "56145.dat",
+          "index": 534,
+          "at": [
+            -140.0,
+            31.4,
+            20.5
+          ],
+          "name": "front wheel rim, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41896.dat",
+          "index": 524,
+          "at": [
+            160.0,
+            -0.1,
+            919.6
+          ],
+          "name": "big rear wheel rim, right"
+        },
+        {
+          "part": "41896.dat",
+          "index": 526,
+          "at": [
+            -160.0,
+            -0.1,
+            919.6
+          ],
+          "name": "big rear wheel rim, left"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-W",
+      "confirmed_by": "checker-W",
+      "notes": "Page 3 inset has curved arrows at the front wheels and around the cockpit wheel; a long shaft runs down the chassis. A gear rack 1x4 (index 54 at [0,-15.9,58.9]) sits at the front. The steering wheel is the only one in the file; the shaft-to-rack link was not traced. Checker-W: page 3 inset checked (curved arrows at the front wheels and round the cockpit wheel). Traced the shaft: wheel 531 on the sloped axle 530 (12 long, end at z 588), joiner 507, axle 506, joiner 69, axle 57 (z 48), 8 tooth gear 60 at [0,-29.9,58.4] meshing rack 54 at [0,-15.9,58.9]. The rack end of the steering to the front wheels was not read from the pictures."
+    },
+    {
+      "id": "8274-1_Dragstar/02",
+      "what": "A small stand or lever at the back flips up and down by hand",
+      "kind": "other",
+      "where": {
+        "book": "4515176",
+        "page": 2,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-W",
+      "confirmed_by": "",
+      "notes": "NO PART: page 2 shows a loose grey jack (book 4525524, around pages 19 to 23) with a red liftarm, plus two small loose stands. The file holds only the car (a-1) and the starting light mast (a-2); a-1 has no red beam of that kind and no loose jack was found. (tracer-05, 2026-12-04) | Earlier notes: Page 2 shows two inset pictures: a grey piece under the tail pushed down with a white arrow, then flipped up with a curved arrow, beside a red and white starting light mast. Which parts these are was not identified, so no control is given. Checker-W: not checked, left draft. UNTRACEABLE: reader-W1-08 read page 2 as showing a loose grey stand (built on book 4525524 pages 19 to 23) that is pushed down at the car's tail and flipped up, next to the separate red starting-light mast. The mast is in the LDraw file (sub-model a-2, x 250 to 370, z -330 to -250, with no lamp plates), but I could not find a grey stand among the other 486 parts (sub-model a-1) or tell which part would be flipped, and this reading of the pictures is not certain either. Could also be NO PART (stand left out of the file); I did not prove that."
+    }
+  ]
+}

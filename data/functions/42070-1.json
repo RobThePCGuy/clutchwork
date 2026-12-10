@@ -1,0 +1,346 @@
+{
+  "set": "42070-1",
+  "model": "models/omr/42070-1.mpd",
+  "title": "6x6 All Terrain Tow Truck",
+  "books": {
+    "6208469": "6x6 All Terrain Tow Truck, the only model book in the folder"
+  },
+  "not_in_file": "The model is remote controlled; its functions need the motor and receiver parts, which the book shows as an RC set.",
+  "functions": [
+    {
+      "id": "42070-1/01",
+      "what": "With the remote control the crane boom swings left and right around the turntable",
+      "kind": "turntable",
+      "where": {
+        "book": "6208469",
+        "page": 397,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32073.dat",
+        "index": 406,
+        "at": [
+          0.0,
+          -256.0,
+          -360.0
+        ],
+        "name": "XL motor output axle"
+      },
+      "must_move": [
+        {
+          "part": "18938.dat",
+          "index": 1328,
+          "at": [
+            0.0,
+            -356.0,
+            20.0
+          ],
+          "name": "60 tooth turntable top"
+        },
+        {
+          "part": "32278.dat",
+          "index": 2172,
+          "at": [
+            20.0,
+            -595.6,
+            66.7
+          ],
+          "name": "boom beam 15"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -176.0,
+            0.0
+          ],
+          "name": "main chassis beam 7 x 5"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-07",
+      "confirmed_by": "confirmer-03",
+      "notes": "tracer-07 (2026-12-04): traced. XL motor 601 turns axle 406, joiner 177, driving ring 408. Selector: ring 408 toward clutch gear 176, then 380, axle 136, joiner 127 with ring 138 toward clutch gear 126, 78, axle 77, 80, 81, axle 71, 82, friction clutch 84/85, axle 68, 94, 1116, axle 1091, worm 1096, 24 tooth 1104, vertical axles 1103/1314, gear 1344, which meshes the 60 tooth turntable (centre distance 100). The two ring positions are read from geometry; the book page does not show them. The right-side lever (row 05) was not traced to rings. Earlier notes (before tracing): both motors (index 187 medium motor, index 601 XL motor) and a multi-stage gearbox with driving rings (gearbox1, gearbox2, motorassy; joiners 9, 164, 177, 458, 484) exist in the file, but which motor and which selector position drive this function was not traced by reader-W1-04; the gear stage after the medium motor's first gear (374) already splits into several gearboxes. Page 397 was not re-read (first checker confirmed it). Control left null: motor driven (Power Functions remote), no hand control. Page 397 top left picture. Checker-H: page 397 shows this function with the remote control arrows (page checked). The file has two motors: a medium motor (index 187, [-100,-236,-190], crane motor assembly; its first gear is index 374, 94925.dat 16 tooth at [-100,-236,-240]) and an XL motor (index 601, [0,-236,-390]). Which motor and gear train drives this function was not traced through the build steps, so control stays null. | confirmer-03 (2026-12-04): confirmed. Page 397 viewed; chain re-run with trace_drive.py and the gaps checked from part extents. Motor 601, axle 406 to gear 1344 on the 60 tooth turntable top 1328. Gear positions: driving rings 407/408 toward the gears at z -260 (163/176), rings 137/138 toward the gears at z -100. Page 396 stickers put winch and swing in one lever position, which agrees."
+    },
+    {
+      "id": "42070-1/02",
+      "what": "With the remote control the hook goes up and down on its winch",
+      "kind": "winch",
+      "where": {
+        "book": "6208469",
+        "page": 397,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "94925.dat",
+        "index": 374,
+        "at": [
+          -100.0,
+          -236.0,
+          -240.0
+        ],
+        "name": "first gear on the medium motor"
+      },
+      "must_move": [
+        {
+          "part": "32012.dat",
+          "index": 2170,
+          "at": [
+            0.0,
+            -496.0,
+            -40.0
+          ],
+          "name": "winch reel"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -176.0,
+            0.0
+          ],
+          "name": "main chassis beam 7 x 5"
+        },
+        {
+          "part": "32278.dat",
+          "index": 2172,
+          "at": [
+            20.0,
+            -595.6,
+            66.7
+          ],
+          "name": "boom beam 15"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-07",
+      "confirmed_by": "confirmer-03",
+      "notes": "tracer-07 (2026-12-04): traced. Medium motor 187 turns axle 186, gear 374, 162, axle 161, joiner 164 with ring 407; ring 407 toward clutch gear 163 (not the 410 steering side), then 378, axle 56, 134, 139, joiner 110 with ring 137. Selector: ring 137 toward clutch gear 109, then 124, 121, 117, 114, 115, 119, vertical axles 118/123/1010, 8 tooth 1011, 24 tooth side of differential 1312 (used as a pass-through at the turntable centre), its 16 tooth side to gear 2127, axle 2125, 2126, 2147, axle 2146, 2148, clutch 2165/2166, axle 2164, reel 2170. The differential meshes are measured by hand; trace_drive does not report them. The two ring positions are read from geometry; the book page does not show them. The right-side lever (row 05) was not traced to rings. Earlier notes (before tracing): both motors (index 187 medium motor, index 601 XL motor) and a multi-stage gearbox with driving rings (gearbox1, gearbox2, motorassy; joiners 9, 164, 177, 458, 484) exist in the file, but which motor and which selector position drive this function was not traced by reader-W1-04; the gear stage after the medium motor's first gear (374) already splits into several gearboxes. Page 397 was not re-read (first checker confirmed it). Control left null: motor driven. Page 397 top right picture. Checker-H: page 397 shows this function with the remote control arrows (page checked). The file has two motors: a medium motor (index 187, [-100,-236,-190], crane motor assembly; its first gear is index 374, 94925.dat 16 tooth at [-100,-236,-240]) and an XL motor (index 601, [0,-236,-390]). Which motor and gear train drives this function was not traced through the build steps, so control stays null. | confirmer-03 (2026-12-04): confirmed. Page 397 viewed; chain re-run with trace_drive.py and the gaps checked from part extents. Motor 187, axle 186 to reel 2170, including both differential meshes (8 tooth 1011 and 16 tooth 2127 on differential 1312). Same positions as row 01: rings 407/408 toward z -260, rings 137/138 toward z -100."
+    },
+    {
+      "id": "42070-1/03",
+      "what": "With the remote control the four outriggers (two front, two rear) extend and retract",
+      "kind": "linear actuator",
+      "where": {
+        "book": "6208469",
+        "page": 397,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32073.dat",
+        "index": 406,
+        "at": [
+          0.0,
+          -256.0,
+          -360.0
+        ],
+        "name": "XL motor output axle"
+      },
+      "must_move": [
+        {
+          "part": "92696.dat",
+          "index": 1389,
+          "at": [
+            150.0,
+            -274.7,
+            -140.0
+          ],
+          "name": "front outrigger actuator piston, one side"
+        },
+        {
+          "part": "92696.dat",
+          "index": 1421,
+          "at": [
+            -150.0,
+            -274.7,
+            -140.0
+          ],
+          "name": "front outrigger actuator piston, other side"
+        },
+        {
+          "part": "92696.dat",
+          "index": 1896,
+          "at": [
+            0.0,
+            -292.7,
+            576.0
+          ],
+          "name": "rear outrigger actuator piston"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -176.0,
+            0.0
+          ],
+          "name": "main chassis beam 7 x 5"
+        },
+        {
+          "part": "32278.dat",
+          "index": 2172,
+          "at": [
+            20.0,
+            -595.6,
+            66.7
+          ],
+          "name": "boom beam 15"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-07",
+      "confirmed_by": "confirmer-03",
+      "notes": "tracer-07 (2026-12-04): traced. XL motor 601 turns axle 406, joiner 177, driving ring 408. Selector: ring 408 toward clutch gear 176, 380, axle 136, ring 138 toward clutch gear 141, then 1013, 1029, 1385, which turns actuator inputs 1388 and 1420 (through 1373 to 1423) and 1895 (through axles 1383 to 1912, then 1914, 1892, 1899, 1898). That the single rear actuator 1895 works both rear outriggers was not followed past the piston. The two ring positions are read from geometry; the book page does not show them. The right-side lever (row 05) was not traced to rings. Earlier notes (before tracing): both motors (index 187 medium motor, index 601 XL motor) and a multi-stage gearbox with driving rings (gearbox1, gearbox2, motorassy; joiners 9, 164, 177, 458, 484) exist in the file, but which motor and which selector position drive this function was not traced by reader-W1-04; the gear stage after the medium motor's first gear (374) already splits into several gearboxes. Page 397 was not re-read (first checker confirmed it). Control left null: motor driven. Page 397 bottom left picture. Checker-H: page 397 shows this function with the remote control arrows (page checked). The file has two motors: a medium motor (index 187, [-100,-236,-190], crane motor assembly; its first gear is index 374, 94925.dat 16 tooth at [-100,-236,-240]) and an XL motor (index 601, [0,-236,-390]). Which motor and gear train drives this function was not traced through the build steps, so control stays null. | confirmer-03 (2026-12-04): confirmed. Page 397 viewed; chain re-run with trace_drive.py and the gaps checked from part extents. Axle 406 to actuator inputs 1388, 1420 and 1895. Rings 407/408 toward z -260, rings 137/138 toward z -180. One rear actuator serves the rear outriggers."
+    },
+    {
+      "id": "42070-1/04",
+      "what": "With the remote control the boom raises and lowers",
+      "kind": "linear actuator",
+      "where": {
+        "book": "6208469",
+        "page": 397,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "94925.dat",
+        "index": 374,
+        "at": [
+          -100.0,
+          -236.0,
+          -240.0
+        ],
+        "name": "first gear on the medium motor"
+      },
+      "must_move": [
+        {
+          "part": "62275.dat",
+          "index": 2159,
+          "at": [
+            0.0,
+            -602.8,
+            198.4
+          ],
+          "name": "boom lift actuator piston"
+        },
+        {
+          "part": "32278.dat",
+          "index": 2179,
+          "at": [
+            0.0,
+            -680.8,
+            247.6
+          ],
+          "name": "boom beam 15"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -176.0,
+            0.0
+          ],
+          "name": "main chassis beam 7 x 5"
+        },
+        {
+          "part": "40490.dat",
+          "index": 2100,
+          "at": [
+            40.0,
+            -456.0,
+            -60.0
+          ],
+          "name": "upper frame beam 9 on the turntable"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-07",
+      "confirmed_by": "confirmer-03",
+      "notes": "tracer-07 (2026-12-04): traced. Medium motor 187 turns axle 186, gear 374, 162, axle 161, joiner 164 with ring 407; ring 407 toward clutch gear 163 (not the 410 steering side), then 378, axle 56, 134, 139, joiner 110 with ring 137. Selector: ring 137 toward clutch gear 140, then 133, 132, axles 125/103/99, bevel 100, bevel 102 (custom part 32198), axles 101/104/1311/1313/2144 up the turntable centre, bevel 2145, 20 tooth 2153, 2161, axle 2160 into actuator 2156. The two ring positions are read from geometry; the book page does not show them. The right-side lever (row 05) was not traced to rings. Earlier notes (before tracing): both motors (index 187 medium motor, index 601 XL motor) and a multi-stage gearbox with driving rings (gearbox1, gearbox2, motorassy; joiners 9, 164, 177, 458, 484) exist in the file, but which motor and which selector position drive this function was not traced by reader-W1-04; the gear stage after the medium motor's first gear (374) already splits into several gearboxes. Page 397 was not re-read (first checker confirmed it). Control left null: motor driven. Page 397 bottom right picture. Checker-H: page 397 shows this function with the remote control arrows (page checked). The file has two motors: a medium motor (index 187, [-100,-236,-190], crane motor assembly; its first gear is index 374, 94925.dat 16 tooth at [-100,-236,-240]) and an XL motor (index 601, [0,-236,-390]). Which motor and gear train drives this function was not traced through the build steps, so control stays null. | confirmer-03 (2026-12-04): confirmed. Page 397 viewed; chain re-run with trace_drive.py and the gaps checked from part extents. Axle 186 through bevels 100 and 102, the centre shaft, idler 2153 and 2161 into actuator axle 2160. Rings 407/408 toward z -260, rings 137/138 toward z -180."
+    },
+    {
+      "id": "42070-1/05",
+      "what": "The white lever on the right side of the cab switches the two motors between the winch and crane swing (one position) and the outriggers and boom lift (the other)",
+      "kind": "gear shift",
+      "where": {
+        "book": "6208469",
+        "page": 396,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "41669.dat",
+        "index": 1798,
+        "at": [
+          -200.0,
+          -376.0,
+          -260.0
+        ],
+        "name": "white gear lever on the right cab side"
+      },
+      "must_move": [
+        {
+          "part": "18947.dat",
+          "index": 137,
+          "at": [
+            -40.0,
+            -256.0,
+            -140.0
+          ],
+          "name": "driving ring on the winch and outrigger gearbox, first"
+        },
+        {
+          "part": "18947.dat",
+          "index": 138,
+          "at": [
+            40.0,
+            -256.0,
+            -140.0
+          ],
+          "name": "driving ring on the winch and outrigger gearbox, second"
+        },
+        {
+          "part": "6641.dat",
+          "index": 1075,
+          "at": [
+            -40.0,
+            -316.0,
+            -140.0
+          ],
+          "name": "changeover catch over driving ring 137"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -176.0,
+            0.0
+          ],
+          "name": "chassis beam"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "final-03",
+      "confirmed_by": "",
+      "notes": "final-03 (2026-12-04): fixed, needs a second reader. The control was the wrong side: the truck faces -z, so its right side is x negative (lever 1798, not 1783; page 396 shows the hood to the right). The two lever shafts are separate (stopped axles 999 and 1007). Chain: lever 1798, axle 1797, joiners, axle 999, crank 1002, link beam 1009, crank 1079, axle 1074, catches 1075/1076 over rings 137/138, the rings that rows 01 to 04 set differently. Lever 1783 works catches 1063/1064 (rings 407/408) through crank 1030, link 1031, crank 1057. | Earlier notes: first drafted by drafter-H, traced by reader-W1-04. Lever found: the white 1 x 3 tooth with axle hole (part 41669, white) at the cab side, index 1783 on axle 1782 at x 180; an identical lever 1798 sits at x -200 on the other cab side (axle 1797). Page 396 (read again) shows one white lever on the cab side swinging up and down beside two stickers, so this is the right part by shape, colour and place. Not traced: whether the two levers are one cross axle, and which driving ring each position moves; must_move is only the lever's own axle. Not confirmed. Control left null. Page 396 shows the lever up and down with two stickers. Which function each position selects is read from the stickers and is a guess; the lever is a hand part but no function can be scored without the motors. Checker-H: page 396 shows the white lever on the cab side in two positions (up and down) with stickers; the lever part was not found in the listing (no part description says lever), so control stays null. Sticker meaning is unread, so the what text is still a guess. [reader-W2-03] Left draft, not confirmed; control still null. Page 396 does show the white lever swinging up and down with two stickers (the page is right). New: the two levers are one cross shaft. Along y -376, z -260 the parts run lever 1783 (x 200), axle 1782, joiner 1471, axle 1469, joiner 1035, axle 1007, [two stopped axle ends meet near x 10, between bent beams 1006 (x 20) and 997 (x -20)], axle 999, joiner 1003, axle 1468, joiner 1470, axle 1797, lever 1798 (x -200). Still missing: what that shaft turns (the bent beams 997 and 1006 look like the shift forks) and which sliding gear or driving ring they move, so no must_move part beyond the lever's own axle can be shown. The sticker meanings (top sticker with up and down arrows and a truck seen from above, bottom sticker with a truck on wheels and a crossed-out symbol) were read from the picture only, not matched to the motors. | reader-W3-03 (2026-12-04): left draft. Changeover catches 6641 (1063, 1064) sit just below the lever shaft near z -300 over driving rings 407/408, but the link from the shaft's bent beams to the catches was not traced. | confirmer-03 (2026-12-04): sentence fixed, left draft. Page 396: the stickers beside this lever show hook up/down with the boom swinging (top) and outriggers with the crane (bottom), not driving; driving is the other side's lever. Rows 01 to 04's traced ring positions agree (rings 137/138). Still missing: the links from this lever shaft to catches 1075/1076 over rings 137/138 were not traced, and must_move is only the lever's own axle, so the row proves little."
+    }
+  ]
+}

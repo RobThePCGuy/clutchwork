@@ -1,0 +1,287 @@
+{
+  "set": "8258-1",
+  "model": "models/omr/8258-1.mpd",
+  "title": "Crane Truck",
+  "books": {
+    "4561903": "Power Functions booklet: the function demo pages 4 to 7 (the build books are 4561896, 4582173, 4561899 and 4565562; 8258_X_8258 Duty Wrecker 1 to 8 are the B-model books)"
+  },
+  "not_in_file": "The Power Functions battery box, wiring and switch are not in the file (only the XL motor and a pole reverser are); the yellow selector levers are in the file but do not need a row of their own. checker-V: the books also show hand-driven parts (cab steering wheel, V8 engine at z -530 to -650) that have no row yet; not added because no demo page was found in the time available.",
+  "functions": [
+    {
+      "id": "8258-1/01",
+      "what": "With the lever set for the outriggers, the motor pushes the four outrigger legs out to the sides and pulls them back in",
+      "kind": "linkage",
+      "where": {
+        "book": "4561903",
+        "page": 4,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "4019.dat",
+        "index": 1145,
+        "at": [
+          0.0,
+          -60.0,
+          180.0
+        ],
+        "name": "first gear on the XL motor's output axle (16 tooth, meshes the gear that feeds the gearbox)"
+      },
+      "must_move": [
+        {
+          "part": "32524.dat",
+          "index": 554,
+          "at": [
+            270.0,
+            -160.0,
+            -400.0
+          ],
+          "name": "front outrigger beam, right"
+        },
+        {
+          "part": "32524.dat",
+          "index": 1231,
+          "at": [
+            270.0,
+            -80.0,
+            480.0
+          ],
+          "name": "rear outrigger beam, right"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "main frame beam"
+        },
+        {
+          "part": "48452.dat",
+          "index": 2033,
+          "at": [
+            0.0,
+            -140.0,
+            -180.0
+          ],
+          "name": "turntable base on the chassis"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-V",
+      "confirmed_by": "checker-V",
+      "notes": "Page 4 shows the lever positions and the legs moving out (top) and in (bottom). Page 4 seen: all four legs slide out then in. Parts checked: rack 561 and beam 554 share y -160 in sub-model k', rack 1238 and beam 1231 share y -80 in s'. Control changed from the motor to its first gear (index 1145): the XL motor (index 771, z 210) turns axle index 1144 which carries this gear; it meshes the 16 tooth gear index 1151, which feeds the shaft running along the truck at x 40, y -60 through two Transmission Driving Rings (z -60 and z -140). Branches seen along that shaft: z -180 (turntable, centre z -180), z -340 to -420 (front outrigger racks at z -400), z 450 to 540 (rear outrigger racks at z 480). Which selector position gives which function was not traced ring by ring; the checker tries every position. Booklet 4561903 pages 4 to 7 each show three yellow selector levers and a gearbox gear."
+    },
+    {
+      "id": "8258-1/02",
+      "what": "With the lever set for the crane arm, the motor raises and lowers the first crane arm on its actuator",
+      "kind": "linear actuator",
+      "where": {
+        "book": "4561903",
+        "page": 5,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "4019.dat",
+        "index": 1145,
+        "at": [
+          0.0,
+          -60.0,
+          180.0
+        ],
+        "name": "first gear on the XL motor's output axle (16 tooth, meshes the gear that feeds the gearbox)"
+      },
+      "must_move": [
+        {
+          "part": "62275.dat",
+          "index": 2106,
+          "at": [
+            -127.3,
+            -512.7,
+            -180.0
+          ],
+          "name": "lower crane actuator piston"
+        },
+        {
+          "part": "41239.dat",
+          "index": 2128,
+          "at": [
+            -116.4,
+            -374.4,
+            -220.0
+          ],
+          "name": "yellow crane arm beam beside the lower actuator"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "main frame beam"
+        },
+        {
+          "part": "48452.dat",
+          "index": 2033,
+          "at": [
+            0.0,
+            -140.0,
+            -180.0
+          ],
+          "name": "turntable base on the chassis"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-V",
+      "confirmed_by": "checker-V",
+      "notes": "Page 5 seen and settled: page 5 is the LOWER arm (the whole arm leans back and forward; the upper section keeps its shape). Page 7 is the UPPER arm (only the top section folds). Lower actuator (sub-model g'''') sits between the turntable column (base mount y -403) and the arm; beam 13 at index 2128 belongs to the arm sub-model h''''. Control changed from the motor to its first gear (index 1145): the XL motor (index 771, z 210) turns axle index 1144 which carries this gear; it meshes the 16 tooth gear index 1151, which feeds the shaft running along the truck at x 40, y -60 through two Transmission Driving Rings (z -60 and z -140). Branches seen along that shaft: z -180 (turntable, centre z -180), z -340 to -420 (front outrigger racks at z -400), z 450 to 540 (rear outrigger racks at z 480). Which selector position gives which function was not traced ring by ring; the checker tries every position. Booklet 4561903 pages 4 to 7 each show three yellow selector levers and a gearbox gear."
+    },
+    {
+      "id": "8258-1/03",
+      "what": "With the lever set for the crane turn, the motor swings the whole crane round on the turntable",
+      "kind": "turntable",
+      "where": {
+        "book": "4561903",
+        "page": 6,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "4019.dat",
+        "index": 1145,
+        "at": [
+          0.0,
+          -60.0,
+          180.0
+        ],
+        "name": "first gear on the XL motor's output axle (16 tooth, meshes the gear that feeds the gearbox)"
+      },
+      "must_move": [
+        {
+          "part": "48168.dat",
+          "index": 2034,
+          "at": [
+            0.0,
+            -140.0,
+            -180.0
+          ],
+          "name": "turntable top"
+        },
+        {
+          "part": "62272.dat",
+          "index": 2104,
+          "at": [
+            -88.0,
+            -428.5,
+            -180.0
+          ],
+          "name": "lower crane actuator body"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "main frame beam"
+        },
+        {
+          "part": "48452.dat",
+          "index": 2033,
+          "at": [
+            0.0,
+            -140.0,
+            -180.0
+          ],
+          "name": "turntable base on the chassis"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-V",
+      "confirmed_by": "checker-V",
+      "notes": "Page 6 seen: the whole crane turns on the turntable. Turntable top 2034 carries the crane, base 2033 is on the chassis. Control changed from the motor to its first gear (index 1145): the XL motor (index 771, z 210) turns axle index 1144 which carries this gear; it meshes the 16 tooth gear index 1151, which feeds the shaft running along the truck at x 40, y -60 through two Transmission Driving Rings (z -60 and z -140). Branches seen along that shaft: z -180 (turntable, centre z -180), z -340 to -420 (front outrigger racks at z -400), z 450 to 540 (rear outrigger racks at z 480). Which selector position gives which function was not traced ring by ring; the checker tries every position. Booklet 4561903 pages 4 to 7 each show three yellow selector levers and a gearbox gear."
+    },
+    {
+      "id": "8258-1/04",
+      "what": "With the lever set for the upper crane arm, the motor folds and unfolds the end of the crane arm on its second actuator",
+      "kind": "linear actuator",
+      "where": {
+        "book": "4561903",
+        "page": 7,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "4019.dat",
+        "index": 1145,
+        "at": [
+          0.0,
+          -60.0,
+          180.0
+        ],
+        "name": "first gear on the XL motor's output axle (16 tooth, meshes the gear that feeds the gearbox)"
+      },
+      "must_move": [
+        {
+          "part": "62275.dat",
+          "index": 2178,
+          "at": [
+            -81.0,
+            -773.5,
+            -180.0
+          ],
+          "name": "upper crane actuator piston"
+        },
+        {
+          "part": "62272.dat",
+          "index": 2176,
+          "at": [
+            -102.6,
+            -724.5,
+            -180.0
+          ],
+          "name": "upper crane actuator body"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "main frame beam"
+        },
+        {
+          "part": "48452.dat",
+          "index": 2033,
+          "at": [
+            0.0,
+            -140.0,
+            -180.0
+          ],
+          "name": "turntable base on the chassis"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-V",
+      "confirmed_by": "checker-V",
+      "notes": "Page 7 seen and settled as the upper arm. Upper actuator (sub-model i'''') has its base mount on the lower arm at y -580 and its head near the elbow at y -800. Control changed from the motor to its first gear (index 1145): the XL motor (index 771, z 210) turns axle index 1144 which carries this gear; it meshes the 16 tooth gear index 1151, which feeds the shaft running along the truck at x 40, y -60 through two Transmission Driving Rings (z -60 and z -140). Branches seen along that shaft: z -180 (turntable, centre z -180), z -340 to -420 (front outrigger racks at z -400), z 450 to 540 (rear outrigger racks at z 480). Which selector position gives which function was not traced ring by ring; the checker tries every position. Booklet 4561903 pages 4 to 7 each show three yellow selector levers and a gearbox gear."
+    }
+  ]
+}

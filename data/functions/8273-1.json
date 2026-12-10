@@ -1,0 +1,342 @@
+{
+  "set": "8273-1",
+  "model": "models/omr/8273-1.mpd",
+  "title": "Off-Road Truck",
+  "books": {
+    "4515182": "Book 1 of 2 (demo page 2)",
+    "4515474": "Book 2 of 2"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "8273-1/01",
+      "what": "Turning the gear on the cab roof steers the front wheels",
+      "kind": "steering",
+      "where": {
+        "book": "4515182",
+        "page": 2,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32269.dat",
+        "index": 644,
+        "at": [
+          0.0,
+          -340.0,
+          160.0
+        ],
+        "name": "20 tooth bevel gear on the cab roof"
+      },
+      "must_move": [
+        {
+          "part": "56145.dat",
+          "index": 4000,
+          "at": [
+            110.0,
+            0.0,
+            80.0
+          ],
+          "name": "front wheel rim, right"
+        },
+        {
+          "part": "56145.dat",
+          "index": 4002,
+          "at": [
+            -110.0,
+            0.0,
+            80.0
+          ],
+          "name": "front wheel rim, left"
+        },
+        {
+          "part": "3743.dat",
+          "index": 32,
+          "at": [
+            0.0,
+            -46.0,
+            120.0
+          ],
+          "name": "steering gear rack"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "56145.dat",
+          "index": 4008,
+          "at": [
+            110.0,
+            0.0,
+            600.0
+          ],
+          "name": "rear wheel rim, right"
+        },
+        {
+          "part": "56145.dat",
+          "index": 4006,
+          "at": [
+            -110.0,
+            0.0,
+            440.0
+          ],
+          "name": "middle axle rim, left"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W1-05",
+      "confirmed_by": "reader-W2-01",
+      "notes": "Re-traced by reader-W1-05 (first drafted by drafter-W, checked by checker-W, who found no path from the steering wheel). Page 2 shows two curved arrows above the cab roof and curved arrows at the front wheels. In the file, a vertical shaft runs at x 0, z 160 from the 4 knob gear 518 at y -80 up through axle 4 (508), offset joiner 509, axle 6 (584), joiner 585 and axle 4 (622) to the 20 tooth bevel gear 644 on the roof at y -340. Knob gear 518 sits directly over the 4 knob gear 52 at [0,-60,140] (both axes cross at bush 53 [0,-60,160], each gear 20 LDU from the crossing), and 52 is on axle 49 with the 8 tooth gears 50, 51 that drive rack 32 in the chassis: so roof gear, shaft, knob pair, rack. That the rack steers the front wheels was not traced further. The in-cab steering wheel 646 has no link to anything in the file and is probably decoration. Inferred from geometry and page 2, not from a step picture; a confirmer should check the steps that build sub-model m-1z' (the cab). Older note by drafter-W: reader-W2-01 confirmed: page 2 of book 4515182 shows two curved arrows above the cab roof gear and curved arrows at the front wheels. Chain checked: roof bevel gear, then coaxial axles and offset joiners down to the 4 knob gear at the roof shaft foot (listing: axles overlap the joiners, all on one vertical line), the 4 knob gear meets the 4 knob gear on the horizontal axle that carries two 8 tooth gears (each 20 LDU from the crossing point), those gears drive the 1x4 gear rack. The book steps that build the front axle (book 1 p6 to p8 for 8273-1, step 7 shows the rack and two swivel blocks carrying the wheel stub axles, step 8 drops the gear axle in) show the rack ends tied to the swivel blocks that carry the front wheels, so the rack slides sideways and yaws the wheel stubs."
+    },
+    {
+      "id": "8273-1/02",
+      "what": "Turning the gear on the front bumper winds the cable on the front winch reel, letting the hook out or pulling it in",
+      "kind": "winch",
+      "where": {
+        "book": "4515182",
+        "page": 2,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "3647.dat",
+        "index": 757,
+        "at": [
+          -50.0,
+          -80.0,
+          -100.0
+        ],
+        "name": "8 tooth hand gear at the left of the front winch"
+      },
+      "must_move": [
+        {
+          "part": "32012.dat",
+          "index": 763,
+          "at": [
+            0.0,
+            -60.0,
+            -100.0
+          ],
+          "name": "winch reel"
+        },
+        {
+          "part": "3647.dat",
+          "index": 761,
+          "at": [
+            -50.0,
+            -60.0,
+            -100.0
+          ],
+          "name": "8 tooth gear on the reel axle"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "2819.dat",
+          "index": 646,
+          "at": [
+            60.0,
+            -228.4,
+            31.2
+          ],
+          "name": "steering wheel in the cab"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-W",
+      "confirmed_by": "checker-W",
+      "notes": "Page 2 demo: a hook at the front bottom with an arrow marked 2 m. Traced by position: reel 763 at [0,-60,-100] shares a line (y -60, z -100) with 8 tooth gear 761 at x -50 and bevel 3956 at x 50; hand gear 757 at [-50,-80,-100] sits 20 LDU from 761 (a meshing pair). Which of 757 or the bevel 3956 is the real hand knob I could not tell from the picture. Checker-W: page 2 shows the hook and the curved arrows at the front gear; gear 757 on the blue pin meshes gear 761 (20 LDU apart) on the 6 long axle 762 through reel 763, so turning 757 winds the reel. Either end gear works the reel."
+    },
+    {
+      "id": "8273-1/03",
+      "what": "Turning a knob swings the whole crane round a full 360 degrees on its turntable",
+      "kind": "turntable",
+      "where": {
+        "book": "4515182",
+        "page": 2,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-W",
+      "confirmed_by": "",
+      "notes": "NO PART: tracer-03: the knob line is almost certainly side gear 187 (x 124, z 360), axle 186, joiner 185, axle 132, bevel 136 at (20,-80,360), but 136 meshes nothing. The vertical bevel it needs at (0,-100,360), the mirror of the arm-lift pair 130/199, and any shaft up to the ring of turntable 211/212 are not in the file (an 8 tooth gear there would be at the 80 LDU the ring needs; that step is my inference). Earlier notes: UNTRACEABLE: turntable. Page 3 shows the 360 degree arrow. The turntable (211, 212) at [0,-120,280] has a 12 tooth bevel gear 199 under its centre on a vertical axle 197, driven from bevel 130 on the x axis line at z 280 (which ends in the side gear 184 at x 124), but the side lines at z 280, z 320 (96, left side) and z 360 (136, 187) each reach their partner gear through offset joiners and I could not tell which of the three drives the turntable ring and which drives the column inside it. Not guessing which side knob it is. Earlier notes: Page 2 demo shows the 360 degree arrow around the crane. Turntable base 211 and top 212 are at [0,-120,280]. Not traced to a knob in the build steps."
+    },
+    {
+      "id": "8273-1/04",
+      "what": "Turning a knob raises and lowers the crane arm",
+      "kind": "linkage",
+      "where": {
+        "book": "4515182",
+        "page": 3,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 184,
+        "at": [
+          124.0,
+          -80.0,
+          280.0
+        ],
+        "name": "right side knob at z 280, arm lift"
+      },
+      "must_move": [
+        {
+          "part": "32525.dat",
+          "index": 455,
+          "at": [
+            -20.0,
+            -354.0,
+            287.5
+          ],
+          "name": "lower crane arm beam"
+        },
+        {
+          "part": "32316.dat",
+          "index": 481,
+          "at": [
+            -40.0,
+            -221.8,
+            280.0
+          ],
+          "name": "lift link from crank to arm"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 90,
+          "at": [
+            -60.0,
+            -80.0,
+            280.0
+          ],
+          "name": "chassis side beam"
+        },
+        {
+          "part": "40490.dat",
+          "index": 303,
+          "at": [
+            0.0,
+            -160.0,
+            520.0
+          ],
+          "name": "load bed beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "confirmer-05",
+      "confirmed_by": "final-01",
+      "notes": "confirmer-05 (2026-12-04): geometry checked (knob 184 to bevels 130/199, shaft through the turntable, worm 451, crown 446, cranks 447/448, links 480/481 to arm pins 473/474; arm pivots on pin 472 in bent beam 444). Fixed kind from 'linear actuator' to 'linkage' (no actuator part in the chain) and page from 2 to 3 (the up arrow is on page 3). Needs a second reader. | tracer-03: knob 184, axle 183, joiner 182, axle 126, bevel 130, bevel 199, up axle 198 and joiner 450 through the turntable to worm 451, crown 446, axle 445 with cranks 447/448, links 480/481, pins 473/474 on arm beam 455. No selector. Earlier notes: UNTRACEABLE: crane arm lift. Worm gears 451 [0,-230,280] and 463 [0,-388,276] sit in the crane column and crown gear 446 [-2,-220,320], but the shafts through the turntable could not be followed to a knob; the three side knob candidates (184, 187, 96) cannot be told apart from the listing. Earlier notes: Page 2 demo shows an up arrow at the crane arm. Worm gears 451 at [0,-230,280] and 463 at [0,-388,276] are in the crane column. Not traced to a knob. | final-01 (2026-12-04): confirmed. p.3 up arrow; knob to worm, crown, cranks, links and arm pivot checked against positions and trace_drive."
+    },
+    {
+      "id": "8273-1/05",
+      "what": "Loading and unloading the brick in the grab at the end of the crane arm by hand",
+      "kind": "other",
+      "where": {
+        "book": "4515182",
+        "page": 3,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "confirmer-05",
+      "confirmed_by": "",
+      "notes": "HAND MOVED: confirmer-05 (2026-12-04): page 3 arrows show the tan brick load going into or out of the grab, so the book does point at the grab, but no knob, gear or opening arrow is shown for it. Row kept, sentence rewritten. The curved arrow over the jib is a separate function (top knob 465, worm 463, gear 470, cranks 482/505) that has no row. | Earlier notes: tracer-03: no gear or shaft reaches a grab; the tan bricks 501-504 are the load being held. Page 3's curved arrow is at the jib. Separately, top knob 465 does drive worm 463, gear 470, cranks 482/505 on the jib, which has no row of its own (the lead should decide whether to add one). Earlier notes: UNTRACEABLE: grab open, close and turn. The grab sits at the end of the arm; the drive goes up the column through the turntable and the listing does not show which side knob feeds it. Earlier notes: Page 2 demo shows curved arrows at the grab with a tan brick. Not traced."
+    },
+    {
+      "id": "8273-1/06",
+      "what": "Tipping the cab forward by hand",
+      "kind": "other",
+      "where": {
+        "book": "4515182",
+        "page": 3,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "confirmer-05",
+      "confirmed_by": "",
+      "notes": "HAND MOVED: confirmer-05 (2026-12-04): page 3 shows the cab tipped forward with a large arrow, so the function is real; no knob is shown for it. Sentence rewritten. | Earlier notes: tracer-03: all three side knobs are accounted for elsewhere (96 bed, 184 arm, 187 turntable line) and the cab has only the steering shaft, so the cab is tipped by hand with no knob. Page 3 shows it tipped. Earlier notes: UNTRACEABLE: cab tilt. Page 3 shows the cab tipped forward on its front hinge, but no knob is shown for it, and the cab (sub-model m-1z') has no gear that is not already the steering shaft. The roof shaft meets the chassis through the knob pair 518 and 52, which simply parts when the cab lifts, so the cab is most likely lifted by hand. The row text saying a knob tips it is the first drafter's guess. Not verified in the build steps. Earlier notes: Page 2 demo shows a curved arrow at the cab. Not traced."
+    },
+    {
+      "id": "8273-1/07",
+      "what": "Turning a knob tips the load bed up for dumping",
+      "kind": "other",
+      "where": {
+        "book": "4515182",
+        "page": 3,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 96,
+        "at": [
+          -100.0,
+          -80.0,
+          320.0
+        ],
+        "name": "left side knob at z 320, bed tip"
+      },
+      "must_move": [
+        {
+          "part": "40490.dat",
+          "index": 303,
+          "at": [
+            0.0,
+            -160.0,
+            520.0
+          ],
+          "name": "load bed beam"
+        },
+        {
+          "part": "32524.dat",
+          "index": 109,
+          "at": [
+            0.0,
+            -120.8,
+            463.2
+          ],
+          "name": "bed push link"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 90,
+          "at": [
+            -60.0,
+            -80.0,
+            280.0
+          ],
+          "name": "chassis side beam"
+        },
+        {
+          "part": "32525.dat",
+          "index": 455,
+          "at": [
+            -20.0,
+            -354.0,
+            287.5
+          ],
+          "name": "crane arm beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-03",
+      "confirmed_by": "confirmer-05",
+      "notes": "confirmer-05 (2026-12-04): confirmed. Page changed from 2 to 3, which shows the bed tipped with arrows. Checked knob 96, axle 94, crank 106, pin 105, beam 103, rockers 107/110 (pivot pins 111/112 on the frame), beam 109, axle 284 and joiners 282/285 pinned into the bed's side beams. | tracer-03: knob 96, axle 94, cross block crank 106 and pin 105, linkage in sub-model m-1l (beams 103, 107, 110, 109) to axle 284 and joiners 282/285 under the load bed. No selector. Linkage joints matched by hole positions, not by trace_drive.py. Earlier notes: UNTRACEABLE: bed tip. Page 3 shows the load bed tipped up at the rear. No linkage was traced from a knob to the bed; the line of gears at z 360 (136, 187) is the only unexplained one left and could not be connected to a bed lifter. Earlier notes: Page 2 demo shows curved arrows at the load bed. Not traced."
+    }
+  ]
+}

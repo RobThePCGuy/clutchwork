@@ -1,0 +1,8 @@
+{
+  "set": "8094-1_Plotter",
+  "model": "models/omr/8094-1_Plotter.mpd",
+  "title": "Plotter",
+  "books": {},
+  "not_in_file": "LEGO has no building instructions online for set 8094 (the download page lists none; sources.json has no files), so the answer key cannot be drafted from the books. No functions listed.",
+  "functions": []
+}

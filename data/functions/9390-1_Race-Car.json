@@ -1,0 +1,11 @@
+{
+  "set": "9390-1_Race-Car",
+  "model": "models/omr/9390-1_Race-Car.mpd",
+  "title": "Mini Race Car",
+  "books": {
+    "6004571": "9390 model B book (Race Car)",
+    "9390_X_9390 Mini Race Car": "same book as 6004571, extra download"
+  },
+  "not_in_file": "No function is named in the book. The file has a 12 tooth bevel gear on a vertical axle in the cockpit (index 51), which meshes nothing: it is the steering wheel look-alike.",
+  "functions": []
+}

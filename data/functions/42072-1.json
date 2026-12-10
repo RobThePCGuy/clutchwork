@@ -1,0 +1,98 @@
+{
+  "set": "42072-1",
+  "model": "models/omr/42072-1.mpd",
+  "title": "WHACK!",
+  "books": {
+    "6220553": "the model's only book"
+  },
+  "not_in_file": "The pull-back motor's inner flywheel is not shown as a moving part in the LDraw file.",
+  "functions": [
+    {
+      "id": "42072-1/01",
+      "what": "Pulling the car backwards winds up the pull-back motor in the rear axle, and letting go launches the car forward",
+      "kind": "other",
+      "where": {
+        "book": "6220553",
+        "page": 49,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "44309.dat",
+        "index": 125,
+        "at": [
+          -70.0,
+          -20.0,
+          180.0
+        ],
+        "name": "rear wheel tyre, left"
+      },
+      "must_move": [
+        {
+          "part": "44309.dat",
+          "index": 126,
+          "at": [
+            110.0,
+            -20.0,
+            180.0
+          ],
+          "name": "rear wheel tyre, right"
+        },
+        {
+          "part": "3708.dat",
+          "index": 76,
+          "at": [
+            20.0,
+            -20.0,
+            180.0
+          ],
+          "name": "rear axle, 12 long"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "chassis beam 15"
+        },
+        {
+          "part": "3708.dat",
+          "index": 77,
+          "at": [
+            20.0,
+            -20.0,
+            -80.0
+          ],
+          "name": "front axle, 12 long, free rolling"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-H",
+      "confirmed_by": "checker-H",
+      "notes": "Demo page: hand pulling back, arrow forward. The motor's flywheel inside is a sealed part, so the only moving parts the file can show are the rear wheels and axle turning together. The front axle rolls on its own and is not driven by the motor. Action is turn because pulling the car back turns the rear wheels. Checked: page 49 right-hand column shows the hand pulling back and the car launching. Listing puts the pull-back motor (indexes 6 to 8) on the axle at z=180 with the 22/30 rear tyres at both ends (indexes 125, 126); the front axle (index 77) carries no motor."
+    },
+    {
+      "id": "42072-1/02",
+      "what": "On a hard impact the plate on the hood pops off the car",
+      "kind": "other",
+      "where": {
+        "book": "6220553",
+        "page": 49,
+        "step": null
+      },
+      "action": "press",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-H",
+      "confirmed_by": "",
+      "notes": "Earlier tag NOT A FUNCTION removed by reader-W2-04 (see below). reader-W1-09 had written:  Page 49 shows the hood plate flying off after a crash. Nothing is turned, pumped or pressed and a file cannot show a part detaching, so the row can be deleted from the scored key. (Earlier notes: Control left null. Page 49 demo (top left picture and the right-hand pictures) shows the hood piece flying off after a crash; there is nothing a hand turns or pushes, and the file cannot show a part detaching. The hood plate is built in the last step before the demo page. Checker-H: page 49 top-left picture does show the plate flying off on impact. Left draft because no part a hand works exists and the hood plate part was not matched.) | reader-W2-04 (2026-12-03): disagree with the NOT A FUNCTION tag, tag removed, left draft. Page 49 does point this out: the top left picture has a call-out line to the hood plate with the car crashing and the plate flying off, and the right column shows push, roll, and the plate popping off at the end. That is a demo picture of the function, which meets the rule. Still unscorable today: nothing a hand turns or pushes and the file cannot show a part detaching, so control stays null and the row is counted, never scored."
+    }
+  ]
+}

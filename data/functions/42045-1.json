@@ -1,0 +1,51 @@
+{
+  "set": "42045-1",
+  "model": "models/omr/42045-1.mpd",
+  "title": "Hydroplane Racer",
+  "books": {"6143804": "Hydroplane Racer, the only book for this model (6150245 is the B-model book)"},
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "42045-1/01",
+      "what": "Turning the propeller by hand runs the four-cylinder engine: the crankshaft turns and the four pistons move up and down",
+      "kind": "piston engine",
+      "where": {"book": "6143804", "page": 55, "step": 64},
+      "action": "turn",
+      "control": {"part": "6041.dat", "index": 174, "at": [-20.0, -84.0, 60.0], "name": "propeller at the back"},
+      "must_move": [
+        {"part": "2851.dat", "index": 26, "at": [-20.0, -73.5, -29.8], "name": "piston, cylinder 1"},
+        {"part": "2851.dat", "index": 34, "at": [-20.0, -92.8, -70.2], "name": "piston, cylinder 2"},
+        {"part": "2851.dat", "index": 36, "at": [-20.0, -72.1, -109.8], "name": "piston, cylinder 3"},
+        {"part": "2851.dat", "index": 38, "at": [-20.0, -91.4, -150.2], "name": "piston, cylinder 4"}
+      ],
+      "must_stay": [
+        {"part": "41239.dat", "index": 60, "at": [20.0, -20.9, -118.9], "name": "13 beam of the body frame"},
+        {"part": "41239.dat", "index": 61, "at": [-60.0, -20.9, -118.9], "name": "13 beam of the body frame, other side"}
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-D",
+      "confirmed_by": "checker-D",
+      "notes": "No function demo page. Page 55 (step 64) shows the propeller being fitted to the gear that runs to the engine; page 58 shows the finished boat. The link propeller to crankshaft is read from the part layout (8 tooth gear on the propeller shaft meshing the 24 tooth gear at the crankshaft end); I did not match each gear to its step picture."
+    },
+    {
+      "id": "42045-1/02",
+      "what": "Rolling the boat along on its small front wheels runs the engine (pistons move) and spins the propeller",
+      "kind": "piston engine",
+      "where": {"book": "6143804", "page": 58, "step": 67},
+      "action": "turn",
+      "control": {"part": "2815.dat", "index": 94, "at": [-45.0, -38.4, -259.2], "name": "front wheel tyre"},
+      "must_move": [
+        {"part": "2851.dat", "index": 26, "at": [-20.0, -73.5, -29.8], "name": "piston, cylinder 1"},
+        {"part": "2851.dat", "index": 38, "at": [-20.0, -91.4, -150.2], "name": "piston, cylinder 4"},
+        {"part": "6041.dat", "index": 174, "at": [-20.0, -84.0, 60.0], "name": "propeller at the back"}
+      ],
+      "must_stay": [
+        {"part": "41239.dat", "index": 60, "at": [20.0, -20.9, -118.9], "name": "13 beam of the body frame"}
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-D",
+      "confirmed_by": "checker-D",
+      "notes": "The book never points this out. Checker-D checked it against the build: page 15 (step 16) fits a 12 tooth bevel on a 4 long axle straight into the front end of the crankshaft (listing: 12 tooth double bevel index 55 on axle index 53, in line with the crankshaft), and the front wheelseat sub-model has a 20 tooth bevel (index 97) on the wheel axle at the matching spot. A gear pair on a boat wheel has no other job, so the wheels do not spin free. Kept; this rests on the part layout plus the build step, not on a demo picture."
+    }
+  ]
+}

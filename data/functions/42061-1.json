@@ -1,0 +1,279 @@
+{
+  "set": "42061-1",
+  "model": "models/omr/42061-1.mpd",
+  "title": "Telehandler",
+  "books": {
+    "6187733": "Telehandler, main model (84 pages)",
+    "6195642": "Alternate model, not in the file",
+    "42061_X_Technic 40 year anniversary model": "Anniversary extra book, not used"
+  },
+  "not_in_file": "The file has no bucket body or bucket carriage from the book's steps 55 to 70 beyond the excavator bucket part at the front; books 6195642 and the anniversary book are for other models and were not used.",
+  "functions": [
+    {
+      "id": "42061-1/01",
+      "what": "Turning a knob at the side of the body raises and lowers the telescopic boom",
+      "kind": "linear actuator",
+      "where": {
+        "book": "6187733",
+        "page": 81,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 143,
+        "at": [
+          -120.0,
+          -102.0,
+          -160.0
+        ],
+        "name": "side gear knob driving the boom lift actuator"
+      },
+      "must_move": [
+        {
+          "part": "18940.dat",
+          "index": 90,
+          "at": [
+            20.0,
+            -190.0,
+            -204.0
+          ],
+          "name": "boom rack housing (outer boom)"
+        },
+        {
+          "part": "18942.dat",
+          "index": 171,
+          "at": [
+            20.0,
+            -210.0,
+            -254.0
+          ],
+          "name": "extension rack (inner boom)"
+        },
+        {
+          "part": "42061 - 28216.dat",
+          "index": 179,
+          "at": [
+            20.0,
+            -110.0,
+            -424.0
+          ],
+          "name": "bucket"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32184.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -62.0,
+            0.0
+          ],
+          "name": "chassis cross block"
+        },
+        {
+          "part": "40490.dat",
+          "index": 7,
+          "at": [
+            0.0,
+            -62.0,
+            -140.0
+          ],
+          "name": "chassis beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W1-05",
+      "confirmed_by": "reader-W2-10",
+      "notes": "Demo page 81 (first small picture, circular arrow at the base, boom swinging); steps 38 to 40 on page 39 also show a turning knob moving the frame. I matched the knob to the double bevel gear on the left side by following the axle chain to the bevel gear on the linear actuator; the book does not label which gear is the hand knob. checker-G: page 81 top-left picture does show a turning knob at the body side, and 143 is the only side-mounted 12 tooth double bevel gear, so the control is plausible. Left draft because must_move beams 116 and 124 (red 15 beams at y=-102 beside the actuator body) may be the chassis frame that the actuator pushes against rather than the boom; the boom itself sits at y=-190 to -250. Needs a pick of boom parts (rack housing 90, boom end beams 85/102) before confirming. reader-W1-05: checked page 81 top-left (knob at the body side, boom swings). Verified the shaft chain in the listing: gear 143 at x -120, axle 142, joiner 118, bush 117, axle 100, bevel 101, meshing bevel 99 on the actuator cap, so the knob does turn the lift actuator. I replaced must_move: beams 116 and 124 are 15 long beams of the arm sub-model at y -102 beside the actuator body and I could not show they are boom rather than frame, so I used the rack housing 90, the extension rack 171 and the bucket, which are certainly on the boom. First drafted by drafter-G, must_move changed by reader-W1-05, so it stays draft for someone else to confirm. reader-W2-10 confirmed: page 81 top-left picture: circular arrow on a gear at the side of the body at the base of the boom, boom swings up and down (the middle picture, a straight double arrow along the boom, is the separate extension). Chain checked in the listing: double bevel 143 (x -120) on axle 142, joiner 118, bush 117, axle 100, bevel 101 (20T) meshing bevel 99 (12T) on the 4x1x1 linear actuator cap (96/97); the actuator piston 98 ends at pin 89 (20,-178,-48) joined by pins 87, 88 to the boom base beams 85/102, which pivot on 106. The rack housing 90, rack 171 and bucket 179 are all pinned to that boom, so they swing with it; the extension gears are a separate drive. Not shown by the book: which gear is the knob is read from the picture inset and from 143 being the only side-mounted double bevel."
+    },
+    {
+      "id": "42061-1/02",
+      "what": "Turning the knob at the rear of the boom slides the boom out and back in",
+      "kind": "rack",
+      "where": {
+        "book": "6187733",
+        "page": 81,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "59443.dat",
+        "index": 200,
+        "at": [
+          20.0,
+          -250.0,
+          -34.0
+        ],
+        "name": "red joiner at the rear end of the long axle on top of the boom"
+      },
+      "must_move": [
+        {
+          "part": "18942.dat",
+          "index": 171,
+          "at": [
+            20.0,
+            -210.0,
+            -254.0
+          ],
+          "name": "extension rack"
+        },
+        {
+          "part": "42061 - 28216.dat",
+          "index": 179,
+          "at": [
+            20.0,
+            -110.0,
+            -424.0
+          ],
+          "name": "bucket"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32184.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -62.0,
+            0.0
+          ],
+          "name": "chassis cross block"
+        },
+        {
+          "part": "41239.dat",
+          "index": 51,
+          "at": [
+            20.0,
+            -82.0,
+            -120.0
+          ],
+          "name": "chassis beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W3-03",
+      "confirmed_by": "reader-W4-01",
+      "notes": "Demo page 81 (second small picture, double arrow along the boom). Which of the two red axle ends at the top rear of the boom extends it and which tilts the bucket is my reading of steps 72 and 73 (pages 62 and 63), not a labelled fact; rows 02 and 03 could be swapped. checker-G: swap question. Step 72 (page 62) puts the short red axle into the rear of the boom top rail; step 74 (page 65) adds another axle end at the rear top corner. The only gears in the file near the extension rack are 8 tooth 185 and worm 181, which are in the bucket tilt train, so the drive from this short axle to rack 171 cannot be traced in the listing. I could not settle that this axle (not the long one) extends the boom, so it stays draft. reader-W1-05 confirm: Page 62 step 72 shows a short red axle pushed into a slot at the top rear of the boom, where a gear sits against the extension rack; the listing has exactly one red 2L notched axle there (193, [20,-210,-124], same height y -210 as extension rack 171). Page 81 middle picture shows the double arrow along the boom with a turning arrow at the boom's rear end. The gear that meshes the racks is not in the parts listing (only a worm and an 8 tooth gear exist, both in the bucket tilt train), so the last link of the drive is not visible in the file, but the control, the rack and the page agree. Codex audit 2026-12-03 (read-only, LDraw geometry): axle 193 passes sideways through the end of rack 171 and drives nothing; the exposed rear knob is joiner 200, driving 196 and worm 198 into rack 171. Demoted to draft by the lead; a new reader must confirm. | reader-W3-03 (2026-12-04): Control was the wrong axle (193). Rear joiner 200, axles 199, 196, 194 with joiners are one line along the boom top to the small worm 27938 (198), which sits on the teeth of rack 171. Page 81 middle picture shows the turning arrow at the boom's rear end. 27938 being a worm is read from the book picture and its position. | reader-W4-01 (2026-12-04): confirmed. Pages 64 and 81 viewed. Axle line 200, 199, 197, 196, 195, 194 to worm 198 is keyed all the way; 198 sits on rack 171."
+    },
+    {
+      "id": "42061-1/03",
+      "what": "Turning the upright red knob at the front of the boom tilts the bucket",
+      "kind": "gear train",
+      "where": {
+        "book": "6187733",
+        "page": 81,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "59443.dat",
+        "index": 182,
+        "at": [
+          20.0,
+          -240.0,
+          -404.0
+        ],
+        "name": "upright red knob on top of the front of the boom"
+      },
+      "must_move": [
+        {
+          "part": "42061 - 28216.dat",
+          "index": 179,
+          "at": [
+            20.0,
+            -110.0,
+            -424.0
+          ],
+          "name": "bucket"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "18942.dat",
+          "index": 171,
+          "at": [
+            20.0,
+            -210.0,
+            -254.0
+          ],
+          "name": "extension rack"
+        },
+        {
+          "part": "32184.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -62.0,
+            0.0
+          ],
+          "name": "chassis cross block"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W3-03",
+      "confirmed_by": "reader-W4-01",
+      "notes": "Demo page 81 (third small picture, bucket rocking). Step 73 on page 63 builds this red axle. See row 02 about which red axle does which job. checker-G: page 64 (step 73 result) shows the long red axle being inserted along the boom top with a green arrow to the front vertical red shaft beside the bucket, and the parts line 194 to 200 (axle 3, joiner, axle 10, joiner, axle 3, joiner, all red) runs the whole boom length at y=-250 to the front part 198. That supports bucket tilt for this axle, but because row 02 is unsettled and the two are a pair, it stays draft. reader-W1-05 confirm: Page 64 (step 73) shows the long red axle laid along the top of the boom with a green arrow to the front red vertical shaft by the bucket, and the listing has a contiguous red line along y -250 from joiner 200 (z -34) through axle 199, joiner 197, axle 10 (196), joiner 195, axle 194 to the front part 198 at z -324, which feeds the worm 181 and 8 tooth gear 185 in the extension sub-model. Page 81 bottom left shows the bucket rocking. Rows 02 and 03 are therefore not swapped. Codex audit 2026-12-03 (read-only, LDraw geometry): axle 196 drives the boom extension (so it moves rack 171, which this row says stays); the tilt control is the front vertical knob 182 via axle 180, worm 181, gear 185, axle 183 and links 188/191, 190/192. Demoted to draft by the lead; a new reader must confirm. | reader-W3-03 (2026-12-04): Control was the extension axle (196). Page 81 bottom picture turns the upright red knob at the front: joiner 182, axle 180, worm 181, gear 185, axle 183, cranks and links to the bucket. | reader-W4-01 (2026-12-04): confirmed. Page 81 bottom picture viewed. 182, 180, worm 181, gear 185, axle 183 and cranks 188/191 to the bucket."
+    },
+    {
+      "id": "42061-1/04",
+      "what": "Turning the steering wheel steers the machine",
+      "kind": "steering",
+      "where": {
+        "book": "6187733",
+        "page": 81,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 253,
+        "at": [
+          100.0,
+          -260.0,
+          -120.0
+        ],
+        "name": "gear on the cab roof"
+      },
+      "must_move": [
+        {
+          "part": "15413.dat",
+          "index": 257,
+          "at": [
+            130.0,
+            -62.0,
+            -301.8
+          ],
+          "name": "tyre at z=-302"
+        },
+        {
+          "part": "15413.dat",
+          "index": 255,
+          "at": [
+            130.0,
+            -62.0,
+            -2.1
+          ],
+          "name": "tyre at z=-2"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 51,
+          "at": [
+            20.0,
+            -82.0,
+            -120.0
+          ],
+          "name": "main frame beam 13"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-04",
+      "confirmed_by": "confirmer-05",
+      "notes": "confirmer-05 (2026-12-04): confirmed. Page 81 top view shows the arrow at the cab roof gear. Chain checked: 253, 252, 170, 169, 70, shaft 65, cams 66/67, link 71 to steering block 40, link 80 to the second cams 73/75, link 78 to steering block 28. | TRACED (tracer-04): page 81 bottom right (top view, arrow at the cab roof gear). Gear 253, axle 252, joiner 170, axle 169, joiner 70, shaft 65 with cams 66/67 used as cranks. Pin 68 pushes link 71 to the knuckle 40 on one axle; pin 69 drives cross link 80 to the second crank unit 72 (cams 73/75), whose pin 74 pushes link 78 to knuckle 28 on the other axle. Both axles steer. The links were matched by position; the file is posed slightly steered. | Earlier notes: UNTRACEABLE: steering. Page 81 bottom right shows the machine turning (top view). In the file the cab roof gear 253 [100,-260,-120] has an unbroken vertical shaft at x 100, z -120: axle 5 with stop 252, joiner 170, axle 3 (169), joiner 70, shaft 65 (part 24316) carrying two cams 66 and 67 that push axle pins 68 and 69, so the roof gear is the likely hand control; the steering wheel 223 [100,-158.1,-203.7] has nothing joined to it. What the cam pins move (which wheels, or a frame hinge) was not traced, so no must_move or must_stay can be named and no part is claimed. Earlier notes: The corner picture on page 81 shows the machine turning. Candidate hand controls are the steering wheel 16091.dat (index 223, at [100, -158.1, -203.7]) and the gear on the cab roof, 32270.dat (index 253, at [100, -260, -120]); the second sits at the top of a vertical axle that ends in cams near the steering linkage. I could not tell which one the book intends or which wheels turn, so no parts are named. checker-G: still null. Page 81 bottom-right picture shows a top view with a turning arrow at the front left of the cab, which does not pick between the steering wheel (223) and the roof gear (253)."
+    }
+  ]
+}

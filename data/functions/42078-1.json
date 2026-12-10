@@ -1,0 +1,311 @@
+{
+  "set": "42078-1",
+  "model": "models/omr/42078-1.mpd",
+  "title": "Mack Anthem",
+  "books": {
+    "6230125": "Mack Anthem (main model book, 428 pages)",
+    "42078_X_Mack\u00ae LR": "Mack LR (B-model book, belongs to the Dump Truck file)"
+  },
+  "not_in_file": "The container chains are flexible parts the key does not score. I found no engine piston parts in the file.",
+  "functions": [
+    {
+      "id": "42078-1/01",
+      "what": "Turning the knob on the back of the cab steers the front wheels",
+      "kind": "steering",
+      "where": {
+        "book": "6230125",
+        "page": 420,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "18575.dat",
+        "index": 1146,
+        "at": [
+          80.0,
+          -420.0,
+          110.0
+        ],
+        "name": "black 20 tooth double bevel gear at the back top of the cab"
+      },
+      "must_move": [
+        {
+          "part": "56145.dat",
+          "index": 502,
+          "at": [
+            -40.0,
+            -40.0,
+            -300.0
+          ],
+          "name": "front wheel rim, left"
+        },
+        {
+          "part": "56145.dat",
+          "index": 512,
+          "at": [
+            200.0,
+            -40.0,
+            -300.0
+          ],
+          "name": "front wheel rim, right"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            80.0,
+            -40.0,
+            420.0
+          ],
+          "name": "tractor chassis beam at the rear axle"
+        },
+        {
+          "part": "56145.dat",
+          "index": 199,
+          "at": [
+            200.0,
+            -40.0,
+            420.0
+          ],
+          "name": "tractor rear wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W1-11",
+      "confirmed_by": "reader-W3-06",
+      "notes": "Fixed by reader-W1-11 (first drafted by drafter-J): control changed from the small steering wheel 2819.dat 1148 (it sits on a lone Axle Pin 1147 at z=-95 and touches no gear, as checker-JO found) to the black 20 tooth double bevel gear 1146 at the back top of the cab, which is the black ring-arrow knob in page 420 bottom left inset. Trace from the file: knob 1146 and 12 tooth bevel 1118 are both on Axle 8 with Stop 1116 (x=80, y=-420, along z); 1118 meshes 12 tooth double bevel 1092 on the vertical Axle 4 1091 (both about 20 LDU from the axle crossing at (80,-420,20)); the vertical shaft runs down through joiner 825, Axle 7 824, joiner 547 to Axle 5 535, whose 8 tooth gear 536 meshes 24 tooth gear 537 (hogxmit sub-model, 40 LDU apart, correct); 537 turns a crank (beams 538/539 with towball 540 at (139.9,-130,-15.9)). Not closed: the link from that towball to the front steering link 455 (towball 454, tractorfront, z=-168.8) was not shown to connect (the 9L link 455 reaches only about z=-89 to -249 if laid along z). Front rims 502 and 512 are still named by position. Left draft for someone else to confirm. Earlier notes: Page 420 bottom left inset shows a ring arrow on a knob at the top back of the cab and a turning arrow at the front wheel. The only knob-like part up there is the small steering wheel part 1148 at y -414. The file also has the cab steering wheel (466, in tractorfront). A vertical gear pair in hogxmit (24 tooth 537 meshing 8 tooth 536) is part of the column. The path from the knob to the front axle was not traced through the build steps. checker-JO: left draft. Page 420 bottom left inset is right (ring arrow on a black knob at the back top of the cab, arrow at the front wheel). But wheel 1148 sits on a lone axle pin 1147 on beam 1093 at z -95 and touches no gear in the listing. The gear line near the roof is axle 1116 (8 long, bevel 1118 at z 37) meshing double bevel 1092 on the vertical axle 1091, so the pictured knob may be the end of axle 1116 instead. Not traced further. Page 420 also shows six piston arrows (engine) and page 421 a sliding fifth wheel plate; neither has a row yet. | reader-W3-06 (2026-12-04): confirmed, the last link is closed: steering link 455 runs diagonally from towball 540 on the crank to towball 454 (8 studs apart, ball to ball). 454 is on arm 452/453 on vertical axle 304, whose lower arm 259 moves tie axle 255 and the two front hubs. Upper chain 1146, 1116, 1118, 1092, 1091 to 535, 536, 537, axle 534 checked. Page 420 bottom left matches."
+    },
+    {
+      "id": "42078-1/02",
+      "what": "The front hood tilts forward on its hinges to show the engine",
+      "kind": "linkage",
+      "where": {
+        "book": "6230125",
+        "page": 420,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [
+        {
+          "part": "40490.dat",
+          "index": 1329,
+          "at": [
+            100.0,
+            -213.9,
+            -362.4
+          ],
+          "name": "hood beam, right"
+        },
+        {
+          "part": "40490.dat",
+          "index": 1341,
+          "at": [
+            60.0,
+            -213.9,
+            -362.4
+          ],
+          "name": "hood beam, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            80.0,
+            -40.0,
+            420.0
+          ],
+          "name": "tractor chassis beam at the rear axle"
+        },
+        {
+          "part": "56145.dat",
+          "index": 199,
+          "at": [
+            200.0,
+            -40.0,
+            420.0
+          ],
+          "name": "tractor rear wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-J",
+      "confirmed_by": "checker-JO",
+      "notes": "Page 420 top middle inset shows the hood swinging up and forward. By hand, no knob. The engine visible beneath has six vertical double arrows in the next inset (pistons moving); I could not find piston parts in the file's engine sub-model, so no piston row is written. checker-JO: page 420 top middle inset shows the hood swinging up; beams 1329 and 1341 are the two 9 long beams in the hood sub-model."
+    },
+    {
+      "id": "42078-1/03",
+      "what": "The driver's door swings open",
+      "kind": "linkage",
+      "where": {
+        "book": "6230125",
+        "page": 420,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [
+        {
+          "part": "32524.dat",
+          "index": 851,
+          "at": [
+            180.0,
+            -160.0,
+            -180.0
+          ],
+          "name": "door beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            80.0,
+            -40.0,
+            420.0
+          ],
+          "name": "tractor chassis beam at the rear axle"
+        },
+        {
+          "part": "56145.dat",
+          "index": 199,
+          "at": [
+            200.0,
+            -40.0,
+            420.0
+          ],
+          "name": "tractor rear wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-J",
+      "confirmed_by": "checker-JO",
+      "notes": "Page 420 top left inset shows the cab door with a curved arrow. By hand, no knob. Only the door1 side is listed; door2 on the other side is the same. checker-JO: page 420 top left inset shows an arrow at the side of the cab. Beam 851 is the 7 long beam in the door1 sub-model. Not traced against the hinge steps."
+    },
+    {
+      "id": "42078-1/04",
+      "what": "The trailer's two lifting arms slide along their racks to reach out over the container",
+      "kind": "rack",
+      "where": {
+        "book": "6230125",
+        "page": 421,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [
+        {
+          "part": "18940.dat",
+          "index": 2051,
+          "at": [
+            92.3,
+            -247.4,
+            1500.0
+          ],
+          "name": "rear lifting arm rack"
+        },
+        {
+          "part": "18940.dat",
+          "index": 2273,
+          "at": [
+            92.3,
+            -247.4,
+            620.0
+          ],
+          "name": "front lifting arm rack"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "56145.dat",
+          "index": 1894,
+          "at": [
+            -50.0,
+            -40.0,
+            1220.0
+          ],
+          "name": "trailer wheel rim"
+        },
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            80.0,
+            -40.0,
+            420.0
+          ],
+          "name": "tractor chassis beam at the rear axle"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "drafter-J",
+      "confirmed_by": "",
+      "notes": "UNTRACEABLE: tracer-06. Page 421 middle inset arrow runs along the slanted stabiliser leg (outrigger1 and outrigger2, racks 2054 and 2276), not along a lifting arm. No gear in the file sits within reach of either rack and no knob is shown, so it looks slid by hand with no control part to name. The row wording should be revisited. Earlier notes: UNTRACEABLE: page 421 middle inset shows a diagonal double arrow along the trailer lifting arm (the arm moves out and back), but I cannot tell from the page whether the arm slides on the rack or the rack moves with it, and no hand knob for it is shown on page 421 or the pages I read. The trailer crane sub-models (crane1 and crane2, 18940.dat racks 2051 and 2273) have no control I could name. reader-W1-11 second look, 2026-12-03. The row's must_move list (the racks) is therefore unproven. Earlier notes: Page 421 middle inset shows a diagonal double arrow on the arm. The arms ride on gear racks in crane1 (rear) and crane2 (front) driven from the gear bar along the trailer (trailergearbar sub-model with 16 tooth gears and constant velocity joints). Which knob drives it I could not trace, so control is null. checker-JO: left draft. Page 421 middle inset shows the arm sliding diagonally, but the note says the arms ride along the racks, so it is unclear whether the rack itself moves (the drafter listed the racks as the movers). Needs the crane1 and crane2 build steps."
+    },
+    {
+      "id": "42078-1/05",
+      "what": "The lifting arms swing up and over, lifting the container off the trailer",
+      "kind": "linear actuator",
+      "where": {
+        "book": "6230125",
+        "page": 421,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [
+        {
+          "part": "32271.dat",
+          "index": 2090,
+          "at": [
+            78.3,
+            -406.5,
+            1460.0
+          ],
+          "name": "rear lifting arm bent beam"
+        },
+        {
+          "part": "40490.dat",
+          "index": 2093,
+          "at": [
+            97.5,
+            -412.1,
+            1440.0
+          ],
+          "name": "rear lifting arm beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "56145.dat",
+          "index": 1894,
+          "at": [
+            -50.0,
+            -40.0,
+            1220.0
+          ],
+          "name": "trailer wheel rim"
+        },
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            80.0,
+            -40.0,
+            420.0
+          ],
+          "name": "tractor chassis beam at the rear axle"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-J",
+      "confirmed_by": "checker-JO",
+      "notes": "Page 421 right inset shows curved arrows on the arms and the container rising on chains. The arms swing on linear actuators (crane1 has a 4x1x1 and an 8x2x2 actuator, crane2 the same), driven by a rear knob I could not identify, so control is null. Only the rear arm is listed. checker-JO: page 421 right inset shows the green arms swinging with curved arrows. Beams 2090 and 2093 are both green (colour 2) parts of the rear arm in crane1, matching the green arm in the picture. No control, so not scored."
+    }
+  ]
+}

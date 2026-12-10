@@ -1,0 +1,66 @@
+{
+  "set": "42088-1",
+  "model": "models/omr/42088-1.mpd",
+  "title": "Cherry Picker",
+  "books": {
+    "6277495": "Cherry Picker, the only book for the main model (42088_X_Tow Truck is the B-model book)"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "42088-1/01",
+      "what": "Turning the small grey gear at the back of the boom frame raises and lowers the boom with the basket on its end",
+      "kind": "linear actuator",
+      "where": {
+        "book": "6277495",
+        "page": 34,
+        "step": 34
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 139,
+        "at": [-59.5, -79.0, -205.1],
+        "name": "12 tooth gear on the end of the worm axle"
+      },
+      "must_move": [
+        {
+          "part": "11478.dat",
+          "index": 124,
+          "at": [30.3, -139.0, -149.3],
+          "name": "boom beam"
+        },
+        {
+          "part": "32065.dat",
+          "index": 125,
+          "at": [77.0, -179.0, -97.1],
+          "name": "boom beam, long white"
+        },
+        {
+          "part": "32249.dat",
+          "index": 140,
+          "at": [142.4, -159.0, -63.9],
+          "name": "basket on the boom tip"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 9,
+          "at": [51.9, -20.0, -133.1],
+          "name": "chassis beam 13"
+        },
+        {
+          "part": "40490.dat",
+          "index": 1,
+          "at": [44.8, 0.0, -140.2],
+          "name": "chassis beam 9"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-K",
+      "confirmed_by": "checker-KN",
+      "notes": "No demo page; the book has no arrows for this model. Traced through the build: page 28 step 30 puts the worm on an 8 long axle; page 34 step 33 shows the white boom with a 24 tooth gear at its pivot sitting on the worm, and step 34 adds the 12 tooth gear to the end of the worm axle (the only loose gear, so the hand knob). In the file the worm (115) sits 40 LDU under the 24 tooth gear (133, in the boom sub-model), which is the right spacing for them to mesh. The basket (140) is carried on the boom tip. Nothing else in the book is a hand function. checker-KN: Page 34 shows step 33 (boom side beams and the 24 tooth gear on the pivot) and step 34 (the loose 12 tooth gear added to the end of the worm axle): confirmed. Listing check: axle 114 (8 long) carries the worm 115 and the gear 139 at its far end, on one line (bushes 120 and 122 sit between); worm sits 40 LDU from the 24 tooth gear 133 (radius 30 plus worm); the boom beams 124 and 125 and the platform 140 are in the boom pivot sub-model. Chassis beams 9 and 1 are frame. A powered Cherry Picker has no other hand function in the book."
+    }
+  ]
+}

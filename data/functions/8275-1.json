@@ -1,0 +1,211 @@
+{
+  "set": "8275-1",
+  "model": "models/omr/8275-1.mpd",
+  "title": "Motorized Bulldozer",
+  "books": {
+    "4529125": "Book 2 of 3",
+    "4533636": "Book 1 of 3",
+    "4520319": "Book 3 of 3",
+    "8275_X_8275 Inspiration Model": "Alternative model book; there is no file for it here"
+  },
+  "not_in_file": "The IR receivers, XL and Medium motors and battery box are in the file, but the remote control itself is not.",
+  "functions": [
+    {
+      "id": "8275-1/01",
+      "what": "The right track is driven by an XL motor so the bulldozer drives and turns",
+      "kind": "chain or track",
+      "where": {
+        "book": "4529125",
+        "page": 5,
+        "step": 32
+      },
+      "action": "turn",
+      "control": {
+        "part": "4019.dat",
+        "index": 571,
+        "at": [
+          -60.0,
+          -40.0,
+          120.0
+        ],
+        "name": "16 tooth gear on the output axle of the XL motor at x -50 (first gear the motor turns)"
+      },
+      "must_move": [
+        {
+          "part": "57519.dat",
+          "index": 2619,
+          "at": [
+            -160.0,
+            0.0,
+            40.0
+          ],
+          "name": "front sprocket of the right track (x -160)"
+        },
+        {
+          "part": "57518.dat",
+          "index": 2647,
+          "at": [
+            -160.0,
+            -27.5,
+            0.3
+          ],
+          "name": "right track link (x -160)"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "57519.dat",
+          "index": 2622,
+          "at": [
+            160.0,
+            0.0,
+            40.0
+          ],
+          "name": "front sprocket of the left track"
+        },
+        {
+          "part": "32525.dat",
+          "index": 603,
+          "at": [
+            0.0,
+            -20.0,
+            -20.0
+          ],
+          "name": "main frame beam 11"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W4-03",
+      "confirmed_by": "confirmer-06",
+      "notes": "confirmer-06 (2026-12-04): confirmed. Page 5 step 32 viewed. 571, 137, 34 on axle 14, 15 to 13 on axle 11, sprocket 2619; the left sprocket is on a separate axle. No demo page. | reader-W4-03 (2026-12-04): fixed, needs a second reader. Drive chain and sides checked and right (571, 137, 34, axle 14, 12 tooth 15, 20 tooth 13, axle 11, sprocket 2619; front is -z so x -160 is the right track). Two faults: step 32 is on page 5, not 6, and must_stay had no main frame part; added frame beam 603. | The books show no demo page with arrows for this set. Step 32 on page 6 of book 4529125 fits the motor and track drive into the frame. Two XL motors are in the file (index 138 at [-50,-40,120] and 735 at [50,-40,440]). Not traced to a track, so left and right are not split into separate controls. Checker-W (motor rule): XL motor 138 at [-50,-40,120] has axle 569 and 16 tooth gear 571 at x -60, meshing the 16 tooth clutch gear 137 at z 80 (40 apart), then 16 tooth gear 34 at z 40 on the x axle 14. I did not find the gear that joins axle 14 to the sprocket axle 11 (z 40, y 0), nor prove the two sides are not coupled, so the opposite-side sprocket in must_stay is unproven. Book 4529125 page 6 is step 33 (step 32 is on the page before); it shows the motors and gears but no arrows, so no demo. Left draft; the book pictures are the only check still needed. reader-W1-05, left draft and not confirmed: re-checked the first gears. Gear 571 (16 tooth, [-60,-40,120]), clutch gear 137 [-60,-40,80] and gear 34 [-60,-40,40] are each 40 LDU apart, which is the centre distance of two 16 tooth gears, so the first three links are real. Gear 34 sits on axle 14 (Axle 10, x line, y -40, z 40), but the sprocket 2619 [-160,0,40] hangs on a different line (axle 11, y 0), and the 12 tooth bevels 15 [20,-40,40] and 13 [20,0,40] are 40 LDU apart on parallel axes, so they do not mesh each other; I could not find what carries the drive from axle 14 down to the sprocket, nor whether the second XL motor 735 [50,-40,440] drives the other side. The left/right split in must_move and must_stay is therefore unproven. | reader-W3-06 (2026-12-04): the front XL motor drives the track at x -160, which is the RIGHT track (blade and front are at -z). Changed the what-line and side names. Chain is complete: 571, 137, 34 on axle 14, 12T 15 meshing the 20T double bevel 13 (40 apart, earlier read as 12T), axle 11 to sprocket 2619. Left sprocket 2622 is on a separate axle. The left track is driven by the other XL motor (735) through rear axle 616 to sprocket 2621: it has no row yet. No demo page."
+    },
+    {
+      "id": "8275-1/02",
+      "what": "A Medium motor raises and lowers the blade",
+      "kind": "linkage",
+      "where": {
+        "book": "4520319",
+        "page": 11,
+        "step": 75
+      },
+      "action": "turn",
+      "control": {
+        "part": "3647.dat",
+        "index": 127,
+        "at": [
+          -40.0,
+          -120.0,
+          260.0
+        ],
+        "name": "8 tooth gear on the Medium motor at x -40"
+      },
+      "must_move": [
+        {
+          "part": "6629.dat",
+          "index": 2883,
+          "at": [
+            250.0,
+            48.0,
+            -258.7
+          ],
+          "name": "blade end beam, right"
+        },
+        {
+          "part": "6629.dat",
+          "index": 2890,
+          "at": [
+            -250.0,
+            48.0,
+            -258.7
+          ],
+          "name": "blade end beam, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 2494,
+          "at": [
+            0.0,
+            -140.0,
+            580.0
+          ],
+          "name": "rear frame beam"
+        },
+        {
+          "part": "57519.dat",
+          "index": 2619,
+          "at": [
+            -160.0,
+            0.0,
+            40.0
+          ],
+          "name": "right track sprocket"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "confirmer-06",
+      "confirmed_by": "final-01",
+      "notes": "confirmer-06 (2026-12-04): fixed, needs a second reader. Kind was linear actuator; the file has no actuator. Motor 1838 drives worm 1453, gear 1469, axle 1466; the end joiners and axles carry bent liftarms 2813 and 2788, part of the two dummy hydraulic cylinders whose rods reach down to the push frame (book 4520319 page 11, step 75). The cylinder rod to blade chain was read from the pictures and positions. | tracer-03: motor 1838, gear 127, 24 tooth friction clutch 121/122, axle 120, gears 125/126, axle 95, gears 98/94, shaft at y -200 to worm 1453, gear 1469, axle 1466 with blade arm cranks. The other Medium motor (1609) goes rearward through a universal joint to a second worm 2951. The 16 tooth gears' axle fits are by position (trace_drive.py misses part 4019 bores). Blade arm to blade links not followed. Earlier notes: UNTRACEABLE: blade lift. The two Medium motors 1609 [40,-120,370] and 1838 [-40,-120,370] each end in an 8 tooth gear 40 LDU from a 24 tooth clutch gear (the correct spacing for a mesh): 1609 via axle 86 to gear 1249 [40,-120,340] against clutch 1263 [0,-120,340]; 1838 via axle 87 to gear 127 [-40,-120,260] against clutch 121 [0,-120,260]. So by the motor rule the first gear for one of them (1249 or 127) is the control. I could not follow either clutch gear onward to the blade arms (or to a second job such as a ripper), so I cannot say which motor lifts the blade and left both unnamed. Earlier notes: Page 4 step 73 and page 8 step 74 of book 4520319 build the blade arms. No demo page. Two Medium motors are in the file (indexes 1609 at [40,-120,370] and 1838 at [-40,-120,370]); which motor does which job was not traced. Checker-W: motors 1609 and 1838 at z 370 not traced to the blade; control left null, left draft. | final-01 (2026-12-04): confirmed. motor 1838 to worm 1453 and gear 1469 checked; pp.11 and 26 show cylinder rods on the push frame and the blade on it. Page corrected from 4 (step 73) to 11 (step 75), where the lift cylinders join the push frame."
+    },
+    {
+      "id": "8275-1/03",
+      "what": "The engine pistons move up and down while the tracks run",
+      "kind": "piston engine",
+      "where": {
+        "book": "4533636",
+        "page": 55,
+        "step": 4
+      },
+      "action": "turn",
+      "control": {
+        "part": "4019.dat",
+        "index": 571,
+        "at": [
+          -60.0,
+          -40.0,
+          120.0
+        ],
+        "name": "16 tooth gear on the output of the XL motor at x -50 (right track)"
+      },
+      "must_move": [
+        {
+          "part": "2851.dat",
+          "index": 1413,
+          "at": [
+            38.0,
+            -148.5,
+            130.0
+          ],
+          "name": "engine piston"
+        },
+        {
+          "part": "2851.dat",
+          "index": 1415,
+          "at": [
+            -38.0,
+            -148.5,
+            90.0
+          ],
+          "name": "engine piston, other bank"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 2494,
+          "at": [
+            0.0,
+            -140.0,
+            580.0
+          ],
+          "name": "rear frame beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-03",
+      "confirmed_by": "confirmer-06",
+      "notes": "confirmer-06 (2026-12-04): confirmed. Page 55 step 4 viewed. 571, 137, 34 on axle 14, 15, 23, 1441, 1447, axle 1400, crankshaft. Only the right track motor turns the engine. | tracer-03: gear 571, 137, 34 onto axle 14, gears 15, 23, 1441, 1447, axle 1400 into crankshaft 1401. Axle 14 also drives the right sprocket 2619 through 15/13/axle 11, so the engine turns when the right track runs. Gear 34 to axle 14 is by position (trace_drive.py misses part 4019 bores). Earlier notes: UNTRACEABLE: engine pistons. The engine is sub-model m-1u (crankshaft 1401 to 1412 along z at y -120, six round pistons 1413 to 1418, cylinder heads 1390 to 1426) and its rear end has double bevel gears 1441 [0,-80,20] and 1447 [0,-120,20], with 12 tooth bevel 23 [0,-40,20] below. I could not show that these mesh each other, or that they take drive from the track axle 14 rather than from a motor, so I cannot name the first gear that turns it. Earlier notes: Page 55 step 4 shows the crank and pistons with a check-it-turns icon; page 56 shows the engine block. How it is geared to the tracks was not traced. Checker-W: not traced, left draft."
+    }
+  ]
+}

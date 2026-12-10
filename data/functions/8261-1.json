@@ -1,0 +1,129 @@
+{
+  "set": "8261-1",
+  "model": "models/omr/8261-1.mpd",
+  "title": "Rally Truck",
+  "books": {
+    "4548376": "Rally Truck, the only book for the main model (4548627 is the Semi-Tractor B-model book)"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "8261-1/01",
+      "what": "Turning the black gear on the roof steers the front wheels through a chain of bevel and knob gears",
+      "kind": "steering",
+      "where": {
+        "book": "4548376",
+        "page": 37,
+        "step": 32
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 133,
+        "at": [
+          -20.0,
+          -120.0,
+          -40.0
+        ],
+        "name": "black 12 tooth double bevel gear on the roof"
+      },
+      "must_move": [
+        {
+          "part": "56145.dat",
+          "index": 192,
+          "at": [
+            -130.0,
+            100.0,
+            -240.0
+          ],
+          "name": "front wheel rim, left"
+        },
+        {
+          "part": "56145.dat",
+          "index": 194,
+          "at": [
+            90.0,
+            100.0,
+            -240.0
+          ],
+          "name": "front wheel rim, right"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32526.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "bent frame beam"
+        },
+        {
+          "part": "56145.dat",
+          "index": 196,
+          "at": [
+            90.0,
+            103.7,
+            23.3
+          ],
+          "name": "rear wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-V",
+      "confirmed_by": "reader-W2-05",
+      "notes": "No demo picture. Page 37 step 32 drops the black gear on the vertical axle; the cover shows it on top of the bonnet. Traced: roof gear (index 133) sits on the vertical axle (indexes 111, 63, 64, 36, 34) that ends in a 12 tooth bevel (index 35) meshing the 20 tooth double bevel (index 20); that shaft runs forward through the axle joiners to the two knob gears (index 95 and 84) in the front axle sub-model, which move the steering. The step from the knob gear to the wheel hubs was not followed bolt by bolt. checker-V: Page 37 step 32 seen: black gear dropped on the vertical axle (control part is right). Not confirmed: the chain from the knob gears to the wheel hubs was not traced, and I could not match the front axle build (book pages 3 to 18, which has a tan gear and worm) to the file parts with confidence. reader-W1-11: Second look (2026-12-03), left draft. Extra trace: roof gear 133 on the vertical shaft 111, 63, 64, 36, 34, then tan 12 tooth bevel 35 meshes tan 20 tooth double bevel 20 (40 LDU), which drives axle 16 plus joiners 17 and 19 and the Axle 6 (94) in the front-axle sub-model; its knob gear 95 meshes knob gear 84 (20 LDU) on the vertical Axle 4 (76) with a boss beam 77 at the bottom (y=100). Not shown: how boss beam 77 and the Beam 7s (65, 78, 83) reach the steering hubs (cross blocks 68 and 69 carrying the stud axles 70 and 73). reader-W2-05 confirmed: whole chain traced in the parts listing. Roof gear 133 on axle 111, joiner 64, axle 63, joiner 36, axle 34, bevel 35 meshes double bevel 20 (shaft 16, joiners 17 and 19, axle 18, axle 94 with knob gear 95); knob gear 95 meshes knob gear 84 (28 LDU, crossed axes) on vertical axle 76; boss liftarm 77 on axle 76 has its boss pin through the middle hole of Beam 7 (78) at z -280. Beam 78 is pegged to cross blocks 68 and 69 (pins at x -80 and 40), which are pinned to beams 65 and 83 at z -240 (the pivots) and carry stud axles 73 and 70 under rims 192 and 194. So the crank turns the bar and the knuckles turn the front wheels. Page 37 step 32 shows the black gear dropped on the vertical axle."
+    },
+    {
+      "id": "8261-1/02",
+      "what": "Pushing the body down compresses the rear shock absorber on its spring",
+      "kind": "shock absorber",
+      "where": {
+        "book": "4548376",
+        "page": 3,
+        "step": 2
+      },
+      "action": "press",
+      "control": {
+        "part": "32526.dat",
+        "index": 0,
+        "at": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "name": "bent frame beam the body rests on"
+      },
+      "must_move": [
+        {
+          "part": "4254.dat",
+          "index": 3,
+          "at": [
+            -20.0,
+            -0.0,
+            0.0
+          ],
+          "name": "shock absorber piston rod"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "55976.dat",
+          "index": 197,
+          "at": [
+            90.0,
+            103.7,
+            23.3
+          ],
+          "name": "rear tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-V",
+      "confirmed_by": "reader-W1-11",
+      "notes": "No demo arrow. Page 3 step 2 builds the shock absorber with its spring onto the rear axle sub-model. There is a single rear shock at x -20: piston rod (index 3) hangs from the frame, cylinder (index 4) sits on the rear axle assembly at y 101, so the rod moves with the body and the cylinder stays with the wheels. The control is a frame beam picked by position, as in the answer-key rows for other sprung bodies. checker-V: Page 3 seen: step 2 builds a coil-and-rod shock. Not confirmed: I could not tell whether that shock is the rear one (file cylinder at z 43) or part of the front axle that also carries the tan gear, so the page and the part may disagree. Control is a frame beam, not a part a hand works. | reader-W1-11 confirmed (2026-12-03). Page 3 step 2 checked: it fits the shock absorber (grey cylinder, black spring and rod) to a dark grey bent beam with a blue long pin, which matches file parts 32526 (index 0, dark bluish grey) and the blue 6558 pin (index 2) holding the rod 4254 (index 3) at (-20,0,0). The cylinder 4255 (index 4) is at (-20,101,43) in the rear axle sub-model (submodel-2), so the rod moves with the body and the cylinder stays with the wheels. There is no demo arrow in this book; the page shows the shock being built. The control is the frame beam, by the same convention as the other press rows. Codex audit 2026-12-03 (read-only, LDraw geometry): the first must_stay part was a shock half, not the ground side; reordered so a tyre or sprocket comes first (press rule). Positions checked by the lead. Lead 2026-12-03: shock halves removed from must_stay (they tilt on their pins as the suspension works; FORMAT.md press rule)."
+    }
+  ]
+}

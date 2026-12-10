@@ -1,0 +1,150 @@
+{
+  "set": "8419",
+  "model": "models/omr/8419-1_Dozer.mpd",
+  "title": "Dozer (8419 model B)",
+  "books": {
+    "4505209": "Dozer book (B-model of 8419): page 43 is the function demo",
+    "4505208": "Excavator book (main model, own file)"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "8419-1_Dozer/01",
+      "what": "Turning the rear knob on the roof swings the digger bucket at the back up and down",
+      "kind": "linear actuator",
+      "where": {
+        "book": "4505209",
+        "page": 43,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "6538b.dat",
+        "index": 93,
+        "at": [
+          0.0,
+          -210.0,
+          80.0
+        ],
+        "name": "axle joiner at the top of the rear knob shaft"
+      },
+      "must_move": [
+        {
+          "part": "2950.dat",
+          "index": 108,
+          "at": [
+            0.0,
+            -110.8,
+            193.8
+          ],
+          "name": "rear digger bucket"
+        },
+        {
+          "part": "2825.dat",
+          "index": 113,
+          "at": [
+            -20.0,
+            -122.4,
+            162.4
+          ],
+          "name": "rear digger link beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 0,
+          "at": [
+            -40.0,
+            0.0,
+            0.0
+          ],
+          "name": "track frame beam 13"
+        },
+        {
+          "part": "32525.dat",
+          "index": 253,
+          "at": [
+            0.0,
+            20.0,
+            -240.0
+          ],
+          "name": "front blade beam 11"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-X",
+      "confirmed_by": "checker-X",
+      "notes": "Page 43: the left inset shows the rear digger swinging with a curved arrow, linked to the taller knob axle behind the cab. Traced by position: the knob shaft at x 0, z 80 (axles 94, 96) ends in worm gear 97, which meshes the 24 tooth gear 116 (40 LDU away, z 120) on the rear digger axle in sub-model 24. checker-X: page 43 pairs the taller rear knob axle with the rear digger swing and the shorter front knob axle with the blade; the control joiner at y -210 is the taller one. Worm 97 beside 24T gear 116 at the digger axle was checked in the listing; the last link was position only. (id was 8419/01 until 2026-12-03)"
+    },
+    {
+      "id": "8419-1_Dozer/02",
+      "what": "Turning the front knob raises and lowers the blade at the front",
+      "kind": "linear actuator",
+      "where": {
+        "book": "4505209",
+        "page": 43,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "6538b.dat",
+        "index": 153,
+        "at": [
+          0.0,
+          -170.0,
+          -60.0
+        ],
+        "name": "axle joiner at the top of the front knob shaft"
+      },
+      "must_move": [
+        {
+          "part": "32525.dat",
+          "index": 253,
+          "at": [
+            0.0,
+            20.0,
+            -240.0
+          ],
+          "name": "front blade beam 11"
+        },
+        {
+          "part": "32525.dat",
+          "index": 250,
+          "at": [
+            120.0,
+            0.0,
+            -120.0
+          ],
+          "name": "blade arm beam 11, right"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 0,
+          "at": [
+            -40.0,
+            0.0,
+            0.0
+          ],
+          "name": "track frame beam 13"
+        },
+        {
+          "part": "2950.dat",
+          "index": 108,
+          "at": [
+            0.0,
+            -110.8,
+            193.8
+          ],
+          "name": "rear digger bucket"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-X",
+      "confirmed_by": "checker-X",
+      "notes": "Page 43: the right inset shows the blade at the front with a curved arrow, linked to the second knob axle in front of the first. Traced by position: shaft at x 0, z -60 (axle 152) ends in worm gear 151, which meshes the 8 tooth gear 162 (z -80) in sub-model 31 that carries the lift to the blade arms. The final link to the arms was not followed step by step. checker-X: page 43 pairs the shorter front knob (y -170) with the blade at the front; worm 151 and 8T gear 162 sit at z -60 to -80 by the blade arms. Last link position only. (id was 8419/02 until 2026-12-03)"
+    }
+  ]
+}

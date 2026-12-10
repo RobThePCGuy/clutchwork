@@ -1,0 +1,71 @@
+{
+ "model": "models/omr/42024-1.mpd",
+ "corrections": [
+  {
+   "what": "Technic Pin sits 3.5 LDU off the line of Technic Beam 2 Liftarm, which real parts cannot do, so the two do not join",
+   "parts": [
+    {
+     "part": "3673.dat",
+     "index": 847,
+     "at": [
+      130.0,
+      -99.9,
+      643.4
+     ]
+    }
+   ],
+   "move": [
+    -0.0,
+    0.42,
+    -3.45
+   ],
+   "joins": {
+    "part": "60483.dat",
+    "index": 621,
+    "at": [
+     120.0,
+     -119.3,
+     637.3
+    ]
+   },
+   "found_by": "tools/find_corrections.py",
+   "status": "proposed",
+   "confirmed_by": "",
+   "where": null,
+   "notes": "Left proposed. Could not find the step in books 6079770 or 6088815 (looked at the chassis and cylinder pages, steps 41-59 and 97-102 of the two books); never saw a rendered page showing this pin in the 2-liftarm. In the file the pin belongs to a tilted sub-model (Sub26, posed at about 17 degrees), and the liftarm to Sub14 (posed at about 7 degrees), so the 3.5 LDU gap may be a posing error of the whole sub-model, not of the pin alone."
+  },
+  {
+   "what": "Technic Pin sits 3.5 LDU off the line of Technic Beam 2 Liftarm, which real parts cannot do, so the two do not join",
+   "parts": [
+    {
+     "part": "3673.dat",
+     "index": 848,
+     "at": [
+      -130.0,
+      -99.9,
+      643.4
+     ]
+    }
+   ],
+   "move": [
+    -0.0,
+    0.42,
+    -3.45
+   ],
+   "joins": {
+    "part": "60483.dat",
+    "index": 620,
+    "at": [
+     -120.0,
+     -119.3,
+     637.3
+    ]
+   },
+   "found_by": "tools/find_corrections.py",
+   "status": "proposed",
+   "confirmed_by": "",
+   "where": null,
+   "notes": "Left proposed, same reason as index 847: step not found in the books, nothing confirmed on a page. Mirror of the other pin; both pins carry the identical move, which points at the whole tilted Sub26 being off, not each pin."
+  }
+ ]
+}

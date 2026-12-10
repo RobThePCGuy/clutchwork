@@ -1,0 +1,849 @@
+{
+  "set": "42082-1",
+  "model": "models/omr/42082-1.mpd",
+  "title": "Rough Terrain Crane",
+  "books": {
+    "6245504": "Book 1 of 2 (steps 1 to 663, chassis and engine)",
+    "6245460": "Book 2 of 2 (steps 664 to 1170, superstructure, boom and the function demo pages 322 to 327)"
+  },
+  "not_in_file": "The 'Mobile Pile Driver' B-model books are ignored. The rope and hook cable are drawn as a chain of dummy cylinders, so the hoist rope is not a real rope in the file.",
+  "functions": [
+    {
+      "id": "42082-1/01",
+      "what": "Pushing the crane along turns the wheels, which turn the V8 engine so its pistons pump and the orange fan spins",
+      "kind": "piston engine",
+      "where": {
+        "book": "6245460",
+        "page": 322,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "92912.dat",
+        "index": 2298,
+        "at": [
+          -193.0,
+          -119.0,
+          300.0
+        ],
+        "name": "road tyre on the left of the axle at z=+300"
+      },
+      "must_move": [
+        {
+          "part": "2851.dat",
+          "index": 1249,
+          "at": [
+            -25.2,
+            -257.9,
+            390.0
+          ],
+          "name": "engine piston"
+        },
+        {
+          "part": "2853.dat",
+          "index": 1243,
+          "at": [
+            0.0,
+            -239.0,
+            310.0
+          ],
+          "name": "engine crankshaft"
+        },
+        {
+          "part": "41530.dat",
+          "index": 1300,
+          "at": [
+            0.0,
+            -259.0,
+            520.0
+          ],
+          "name": "orange fan at the back of the engine"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -239.0,
+            0.0
+          ],
+          "name": "chassis frame beam"
+        },
+        {
+          "part": "2850b.dat",
+          "index": 1257,
+          "at": [
+            -52.8,
+            -278.6,
+            430.0
+          ],
+          "name": "engine cylinder head"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-I",
+      "confirmed_by": "checker-I",
+      "notes": "Page 322 first inset shows wheel arrows and the second inset shows the engine with its orange fan; I read the pair as 'rolling the wheels runs the engine'. The page has no caption saying so and I did not trace the drive line axle by axle through the transmission sub-model. Only one of the four tyres is the control; the others are equivalent. | Checked by checker-I: page 322 insets 1 and 2 pair the road wheels with the engine and its orange fan; control tyre, crankshaft, piston and fan match the parts listing by type and place, head and chassis frame stay. I did not trace the drive line axle by axle."
+    },
+    {
+      "id": "42082-1/02",
+      "what": "Turning the small tyre knob at the engine end of the chassis steers the wheels on both axles",
+      "kind": "steering",
+      "where": {
+        "book": "6245460",
+        "page": 322,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "89201.dat",
+        "index": 1184,
+        "at": [
+          0.0,
+          -239.0,
+          610.0
+        ],
+        "name": "small tyre knob at the rear end"
+      },
+      "must_move": [
+        {
+          "part": "92909.dat",
+          "index": 508,
+          "at": [
+            170.0,
+            -119.0,
+            300.0
+          ],
+          "name": "steering hub, axle at z=+300"
+        },
+        {
+          "part": "92909.dat",
+          "index": 715,
+          "at": [
+            170.0,
+            -119.0,
+            -300.0
+          ],
+          "name": "steering hub, axle at z=-300"
+        },
+        {
+          "part": "92912.dat",
+          "index": 2304,
+          "at": [
+            193.0,
+            -119.0,
+            300.0
+          ],
+          "name": "road tyre at z=+300"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -239.0,
+            0.0
+          ],
+          "name": "chassis frame beam"
+        },
+        {
+          "part": "2851.dat",
+          "index": 1249,
+          "at": [
+            -25.2,
+            -257.9,
+            390.0
+          ],
+          "name": "engine piston"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "confirmer-04",
+      "confirmed_by": "final-01",
+      "notes": "confirmer-04 (2026-12-04): Sentence fixed: page 322 inset 1 draws arrows under two wheels at two different axles and the file has a rack at each (575, 753), so \"front wheels\" was wrong. Checked the whole chain: tyre 1184, axle 1170, 12 tooth 1171 to 20 tooth 1167 (40 LDU), shafts to 577 on rack 575, 16 tooth 611 to 432, the x=40 shaft to 379, then 789, 787 to 755 on rack 753. Needs a second reader for the new sentence. | Earlier notes: TRACED (tracer-04): page 322 inset 1's leader line ends at the rear end of the chassis. Tyre 1184 on rim 1183, axle 1170, 12 tooth 1171, 20 tooth 1167 (40 LDU; trace_drive misses it), axle 1165, joiner 1168, axle 1169, joiner 578, axle 576, 12 tooth 577, rack 575 (front/rear axle at z=+380), and on through axles 579-581, 609, gears 611/432, 379/789, 787, 759-754, 12 tooth 755, rack 753 (z=-380). | Earlier notes: UNTRACEABLE: the hand input for steering is not shown on any page I could read. Page 322 inset 1 draws curved arrows below the two front wheels; the book shows no steering knob or wheel being built, and the file has steering racks (87761.dat 575, 753) at both axles with no part I can tie to them (5051 parts, no cab wheel or hand knob is named). reader-W1-11 re-checked page 322 (2026-12-03) and agrees with the earlier readers. Earlier notes: Control left null on purpose. The file has steering racks (87761.dat, indexes 575 and 753) at both axles, so both axles steer, but I could not tell from the pages I read what the hand input is. Candidates: a small wheel with a tyre on a bevel gear at the very back (55982.dat index 1183, rear2 sub-model), or the small steering wheel in the cab (2819.dat index 4657, which sits on the turning superstructure and looks like decoration). I did not find the build step that proves either. | checker-I, left draft: page 322 inset 1 draws curved arrows below the front wheels, which read as wheels rolling (the same as row 01), not as a steering input; I found no steering page. I looked through the chassis build pages of book 6245504 (about steps 321-663) and saw no step that clearly builds a steering wheel or hand knob. Whoever finishes this should search steps 560 to 660 for the part 55982.dat rim with 89201 tyre at the very back (index 1183/1184, z=610) and for a gear train from it to the steering racks 87761.dat (indexes 575, 753). | final-01 (2026-12-04): confirmed. p.322 inset 1 leader goes to the engine end; rim and tyre knob to both racks re-checked (parts positions, trace_drive, 40 LDU meshes)."
+    },
+    {
+      "id": "42082-1/03",
+      "what": "Swinging the cab door open and shut by hand",
+      "kind": "other",
+      "where": {
+        "book": "6245460",
+        "page": 322,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32524.dat",
+        "index": 4701,
+        "at": [
+          229.7,
+          -359.0,
+          -63.7
+        ],
+        "name": "cab door beam"
+      },
+      "must_move": [
+        {
+          "part": "32524.dat",
+          "index": 4709,
+          "at": [
+            229.7,
+            -379.0,
+            -43.7
+          ],
+          "name": "cab door upper beam"
+        },
+        {
+          "part": "11946.dat",
+          "index": 4711,
+          "at": [
+            229.7,
+            -399.0,
+            -3.7
+          ],
+          "name": "cab door panel"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32524.dat",
+          "index": 4597,
+          "at": [
+            120.0,
+            -319.0,
+            -20.0
+          ],
+          "name": "cab floor beam"
+        },
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -239.0,
+            0.0
+          ],
+          "name": "chassis frame beam"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "confirmer-04",
+      "confirmed_by": "",
+      "notes": "confirmer-04 (2026-12-04): HAND MOVED: page 322 inset 3 arrow lies on the cab door (the logo panel of step 1120, page 276). Sentence rewritten; stays draft. | Earlier notes: TRACED (tracer-04): page 322 inset 3 is the cab door swinging by hand: the red panel with the logo in the picture is on the door (book 2 PDF page 276, step 1120). Door sub-model 4701-4716 at x=229.7, hinged on upright axle 4713 with bushes 4714/4715. Hand-swung door, pointed out by an arrow. | Earlier notes: UNTRACEABLE: page 322 inset 3 shows one white arrow across the red cab front and black hose arches; nothing in the picture says what moves, so no part can be named. Not enough to call it a function; if the lead wants a clean count this row can be deleted. reader-W1-11 re-checked page 322 (2026-12-03). Earlier notes: The inset is small. It shows the red cab with its black hose arches and an arrow pointing along it. It could be a hand-moved door or the cab steering wheel. Not enough to name a part, so no control. Whoever confirms should zoom page 322 and the cab build steps 1112 to 1121 (book 2 pages 271 to 277). | checker-I, left draft: page 322 inset 3 shows one white arrow across the front of the cab and hose arches. I cannot tell what moves; no part named."
+    },
+    {
+      "id": "42082-1/04",
+      "what": "With the motor running and the gearbox set to the outrigger position, the four outrigger legs swing out and their feet go down (and back up the other way)",
+      "kind": "linear actuator",
+      "where": {
+        "book": "6245460",
+        "page": 323,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "10095.dat",
+        "index": 2826,
+        "at": [
+          80.0,
+          -419.0,
+          430.0
+        ],
+        "name": "Power Functions large motor output hub, top of the superstructure"
+      },
+      "must_move": [
+        {
+          "part": "32316.dat",
+          "index": 847,
+          "at": [
+            -276.8,
+            -99.8,
+            -500.0
+          ],
+          "name": "outrigger arm beam, rear left"
+        },
+        {
+          "part": "32316.dat",
+          "index": 879,
+          "at": [
+            276.8,
+            -99.8,
+            -500.0
+          ],
+          "name": "outrigger arm beam, rear right"
+        },
+        {
+          "part": "32316.dat",
+          "index": 1014,
+          "at": [
+            276.8,
+            -99.8,
+            500.0
+          ],
+          "name": "outrigger arm beam, front right"
+        },
+        {
+          "part": "3958.dat",
+          "index": 4798,
+          "at": [
+            -305.0,
+            -8.0,
+            -500.0
+          ],
+          "name": "outrigger foot plate, rear left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -239.0,
+            0.0
+          ],
+          "name": "chassis frame beam"
+        },
+        {
+          "part": "18939.dat",
+          "index": 231,
+          "at": [
+            0.0,
+            -259.0,
+            0.0
+          ],
+          "name": "turntable bottom ring"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-I",
+      "confirmed_by": "checker-I",
+      "notes": "Page 323 shows a power switch (1), a selector lever set to the outrigger icon (2) and a second lever up or down for direction (3), with arrows on all four legs. The real drive is the motor, so the control is the motor hub; the checker should try every gear position. Which gearbox position this is: the lower selector on the side panel. The four 4x1x1 linear actuators in the outrigger sub-model (92696.dat, indexes 835, 868, 1002, 1035) probably do the lowering; I used the arm beams because they are sturdier. Sub-model names outriggerarm1 and outriggerarm2 confirm the arm parts, but whether the beams chosen swing or only the leg below them is a guess. | Checked by checker-I: page 323 shows all four legs swinging out with feet down. Arm beams sit in the outriggerarm1/outriggerarm2 sub-models and the foot plate in outriggerplate, so they all travel with a swinging leg. The motor hub is the only drive input in the book (switch, selector lever and direction control are shown, no hand crank), so it stays the control. Selector wording: the lever on the chassis side panel (page 323 inset 3) is the lower one, the lever on the superstructure (inset 2) must also be set to its left position."
+    },
+    {
+      "id": "42082-1/05",
+      "what": "With the motor running and the gearbox set to the boom position, the boom raises and lowers on its two big linear actuators",
+      "kind": "linear actuator",
+      "where": {
+        "book": "6245460",
+        "page": 324,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "10095.dat",
+        "index": 2826,
+        "at": [
+          80.0,
+          -419.0,
+          430.0
+        ],
+        "name": "Power Functions large motor output hub, top of the superstructure"
+      },
+      "must_move": [
+        {
+          "part": "41239.dat",
+          "index": 3851,
+          "at": [
+            0.0,
+            -980.8,
+            -961.4
+          ],
+          "name": "boom beam near the tip"
+        },
+        {
+          "part": "41239.dat",
+          "index": 3878,
+          "at": [
+            0.0,
+            -739.5,
+            -500.6
+          ],
+          "name": "boom beam, middle"
+        },
+        {
+          "part": "62275.dat",
+          "index": 2399,
+          "at": [
+            -40.0,
+            -506.0,
+            -150.1
+          ],
+          "name": "boom lift actuator piston, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -239.0,
+            0.0
+          ],
+          "name": "chassis frame beam"
+        },
+        {
+          "part": "32278.dat",
+          "index": 2584,
+          "at": [
+            80.0,
+            -319.0,
+            -40.0
+          ],
+          "name": "superstructure frame beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-I",
+      "confirmed_by": "checker-I",
+      "notes": "Page 324 shows the boom at three angles with a curved arrow, and the upper selector lever panel (boom raise, N, extend, hook). Control is the motor hub, checker tries every gear position. The boom sub-model is boom.ldr; the two 8x2x2 linear actuators (62271 to 62275 parts, indexes 2396 to 2404) in the slewingtop sub-model do the lifting. | Checked by checker-I: page 324 shows the boom at three angles. Boom beams are in boom.ldr and the piston is one of the two 8x2x2 actuator pistons in slewingtop. The motor hub is the only drive input (no hand crank in the book), so it stays the control. Selector: lever on the superstructure to its right-hand boom position, direction by the up/down slider (inset 3)."
+    },
+    {
+      "id": "42082-1/06",
+      "what": "With the motor running and the gearbox set to the extend position, the boom telescopes out and back in",
+      "kind": "rack",
+      "where": {
+        "book": "6245460",
+        "page": 325,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "10095.dat",
+        "index": 2826,
+        "at": [
+          80.0,
+          -419.0,
+          430.0
+        ],
+        "name": "Power Functions large motor output hub, top of the superstructure"
+      },
+      "must_move": [
+        {
+          "part": "41239.dat",
+          "index": 3985,
+          "at": [
+            -20.0,
+            -1140.2,
+            -1205.3
+          ],
+          "name": "inner boom section beam at the tip end"
+        },
+        {
+          "part": "3743.dat",
+          "index": 4051,
+          "at": [
+            0.0,
+            -1133.2,
+            -1118.6
+          ],
+          "name": "gear rack along the inner boom section"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -239.0,
+            0.0
+          ],
+          "name": "chassis frame beam"
+        },
+        {
+          "part": "40490.dat",
+          "index": 3889,
+          "at": [
+            0.0,
+            -637.4,
+            -305.7
+          ],
+          "name": "outer boom beam near the base"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-I",
+      "confirmed_by": "checker-I",
+      "notes": "Page 325 shows the boom with a double arrow at the tip. The boom3 sub-model carries the gear racks (3743.dat), so I took boom3 as the sliding part and boom as the fixed part; I did not read the boom build pages (book 2 around steps 859 to 1000) to prove which section slides. | Checked by checker-I: page 325 shows the grey tip section sliding out (page 327 shows its toothed rack edge). Beam 3985 and rack 3743 are in sub-model boom3 (dark grey, carries the tip end), the stay beam 3889 is in the red base boom. Motor hub is the only drive input, so it stays the control."
+    },
+    {
+      "id": "42082-1/07",
+      "what": "With the motor running and the gearbox set to the hook position, the load hook winds up and down on its rope",
+      "kind": "winch",
+      "where": {
+        "book": "6245460",
+        "page": 326,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "10095.dat",
+        "index": 2826,
+        "at": [
+          80.0,
+          -419.0,
+          430.0
+        ],
+        "name": "Power Functions large motor output hub, top of the superstructure"
+      },
+      "must_move": [
+        {
+          "part": "32316.dat",
+          "index": 4281,
+          "at": [
+            20.0,
+            -734.1,
+            -1336.3
+          ],
+          "name": "beam of the load hook block"
+        },
+        {
+          "part": "32316.dat",
+          "index": 4293,
+          "at": [
+            -20.0,
+            -814.1,
+            -1336.3
+          ],
+          "name": "upper beam of the load hook block"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -239.0,
+            0.0
+          ],
+          "name": "chassis frame beam"
+        },
+        {
+          "part": "41239.dat",
+          "index": 3878,
+          "at": [
+            0.0,
+            -739.5,
+            -500.6
+          ],
+          "name": "boom beam, middle"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-I",
+      "confirmed_by": "checker-I",
+      "notes": "Page 326 shows the hook with a double arrow. The rope is a chain of dummy cylinders in the file, so Clutchwork likely cannot show the hook travelling; the row is kept because the book shows it. The winch drum itself I did not find among the parts. | Checked by checker-I: page 326 shows the hook running up and down on its rope. Hook beams are in hook.ldr. The winch drum is most likely the custom 4185a part (index 2896, at [-35,-519,220] on axle index 2894); the dummy rope starts right at it. A drum only rotates in place so it is not listed as must_move. Motor hub is the only drive input, so it stays the control."
+    },
+    {
+      "id": "42082-1/08",
+      "what": "With the motor running and the gearbox set to the slewing position, the whole red upper body turns a full circle on the turntable",
+      "kind": "turntable",
+      "where": {
+        "book": "6245460",
+        "page": 327,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "10095.dat",
+        "index": 2826,
+        "at": [
+          80.0,
+          -419.0,
+          430.0
+        ],
+        "name": "Power Functions large motor output hub, top of the superstructure"
+      },
+      "must_move": [
+        {
+          "part": "18938.dat",
+          "index": 232,
+          "at": [
+            0.0,
+            -259.0,
+            0.0
+          ],
+          "name": "turntable top ring"
+        },
+        {
+          "part": "32278.dat",
+          "index": 2584,
+          "at": [
+            80.0,
+            -319.0,
+            -40.0
+          ],
+          "name": "superstructure frame beam"
+        },
+        {
+          "part": "32278.dat",
+          "index": 2592,
+          "at": [
+            -80.0,
+            -319.0,
+            -40.0
+          ],
+          "name": "superstructure frame beam, other side"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "18939.dat",
+          "index": 231,
+          "at": [
+            0.0,
+            -259.0,
+            0.0
+          ],
+          "name": "turntable bottom ring"
+        },
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -239.0,
+            0.0
+          ],
+          "name": "chassis frame beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-I",
+      "confirmed_by": "checker-I",
+      "notes": "Page 327 shows the crane with a 360 degree badge and a curved arrow round the upper body. Control is the motor hub, checker tries every gear position. The third inset on that page shows a different lever panel from the boom pages. I did not read the steps that build the worm and drive down to the turntable. | Checked by checker-I: page 327 shows the 360 degree arrow round the upper body. Turntable top ring and the two superstructure frame beams belong to the turning part, the bottom ring and chassis do not. Motor hub is the only drive input, so it stays the control."
+    },
+    {
+      "id": "42082-1/09",
+      "what": "Moving the red lever on the outrigger side panel away from N picks whether the outriggers go up or down",
+      "kind": "gear shift",
+      "where": {
+        "book": "6245460",
+        "page": 323,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "41669.dat",
+        "index": 2018,
+        "at": [
+          -225.0,
+          -119.0,
+          0.0
+        ],
+        "name": "lower red lever on the side panel, x negative"
+      },
+      "must_move": [
+        {
+          "part": "6641.dat",
+          "index": 193,
+          "at": [
+            -40.0,
+            -99.0,
+            0.0
+          ],
+          "name": "changeover catch on that lever"
+        },
+        {
+          "part": "18947.dat",
+          "index": 44,
+          "at": [
+            -40.0,
+            -159.0,
+            0.0
+          ],
+          "name": "lower gearbox driving ring"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -239.0,
+            0.0
+          ],
+          "name": "chassis frame beam"
+        },
+        {
+          "part": "41669.dat",
+          "index": 1892,
+          "at": [
+            220.0,
+            -119.0,
+            0.0
+          ],
+          "name": "the other side lever"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "confirmer-04",
+      "confirmed_by": "final-01",
+      "notes": "confirmer-04 (2026-12-04): Sentence fixed: page 323 inset 3 icons are outrigger up, N, outrigger down, so this lever picks the outrigger direction; it does not choose between functions. Chain 2018, 2017, 204, 202, 192, 191 to catch 193 checked. Side checked: engine at z+, the outrigger panel is seen with the engine to picture left (x negative); the mirror lever 1892 (x positive) matches the turntable panel of step 557 and page 327 inset 3. No row exists for that slewing lever. Needs a second reader for the new sentence. | Earlier notes: TRACED (tracer-04): lever 2018, axle 2017, joiner 204, axle 202, joiner 192, axle 191, catch 193, driving ring 44. The x-negative side was chosen because page 322/323 views the ladder side with the engine end (z+) to picture left, which puts the viewer on x negative. CONFIRMER PLEASE CHECK that side: the mirror lever is 1892 with catch 182 and ring 45. | Earlier notes: UNTRACEABLE: the lower red selector lever (page 323 inset 3, N in the middle with arrows up and down) is a lever on the chassis side panel, but the file has two changeover catches (6641.dat 182 and 193, both at z=0) and no part I can tie to a hand lever; the catch that this lever moves was not proven. reader-W1-11 searched the 5051-part listing for a lever and found none named as one. Earlier notes: Page 323 insets 2 and 3 show the lever tilting to its icons. The chassis gearbox has two changeover catches (6641.dat, indexes 182 at x=+40 and 193 at x=-40, both at z=0); I could not tell which one this lever moves, or whether it moves both. The red lever on the side panel is built in book 1 around step 557 (page 302); I did not map it to a part. Control null. | checker-I, left draft: from pages 322, 323 and 327 the lower red lever sits on the chassis side panel under the ladder (built about step 557, page 302), and it swings both ways (up/N/down, and a different icon set on page 327). I could not name its part in the listing, and the two changeover catches (6641.dat) are not proven to be the ones it moves. | final-01 (2026-12-04): confirmed. p.323 inset 3 icons; lever 2018 axle chain to catch 193 checked with trace_drive; x negative side agrees with the ladder and lever layout in the side views."
+    },
+    {
+      "id": "42082-1/10",
+      "what": "Moving the upper red lever on the superstructure switches the gearbox between the chassis functions (outriggers, turntable) and the boom functions (raise, extend, hook)",
+      "kind": "gear shift",
+      "where": {
+        "book": "6245460",
+        "page": 324,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "16646.dat",
+        "index": 4469,
+        "at": [
+          120.0,
+          -539.0,
+          320.0
+        ],
+        "name": "upper red selector lever on top of the superstructure"
+      },
+      "must_move": [
+        {
+          "part": "6641.dat",
+          "index": 2552,
+          "at": [
+            140.0,
+            -419.0,
+            320.0
+          ],
+          "name": "changeover catch on that lever"
+        },
+        {
+          "part": "18947.dat",
+          "index": 2513,
+          "at": [
+            80.0,
+            -419.0,
+            320.0
+          ],
+          "name": "driving ring it shifts"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -239.0,
+            0.0
+          ],
+          "name": "chassis frame beam"
+        },
+        {
+          "part": "11214.dat",
+          "index": 2756,
+          "at": [
+            0.0,
+            -535.0,
+            320.0
+          ],
+          "name": "red direction slider"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "confirmer-04",
+      "confirmed_by": "final-01",
+      "notes": "confirmer-04 (2026-12-04): Sentence fixed: the lever has three places (left, N, right). Pages 323 and 327 swing it left for outriggers and slewing; pages 324 to 326 swing it right for boom raise, extend and hook. Chain 4469, 4468, 2551, 2549 to catch 2552 checked, driving ring 2513 beside it. Needs a second reader for the new sentence. | Earlier notes: TRACED (tracer-04): page 323 inset 2. Red lever 4469, axle 4468, joiner 2551, axle 2549 (upright), changeover catch 2552, driving ring 2513. Matched to the picture by colour and by being the only flat lever on an upright axle. | Earlier notes: UNTRACEABLE: the upper selector lever (page 323 inset 2, icons for boom lift, boom extend and hook) is a hand lever on the superstructure. The file has changeover catches 6641.dat 2552 and 2755 plus three driving rings in slewingtop5, and no part I can tie to the lever. reader-W1-11 could not prove which catch it moves. Earlier notes: Pages 324 to 326 insets 2 and 3 show the lever and its panel. The superstructure has changeover catches 6641.dat at index 2552 [140, -419, 320] and index 2755 [0, -519, 320], and three driving rings in slewingtop5 (indexes 2745 to 2747), but I could not tell which catch the lever moves. Control null. | checker-I, left draft: the upper lever (inset 2 on pages 323 to 327) swings left for the chassis functions and right for the boom functions. I could not name its part. Row 12 holds the separate up/down slider. | final-01 (2026-12-04): confirmed. p.323, 324 and 327 inset 2; lever 4469 axle chain to catch 2552 checked with trace_drive."
+    },
+    {
+      "id": "42082-1/11",
+      "what": "Sliding the battery box switch turns the motor power on (a green light shows in every demo page, inset 1)",
+      "kind": "other",
+      "where": {
+        "book": "6245460",
+        "page": 323,
+        "step": null
+      },
+      "action": "press",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-I",
+      "confirmed_by": "",
+      "notes": "MOTOR ONLY: the slide switch on the battery box (page 323 inset 1, green light) only switches the motor power; the file has 920.dat Battery Box Switch (index 2863) but moving it moves nothing else, so no part can be named as must_move. Kept so the function is counted. Earlier notes: Electrical, not a mechanism. The slider is 920.dat 'Battery Box Switch' at index 2863 [-78, -509, 540] in the file, but moving it moves nothing else, so there is no must_move part. Row kept so the function is counted, control null. | checker-I, left draft: electrical, no mechanism; kept uncertified so it is never scored."
+    },
+    {
+      "id": "42082-1/12",
+      "what": "Moving the red slider on the superstructure up or down picks the direction of the boom raise, boom extend and hook functions",
+      "kind": "gear shift",
+      "where": {
+        "book": "6245460",
+        "page": 325,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "11214.dat",
+        "index": 2756,
+        "at": [
+          0.0,
+          -535.0,
+          320.0
+        ],
+        "name": "red slider knob on the superstructure"
+      },
+      "must_move": [
+        {
+          "part": "6641.dat",
+          "index": 2755,
+          "at": [
+            0.0,
+            -519.0,
+            320.0
+          ],
+          "name": "changeover catch under the knob"
+        },
+        {
+          "part": "18947.dat",
+          "index": 2746,
+          "at": [
+            0.0,
+            -459.0,
+            320.0
+          ],
+          "name": "driving ring it shifts"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -239.0,
+            0.0
+          ],
+          "name": "chassis frame beam"
+        },
+        {
+          "part": "16646.dat",
+          "index": 4469,
+          "at": [
+            120.0,
+            -539.0,
+            320.0
+          ],
+          "name": "upper selector lever"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-04",
+      "confirmed_by": "confirmer-04",
+      "notes": "confirmer-04 (2026-12-04): page 325 inset 3 matches: pin 2756 sits in the cross hole of catch 2755 on axle 2753 (along x), 60 LDU over driving ring 2746, whose axis runs along z; the tiles at z 280 and 360 are the two icon rows. | Earlier notes: TRACED (tracer-04): page 325 inset 3. Red pin 2756 stands on changeover catch 2755, which rocks on axle 2753 (along x) and sits over driving ring 2746. Matched by colour and shape. Rings 2745/2747 are alongside; whether they move too was not traced. | Earlier notes: UNTRACEABLE: the red slider on the superstructure (page 325 inset 3, two rows of icons) sets the direction of boom raise, boom extend and hook. No part in the listing can be tied to the slider with confidence. reader-W1-11 checked the page, could not name the part. Earlier notes: Pages 324 to 326 inset 3 show a red knob in a frame with a double arrow and two rows of icons (top row raise/out/hook, bottom row the opposite). Not in the first draft. I could not name the slider's part in the listing, so control is null."
+    }
+  ]
+}

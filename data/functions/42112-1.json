@@ -1,0 +1,299 @@
+{
+  "set": "42112-1",
+  "model": "models/omr/42112-1.mpd",
+  "title": "Concrete Mixer Truck",
+  "books": {
+    "6356979": "Book 1 of 2 (chassis, steps 1 to 194), no function pages",
+    "6356981": "Book 2 of 2, demo pages 88 and 89"
+  },
+  "not_in_file": "Not checked: whether the concrete bricks inside the drum are in the file.",
+  "functions": [
+    {
+      "id": "42112-1/01",
+      "what": "Turning the steering wheel in the cab steers the front four wheels",
+      "kind": "steering",
+      "where": {
+        "book": "6356981",
+        "page": 88,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "2819.dat",
+        "index": 809,
+        "at": [
+          80.0,
+          -192.1,
+          -364.9
+        ],
+        "name": "small steering wheel on the cab roof"
+      },
+      "must_move": [
+        {
+          "part": "87761.dat",
+          "index": 94,
+          "at": [
+            20.0,
+            -20.0,
+            -156.0
+          ],
+          "name": "steering rack, first front axle"
+        },
+        {
+          "part": "87761.dat",
+          "index": 104,
+          "at": [
+            20.0,
+            -20.0,
+            -336.0
+          ],
+          "name": "steering rack, second front axle"
+        },
+        {
+          "part": "56145.dat",
+          "index": 692,
+          "at": [
+            -110.0,
+            0.0,
+            -76.0
+          ],
+          "name": "front left wheel rim, first axle"
+        },
+        {
+          "part": "56145.dat",
+          "index": 700,
+          "at": [
+            160.0,
+            0.0,
+            -76.0
+          ],
+          "name": "front right wheel rim, first axle"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 19,
+          "at": [
+            0.0,
+            0.0,
+            -16.0
+          ],
+          "name": "chassis beam"
+        },
+        {
+          "part": "56145.dat",
+          "index": 688,
+          "at": [
+            -100.0,
+            0.0,
+            364.0
+          ],
+          "name": "rear left wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-P",
+      "confirmed_by": "checker-P",
+      "notes": "Page 88 top left picture: a turn arrow round the cab and the front wheels swinging out. Two steering racks (steerrack sub-model, z=-156 and -336) serve the two front axles. The shafts from the wheel to the racks were not followed step by step. Checker-P: Page 88 top-left picture: turn arrow on the small round steering wheel on top of the cab (it is at y -192, roof height) and arrows on the front wheels. Racks 94 and 104 sit by the two front axles; rims 692 and 700 are on the second axle."
+    },
+    {
+      "id": "42112-1/02",
+      "what": "With the side lever pushed one way, driving the truck turns the mixer drum one way (mixing)",
+      "kind": "gear shift",
+      "where": {
+        "book": "6356981",
+        "page": 89,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "56145.dat",
+        "index": 688,
+        "at": [
+          -100.0,
+          0.0,
+          364.0
+        ],
+        "name": "rear left wheel rim"
+      },
+      "must_move": [
+        {
+          "part": "18938.dat",
+          "index": 448,
+          "at": [
+            20.0,
+            -181.6,
+            -44.8
+          ],
+          "name": "mixer drum turntable, top"
+        },
+        {
+          "part": "32498.dat",
+          "index": 436,
+          "at": [
+            20.0,
+            -66.4,
+            -11.2
+          ],
+          "name": "36 tooth double bevel gear under the drum"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "2819.dat",
+          "index": 809,
+          "at": [
+            80.0,
+            -192.1,
+            -364.9
+          ],
+          "name": "steering wheel"
+        },
+        {
+          "part": "41239.dat",
+          "index": 19,
+          "at": [
+            0.0,
+            0.0,
+            -16.0
+          ],
+          "name": "chassis beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-P",
+      "confirmed_by": "checker-P",
+      "notes": "Page 89 top right picture: arrow along the road, drum arrow clockwise, inset shows the lever moved right. The driving ring 354 in the gearshift sub-model picks the direction (the checker tries both positions). Drive path from the rear axle to the turntable was not traced step by step. Drum itself is a turntable plus a large shell, only the turntable is in the listing as a named part. Checker-P: Page 89 top-right picture: lever pushed one way, truck driving, drum turning. Wheel to drum drive not traced gear by gear."
+    },
+    {
+      "id": "42112-1/03",
+      "what": "With the side lever pushed the other way, the drum turns the opposite way (emptying the concrete)",
+      "kind": "gear shift",
+      "where": {
+        "book": "6356981",
+        "page": 89,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "56145.dat",
+        "index": 688,
+        "at": [
+          -100.0,
+          0.0,
+          364.0
+        ],
+        "name": "rear left wheel rim"
+      },
+      "must_move": [
+        {
+          "part": "18938.dat",
+          "index": 448,
+          "at": [
+            20.0,
+            -181.6,
+            -44.8
+          ],
+          "name": "mixer drum turntable, top"
+        },
+        {
+          "part": "32498.dat",
+          "index": 436,
+          "at": [
+            20.0,
+            -66.4,
+            -11.2
+          ],
+          "name": "36 tooth double bevel gear under the drum"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "2819.dat",
+          "index": 809,
+          "at": [
+            80.0,
+            -192.1,
+            -364.9
+          ],
+          "name": "steering wheel"
+        },
+        {
+          "part": "41239.dat",
+          "index": 19,
+          "at": [
+            0.0,
+            0.0,
+            -16.0
+          ],
+          "name": "chassis beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-P",
+      "confirmed_by": "checker-P",
+      "notes": "Page 89 bottom right picture: lever inset moved left, drum arrow reversed, concrete falling out. Same parts as the row before; the checker tries both gear positions. Draft. Checker-P: Page 89 bottom-right picture: lever pushed the other way, drum turns the other way. Wheel to drum drive not traced gear by gear."
+    },
+    {
+      "id": "42112-1/04",
+      "what": "Swinging the chute at the back down by hand lets the concrete pour out",
+      "kind": "linkage",
+      "where": {
+        "book": "6356981",
+        "page": 88,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [
+        {
+          "part": "32525.dat",
+          "index": 563,
+          "at": [
+            2.7,
+            -107.1,
+            527.6
+          ],
+          "name": "chute beam"
+        },
+        {
+          "part": "32525.dat",
+          "index": 567,
+          "at": [
+            37.3,
+            -107.1,
+            527.6
+          ],
+          "name": "chute beam, other side"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 19,
+          "at": [
+            0.0,
+            0.0,
+            -16.0
+          ],
+          "name": "chassis beam"
+        },
+        {
+          "part": "2819.dat",
+          "index": 809,
+          "at": [
+            80.0,
+            -192.1,
+            -364.9
+          ],
+          "name": "steering wheel"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "confirmer-05",
+      "confirmed_by": "",
+      "notes": "HAND MOVED: confirmer-05 (2026-12-04): page 88 shows the chute swung down with an arrow, so the function is real. The circled part on page 88 leads to the drive selector pictures on page 89, not to a chute control. Sentence rewritten without the knob. The side crank with the ring arrow (page 89 lower right) turns toward the drum and may deserve its own row. | Earlier notes: as worded. The side crank does not lower the chute: crank 1319 on axle 1317 runs through joiner 348, gears 347 and 344 into the gearshift and on toward the drum (axle 341, gears 342, 352, then 361, 390, axle 389). The chute sub-model has no drive; page 88 shows it swung down by hand. The side crank looks like a hand drive for the drum, which may deserve its own row. (tracer-05, 2026-12-04) | Earlier notes: UNTRACEABLE: re-read by reader-W1-09. Page 88 bottom left shows the chute folding down; page 89 lower right shows a ring arrow on a red knob on the side of the frame between the front axles. The chute sub-model is indexes 555 to 580 (beams 563 and 567 are its long arms) and the knob is not identifiable among the frame parts without the build steps in book 6356979, so no control is named. (Earlier notes: Page 88 centre bottom pictures: the chute folds down with an arrow, and the big picture marks a knob at the side of the truck with a circle and leader line to the page 89 picture (turn arrow). I could not pick which part in the listing is that knob. Chute parts come from the chute sub-model. Control null. Checker-P: Not filled. Pages 88 and 89 show the chute folding down (page 88 bottom-left) and a circled turn knob at the side of the frame, but I could not pick the knob among the frame parts.)"
+    }
+  ]
+}

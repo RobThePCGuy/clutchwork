@@ -1,0 +1,162 @@
+{
+  "set": "42023-1",
+  "model": "models/omr/42023-1_Wheel-Loader.mpd",
+  "title": "Wheel Loader (model 1 of 3 in set 42023)",
+  "books": {
+    "6079643": "Wheel Loader book (60 pages)",
+    "6079641": "Dump Truck book (76 pages)",
+    "6099637": "Excavator book (60 pages)",
+    "42023_X_42023 Scraper": "Scraper B-model book (no file for it in this task)"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "42023-1_Wheel-Loader/01",
+      "what": "Turning the lower black knob behind the cab raises and lowers the lift arms and bucket",
+      "kind": "gear train",
+      "where": {
+        "book": "6079643",
+        "page": 59,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 109,
+        "at": [
+          40.0,
+          -132.0,
+          -40.0
+        ],
+        "name": "black 12 tooth double bevel knob, the lower of the two knobs on the cab"
+      },
+      "must_move": [
+        {
+          "part": "40490.dat",
+          "index": 187,
+          "at": [
+            20.0,
+            -100.0,
+            -360.0
+          ],
+          "name": "lift arm beam 9 (yellow)"
+        },
+        {
+          "part": "99773.dat",
+          "index": 193,
+          "at": [
+            35.0,
+            -100.0,
+            -400.0
+          ],
+          "name": "lift arm triangle beam (yellow)"
+        },
+        {
+          "part": "2951.dat",
+          "index": 86,
+          "at": [
+            40.0,
+            -100.0,
+            -440.0
+          ],
+          "name": "bucket"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32009.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "rear chassis beam (yellow)"
+        },
+        {
+          "part": "56145.dat",
+          "index": 82,
+          "at": [
+            -50.0,
+            0.0,
+            -100.0
+          ],
+          "name": "rear wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-B",
+      "confirmed_by": "checker-B",
+      "notes": "Completed and checked by checker-B. Gear path: knob 109 on vertical axle 5.5 (112) to bevel 108 (y=-40) meshing the 12 tooth bevel 118 on the long shaft along z, to worm gear 120 (z=-280) under the 24 tooth gear 177 on the lift arm pivot axle (176). The book shows a universal joint in this shaft at the middle hinge (page 36 step 8). Demo page 59 shows the up arrow on the arms. The upper black knob (98) is the steering control instead. (id was 42023-1/01 until 2026-12-03)"
+    },
+    {
+      "id": "42023-1_Wheel-Loader/02",
+      "what": "Turning the upper black knob on top of the cab steers the loader by bending it at the middle hinge",
+      "kind": "steering",
+      "where": {
+        "book": "6079643",
+        "page": 59,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 98,
+        "at": [
+          40.0,
+          -200.0,
+          -140.0
+        ],
+        "name": "black 12 tooth double bevel knob, the higher of the two knobs on the cab"
+      },
+      "must_move": [
+        {
+          "part": "56145.dat",
+          "index": 75,
+          "at": [
+            -50.0,
+            0.0,
+            -300.0
+          ],
+          "name": "front wheel rim, left"
+        },
+        {
+          "part": "56145.dat",
+          "index": 80,
+          "at": [
+            130.0,
+            0.0,
+            -300.0
+          ],
+          "name": "front wheel rim, right"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32009.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "rear chassis beam (yellow)"
+        },
+        {
+          "part": "56145.dat",
+          "index": 82,
+          "at": [
+            -50.0,
+            0.0,
+            -100.0
+          ],
+          "name": "rear wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-B",
+      "confirmed_by": "checker-B",
+      "notes": "Completed and checked by checker-B. Demo page 59 shows a big curved arrow at the bottom left. The loader is hinged in the middle: knob 98 on vertical axle (97, 99) turns the 8 tooth gear 94, which drives idler 8 tooth 102, which meshes the 24 tooth gear 106 sitting on the hinge axis (x=40, z=-200, between cross blocks 107 and 165), so the front half swings against the rear half. The front wheel pair (z=-300) swings and the rear pair (z=-100) stays. The drafter wrote that the file has no steering parts; the hinge gears are those. (id was 42023-1/02 until 2026-12-03)"
+    }
+  ]
+}

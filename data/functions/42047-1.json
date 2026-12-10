@@ -1,0 +1,80 @@
+{
+  "set": "42047-1",
+  "model": "models/omr/42047-1.mpd",
+  "title": "Police Interceptor",
+  "books": {
+    "6143811": "Police Interceptor, the only book for this model (the B model has its own book, 42047_X_Extreme Police Racer)"
+  },
+  "not_in_file": "The pull-back motor's internal spring and gears are modelled as three part shapes, not as working gears.",
+  "functions": [
+    {
+      "id": "42047-1/01",
+      "what": "Pushing the car backwards by hand winds up the pull-back motor, and letting go makes the car drive forwards on its own",
+      "kind": "gear train",
+      "where": {
+        "book": "6143811",
+        "page": 5,
+        "step": 5
+      },
+      "action": "turn",
+      "control": {
+        "part": "44309.dat",
+        "index": 178,
+        "at": [
+          110.0,
+          -54.0,
+          101.0
+        ],
+        "name": "tyre on the rear axle, right side"
+      },
+      "must_move": [
+        {
+          "part": "3708.dat",
+          "index": 172,
+          "at": [
+            20.0,
+            -54.0,
+            101.0
+          ],
+          "name": "rear axle that the pull-back motor turns"
+        },
+        {
+          "part": "44309.dat",
+          "index": 182,
+          "at": [
+            -70.0,
+            -54.0,
+            101.0
+          ],
+          "name": "tyre on the rear axle, left side"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 108,
+          "at": [
+            80.0,
+            -145.5,
+            11.4
+          ],
+          "name": "15 long beam of the body side"
+        },
+        {
+          "part": "32316.dat",
+          "index": 129,
+          "at": [
+            20.0,
+            -141.6,
+            172.6
+          ],
+          "name": "5 long beam at the back of the body"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-E",
+      "confirmed_by": "reader-W3-05",
+      "notes": "No demo page and no arrows anywhere in the book. Evidence is the step that places the pull-back motor (page 5, step 5, with the motor at the rear of the chassis) and step 48 on page 45 where the wheels go on. I assumed the pull-back motor drives the rear axle (z=+101) because the motor sits at z=+116 next to it; the book does not say which axle it drives, so the front axle (index 171) is not listed. checker-E: left draft. In the LDraw part the motor axle hole is at the motor origin (y=-67.5, z=115.7), 20 LDU away from the rear axle at y=-54, z=101, so which axle the motor turns is not confirmed. A pull-back motor cannot be wound in a geometry engine; keep the row. The book names no other function: no steering, no moving hood. reader-W1-07 left this draft: viewed page 5 (step 5 fits the pull-back motor at the rear with a short axle into its side; no arrow, no demo). In the file the motor parts (15, 16, 17) sit at (20,-67.5,115.7) and the only part within 45 LDU of them is rear axle 172 at (20,-54,101), 20 LDU away, with no gear or axle joining the two, so the file does not show which axle the motor drives. The function is real (the car is a pull-back car) but the control is not proven; keep the row. reader-W2-05 left draft: second read agrees. Motor axle bush ports (x -10 and 50 at y -67.5, z 115.7) and rear axle 172 (y -54, z 101) are not on one line, and no gear joins them, so the file does not show the motor turning the axle; page 5 and the rest of the book show no arrow. | reader-W3-05 (2026-12-04): The control is the rear tyre and what must move is the plain rear axle with the other tyre, which holds. Page 5 step 5 fits the pull-back motor; page 44 step 47 shows the rear axle passing through the motor's drive end. The file places the motor's axle bush one stud off axle 172, so the file itself does not join motor and axle. No demo."
+    }
+  ]
+}

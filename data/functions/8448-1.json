@@ -1,0 +1,367 @@
+{
+  "set": "8448-1",
+  "model": "models/omr/8448-1.mpd",
+  "title": "Super Street Sensation (Convertible)",
+  "books": {
+    "4129313": "Book 1 of 2: the chassis (every 8448 model is built on it)",
+    "4129312": "Book 2 of 2, Convertible pages 4 to 77"
+  },
+  "not_in_file": "The 8448-1 file is the Convertible. The Power Functions motor shown on book 2 page 208 is a separate add-on set and is not in any file.",
+  "functions": [
+    {
+      "id": "8448-1/01",
+      "what": "Turning the steering wheel steers the two front wheels",
+      "kind": "steering",
+      "where": {
+        "book": "4129313",
+        "page": 70,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "2741.dat",
+        "index": 440,
+        "at": [
+          120.0,
+          -160.6,
+          -22.3
+        ],
+        "name": "steering wheel"
+      },
+      "must_move": [
+        {
+          "part": "32185.dat",
+          "index": 347,
+          "at": [
+            0.0,
+            -20.0,
+            -310.0
+          ],
+          "name": "steering rack"
+        },
+        {
+          "part": "32186.dat",
+          "index": 367,
+          "at": [
+            230.0,
+            -30.0,
+            -350.0
+          ],
+          "name": "front steering arm, right"
+        },
+        {
+          "part": "32186.dat",
+          "index": 384,
+          "at": [
+            -230.0,
+            -30.0,
+            -350.0
+          ],
+          "name": "front steering arm, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "3703.dat",
+          "index": 0,
+          "at": [
+            -70.0,
+            0.0,
+            260.0
+          ],
+          "name": "chassis beam, rear left"
+        },
+        {
+          "part": "6573.dat",
+          "index": 236,
+          "at": [
+            0.0,
+            -30.0,
+            370.0
+          ],
+          "name": "rear differential"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-Y",
+      "confirmed_by": "checker-Y",
+      "notes": "Page 70 demo: arrows show the wheel turning and both front wheels swinging. Traced through book 1: the wheel and its universal-joint shaft are built p60 step 13, the 8 tooth gears meet the rack (p62 step 14), steering links go to the front hubs (p63 step 15). Rack (z -310) and the arms (z -350) sit in the front axle area in the listing."
+    },
+    {
+      "id": "8448-1/02",
+      "what": "Pushing the car along turns the wheels, which runs the engine: the pistons pump and the yellow fan spins",
+      "kind": "piston engine",
+      "where": {
+        "book": "4129313",
+        "page": 98,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32196.dat",
+        "index": 482,
+        "at": [
+          242.0,
+          -30.0,
+          370.0
+        ],
+        "name": "rear right tyre"
+      },
+      "must_move": [
+        {
+          "part": "2851.dat",
+          "index": 598,
+          "at": [
+            44.6,
+            -110.1,
+            -271.0
+          ],
+          "name": "engine piston"
+        },
+        {
+          "part": "2851.dat",
+          "index": 599,
+          "at": [
+            28.5,
+            -101.0,
+            -311.0
+          ],
+          "name": "engine piston, next cylinder"
+        },
+        {
+          "part": "32125.dat",
+          "index": 696,
+          "at": [
+            0.0,
+            -90.0,
+            -469.0
+          ],
+          "name": "yellow 3 blade fan rotor"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "3703.dat",
+          "index": 0,
+          "at": [
+            -70.0,
+            0.0,
+            260.0
+          ],
+          "name": "chassis beam, rear left"
+        },
+        {
+          "part": "32185.dat",
+          "index": 347,
+          "at": [
+            0.0,
+            -20.0,
+            -310.0
+          ],
+          "name": "steering rack"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-Y",
+      "confirmed_by": "checker-Y",
+      "notes": "Page 98 demo: red arrows on the pistons and curved arrows on the drive gear and the yellow rotor. Engine built p86 to 93 (crankshaft p87 step 4, pistons p88 to 90, rotor p94 step 15); the drive reaches the wheels through the gearbox (p72 to 83) and the rear differential (p32 step 9). The gearbox has a two position shift (6631 gate); the checker tries every position."
+    },
+    {
+      "id": "8448-1/03",
+      "what": "Turning one rear wheel is shared across the rear axle by the differential, so the two rear wheels can turn at different speeds in a corner",
+      "kind": "differential",
+      "where": {
+        "book": "4129313",
+        "page": 48,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32196.dat",
+        "index": 482,
+        "at": [
+          242.0,
+          -30.0,
+          370.0
+        ],
+        "name": "rear right tyre"
+      },
+      "must_move": [
+        {
+          "part": "6573.dat",
+          "index": 236,
+          "at": [
+            0.0,
+            -30.0,
+            370.0
+          ],
+          "name": "rear differential"
+        },
+        {
+          "part": "3705.dat",
+          "index": 238,
+          "at": [
+            -40.0,
+            -30.0,
+            370.0
+          ],
+          "name": "rear half axle, left, beside the differential"
+        },
+        {
+          "part": "3705.dat",
+          "index": 240,
+          "at": [
+            40.0,
+            -30.0,
+            370.0
+          ],
+          "name": "rear half axle, right, beside the differential"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "3703.dat",
+          "index": 0,
+          "at": [
+            -70.0,
+            0.0,
+            260.0
+          ],
+          "name": "chassis beam, rear left"
+        },
+        {
+          "part": "2741.dat",
+          "index": 440,
+          "at": [
+            120.0,
+            -160.6,
+            -22.3
+          ],
+          "name": "steering wheel"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-Y",
+      "confirmed_by": "checker-Y",
+      "notes": "Page 48 demo: the rear axle with the differential, one picture of the car turning and one going straight. Differential built p32 step 9 (box 2). Only the differential is listed as must_move because the other rear wheel's motion depends on how much the engine resists; whoever confirms can add it after a live look. checker-Y added both inner half axles (3705 at x -40 and +40): they turn with the differential on either side whichever wheel is pushed."
+    },
+    {
+      "id": "8448-1/04",
+      "what": "A gear shift lever slides to change the gearbox between its two positions",
+      "kind": "gear shift",
+      "where": {
+        "book": "4129313",
+        "page": 84,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "6587.dat",
+        "index": 580,
+        "at": [
+          0.0,
+          -109.0,
+          0.0
+        ],
+        "name": "gear shift lever (upright axle with stud)"
+      },
+      "must_move": [
+        {
+          "part": "6641.dat",
+          "index": 579,
+          "at": [
+            0.0,
+            -90.0,
+            0.0
+          ],
+          "name": "transmission changeover catch the lever carries"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "3703.dat",
+          "index": 0,
+          "at": [
+            -70.0,
+            0.0,
+            260.0
+          ],
+          "name": "chassis beam, rear left"
+        },
+        {
+          "part": "6631.dat",
+          "index": 566,
+          "at": [
+            30.0,
+            -88.0,
+            0.0
+          ],
+          "name": "gear shift gate plate"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-Y",
+      "confirmed_by": "checker-Y",
+      "notes": "Page 84 demo: red arrows show a lever sliding back and forth on the blue gearbox casing. The lever is a push or slide, not a turn, and the shift lever part could not be told apart from the other pins and axles around the two position gates (6631) in the listing, so no control is named. Left with empty move lists on purpose. checker-Y: lever found. Book 1 p83 step 26 fits an axle with stud and a changeover catch (6641) into the 6631 gates; p84 shows that upright stalk sliding. The action is a slide, which the format has no word for, so 'turn' is a stand-in."
+    },
+    {
+      "id": "8448-1/05",
+      "what": "Turning the shaft along the frame carries drive from one end of the chassis to the other through bevel gears",
+      "kind": "gear train",
+      "where": {
+        "book": "4129313",
+        "page": 26,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "3737.dat",
+        "index": 100,
+        "at": [
+          10.0,
+          10.0,
+          120.0
+        ],
+        "name": "drive shaft along the frame (10 long axle)"
+      },
+      "must_move": [
+        {
+          "part": "32198.dat",
+          "index": 25,
+          "at": [
+            10.0,
+            10.0,
+            313.0
+          ],
+          "name": "bevel gear at the rear end of the shaft"
+        },
+        {
+          "part": "3648b.dat",
+          "index": 104,
+          "at": [
+            10.0,
+            10.0,
+            50.0
+          ],
+          "name": "24 tooth gear on the shaft near the front end"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "3703.dat",
+          "index": 0,
+          "at": [
+            -70.0,
+            0.0,
+            260.0
+          ],
+          "name": "chassis beam, rear left"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W1-04",
+      "confirmed_by": "reader-W2-01",
+      "notes": "first drafted by drafter-Y, traced by reader-W1-04. Traced in box 1: the 10 long axle (index 100, z 20 to 220) carries the 24 tooth gear (104) at the front end, an axle joiner (28) at z 220 joins it to a 5.5 long axle (23) that carries the 20 tooth bevel gear (25) at the rear end; that bevel meshes the 20 tooth bevel (33) on the cross axle at z 340 (box 1 steps 7 and 15, same positions in all five 8448 files). Matches page 26 (gear cluster at one end, bevel pair at the other). Not yet confirmed by a second reader. Page 26 demo (end of box 1): an axle with a gear at each end and curved arrows at both ends. The same long shaft is part of the driveline row above, so this row has no separate control; left null rather than guess which of the two end gears the picture means. reader-W2-01 confirmed: page 26 of book 4129313 shows the shaft with a gear cluster at one end, a bevel pair at the other, and curved arrows on the shaft and the end gear. Chain checked in book 1: p17 step 15 puts the 10 long axle with an axle joiner joining it to a shorter axle (listing: joiner 28 at z 220 spans the 10 long axle end and the 5.5 axle start), 24 tooth gear at the front end; p7 step 7 builds the axle ending in a bevel gear at the rear. Listing positions match. Not confirmed by the drafter."
+    }
+  ]
+}

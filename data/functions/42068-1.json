@@ -1,0 +1,321 @@
+{
+  "set": "42068-1",
+  "model": "models/omr/42068-1.mpd",
+  "title": "Airport Rescue Vehicle",
+  "books": {"6245299": "Airport Rescue Vehicle, the only model book in the folder"},
+  "not_in_file": "No Power Functions parts (motor, battery box, lights) are in the file, as the book itself says they are an extra kit.",
+  "functions": [
+    {
+      "id": "42068-1/01",
+      "what": "Turning the tan gear on the roof steers the truck: front wheels turn up to 20 degrees and the rear wheels up to 12",
+      "kind": "steering",
+      "where": {
+        "book": "6245299",
+        "page": 184,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "18575.dat",
+        "index": 783,
+        "at": [
+          0.0,
+          -353.0,
+          220.0
+        ],
+        "name": "tan 20 tooth bevel gear on the roof"
+      },
+      "must_move": [
+        {
+          "part": "87083.dat",
+          "index": 135,
+          "at": [
+            -110.0,
+            -73.0,
+            -360.0
+          ],
+          "name": "front axle end, left"
+        },
+        {
+          "part": "87083.dat",
+          "index": 138,
+          "at": [
+            110.0,
+            -73.0,
+            -360.0
+          ],
+          "name": "front axle end, right"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64178.dat",
+          "index": 219,
+          "at": [
+            0.0,
+            -173.0,
+            100.0
+          ],
+          "name": "chassis beam 11x5, front"
+        },
+        {
+          "part": "64178.dat",
+          "index": 240,
+          "at": [
+            0.0,
+            -293.0,
+            0.0
+          ],
+          "name": "chassis beam 11x5, rear"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-H",
+      "confirmed_by": "checker-H",
+      "notes": "Page 184, three pictures stacked: tan gear turning, wheels steering, 12 and 20 degree angles. Gear picked as the only tan 20 tooth on the roof; the steering link chain was not traced. The rear axle also steers (12 degrees) but I did not match its parts. Checked: page 184 shows the tan gear on the roof, front wheels turning and the 12 and 20 degree plan view; the roof tan gear (index 783, vertical axle 5 below it) is the one in the page 184 close-up. Front axle end axles move with the steering."
+    },
+    {
+      "id": "42068-1/02",
+      "what": "Turning the black gear at the very back with the yellow lever in one position raises and lowers the water boom",
+      "kind": "gear shift",
+      "where": {
+        "book": "6245299",
+        "page": 187,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 309,
+        "at": [
+          0.0,
+          -253.0,
+          510.0
+        ],
+        "name": "black 12 tooth bevel gear at the rear"
+      },
+      "must_move": [
+        {
+          "part": "32278.dat",
+          "index": 1009,
+          "at": [
+            -20.0,
+            -397.0,
+            12.0
+          ],
+          "name": "boom tip section, left beam 15"
+        },
+        {
+          "part": "32278.dat",
+          "index": 1057,
+          "at": [
+            20.0,
+            -397.0,
+            12.0
+          ],
+          "name": "boom tip section, right beam 15"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64178.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -73.0,
+            300.0
+          ],
+          "name": "chassis beam 11x5, rear"
+        },
+        {
+          "part": "99009.dat",
+          "index": 424,
+          "at": [
+            0.0,
+            -313.0,
+            -240.0
+          ],
+          "name": "boom turntable, fixed ring"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-H",
+      "confirmed_by": "checker-H",
+      "notes": "Page 187: two pictures at the top show the boom up and down (left) and swinging (right), each with a picture of the yellow lever in a different position; the rear gear picture has the turn arrow. Which lever position gives raising and which gives swinging is not shown, the checker tries both. Checked page 187 and the rear gear (the only gear at the rear of the gearbox). Lever resolved from the page 187 insets: the yellow lever leaning to the right (bright lever on the right, ghost on the left) goes with the left picture, boom up and down; leaning to the left goes with the right picture, boom swinging."
+    },
+    {
+      "id": "42068-1/03",
+      "what": "Turning the same black gear at the back with the yellow lever in the other position swings the boom left and right",
+      "kind": "gear shift",
+      "where": {
+        "book": "6245299",
+        "page": 187,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 309,
+        "at": [
+          0.0,
+          -253.0,
+          510.0
+        ],
+        "name": "black 12 tooth bevel gear at the rear"
+      },
+      "must_move": [
+        {
+          "part": "99010.dat",
+          "index": 425,
+          "at": [
+            0.0,
+            -313.0,
+            -240.0
+          ],
+          "name": "boom turntable, turning ring"
+        },
+        {
+          "part": "32278.dat",
+          "index": 1009,
+          "at": [
+            -20.0,
+            -397.0,
+            12.0
+          ],
+          "name": "boom tip section, left beam 15"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64178.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -73.0,
+            300.0
+          ],
+          "name": "chassis beam 11x5, rear"
+        },
+        {
+          "part": "64178.dat",
+          "index": 219,
+          "at": [
+            0.0,
+            -173.0,
+            100.0
+          ],
+          "name": "chassis beam 11x5, front"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-H",
+      "confirmed_by": "checker-H",
+      "notes": "Same page and gear as the row before; this is the second lever position. Turntable at z=-240 read from the file. Checked page 187 and the rear gear. Lever leaning to the left (bright lever on the left, ghost on the right) is the right-hand picture, the boom swinging; turntable top ring moves, bottom ring stays."
+    },
+    {
+      "id": "42068-1/04",
+      "what": "Turning the black gear at the base of the boom folds out the nozzle arm on the end of the boom",
+      "kind": "linkage",
+      "where": {
+        "book": "6245299",
+        "page": 186,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 989,
+        "at": [
+          -60.0,
+          -337.0,
+          -188.0
+        ],
+        "name": "black 12 tooth bevel gear on the outer end of the brown axle at the boom base"
+      },
+      "must_move": [
+        {
+          "part": "32278.dat",
+          "index": 1009,
+          "at": [
+            -20.0,
+            -397.0,
+            12.0
+          ],
+          "name": "boom tip section, left beam 15"
+        },
+        {
+          "part": "32278.dat",
+          "index": 1057,
+          "at": [
+            20.0,
+            -397.0,
+            12.0
+          ],
+          "name": "boom tip section, right beam 15"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32524.dat",
+          "index": 976,
+          "at": [
+            0.0,
+            -357.0,
+            -8.0
+          ],
+          "name": "boom main section, beam 7"
+        },
+        {
+          "part": "64178.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -73.0,
+            300.0
+          ],
+          "name": "chassis beam 11x5, rear"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-H",
+      "confirmed_by": "reader-W1-05",
+      "notes": "Page 186: circle arrow on the black gear, arm unfolds in the picture below. Gear chosen from the firehosearmunfoldgear sub-model; there is a second black 12 tooth gear in the same sub-model at x=-60 (index 989) and I could not tell them apart from the picture alone. Checker-H changed the control from index 985 to 989 (drafter flag resolved). Evidence: build step 216 (page 163) puts a tan bevel gear on the inner end and a black 12 tooth gear with a red bush on the outer end of one reddish-brown axle; the page 186 close-up shows exactly that black gear with a red bush and a brown axle end. In the file that axle is index 987 (colour 70) and the outer gear is 989; 985 is the inner gear further along the arm. Left draft: I did not check which beams unfold. reader-W1-05 confirm: page 186 shows the circular arrow on a black gear with red bush at the boom base and the nozzle arm unfolding in the picture below. Traced in the listing: outer gear 989 [-60,-337,-188] and bevel 988 sit on axle 987 (x line, z -188); 988 meshes double bevel 985 [0,-337,-168]; from 985 an unbroken line along z at y -337 (axle 984, joiner 986, axle 9 (995), joiner 996, axle 1001) ends in worm 1002 [0,-337,142], which turns 8 tooth gear 1004 on axle 1003 at the pivot of the armtip sub-model, whose beams 1009 and 1057 are the white nozzle arm that unfolds. Beam 976 and the chassis beam are the part that must stay."
+    },
+    {
+      "id": "42068-1/05",
+      "what": "The grey hatch at the back of the cab lifts up by hand to show the tool tray",
+      "kind": "other",
+      "where": {
+        "book": "6245299",
+        "page": 185,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "reader-W2-02",
+      "confirmed_by": "",
+      "notes": "reader-W2-02 disagrees with the NOT A FUNCTION tag and removed it. Page 185 (viewed, full page) has a curved arrow on the grey grille hatch behind the cab, so the book does point this hatch out as something to lift. There is no arrow on a red roof flap, so the row is cut down to the grey hatch only. It has no turnable or pushable control part, so control stays null (counted, never scored). Parts for the hatch: sub-model toolstray, panel 1085, grille tile 1144, hinge axles 1110/1111 at z -220 and 1117/1118 at z -20 (from the earlier reader). Left draft for a lead decision on whether hand-lifted hatches stay in the key."
+    },
+    {
+      "id": "42068-1/06",
+      "what": "With the optional Power Functions kit the blue and white lights switch on and a motor runs the boom functions",
+      "kind": "other",
+      "where": {
+        "book": "6245299",
+        "page": 188,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-H",
+      "confirmed_by": "",
+      "notes": "MOTOR ONLY: needs the optional Power Functions kit (set 8293), which is not in the box and not in the file; the lights are switched, not turned by hand. The motorised boom functions repeat rows 02 and 03. Suggest deleting the row. Earlier notes: Control left null. Page 188 is the Power Functions upgrade page (needs set 8293, not in the box); the file has no motor or lights. The motorised functions are the same as rows 2 and 3."
+    }
+  ]
+}

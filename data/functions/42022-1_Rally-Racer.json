@@ -1,0 +1,98 @@
+{
+  "set": "42022-1",
+  "model": "models/omr/42022-1_Rally-Racer.mpd",
+  "title": "Rally Racer (B model)",
+  "books": {
+    "6094195": "Rally Racer, the only book for this model"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "42022-1_Rally-Racer/01",
+      "what": "Turning a rear wheel by hand spins the engine at the back, so its six pistons pump",
+      "kind": "piston engine",
+      "where": {
+        "book": "6094195",
+        "page": 74,
+        "step": 56
+      },
+      "action": "turn",
+      "control": {
+        "part": "15413.dat",
+        "index": 90,
+        "at": [-70.0, 0.0, 80.0],
+        "name": "rear left tyre"
+      },
+      "must_move": [
+        {
+          "part": "2851.dat",
+          "index": 259,
+          "at": [33.6, -59.8, 50.0],
+          "name": "engine piston"
+        },
+        {
+          "part": "2851.dat",
+          "index": 273,
+          "at": [96.0, -67.0, 90.0],
+          "name": "engine piston, other bank"
+        },
+        {
+          "part": "2854.dat",
+          "index": 205,
+          "at": [60.0, -40.0, 70.0],
+          "name": "crankshaft centre"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 0,
+          "at": [0.0, 0.0, 0.0],
+          "name": "main frame beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-A",
+      "confirmed_by": "reader-W1-12",
+      "notes": "No demo page; page 74 (step 56) is the finished car. The gear path from wheel to crankshaft was not checked. Checker-A: Left draft: no demo page and the control-to-mover link was not traced. reader-W1-12 checked: page 74 step 56 (viewed: finished car with the bare engine at the back, no demo arrow in the book). Listing (axes read from the parts): 12 tooth double bevel 159 sits in the rear left wheel sub-model on the rear axle line (y 0, z 80, same as tyre 90); 159 meets 12 tooth bevel 278 at a right angle (20 and 17 LDU from the crossing point); 278 and 20 tooth double bevel 275 are one shaft along z; 275 meshes 12 tooth double bevel 233 on a parallel axle 40 LDU away (20 plus 12 teeth); 233 and the crankshaft 203, 205, 206 are one line."
+    },
+    {
+      "id": "42022-1_Rally-Racer/02",
+      "what": "Turning the steering wheel steers the front wheels",
+      "kind": "steering",
+      "where": {
+        "book": "6094195",
+        "page": 70,
+        "step": 52
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [
+        {
+          "part": "56145.dat",
+          "index": 85,
+          "at": [190.0, 0.0, -300.0],
+          "name": "front right wheel rim"
+        },
+        {
+          "part": "56145.dat",
+          "index": 86,
+          "at": [-70.0, 0.0, -300.0],
+          "name": "front left wheel rim"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 0,
+          "at": [0.0, 0.0, 0.0],
+          "name": "main frame beam"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "reader-W2-07",
+      "confirmed_by": "",
+      "notes": "No demo page and no arrow. Link from the wheel to the front wheels not checked in the build steps. Checker-A: Left draft: no demo page and the control-to-mover link was not traced. reader-W1-12: left draft, not confirmed. Link from steering wheel 361 to the front wheels was not traced. reader-W2-07: control set to null, still draft. Page moved from 74 (the tyre step) to page 70 step 52, where the wheel is fitted: it is only pinned (blue pin through the wheel into a beam) and I found no axle, gear or link leaving it. The wheel may be decoration; no page shows steering. If nobody finds a link, delete the row."
+    }
+  ]
+}

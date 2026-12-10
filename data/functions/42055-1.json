@@ -1,0 +1,122 @@
+{
+  "set": "42055-1",
+  "model": "models/omr/42055-1.mpd",
+  "title": "Bucket Wheel Excavator",
+  "books": {
+    "6198466": "Bucket Wheel Excavator, the main book (the two extra PDFs build the Mobile aggregate processing plant, a different model)"
+  },
+  "not_in_file": "The Power Functions motors, battery box, receivers and lights that drive the selector functions (pages 543 and 545, pictures A, B, C) are only partly in the file, and the book gives no hand control for them. The dump truck built from the first bag is in the file (minetruck) but the book shows no function arrows for it.",
+  "functions": [
+    {
+      "id": "42055-1/01",
+      "what": "Turning a hand gear near the bucket wheel arm raises and lowers the bucket wheel arm through the two large linear actuators",
+      "kind": "linear actuator",
+      "where": {
+        "book": "6198466",
+        "page": 545,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [
+        {
+          "part": "62275.dat",
+          "index": 1512,
+          "at": [
+            120.0,
+            -489.6,
+            -453.9
+          ],
+          "name": "arm lift actuator piston, right"
+        },
+        {
+          "part": "62275.dat",
+          "index": 1517,
+          "at": [
+            -120.0,
+            -489.6,
+            -453.9
+          ],
+          "name": "arm lift actuator piston, left"
+        }
+      ],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-F",
+      "confirmed_by": "",
+      "notes": "checker-F: control left null. Page 545 picture F is confirmed as the demo (curved arrow on a black gear, arm rising). In the file one cross axle (idx 1498, 1501, 1497 with joiners) feeds both actuators through bevel pairs (idx 1522/1520 and 1523/1521), so turning that axle lifts both, but the hand gear in the picture is not matched to a part. Drafter's note: Page 545, picture F: a curved arrow on a black gear beside a grey actuator body, and an arrow showing the bucket wheel arm rising. The arm lift actuators are the 8 x 2 x 2 linear actuators at x=+120 and x=-120 (sub-model towerbasearmlift), but I could not pin which gear is the one in the picture (candidates idx 1520, 1521, 1522, 1523), so control is null. must_move lists the two actuator pistons as my best reading. reader-W1-07: UNTRACEABLE (viewed page 545, picture F: a black gear with a curved arrow beside the actuator, arm rising). One continuous cross axle (3707 at x +/-110, joiners 1499/1500, axle 1501 at x 0, joiner 1807 at x 190, axle 3705 at x 230) carries the bevel gears 1522/1523 that turn the two actuators' 12 tooth double bevels 1520/1521, and the only gear on it outside the tower is the 20 tooth double bevel 1813 at (250,-300,-220), so 1813 is the likely hand gear. I did not confirm it is the gear in the picture (the picture shows the gear close to the actuator base, 1813 sits 130 LDU out from it), so control stays null. must_stay is still empty."
+    },
+    {
+      "id": "42055-1/02",
+      "what": "Turning a hand gear on the back of the yellow body swings the discharge conveyor arm round to the dump truck; a red lever with a padlock mark locks or frees it",
+      "kind": "other",
+      "where": {
+        "book": "6198466",
+        "page": 545,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-F",
+      "confirmed_by": "",
+      "notes": "Page 545, pictures D and E: a red lever in a slot marked N and a padlock, a black gear with a yellow cross hub turned by hand, and a white arrow swinging the arm toward the truck. The gear and lever could not be matched to file parts with confidence, so control is null. reader-W1-07: UNTRACEABLE (viewed page 545, pictures D and E): the black gear with the yellow cross hub and the red lever are not matched to any listed part; I did not search the parts listing further, so no candidate is named."
+    },
+    {
+      "id": "42055-1/03",
+      "what": "With the drive engaged, both conveyor belts run and the bucket wheel turns (motor driven, selector at position A)",
+      "kind": "chain or track",
+      "where": {
+        "book": "6198466",
+        "page": 543,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-F",
+      "confirmed_by": "",
+      "notes": "checker-F: control left null for rows 3 to 5 (pages 543 A, B, C). The file has no Power Functions motor (the only motor parts are three 9V geared motor axle bushes, idx 1508 and 1513 and a similar part), so there is no first gear or axle to name. Drafter's note: Page 543, picture A: a three lever shift panel and a see-through model with arrows along the conveyors and round the bucket wheel. Power Functions motor driven; the file has the 9V geared motors only as parts, so no hand control exists. Control null. reader-W1-07: MOTOR ONLY: Power Functions motor and battery box drive this through the selector; the file has no motor (only the motor axle bush parts 1508 and 1513 and nothing else called a motor), so there is no first gear to name. Left null."
+    },
+    {
+      "id": "42055-1/04",
+      "what": "With the drive selector at position B, the whole upper structure and bucket wheel arm swing round on the big turntable",
+      "kind": "turntable",
+      "where": {
+        "book": "6198466",
+        "page": 543,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-F",
+      "confirmed_by": "",
+      "notes": "Page 543, picture B: shift levers moved, arrows round the turntable and the bucket wheel. Motor driven; the yellow ring gear of the turntable is built on pages 86 and 87 (steps 63 to 66). No hand control, control null. reader-W1-07: MOTOR ONLY: Power Functions motor and battery box drive this through the selector; the file has no motor (only the motor axle bush parts 1508 and 1513 and nothing else called a motor), so there is no first gear to name. Left null."
+    },
+    {
+      "id": "42055-1/05",
+      "what": "With the drive selector at position C, the machine drives along on its two caterpillar tracks",
+      "kind": "chain or track",
+      "where": {
+        "book": "6198466",
+        "page": 543,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-F",
+      "confirmed_by": "",
+      "notes": "Page 543, picture C: arrows along the ground in front of the tracks. Motor driven, no hand control, control null. The tracks are the chain tread sub-models (technicchaintread38closed). reader-W1-07: MOTOR ONLY: Power Functions motor and battery box drive this through the selector; the file has no motor (only the motor axle bush parts 1508 and 1513 and nothing else called a motor), so there is no first gear to name. Left null."
+    }
+  ]
+}

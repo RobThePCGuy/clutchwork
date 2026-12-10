@@ -1,0 +1,239 @@
+{
+  "set": "8416",
+  "model": "models/omr/8416-1.mpd",
+  "title": "Fork Lift Truck",
+  "books": {
+    "4280297": "Forklift book (cover 8416, the main model; no function demo page)",
+    "4280298": "Tractor B-model book (own file)"
+  },
+  "not_in_file": "The string is drawn as a ring of tiny cylinders in the file; it carries no meaning for movement.",
+  "functions": [
+    {
+      "id": "8416-1/01",
+      "what": "Turning the yellow beacon knob on the roof steers the rear wheels",
+      "kind": "steering",
+      "where": {
+        "book": "4280297",
+        "page": 53,
+        "step": 48
+      },
+      "action": "turn",
+      "control": {
+        "part": "6143.dat",
+        "index": 736,
+        "at": [
+          0.0,
+          -286.0,
+          720.0
+        ],
+        "name": "yellow round brick under the beacon dish, on the roof"
+      },
+      "must_move": [
+        {
+          "part": "3743.dat",
+          "index": 449,
+          "at": [
+            0.0,
+            34.0,
+            780.0
+          ],
+          "name": "rear steering rack"
+        },
+        {
+          "part": "41893.dat",
+          "index": 776,
+          "at": [
+            150.0,
+            80.0,
+            820.0
+          ],
+          "name": "rear tyre"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41893.dat",
+          "index": 777,
+          "at": [
+            150.0,
+            80.0,
+            420.0
+          ],
+          "name": "front tyre"
+        },
+        {
+          "part": "32525.dat",
+          "index": 428,
+          "at": [
+            0.0,
+            100.0,
+            820.0
+          ],
+          "name": "rear chassis beam 11"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W3-03",
+      "confirmed_by": "reader-W4-01",
+      "notes": "No demo page in this book; page 2 shows the finished forklift with the yellow beacon on the cab roof. Traced by position: beacon 736 and dish 737 sit on a vertical shaft at x 0, z 720 that ends in the 20 tooth bevel 480 (z 720); bevel 465 (z 747) then turns the 8 tooth gears 462 and 463 which drive the rack 449 at z 780. The rack and tyre 776 are at the rear (z 780 to 820), so the rear steers. The link between 480 and 465 was followed by position only. checker-X: left draft. No demo page and no printed arrow for a beacon steering function; the finished-model page cannot show it, so the function is not evidenced. reader-W1-10: read book 4280297. Page 2 is the only finished picture and the book has no demo page, but page 103 (step 20, final step) carries red turning arrows on the roof beacon and a curved arrow low at the cab, and page 95 (step 14) shows red arrows on the mast lift. So the book does point at both functions, but I could not tell from the pictures which arrow is which control. Left draft; chain 480 to 465 (beacon) and the wheel to worm 26 chain were not traced step by step. | reader-W2-04 (2026-12-03): not confirmed, left draft. Page 103 (step 20, final) re-read: red turning arrows sit on the roof beacon (yellow dish on the round red brick), so the beacon is a hand-turned part the book points out, but the page does not say it steers; the model is drawn on its side. The beacon shaft (x 0, z 720) does end at bevel 480 (y 37), and bevels 465, gears 462 and 463 and rack 449 sit behind it at z 747 to 800, but whether 480 meshes 465 (axes cross at y 20, z 720, the gears are 17 and 27 LDU from that crossing) and whether the rack moves the rear tyre carrier was not shown by a build step. (id was 8416/01 until 2026-12-03) | reader-W3-03 (2026-12-04): Traced: beacon, axle line down x 0 z 720 to bevel 480, bevel 465 (meshes: each sits at the other's pitch radius), axle 459, gear 463, rack 449, tie rod 442, rear hubs. Page repointed to 53 step 48 (beacon fitted). The page 103 arrows are NOT on the beacon but on the crank at the very rear. | reader-W4-01 (2026-12-04): confirmed. Page 53 step 48 viewed (beacon fitted). Beacon axle line to bevel 480, bevel 465, gear 463, rack 449, tie rod 442; its end holes take the pins of knuckles 432/438, which carry the rear wheel axles."
+    },
+    {
+      "id": "8416-1/02",
+      "what": "Turning the crank at the back of the truck raises and lowers the forks on the mast",
+      "kind": "rack",
+      "where": {
+        "book": "4280297",
+        "page": 103,
+        "step": 20
+      },
+      "action": "turn",
+      "control": {
+        "part": "33299.dat",
+        "index": 467,
+        "at": [
+          0.0,
+          0.0,
+          940.0
+        ],
+        "name": "hand crank at the very rear"
+      },
+      "must_move": [
+        {
+          "part": "32525.dat",
+          "index": 178,
+          "at": [
+            -120.0,
+            57.7,
+            160.1
+          ],
+          "name": "left fork beam 11"
+        },
+        {
+          "part": "32525.dat",
+          "index": 196,
+          "at": [
+            120.0,
+            57.7,
+            160.1
+          ],
+          "name": "right fork beam 11"
+        },
+        {
+          "part": "3743.dat",
+          "index": 241,
+          "at": [
+            60.0,
+            -281.9,
+            421.7
+          ],
+          "name": "mast gear rack, right"
+        },
+        {
+          "part": "3743.dat",
+          "index": 281,
+          "at": [
+            -60.0,
+            -281.9,
+            421.7
+          ],
+          "name": "mast gear rack, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 428,
+          "at": [
+            0.0,
+            100.0,
+            820.0
+          ],
+          "name": "rear chassis beam 11"
+        },
+        {
+          "part": "41893.dat",
+          "index": 777,
+          "at": [
+            150.0,
+            80.0,
+            420.0
+          ],
+          "name": "front tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W3-03",
+      "confirmed_by": "reader-W4-01",
+      "notes": "No demo page; page 2 shows the finished mast, forks and cab. Traced by position: the wheel 698 (z 552) has a slanting shaft up through universal joint 15 (z 475) and axle 14 to worm gear 26 at the top of the mast (z 488), which turns the 24 tooth crown gear 27 and the 16 tooth gears 11 and 42 (x -60 and 60) that climb the gear racks 241 to 245 and 281 to 285 carrying the forks. The cab wheel does not steer the car in this model; the beacon does. Check this link with a second reader, since the wheel could also be only decoration. checker-X: left draft. No demo page, no printed evidence that the cab wheel raises the forks; the rack and worm chain was not traced step by step. reader-W1-10: read book 4280297. Page 2 is the only finished picture and the book has no demo page, but page 103 (step 20, final step) carries red turning arrows on the roof beacon and a curved arrow low at the cab, and page 95 (step 14) shows red arrows on the mast lift. So the book does point at both functions, but I could not tell from the pictures which arrow is which control. Left draft; chain 480 to 465 (beacon) and the wheel to worm 26 chain were not traced step by step. | reader-W2-04 (2026-12-03): not confirmed, left draft. Page 103 re-read: the two curved arrows are low on the model at the pair of red levers by the mast base, not on the cab steering wheel (the model is drawn on its side, the wheel is not marked). Page 95 step 14 shows the mast racks with downward arrows, so the fork lift is real, but no page shows what turns it. The chain from wheel 698 through universal joint 15 and axle 14 to worm 26 and crown 27 was read by position only. (id was 8416/02 until 2026-12-03) | reader-W3-03 (2026-12-04): The cab steering wheel has no shaft to the mast. Page 103 step 20 turning arrows are on the crank at the very rear. Traced: crank 467, axle 469, gears 472, 452, 453, 390, long axle to bevel 595, 86, 95, axle 87, universal joints to worm 26, crown 27, gears 11/42 on the mast racks. | reader-W4-01 (2026-12-04): confirmed. Pages 95 and 103 viewed; the arrows at the rear are on the crank. Chain 467 to racks 241/281 followed, including axle 18 between the universal joints. The fork carriage hangs on string from the mast; the string drawing carries no movement, so the file may move the racks without the forks."
+    },
+    {
+      "id": "8416-1/03",
+      "what": "Pulling the red lever frame by the roof tilts the mast",
+      "kind": "linkage",
+      "where": {
+        "book": "4280297",
+        "page": 95,
+        "step": 14
+      },
+      "action": "turn",
+      "control": {
+        "part": "32294.dat",
+        "index": 5,
+        "at": [
+          -30.0,
+          -262.7,
+          539.2
+        ],
+        "name": "red lever arm from the mast"
+      },
+      "must_move": [
+        {
+          "part": "32278.dat",
+          "index": 214,
+          "at": [
+            80.0,
+            -206.3,
+            389.9
+          ],
+          "name": "mast beam, right"
+        },
+        {
+          "part": "32278.dat",
+          "index": 280,
+          "at": [
+            -80.0,
+            -206.3,
+            389.9
+          ],
+          "name": "mast beam, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 428,
+          "at": [
+            0.0,
+            100.0,
+            820.0
+          ],
+          "name": "rear chassis beam 11"
+        },
+        {
+          "part": "41893.dat",
+          "index": 777,
+          "at": [
+            150.0,
+            80.0,
+            420.0
+          ],
+          "name": "front tyre"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "reader-W4-01",
+      "confirmed_by": "",
+      "notes": "HAND MOVED: confirmer-07 (2026-12-04): the lever is only shown moved by hand (page 103 curved arrows). Missing: how arm 5, pin 4 and cross block 6 reach the mast, and where the mast pivots. The red arrows on page 95 sit in assembly sub-steps and may not be a tilt demonstration. | Added as a missed function. Page 95 step 14, first small picture, has red double arrows showing the mast tilting with the red lever frame; page 103 also has two curved arrows at the red lever. The lever-to-mast pivots were not traced in the listing. Needs a second reader."
+    }
+  ]
+}

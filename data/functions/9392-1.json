@@ -1,0 +1,277 @@
+{
+  "set": "9392-1",
+  "model": "models/omr/9392-1.mpd",
+  "title": "Quad Bike",
+  "books": {
+    "6048795": "9392 model A book (Quad Bike)"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "9392-1/01",
+      "what": "Turning the handlebar steers the front wheels",
+      "kind": "steering",
+      "where": {
+        "book": "6048795",
+        "page": 57,
+        "step": 33
+      },
+      "action": "turn",
+      "control": {
+        "part": "4519.dat",
+        "index": 199,
+        "at": [
+          20.0,
+          -183.2,
+          -146.6
+        ],
+        "name": "handlebar centre axle"
+      },
+      "must_move": [
+        {
+          "part": "55976.dat",
+          "index": 190,
+          "at": [
+            165.2,
+            7.5,
+            -200.3
+          ],
+          "name": "front right tyre"
+        },
+        {
+          "part": "55976.dat",
+          "index": 191,
+          "at": [
+            -125.2,
+            7.5,
+            -200.3
+          ],
+          "name": "front left tyre"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "55976.dat",
+          "index": 193,
+          "at": [
+            -120.0,
+            6.8,
+            101.3
+          ],
+          "name": "rear left tyre"
+        },
+        {
+          "part": "32316.dat",
+          "index": 0,
+          "at": [
+            40.0,
+            -9.4,
+            59.6
+          ],
+          "name": "first frame part"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-AA",
+      "confirmed_by": "checker-AA",
+      "notes": "No demo page; page 57 shows the handlebar going on. The handlebar is the only part with grips at the top front; the link down to the steering links 120 and 121 and arms 113 and 115 was not traced step by step. checker-AA: Traced in the file: handlebar axle 199 sits on the column (connector 198, axle 127 with joiner 75, axle 71), crank connector 72 and pin 76 push slider beam 117, whose ball pins 118 and 119 carry steering links 120 and 121 to steering arms 113 and 115 on the front hubs (tyres 190, 191). Page 57 step 33 builds the handlebar."
+    },
+    {
+      "id": "9392-1/02",
+      "what": "Pushing down on the front compresses the two front shock absorbers",
+      "kind": "shock absorber",
+      "where": {
+        "book": "6048795",
+        "page": 33,
+        "step": 10
+      },
+      "action": "press",
+      "control": {
+        "part": "32271.dat",
+        "index": 58,
+        "at": [
+          0.0,
+          -118.9,
+          -214.0
+        ],
+        "name": "upper front frame beam"
+      },
+      "must_move": [
+        {
+          "part": "4254.dat",
+          "index": 103,
+          "at": [
+            88.0,
+            -94.1,
+            -182.5
+          ],
+          "name": "front shock rod, right (body side)"
+        },
+        {
+          "part": "4254.dat",
+          "index": 106,
+          "at": [
+            -48.0,
+            -94.1,
+            -182.5
+          ],
+          "name": "front shock rod, left (body side)"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "55976.dat",
+          "index": 190,
+          "at": [
+            165.2,
+            7.5,
+            -200.3
+          ],
+          "name": "front right tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W3-05",
+      "confirmed_by": "reader-W4-01",
+      "notes": "Page 55 shows a hand pressing on the front with a close-up circle. The control beam was picked by position (frame near the front top), as in other press rows. checker-AA: Left draft. Page 55 (step 32) does not show a press: the finger pushes a bush onto the wheel axle end (the 4x bush in the parts box). Front shock parts exist (rods 103 and 106, cylinders 104 and 107, springs) but the cited page is wrong and the control beam is still a position pick. reader-W1-10: not confirmed; the issues checker-AA raised were not resolved. | reader-W2-06 (2026-12-03): viewed page 55 of 6048795 and page 56 of 6002926 (the other 9392 book): the hand pushes a bush onto the wheel axle end, not the body, and neither book has a push-down demo for the suspension. Page left as cited and NOT confirmed. Press shape fixed: rods 103/106 hang from axle pins 84/83 high on the frame (body side, y about -94) and cylinders 104/107 sit on the suspension arms beside the wheels (y 13.9, wheel side), so cylinders now go to must_stay behind the tyre. Control beam 58 is still a position pick (no step traced linking it to pins 83/84). Left draft. Lead 2026-12-03: shock halves removed from must_stay (they tilt on their pins as the suspension works; FORMAT.md press rule). | reader-W3-05 (2026-12-04): fixed, left draft. Page changed from 55 (a bush push, no press) to page 33 step 10, where the two front shocks are built (no demo in either book). Traced: beam 58 is tied to the chassis through red beams 66/179 and axle 54 to beam 53; rod tops hang on pins 83/84 in front frame beams 79/80; cylinders sit on the lower suspension arms 97/101, which pivot on beam 86. | reader-W4-01 (2026-12-04): confirmed. Page 33 step 10 viewed (front shocks built; no push demo in the book). Rod pins 83/84 are keyed in frame beams 79/80, cylinders sit on axles in the lower arms. The pin-by-pin tie from beam 58 to beams 79/80 was not traced; both are fixed front frame."
+    },
+    {
+      "id": "9392-1/03",
+      "what": "Pushing down on the rear compresses the rear shock absorber",
+      "kind": "shock absorber",
+      "where": {
+        "book": "6048795",
+        "page": 4,
+        "step": 2
+      },
+      "action": "press",
+      "control": {
+        "part": "32271.dat",
+        "index": 53,
+        "at": [
+          20.0,
+          -144.6,
+          79.9
+        ],
+        "name": "upper rear frame beam"
+      },
+      "must_move": [
+        {
+          "part": "4255.dat",
+          "index": 7,
+          "at": [
+            20.0,
+            -84.7,
+            -1.9
+          ],
+          "name": "rear shock cylinder"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "55976.dat",
+          "index": 193,
+          "at": [
+            -120.0,
+            6.8,
+            101.3
+          ],
+          "name": "rear left tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W3-05",
+      "confirmed_by": "reader-W4-01",
+      "notes": "No demo page. Rear shock is one unit at the back centre (parts 6 to 8). Control beam picked by position. checker-AA: Left draft. Same page problem as 02 (page 55 is a bush push, not a press demo). Rear shock parts 6 to 8 exist; control beam is still a position pick. reader-W1-10: not confirmed; the issues checker-AA raised were not resolved. | reader-W2-06 (2026-12-03): press shape checked and left as drafted (control body beam, cylinder 7 high at y -84.7 on the body side, rod 6 low at y -11.1 on the rear arm, first must_stay is a tyre). Same page problem as 02 (page 55 is a bush push, no press demo in either 9392 book), and no step traced from beam 53 to the cylinder. Left draft. Lead 2026-12-03: shock halves removed from must_stay (they tilt on their pins as the suspension works; FORMAT.md press rule). | reader-W3-05 (2026-12-04): fixed, left draft. Page changed from 55 to page 4 step 2, where the rear shock is built (no demo). Traced: beam 53 is rigid with beams 38/57 (axle 40, pin 43), which hold cylinder pin 41; rod pin 2 is in swing arm beams 0/9, which hinge on pin 1 at the frame T beam 5 and carry the rear axle. | reader-W4-01 (2026-12-04): confirmed. Page 4 step 2 viewed (rear shock built; no push demo). Cylinder on the frame side, rod on the swing arm; beam 53 is tied to beams 38/57."
+    },
+    {
+      "id": "9392-1/04",
+      "what": "Pushing the quad along turns a one cylinder engine, so its piston goes up and down (the chain drive sits between the axles)",
+      "kind": "piston engine",
+      "where": {
+        "book": "6048795",
+        "page": 49,
+        "step": 26
+      },
+      "action": "turn",
+      "control": {
+        "part": "55976.dat",
+        "index": 192,
+        "at": [
+          160.0,
+          6.8,
+          101.3
+        ],
+        "name": "rear right tyre"
+      },
+      "must_move": [
+        {
+          "part": "2851.dat",
+          "index": 146,
+          "at": [
+            20.0,
+            -62.2,
+            -87.9
+          ],
+          "name": "engine piston"
+        },
+        {
+          "part": "2852.dat",
+          "index": 145,
+          "at": [
+            20.2,
+            -47.8,
+            -50.6
+          ],
+          "name": "engine connecting rod"
+        },
+        {
+          "part": "2853.dat",
+          "index": 143,
+          "at": [
+            20.0,
+            -44.2,
+            -41.3
+          ],
+          "name": "engine crankshaft"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32316.dat",
+          "index": 0,
+          "at": [
+            40.0,
+            -9.4,
+            59.6
+          ],
+          "name": "first frame part"
+        },
+        {
+          "part": "2850a.dat",
+          "index": 140,
+          "at": [
+            20.0,
+            -67.9,
+            -102.9
+          ],
+          "name": "engine cylinder head"
+        },
+        {
+          "part": "55976.dat",
+          "index": 190,
+          "at": [
+            165.2,
+            7.5,
+            -200.3
+          ],
+          "name": "front right tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-AA",
+      "confirmed_by": "reader-W2-06",
+      "notes": "Step 26 (page 49) adds the 26 chain links. The file has an engine (cylinder head 140, crankshaft 143 and 144, rod 145, piston 146); gear 149 sits on the crankshaft axle and a chain runs to gear 51. Control left null: I could not tell which road wheel or axle gear drives gear 51 and 152 through the chain. checker-AA: Control and parts filled by checker-AA, row left draft for another reader. Traced: rear axle 15 (10 long, x -30 to 170, joined across by 16) carries gear 19 and the right rear tyre; the 26 chain links at x=70 run from gear 19 to gear 152 on axle 50; gear 51 on the same axle meshes gear 149 (20 apart) on the crank axle; crank pins 143 and 144, rod 145, piston 146. Front wheels are not on this drive. Page 49 step 26 adds the chain; no demo page. reader-W1-10: not confirmed; the issues checker-AA raised were not resolved. | reader-W2-06 (2026-12-03): confirmed from parts positions and axle lengths (axle origin is its centre): right rear tyre 192 and rim 188 sit at the end of axle 15 (Axle 10 at x 70 spans -30 to 170); 16 tooth gear 19 on that axle at x 70; the 26 chain links all sit at x 70 and wrap gear 19 (about 22 LDU from its centre) and gear 152 (Axle 7 at x 20 spans -50 to 90, so it carries gears 51 at x -20 and 152 at x 70); gear 51 and 16 tooth gear 149 are 40 LDU apart (16 plus 16 teeth mesh); 149 sits on axle 147 (Axle 3, spans -50 to 10), which enters the crankshaft piece 143 (its local length puts it at x 0 to 40); rod 145 and piston 146 sit on the crank throw and under cylinder head 140. Page 49 step 26 (viewed) is the step that adds the 26 chain links and completes the drive; there is no demo page, as noted. Front wheels are not on this drive. Mesh teeth were not seen in a picture; positions only."
+    }
+  ]
+}

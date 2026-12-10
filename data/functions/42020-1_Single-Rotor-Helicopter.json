@@ -1,0 +1,70 @@
+{
+  "set": "42020-1",
+  "model": "models/omr/42020-1_Single-Rotor-Helicopter.mpd",
+  "title": "Single-Rotor Helicopter",
+  "books": {
+    "6073139": "Single-Rotor Helicopter, the only book for this model"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "42020-1_Single-Rotor-Helicopter/01",
+      "what": "Turning the black gear on the side of the body spins the main rotor",
+      "kind": "gear train",
+      "where": {
+        "book": "6073139",
+        "page": 14,
+        "step": 13
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 60,
+        "at": [
+          50.0,
+          -40.0,
+          80.0
+        ],
+        "name": "black gear on the side of the body"
+      },
+      "must_move": [
+        {
+          "part": "57585.dat",
+          "index": 64,
+          "at": [
+            -30.0,
+            -120.0,
+            80.0
+          ],
+          "name": "main rotor hub"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "40490.dat",
+          "index": 0,
+          "at": [
+            -10.0,
+            0.0,
+            0.0
+          ],
+          "name": "white body beam"
+        },
+        {
+          "part": "32525.dat",
+          "index": 90,
+          "at": [
+            -30.0,
+            -80.0,
+            240.0
+          ],
+          "name": "blue tail boom beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W4-02",
+      "confirmed_by": "confirmer-07",
+      "notes": "This book has no demo picture with arrows. The page cited (33, step 22) is where the rotor blades go on and the whole drive train is on show; the gearing itself is built in steps 2 to 9 and 12 to 17. That the tail rotor turns with the main rotor is my reading of the built mechanism (bevel gears plus a long axle in a straight run), not a caption in the book. Which bevel gear is the exact link to the tail axle (index 60 versus 59) was not confirmed against a step picture. reader-W1-05, left draft and not confirmed: the main rotor end is sound (hub 64 on axle 63 down to bevel 75 [-30,-23,80], which meshes double bevel 59 on axle 61, with double bevel 60 on the same axle). But the file has only three gears in all (75, 59, 60), 59 and 60 sit side by side across the body at z 80 (x -10 and 50), and nothing gear-like sits anywhere near the tail rotor hub 105 [10,-80,340] or on the tail axle 82. Page 33 (step 22) shows two black bevel gears one behind the other along the tail boom, which the file does not have at those places, and no page shows an arrow or caption for the tail rotor. So I could not show the main-to-tail link in the file or on the page; the tail hub 105, axle 82 and bevel 60 in must_move are unproven and may not move in this file. First drafted by drafter-pilot, not changed. reader-W2-10 left draft: page 33 step 22 viewed: shows the finished drive with the rotor going on and two black bevel gears one behind the other along the tail boom, no arrow. Listing checked: the file has only gears 75, 59 and 60 (59 and 60 both at z 80); tail axles 82, 84, 112 at x -30, y -80, z 180 to 260 have no gear touching them and nothing meshes with 60, so the link from the main rotor to the tail rotor hub 105 is not in the LDraw file as built. Main-rotor end is sound (hub 64, axle 63, bevel 75 meshing double bevel 59). Not confirmed; the tail-side movers cannot be shown. A fix would need either the file to carry the tail gears (note it in not_in_file) or the row cut down to the main-rotor side. | reader-W3-03 (2026-12-04): The old row (main rotor drives tail rotor) is not real: no gears in the tail in the file, and page 33 shows none (the black shapes are frames and bushes). Replaced with the drive that exists: side gear 60, axle 61, bevel 59, bevel 75, mast axle 63, rotor hub 64. No demo arrow. | reader-W4-02 (2026-12-04): fixed where, left draft: step 13 is on page 14, not page 11 (page 11 shows sub-steps 3 and 4). Drive checked and correct: 60, axle 61, 59, 75, axle 63, hub 64. | confirmer-07 (2026-12-04): Page 14 step 13 builds the drive; no demo arrow. Gear 60 and bevel 59 on axle 61, 59 meets bevel 75 on mast axle 63 with hub 64."
+    }
+  ]
+}

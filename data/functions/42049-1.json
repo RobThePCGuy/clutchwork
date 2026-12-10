@@ -1,0 +1,239 @@
+{
+  "set": "42049-1",
+  "model": "models/omr/42049-1.mpd",
+  "title": "Mine Loader",
+  "books": {
+    "6150410": "Mine Loader, Book 1 of 2 (steps 1 to 110)",
+    "6177378": "Mine Loader, Book 2 of 2 (steps 111 to 164)"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "42049-1/01",
+      "what": "Turning the black knob on the cab roof steers the loader by bending it at the middle turntable",
+      "kind": "steering",
+      "where": {
+        "book": "6150410",
+        "page": 34,
+        "step": 65
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 96,
+        "at": [
+          0.0,
+          -239.0,
+          160.0
+        ],
+        "name": "black knob on the cab roof (12 tooth double bevel gear)"
+      },
+      "must_move": [
+        {
+          "part": "32019.dat",
+          "index": 468,
+          "at": [
+            -130.0,
+            -79.0,
+            -160.0
+          ],
+          "name": "front tyre, left"
+        },
+        {
+          "part": "32019.dat",
+          "index": 472,
+          "at": [
+            130.0,
+            -79.0,
+            -160.0
+          ],
+          "name": "front tyre, right"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32019.dat",
+          "index": 473,
+          "at": [
+            130.0,
+            -79.0,
+            220.0
+          ],
+          "name": "rear tyre, right"
+        },
+        {
+          "part": "32140.dat",
+          "index": 378,
+          "at": [
+            80.0,
+            -237.4,
+            78.4
+          ],
+          "name": "beam of the cab frame"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-E",
+      "confirmed_by": "reader-W1-02",
+      "notes": "No demo page and no arrows in either book. Page 34 step 65 is where the 60 tooth turntable is built (the bend point); the knob and its bevel gear chain down to the turntable are built over several later steps and I did not trace each one. The knob is identified from the cover picture (black knob on the cab roof) and the file's 'hog' sub-model (gears 96, 97, 99, 182 stacked at x=0, z=80 to 160). Which half of the loader swings is my reading: the cab and rear tyres stay, the front half with the gripper swings. A second reader should confirm that the roof knob really drives the turntable and not something else. checker-E: left draft. Traced in the file: knob 96 and gear 97 on one vertical axis, meshing bevel 99 on the 9 long axle 94 running along z, then bevel 182 at z=80 and a joiner/universal joint chain (176 to 180) toward the 60 tooth turntable at z=0. The last mesh into the turntable was not confirmed and the books have no steering demo. reader-W1-02: CONFIRMED against page 34 step 65 (60 tooth turntable built there; the books have no steering demo) and the listing. Traced by position: roof knob 96 (black, y -239, cab top at y -237) and gear 97 on vertical axle 95; 97 meshes bevel 99 on axle 94 (axle 9 along z, z 50 to 230); 12 tooth double bevel 182 on the same axle at z 80, 80 LDU from the turntable centre (idx 212, 213 at z 0), is the only gear near the turntable teeth. The front axle assembly (tyres 468 and 472 at z -160, frontaxle sub-model holding the turntable) swings against the cab half (rear tyre 473 at z 220, cab beam 378). The separate shaft at y -119 through the turntable centre (universal joints 178 to 180) is the engine and front axle driveline, not this knob."
+    },
+    {
+      "id": "42049-1/02",
+      "what": "Turning a small gear at the back of the loader, over the engine, works the worm drive that opens and closes the gripper claws",
+      "kind": "linkage",
+      "where": {
+        "book": "6177378",
+        "page": 29,
+        "step": 154
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 101,
+        "at": [
+          40.0,
+          -179.0,
+          240.0
+        ],
+        "name": "gripper knob gear at the rear"
+      },
+      "must_move": [
+        {
+          "part": "32348.dat",
+          "index": 316,
+          "at": [
+            -60.0,
+            -105.0,
+            -395.6
+          ],
+          "name": "left gripper claw"
+        },
+        {
+          "part": "32348.dat",
+          "index": 322,
+          "at": [
+            60.0,
+            -105.0,
+            -395.6
+          ],
+          "name": "right gripper claw"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64178.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -79.0,
+            220.0
+          ],
+          "name": "frame beam"
+        },
+        {
+          "part": "32524.dat",
+          "index": 258,
+          "at": [
+            0.0,
+            -169.3,
+            -171.8
+          ],
+          "name": "front lever beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-02",
+      "confirmed_by": "confirmer-03",
+      "notes": "tracer-02: no demo or arrow. Page 57 step 108 shows the claws, worm and links. trace_drive backwards from claw worm 288: universal joints 253/254, 249/250, 178/179, axle 59, gear 61, gear 57, axle 56, gear 66, which meshes 12 tooth gear 101 (possible meshes and joints, all in one path). Forward, 288 drives gear 293 and liftarms 295/296 that carry the claw links. 101 is chosen as the control because it is the highest gear on that shaft; that a hand reaches it was not confirmed from a picture. The old wording about a front lever was not supported. Earlier notes: UNTRACEABLE: the books never say what the hand works (no demo, no arrows), and a spring also holds the claws. The gripper sub-model has a worm gear (idx 288) fed by universal joints (idx 253 to 255) from the front axle driveline, but I could not connect it to a hand part or to the lever (gripperlever, idx 258). Read by reader-W1-02. Earlier notes: No demo and no arrows. The file has a 'gripperlever' sub-model (Beam 7, index 258 near [0, -169, -172]) and a 'gripper' sub-model with a worm gear (index 288) and two 4 x 4 bent beams as claws (indexes 316 and 322), but the books never say what the hand works, and a spring (pages 55 to 58) also holds the claws. I could not tell whether the hand turns the lever, pushes it, or squeezes the claws, so no control is given. Page 57 step 108 shows the sprung claw assembly. | confirmer-03 (2026-12-04): confirmed. page moved from 6150410 p57 (claws only, no control) to 6177378 p29, which shows the exposed gear at the back beside a sticker; no demo arrow. trace_drive.py from 101 to worm 288, gear 293, liftarms 295/296; towballs 301/302 and steering links 329/330 drive the claws (checked from part extents)."
+    },
+    {
+      "id": "42049-1/03",
+      "what": "Rolling the loader makes the two engine pistons pump and the fan at the back spin",
+      "kind": "piston engine",
+      "where": {
+        "book": "6150410",
+        "page": 22,
+        "step": 41
+      },
+      "action": "turn",
+      "control": {
+        "part": "32019.dat",
+        "index": 473,
+        "at": [
+          130.0,
+          -79.0,
+          220.0
+        ],
+        "name": "rear tyre, right"
+      },
+      "must_move": [
+        {
+          "part": "2851.dat",
+          "index": 125,
+          "at": [
+            0.0,
+            -149.0,
+            310.0
+          ],
+          "name": "engine piston, front cylinder"
+        },
+        {
+          "part": "2851.dat",
+          "index": 126,
+          "at": [
+            0.0,
+            -169.0,
+            350.0
+          ],
+          "name": "engine piston, rear cylinder"
+        },
+        {
+          "part": "2853.dat",
+          "index": 119,
+          "at": [
+            0.0,
+            -119.0,
+            310.0
+          ],
+          "name": "engine crankshaft"
+        },
+        {
+          "part": "41530.dat",
+          "index": 143,
+          "at": [
+            0.0,
+            -119.0,
+            400.0
+          ],
+          "name": "fan at the back of the engine"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32526.dat",
+          "index": 155,
+          "at": [
+            40.0,
+            -79.0,
+            100.0
+          ],
+          "name": "bent beam of the chassis bracket"
+        },
+        {
+          "part": "32140.dat",
+          "index": 378,
+          "at": [
+            80.0,
+            -237.4,
+            78.4
+          ],
+          "name": "beam of the cab frame"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-E",
+      "confirmed_by": "reader-W2-06",
+      "notes": "No demo. Pistons and crankshaft are built in steps 35 to 38 (page 19) and the fan goes on in step 41 (page 22). The books do not say the wheels drive the engine; I take it from the bevel gear chain that joins the engine to the drive shafts. Treat as unconfirmed until a second reader checks the gear path. reader-W1-02: confirm wave: not confirmed. Rear axle gearing (axles idx 39 and 40, 20 tooth bevel 17, bevel 7, axle idx 5 with 20 tooth bevel 6) leads toward the engine axle (127, 128, crankshaft 119 at z 310), but gears 6 and 128 sit 40 LDU apart on parallel z axes at z 260, so the mesh between them is not shown by the listing. Left draft. | reader-W2-06 (2026-12-03): confirmed from parts positions and axle lengths (axle origin is its centre). Answer to reader-W1-02: gears 6 (20 tooth double bevel, y -79) and 128 (12 tooth double bevel, y -119) both sit at z 260 on parallel z axles 40 LDU apart, which is exactly the mesh distance for 12 plus 20 teeth (as for two 16 tooth gears), so the mesh is shown. Route: right rear tyre 473 on axle 39 (Axle 4 at x 110, spans 70 to 150), joiner 18 (x 70), axle 16 (Axle 3, spans 10 to 70) with 20 tooth double bevel 17 at x 20; 17 meshes 12 tooth bevel 7 (z 247) on axle 5 (Axle 8 with stop, z 130 to 290) which also carries 6; 6 meshes 128 on axle 127 (Axle 5.5, z 190 to 300) which enters crankshaft 119 (z 310); crank end 122 (z 350) takes axle 123 (Axle 4, z 360 to 440) and propeller 143 (z 400). Pistons 125/126 and rods are on that crank. Page 22 (viewed): step 41 puts the fan on the engine block with its two pistons and step 42 slots the block into the model; there is no demo page, as noted. Mesh teeth not seen in pictures."
+    }
+  ]
+}

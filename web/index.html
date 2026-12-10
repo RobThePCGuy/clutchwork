@@ -1,0 +1,2280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clutchwork</title>
+<style>
+  :root {
+    --bg: #14161a; --panel: #1b1e24; --line: #2b3039; --text: #e7eaf0; --dim: #aab3c2;
+    --accent: #ffb000; --good: #52d273; --bad: #ff6b5b;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+    font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; overflow: hidden; }
+  #app { display: grid; grid-template-columns: 320px minmax(0, 1fr) auto; grid-template-rows: minmax(0, 1fr); height: 100%; }
+  #main { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-width: 0; min-height: 0; background: var(--bg); }
+  aside { background: var(--panel); border-right: 1px solid var(--line); padding: 16px; overflow-y: auto; min-height: 0; }
+  fieldset { display: contents; }
+  h1 { font-size: 17px; margin: 0 0 14px; letter-spacing: .02em; }
+  h1 span { color: var(--accent); }
+  h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--dim); margin: 18px 0 8px; font-weight: 600; }
+  select, button, input[type=range], input[type=search] { width: 100%; }
+  select, button, input[type=search], input[type=number] { background: #232831; color: var(--text); border: 1px solid var(--line);
+    border-radius: 8px; padding: 9px 10px; font: inherit; }
+  input[type=search] { margin-bottom: 8px; }
+  button { cursor: pointer; }
+  button:hover:enabled, select:hover:enabled { background: #2a303a; }
+  :disabled { opacity: .45; cursor: default; }
+  :focus-visible { outline: 3px solid #7ab8ff; outline-offset: 1px; }
+  button.primary, button.primary:hover:enabled { background: var(--accent); color: #1a1300; border-color: var(--accent); font-weight: 600; }
+  .row { display: flex; gap: 8px; margin-top: 8px; }
+  .row > * { flex: 1; }
+  #play:not(.primary) { border-color: var(--accent); }
+  /* the playback bar under the view: always on screen, never scrolls away */
+  #dock { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 22px; padding: 10px 16px; background: var(--panel); border-top: 1px solid var(--line); }
+  #dock button { width: auto; }
+  #dock .dk { min-width: 0; }
+  #dock .run { display: flex; align-items: center; gap: 12px; }
+  #play { padding: 11px 22px; font-size: 15px; min-width: 96px; }
+  #runstate { color: var(--dim); min-width: 8.5em; }
+  #runstate.on { color: var(--good); }
+  #runstate.bad { color: var(--bad); }
+  #dock .speed { flex: 1 1 210px; max-width: 360px; }
+  #dock .pos { flex: 1 1 210px; max-width: 360px; }
+  #obs { display: block; min-height: 1.4em; font-size: 12.5px; color: var(--accent); text-align: right; }
+  .seg { display: flex; }
+  .seg button { width: auto; flex: 1; border-radius: 0; margin-left: -1px; padding: 7px 10px; }
+  .seg button:first-child { border-radius: 8px 0 0 8px; margin-left: 0; }
+  .seg button:last-child { border-radius: 0 8px 8px 0; }
+  .seg button[aria-pressed=true] { background: var(--accent); color: #1a1300; border-color: var(--accent); font-weight: 600; position: relative; }
+  #presets { display: flex; gap: 6px; margin-top: 6px; }
+  #presets button { padding: 3px 0; flex: 1; font-size: 12px; }
+  #sidetoggle { display: none; }
+  /* the top bar over the view */
+  #toolbar { position: absolute; left: 0; right: 0; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 8px 12px; pointer-events: none; }
+  #toolbar > * { pointer-events: auto; }
+  #toolbar button { width: auto; padding: 4px 10px; font-size: 12.5px; background: #14161ae6; }
+  #toolbar button:hover:enabled { background: #2a303a; }
+  #toolbar button[aria-pressed=true] { background: var(--accent); color: #1a1300; border-color: var(--accent); }
+  #modeltitle { font-weight: 600; background: #14161ae6; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--line); max-width: 30ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #modeltitle:empty { display: none; }
+  #toolbar .sp { flex: 1; }
+  #camtools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  #camtools .grp { display: flex; }
+  #camtools .grp button { border-radius: 0; margin-left: -1px; }
+  #camtools .grp button:first-child { border-radius: 8px 0 0 8px; margin-left: 0; }
+  #camtools .grp button:last-child { border-radius: 0 8px 8px 0; }
+  .badge { display: inline-block; min-width: 1.4em; padding: 0 5px; margin-left: 6px; border-radius: 9px; background: var(--bad); color: #1a0500; font-size: 11.5px; font-weight: 700; text-align: center; }
+  .badge:empty { display: none; }
+  /* the diagnostics drawer */
+  #drawer { width: 340px; background: var(--panel); border-left: 1px solid var(--line); padding: 16px; overflow-y: auto; min-height: 0; }
+  #drawer .dhead { display: flex; align-items: center; justify-content: space-between; }
+  #drawer .dhead h2 { margin: 0; }
+  #drawer .dhead button { width: 30px; padding: 2px; }
+  /* the list of mechanisms */
+  #drivecur { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  #drivename { overflow-wrap: anywhere; }
+  #drivelist { max-height: 260px; overflow-y: auto; border: 1px solid var(--line); border-radius: 8px; padding: 4px; margin-top: 8px; }
+  #drivelist summary { margin: 8px 4px 4px; }
+  .drow { display: flex; gap: 4px; margin: 2px 0; }
+  .drow .dopt { flex: 1; text-align: left; padding: 6px 8px; background: none; border-color: transparent; display: block; min-width: 0; }
+  .drow .dopt:hover:enabled, .drow .dopt:focus-visible { background: #2a303a; }
+  .drow .dopt.cur { border-color: var(--accent); background: #2b2616; }
+  .drow .dn { display: block; overflow-wrap: anywhere; }
+  .drow small { display: block; }
+  .drow .dloc { width: 32px; flex: none; padding: 2px; background: none; border-color: transparent; font-size: 15px; }
+  .drow .dloc:hover:enabled { border-color: var(--line); }
+  #drivelist .none { padding: 8px; }
+  button.link.more { width: auto; margin: 4px 6px; }
+  #modehint { display: block; margin-top: 6px; }
+  .starters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; text-align: left; }
+  .starters button { padding: 8px 10px; text-align: left; }
+  .starters b { display: block; font-size: 13px; margin: 0; }
+  .starters small { display: block; }
+  #msg .sub { margin-top: 14px; text-align: left; }
+  #msg .chip { margin: 4px 4px 0 0; }
+  .steps { list-style: none; display: flex; gap: 5px; justify-content: center; padding: 0; margin: 10px 0 4px; }
+  .steps li { width: 26px; height: 5px; border-radius: 3px; background: var(--line); }
+  .steps li.done { background: #7a5b10; } .steps li.now { background: var(--accent); }
+  #cancelopen { width: auto; padding: 6px 16px; }
+  #reloadnote { display: block; margin-top: 6px; }
+  #hud:focus-visible { outline-offset: 2px; }
+  [role=button][tabindex] { cursor: pointer; }
+  label.chk { display: flex; align-items: center; gap: 8px; margin-top: 8px; color: var(--text); cursor: pointer; }
+  label.chk input { width: 16px; height: 16px; accent-color: var(--accent); }
+  input[type=range] { accent-color: var(--accent); margin: 6px 0 0; }
+  .val { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--dim); font-variant-numeric: tabular-nums; }
+  .val b { color: var(--text); font-weight: 600; }
+  input[type=number] { width: 92px; padding: 3px 8px; text-align: right; }
+  .stat { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-bottom: 1px solid var(--line); }
+  .stat span:first-child { color: var(--dim); }
+  .stat span:last-child { text-align: right; }
+  .stat.pick { cursor: pointer; }
+  .stat.pick:hover span { color: var(--accent); }
+  .said { padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .good { color: var(--good); } .bad { color: var(--bad); }
+  p.bad, div.bad { margin: 6px 0 0; }
+  #view { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+  .float { position: absolute; background: #14161ae6; border: 1px solid var(--line); border-radius: 10px; }
+  #hud { left: 16px; bottom: 16px; padding: 10px 14px; font-variant-numeric: tabular-nums; max-width: min(380px, calc(100% - 32px));
+    max-height: calc(100% - 32px); overflow: hidden; }
+  #hud .line { display: flex; gap: 18px; justify-content: space-between; }
+  #hud .line span { color: var(--dim); }
+  #hud .head { margin-top: 8px; }
+  .hit-calm { color: #a8c4e6; }
+  .hit-names { display: block; overflow-wrap: anywhere; }
+  .hit-reason { display: block; font-size: 12px; }
+  #hud .pair { font-size: 12.5px; margin-top: 3px; }
+  #msg { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; padding: 24px; pointer-events: none; }
+  #msg.show { display: flex; }
+  #msg > div { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px 26px; max-width: 480px;
+    text-align: center; pointer-events: auto; overflow-wrap: anywhere; }
+  #msg b { display: block; font-size: 16px; margin-bottom: 6px; }
+  #msg p { margin: 6px 0 0; color: var(--dim); }
+  .spin { width: 28px; height: 28px; margin: 0 auto 12px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--accent);
+    animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .top { left: 50%; top: 52px; transform: translateX(-50%); padding: 8px 14px; width: max-content; max-width: calc(100% - 32px); }
+  #lost { z-index: 5; background: #4a1d18; border-color: var(--bad); }
+  #corner { position: absolute; right: 12px; bottom: 12px; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; pointer-events: none; }
+  #corner > * { pointer-events: auto; }
+  #corner button { width: auto; padding: 5px 12px; }
+  #help, #fadehint { color: var(--dim); font-size: 12px; pointer-events: none; text-align: right; background: #14161acc; padding: 3px 8px; border-radius: 6px; }
+  canvas:focus-visible { outline-offset: -3px; }
+  #msg.dim { background: #14161a99; }
+  #msg.preview { background: none; align-items: flex-end; padding-bottom: 36px; }      /* the model is drawn: keep the card out of its way */
+  #msg.preview #openhint, #msg.preview .spin { display: none; }
+  #drop { position: absolute; inset: 12px; z-index: 4; border: 3px dashed var(--accent); border-radius: 14px; background: #14161acc;
+    display: flex; align-items: center; justify-content: center; font-size: 18px; pointer-events: none; }
+  #hud { cursor: pointer; }
+  details.loose > summary { text-transform: none; letter-spacing: 0; font-size: 13px; margin: 8px 0 6px; }
+  #card { right: 12px; top: 12px; width: min(290px, 70%); max-height: calc(100% - 110px); overflow: auto; padding: 12px 14px; }
+  #card h3 { margin: 0 26px 2px 0; font-size: 15px; }
+  #card p { margin: 8px 0 0; }
+  #card button { margin-top: 6px; padding: 6px 10px; text-align: left; }
+  #card #close { position: absolute; right: 8px; top: 8px; width: 28px; padding: 2px; text-align: center; margin: 0; }
+  .sub { color: var(--dim); font-size: 12.5px; margin-top: 10px; }
+  #press { touch-action: none; user-select: none; }
+  #susp small { display: block; margin-top: 6px; }
+  small, .dim { color: var(--dim); }
+  small { font-size: 12.5px; }
+  .chip { display: inline-block; width: auto; background: #232831; border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px;
+    margin: 3px 3px 0 0; font-size: 12px; cursor: pointer; }
+  .chip:hover { border-color: var(--accent); }
+  .piece { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; }
+  .piece .hint { color: var(--dim); font-size: 12.5px; margin: 4px 0; }
+  .piece button:not(.chip) { width: auto; padding: 3px 10px; font-size: 12px; margin-top: 4px; }
+  .gearbox:hover .sub { color: var(--accent); }
+  .air { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; }
+  .air .name { cursor: pointer; font-weight: 600; width: auto; background: none; border: 0; padding: 0; }
+  .air .name:hover { color: var(--accent); }
+  .air button { padding: 6px 10px; }
+  .air button.on, .air button.on:hover { background: var(--accent); color: #1a1300; border-color: var(--accent); font-weight: 600; }
+  .air .hint { color: var(--dim); font-size: 12.5px; margin-top: 5px; }
+  .stat button, button.link { width: auto; padding: 1px 8px; font-size: 12px; }
+  summary { cursor: pointer; color: var(--dim); font-size: 11px; text-transform: uppercase; letter-spacing: .1em; font-weight: 600; margin: 18px 0 8px; }
+  @media (max-width: 760px) { #app { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+    #main { order: 1; } aside { order: 2; max-height: 45vh; border-right: 0; border-top: 1px solid var(--line); }
+    aside.closed { display: none; }
+    #sidetoggle { display: inline-block; }
+    #dock { gap: 8px 14px; padding: 8px 12px; } #dock .speed, #dock .pos { flex: 1 1 100%; max-width: none; }
+    #drawer { position: fixed; inset: 0; width: auto; z-index: 9; border-left: 0; }
+    #help { display: none; } #modeltitle { max-width: 14ch; flex: none; }
+    #toolbar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 6px 8px; gap: 6px; } #toolbar > *, #camtools { flex: none; } #camtools { flex-wrap: nowrap; } #toolbar .sp { display: none; }
+    #presets { display: none; } #dock .dir .val { display: none; } #dock .dir, #dock .pos { flex: 1 1 44%; min-width: 0; } #dock .run { flex: 1 1 100%; }
+    #play { padding: 9px 22px; }
+    #hud { max-height: 6em; } #hud .pair { display: none; } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "/vendor/three/three.module.js",
+  "three/addons/": "/vendor/three/addons/"
+} }
+</script>
+</head>
+<body>
+<div id="app">
+  <aside id="side">
+    <h1>Clutch<span>work</span></h1>
+    <h2>Model</h2>
+    <input id="find" type="search" placeholder="Type to find a model" aria-label="Find a model" autocomplete="off">
+    <select id="model" aria-label="Model"></select>
+    <small id="modelhint" hidden>Press Enter to open it.</small>
+    <button id="openfile" style="margin-top:8px">Open a file from your computer...</button>
+    <input id="file" type="file" accept=".ldr,.mpd,.io" hidden>
+    <fieldset id="reloadbox" disabled><div class="row"><button id="reload">Reload file</button></div><small id="reloadnote"></small></fieldset>
+    <div id="err" class="bad" role="alert"></div>
+
+    <fieldset id="controls" disabled>
+      <h2>Mechanism</h2>
+      <div id="drivecur"><span>Driving: <b id="drivename">Nothing</b></span><button id="drivelocate" class="link" hidden>Show it</button></div>
+      <input id="drivefind" type="search" placeholder="Search mechanisms" aria-label="Search mechanisms" autocomplete="off">
+      <div id="drivelist" role="listbox" aria-label="Mechanisms you can drive"></div>
+      <small id="clickhint" hidden>Or click a part in the view to find the drive that moves it.</small>
+      <div id="drivenote" class="dim"></div>
+      <div id="shifts"></div>
+
+      <div id="diffbox" hidden>
+        <h2>Differential</h2>
+        <div id="diffs"></div>
+      </div>
+
+      <div id="airbox" hidden>
+        <h2>Air cylinders</h2>
+        <div id="air"></div>
+      </div>
+
+      <div id="susp" hidden>
+        <h2>Suspension</h2>
+        <button id="press">Hold to press down</button>
+        <small id="susptext"></small>
+      </div>
+    </fieldset>
+
+    <h2>View</h2>
+    <div class="seg" id="modes" role="group" aria-label="How the model is shown">
+      <button type="button" data-mode="normal" aria-pressed="false">Normal</button>
+      <button type="button" data-mode="mechanism" aria-pressed="true">Mechanism</button>
+      <button type="button" data-mode="isolate" aria-pressed="false">Isolate</button>
+    </div>
+    <small id="modehint"></small>
+    <div class="val" style="margin-top:10px"><span>Fade strength</span><b id="fadev">55%</b></div>
+    <input id="fade" type="range" min="0" max="90" step="1" value="55" aria-label="Fade strength">
+    <button id="showmech" style="margin-top:8px" aria-pressed="false">Show active mechanism</button>
+    <label class="chk"><input id="edges" type="checkbox" checked> Edge lines</label>
+    <label class="chk"><input id="trails" type="checkbox" checked> Show motion trails</label>
+    <label class="chk" title="Boxes parts that pass through each other while it runs. Off also stops the check, so big models run lighter."><input id="hits" type="checkbox" checked> Show parts hitting each other</label>
+
+    <h2>Diagnostics</h2>
+    <button id="diagside" aria-expanded="false" aria-controls="drawer">Nothing to report</button>
+  </aside>
+  <div id="main">
+  <div id="view">
+    <canvas id="c" tabindex="0" aria-label="3D view: arrow keys turn it, plus and minus zoom, 1 to 7 pick a camera angle"></canvas>
+    <div id="toolbar" role="toolbar" aria-label="Camera and panels">
+      <button id="sidetoggle" type="button" aria-expanded="true" aria-controls="side">Hide controls</button>
+      <span id="modeltitle"></span>
+      <span class="sp"></span>
+      <div id="camtools" hidden>
+        <div class="grp" role="group" aria-label="Camera angle">
+          <button type="button" data-cam="front" title="Front (1)">Front</button><button type="button" data-cam="back" title="Back (2)">Back</button><button type="button" data-cam="left" title="Left (3)">Left</button><button type="button" data-cam="right" title="Right (4)">Right</button><button type="button" data-cam="top" title="Top (5)">Top</button><button type="button" data-cam="bottom" title="Bottom (6)">Bottom</button><button type="button" data-cam="iso" title="Angled view (7)">Angled</button>
+        </div>
+        <button id="fit" type="button" title="Show the whole model (F)">Fit all</button>
+        <button id="focussel" type="button" disabled title="Bring the lit-up part to the middle">Focus</button>
+        <button id="ortho" type="button" aria-pressed="false" title="Flat view with no perspective, for judging angles and travel">Flat view</button>
+        <button id="full" type="button" title="Fill the screen">Full screen</button>
+        <button id="copylink" type="button" title="A link that opens this model on this computer with this drive, speed, position and view">Copy link</button>
+      </div>
+      <button id="diagtoggle" type="button" aria-expanded="false" aria-controls="drawer">Diagnostics<span class="badge" id="diagbadge"></span></button>
+    </div>
+    <div id="msg" class="show"><div><div class="spin" id="spin" hidden></div><b id="msgtitle">Pick a model on the left.</b><div id="msgtext"></div></div></div>
+    <div id="drop" hidden>Drop a .ldr, .mpd or Studio .io file to open it</div>
+    <div id="lost" class="float top" role="alert" hidden>Clutchwork has stopped. Start it again the way you started it before, then reload this page.</div>
+    <div id="nothing" class="float top" hidden></div>
+    <div id="busy" class="float top" role="status" hidden></div>
+    <div id="hud" class="float" role="button" tabindex="0" aria-expanded="true" hidden></div>
+    <div id="card" class="float" hidden></div>
+    <div id="corner">
+      <button id="unmark" hidden>Clear highlight</button>
+      <button id="unsolo" hidden>Show all parts</button>
+      <div id="fadehint" hidden></div>
+      <div id="help">Drag or arrow keys to turn · right-drag to slide · wheel or + − to zoom · 1 to 7 for camera angles</div>
+    </div>
+  </div>
+  <fieldset id="dockset" disabled>
+  <div id="dock">
+    <div class="dk run">
+      <button id="play" class="primary">Start</button>
+      <span id="runstate" role="status" aria-live="polite">No model open</span>
+    </div>
+    <div class="dk speed">
+      <div class="val"><span>Speed</span><b id="speedv">0 rpm</b></div>
+      <input id="speed" type="range" min="0" max="60" step="1" value="0" aria-label="Speed in turns per minute">
+      <small id="obs" role="status"></small>
+      <div id="presets" role="group" aria-label="Speed presets"></div>
+    </div>
+    <div class="dk dir" role="group" aria-label="Direction">
+      <div class="val"><span>Direction</span></div>
+      <div class="seg"><button type="button" id="dirrev" aria-pressed="false">Reverse</button><button type="button" id="dirfwd" aria-pressed="true">Forward</button></div>
+    </div>
+    <div class="dk pos">
+      <div class="val"><span title="Drag to turn it by hand">Position</span><span><input id="anglenum" type="number" step="1" aria-label="Angle"> <b id="angleunit">°</b></span></div>
+      <input id="angle" type="range" min="-720" max="720" step="1" value="0" aria-label="Position: turn by hand">
+    </div>
+    <button type="button" id="floor" aria-pressed="false" hidden>On the floor</button>
+    <button id="reset" title="Back to how the model opened, and still">Reset mechanism</button>
+  </div>
+  </fieldset>
+  </div>
+  <section id="drawer" aria-label="Diagnostics" hidden>
+    <div class="dhead"><h2>Diagnostics</h2><button id="drawerclose" type="button" aria-label="Close diagnostics">×</button></div>
+    <h2>This model</h2>
+    <div id="stats"></div>
+    <div id="diagbox" hidden><h2>Loose parts</h2><div id="diag"></div></div>
+    <details id="more">
+      <summary>Details</summary>
+      <label class="chk"><input id="ids" type="checkbox"> Colour each rigid piece differently</label>
+      <div id="numbers"></div>
+      <div class="sub">Joints</div>
+      <div id="joints"></div>
+    </details>
+  </section>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { LDrawLoader } from 'three/addons/loaders/LDrawLoader.js';
+
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const short = n => n.replace('.dat', '');
+const brief = (t, n = 30) => t.length > n ? t.slice(0, n - 1) + '…' : t;
+const stat = (a, b) => `<div class="stat"><span>${a}</span><span>${b}</span></div>`;
+const RPM = Math.PI / 30, DEG = Math.PI / 180;
+const STATIC = location.search.includes('static');
+
+const canvas = $('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x14161a);
+const camera = new THREE.PerspectiveCamera(40, 1, 5, 40000);
+camera.position.set(500, 420, 620);
+// A flat view (no perspective) is drawn from the same spot and distance, so the controls only ever move one camera.
+const flatCam = new THREE.OrthographicCamera(-1, 1, 1, -1, -40000, 40000);
+let flat = false;
+const activeCam = () => flat ? flatCam : camera;
+function syncFlat() {
+  const d = camera.position.distanceTo(controls.target), h = d * Math.tan(camera.fov * Math.PI / 360);
+  flatCam.left = -h * camera.aspect; flatCam.right = h * camera.aspect; flatCam.top = h; flatCam.bottom = -h;
+  flatCam.position.copy(camera.position); flatCam.quaternion.copy(camera.quaternion);
+  flatCam.updateProjectionMatrix(); flatCam.updateMatrixWorld(true);
+}
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true;
+controls.zoomToCursor = true;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x303640, 1.1));
+const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(400, 900, 500); scene.add(key);
+const fill = new THREE.DirectionalLight(0xbfd0ff, 0.8); fill.position.set(-600, 300, -400); scene.add(fill);
+const under = new THREE.DirectionalLight(0xffffff, 0.7); under.position.set(100, -900, 200); scene.add(under);
+const grid = new THREE.GridHelper(2400, 60, 0x3a414d, 0x262b33); scene.add(grid);
+let builtGridY = 0;
+
+function resize() {
+  const r = $('view').getBoundingClientRect();
+  if (!r.width || !r.height) return;
+  renderer.setSize(r.width, r.height, false);
+  camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe($('view'));
+resize();
+
+const loader = new LDrawLoader();
+loader.setPartsLibraryPath('/ldraw/');
+const materialsReady = loader.preloadMaterials('/ldraw/LDConfig.ldr');
+
+const hl = new Set(), ghosts = new Set(), flashing = new Set();
+let model = null, kids = [], orig = [], info = null, currentPath = null, xrayMats = new Map();
+let stirred = false;        // something has been set moving: only then do the still parts fade
+const stuckDrives = new Set();      // drives picked and found unable to move
+const hover = new Set();            // parts lit while something is pointed at: never touches the part you picked
+const hidden = new Set();           // parts left out of the picture by Isolate
+const driveInfo = new Map();        // drive -> how far it went, once it has been the one in use
+let tried = [], suggested = null;   // drives picked this time, and the one the app picked when the model opened
+let solo = null, pinned = false;    // one part shown alone; the fade held on even while everything is still
+let viewMode = 'mechanism', fadeStrength = 55;
+let noteTimer = 0;
+function note(text) {               // a short word over the view that goes away by itself
+  clearTimeout(noteTimer);
+  $('busy').textContent = text; $('busy').hidden = false;
+  noteTimer = setTimeout(() => { if (!working) $('busy').hidden = true; }, 3500);
+}
+function setSide(open) {            // the side panel folds away on a phone, so the view and the controls get the room
+  $('side').classList.toggle('closed', !open);
+  $('sidetoggle').setAttribute('aria-expanded', String(open));
+  $('sidetoggle').textContent = open ? 'Hide controls' : 'Show controls';
+}
+$('sidetoggle').addEventListener('click', () => setSide($('side').classList.contains('closed')));
+
+// --- talking to the app ------------------------------------------------------------
+const STOPPED = 'Clutchwork has stopped. Start it again the way you started it before, then reload this page.';
+const lost = on => {
+  if (on === $('lost').hidden) {
+    $('lost').hidden = !on;
+    if (on) { $('controls').disabled = true; $('dockset').disabled = true; $('reloadbox').disabled = true; $('play').textContent = 'Stopped'; $('play').classList.remove('primary'); $('runstate').textContent = 'Clutchwork has stopped'; $('runstate').className = 'bad'; }
+    else if (!working && info && !opening) setEnabled(true);
+  }
+};
+async function api(path, body) {
+  let r;
+  try { r = await fetch(path, body ? { method: 'POST', body: JSON.stringify(body) } : undefined); }
+  catch (e) { lost(true); throw new Error(STOPPED); }
+  const j = await r.json();
+  if (!r.ok) throw Object.assign(new Error(j.error || r.statusText), { cancelled: j.cancelled });
+  return j;
+}
+const fail = e => { $('err').textContent = e.message || String(e); };
+// requests to the mechanism go out one at a time, in order, so letting go can never overtake taking hold
+let queue = Promise.resolve();
+const send = body => (queue = queue.then(() => api('/api/control', body)).catch(fail));
+
+// --- picking a model ---------------------------------------------------------------
+let models = [], folders = [];
+const titleOf = path => (models.find(m => m.path === path) || {}).title || 'the model';
+const isOpened = path => String(path || '').split('\\').join('/').includes('/.clutchwork/opened/');
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('clutchwork.' + k); return v === null ? d : v; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('clutchwork.' + k, v); } catch { /* private window */ } },
+};
+const recentModels = () => { try { return JSON.parse(store.get('recent', '[]')).filter(p => models.some(m => m.path === p)); } catch { return []; } };
+const remember = path => store.set('recent', JSON.stringify([path, ...recentModels().filter(p => p !== path)].slice(0, 5)));
+async function listModels() {
+  [models, folders] = await Promise.all([api('/api/models'), api('/api/folders')]);
+  fillModels();
+}
+// a file handed over after this page listed the models (a double-click) gets its title, not "the model"
+async function knowModel(path) { if (path && !models.some(m => m.path === path)) try { await listModels(); } catch { /* the title stays plain */ } }
+function fillModels() {
+  const words = $('find').value.toLowerCase().split(/\s+/).filter(Boolean);
+  const hits = models.filter(m => words.every(w => (m.title + ' ' + m.name).toLowerCase().includes(w)));
+  const first = words.length ? `${hits.length} match${hits.length === 1 ? '' : 'es'}: choose one` : `Choose from ${models.length} models...`;
+  const opt = m => `<option value="${encodeURIComponent(m.path)}">${esc(m.title)}</option>`;
+  const section = (label, list) => list.length ? `<optgroup label="${label}">${list.map(opt).join('')}</optgroup>` : '';
+  const seen = words.length ? [] : recentModels().map(p => models.find(m => m.path === p));
+  $('model').innerHTML = `<option value="">${first}</option>` + section('Recent', seen) +
+    section('Files you opened', hits.filter(m => isOpened(m.path))) + section('Models that came with Clutchwork', hits.filter(m => !isOpened(m.path)));
+  if (currentPath && hits.some(m => m.path === currentPath)) $('model').value = encodeURIComponent(currentPath);
+  return hits;
+}
+const where = () => `Models are read from ${folders.map(f => `<br>${esc(f)}`).join('')}`;
+// a few models that show off what the app does, found by set number among the ones on this computer
+const STARTERS = [['42004-1', 'Backhoe', 'Mechanical linkages'], ['42020-1', 'Twin', 'Gear transmission'], ['42031-1', 'Cherry', 'Lifting mechanisms'],
+  ['42093-1', '', 'A differential'], ['8049-1', '', 'Air power'], ['8832-1', '', 'Suspension']];
+function starters() {
+  return STARTERS.map(([num, hint, why]) => {
+    const all = models.filter(m => m.title.includes(num) && (!hint || m.title.includes(hint)));
+    const m = all.find(x => !x.title.includes('(file')) || all[0];
+    return m && { m, why };
+  }).filter(Boolean);
+}
+function welcome() {
+  const look = '<p><button class="link" id="look">Look for models again</button></p>';
+  if (!models.length) return showMessage('No models found.', `<p>${where()}</p><p>Open a .ldr, .mpd or Studio .io file, or drop one here.</p>${look}`);
+  const card = ({ m, why }) => `<button data-open="${encodeURIComponent(m.path)}"><b>${esc(brief(m.title, 34))}</b><small>${esc(why)}</small></button>`;
+  const rec = recentModels().map(p => models.find(m => m.path === p)).slice(0, 4);
+  showMessage('Pick a model to see how it moves', `<p class="dim">Open one, press Start, then click any part to find out what drives it.</p>
+    <div class="sub">Good ones to try first</div><div class="starters">${starters().map(card).join('')}</div>
+    ${rec.length ? `<div class="sub">Opened before</div><div>${rec.map(m => `<button class="chip" data-open="${encodeURIComponent(m.path)}">${esc(brief(m.title, 34))}</button>`).join('')}</div>` : ''}
+    <p class="dim" style="margin-top:14px">${where()}</p><p>To open your own, press "Open a file", or drop a .ldr, .mpd or Studio .io file here.</p>${look}`);
+}
+$('msg').addEventListener('click', async e => {
+  const open = e.target.closest('[data-open]');
+  if (open) return loadModel(decodeURIComponent(open.dataset.open));
+  if (e.target.id === 'cancelopen') return cancelOpening();
+  if (e.target.id !== 'look') return;
+  try { await listModels(); welcome(); } catch (err) { fail(err); }
+});
+// --- opening a file of your own: the app keeps a copy in its own folder, so it is in the list next time ---------------
+async function toBase64(file) {      // a Studio .io file is binary: it travels as base64
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 32768) bin += String.fromCharCode(...bytes.subarray(i, i + 32768));
+  return btoa(bin);
+}
+async function openFile(file) {
+  if (!file) return;
+  $('err').textContent = '';
+  if (!/\.(ldr|mpd|io)$/i.test(file.name)) { $('err').textContent = `${file.name} is not a model file. Models end in .ldr, .mpd or .io.`; return; }
+  if (file.size > 60e6) { $('err').textContent = `${file.name} is too big to open (over 60 MB).`; return; }
+  try {
+    const body = /\.io$/i.test(file.name) ? { name: file.name, b64: await toBase64(file) } : { name: file.name, text: await file.text() };
+    const said = await api('/api/upload', body);
+    await listModels();
+    loadModel(said.path);
+  } catch (e) { fail(e); }
+}
+$('openfile').addEventListener('click', () => $('file').click());
+$('file').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; openFile(f); });
+let dragging = 0;
+addEventListener('dragenter', e => { if ([...(e.dataTransfer || {}).types || []].includes('Files')) { dragging++; $('drop').hidden = false; } });
+addEventListener('dragleave', () => { if (dragging && !--dragging) $('drop').hidden = true; });
+addEventListener('dragover', e => e.preventDefault());
+addEventListener('drop', e => { e.preventDefault(); dragging = 0; $('drop').hidden = true; openFile(e.dataTransfer.files[0]); });
+$('find').addEventListener('input', fillModels);
+$('find').addEventListener('keydown', e => {
+  if (e.key === 'Enter') { const [m] = fillModels(); if (m) loadModel(m.path); }
+  if (e.key === 'ArrowDown') { e.preventDefault(); $('model').focus(); }
+});
+// A closed drop-down changes with every arrow press. From the keyboard, wait for Enter before acting.
+function onPick(select, hint, act) {
+  let keyed = false;
+  select.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { if (keyed) { e.preventDefault(); keyed = false; hint.hidden = true; act(); } }
+    else if (e.key.startsWith('Arrow') || e.key.startsWith('Page') || e.key === 'Home' || e.key === 'End' || e.key.length === 1 && e.key !== ' ') keyed = true;
+  });
+  select.addEventListener('pointerdown', () => { keyed = false; });
+  select.addEventListener('change', () => { if (keyed) hint.hidden = false; else { hint.hidden = true; act(); } });
+}
+onPick($('model'), $('modelhint'), () => { if ($('model').value) loadModel(decodeURIComponent($('model').value)); });
+
+// --- messages over the view ----------------------------------------------------------
+let ticking = 0;
+function showMessage(title, html = '', spinning = false) {
+  clearInterval(ticking);
+  $('msg').classList.toggle('dim', spinning); $('msg').classList.remove('preview');
+  $('msgtitle').textContent = title; $('msgtext').innerHTML = html; $('spin').hidden = !spinning;
+  $('msg').classList.add('show');
+}
+// While a model opens, say which real step the app is on. The last step is the page drawing it.
+let myCancel = false;
+function showOpening(name) {
+  const began = Date.now();
+  showMessage(`Opening ${name}`, '<p id="stagetext">Starting...</p><ol class="steps" id="steps" aria-hidden="true"></ol><p class="dim"><span id="stepof"></span> <span id="took">0 s</span> elapsed</p>' +
+    '<p id="previewnote" hidden>This is the model as it is built. You can turn and zoom it now. The controls switch on once Clutchwork has worked out how it moves.</p>' +
+    '<p><button id="cancelopen">Cancel opening</button></p><p class="dim" id="openhint">Large models can take a minute or more. You can also pick another model at any time.</p>', true);
+  renderStage(0, 6, '');
+  ticking = setInterval(() => { const t = $('took'); if (t) t.textContent = Math.round((Date.now() - began) / 1000) + ' s'; }, 500);
+}
+function renderStage(n, of, text) {
+  const t = $('stagetext');
+  if (!t) return;
+  if (text) t.textContent = text + '...';
+  const total = of + 1;
+  const cb = $('cancelopen'); if (cb) cb.hidden = n > of;      // the app has finished: only the page is drawing now
+  $('stepof').textContent = n ? `Step ${Math.min(n, total)} of ${total}.` : '';
+  $('steps').innerHTML = Array.from({ length: total }, (_, k) => `<li class="${k + 1 < n ? 'done' : k + 1 === n ? 'now' : ''}"></li>`).join('');
+}
+async function cancelOpening() {
+  myCancel = true;
+  const b = $('cancelopen'); if (b) b.disabled = true;
+  renderStage(0, 6, 'Cancelling');
+  try { await api('/api/cancel', {}); } catch (e) { fail(e); }
+}
+function hideMessage() { clearInterval(ticking); $('msg').classList.remove('show'); }
+
+// --- opening a model ---------------------------------------------------------------
+function setEnabled(on) {
+  $('controls').disabled = $('dockset').disabled = !on || !info;
+  $('reloadbox').disabled = !on || !info;
+}
+let working = 0;
+async function work(text, job) {       // a change the app has to think about: say so, and take no more until done
+  working++; setEnabled(false);
+  const slow = setTimeout(() => { $('busy').textContent = text; $('busy').hidden = false; }, 100);
+  try { return await job(); }
+  catch (e) { fail(e); }
+  finally { clearTimeout(slow); if (!--working) { $('busy').hidden = true; setEnabled(true); } }
+}
+
+let stale = null;       // the model being replaced, left drawn (and frozen) behind the card until the next is ready
+let followSeq = 0, followed = null;     // an opening this page did not start (double-click, --open, another page), and its picture
+function clearModel(keepDrawn = false) {      // its numbers go at once, so nothing stale is left to read
+  clearHoses();
+  if (stale) { scene.remove(stale); stale = null; }
+  if (model) { if (keepDrawn) stale = model; else scene.remove(model); }
+  model = null; kids = []; info = null; onChain = new Map(); bent.clear(); recent.clear(); trails = []; stirred = false;
+  stuckDrives.clear(); bounds = null; driveInfo.clear(); tried = []; suggested = null; solo = null; pinned = false; spd.length = 0; dir = 1; showDir(); picked = null; $('drivefind').value = '';
+  hl.clear(); hover.clear(); ghosts.clear(); flashing.clear(); xrayMats.clear(); hidden.clear();
+  boxes.forEach(b => { b.visible = false; }); pickBox.visible = false;
+  ['hud', 'card', 'nothing', 'unmark', 'unsolo', 'camtools', 'drivelocate', 'diffbox', 'airbox', 'susp', 'diagbox', 'fadehint', 'floor'].forEach(id => { $(id).hidden = true; });
+  ['stats', 'numbers', 'joints', 'shifts', 'drivelist', 'drivenote', 'diag', 'obs', 'presets'].forEach(id => { $(id).innerHTML = ''; });
+  $('clickhint').hidden = true; followed = null; followSeq = 0;      // clicking a part finds nothing until a model is ready
+  document.title = 'Clutchwork';       // the tab no longer says READY for the model that went
+  $('drivename').textContent = 'Nothing'; $('modeltitle').textContent = ''; diagData = null; showDiagSummary();
+  $('speed').value = 0; $('speedv').textContent = '0 rpm'; $('anglenum').value = ''; $('angle').value = 0;
+  $('play').textContent = 'Start'; $('play').classList.add('primary'); $('runstate').textContent = 'No model open'; $('runstate').className = '';
+  syncTools();
+  setEnabled(false);
+}
+
+let loads = 0, opening = 0;    // the latest model picked wins: the app gives up on the one before
+// While the app works out how a model moves, the page draws it as built, so it can be turned and zoomed already.
+// Nothing in it can be driven: `info` stays empty, and with it every control, until the mechanics are ready.
+// `live` says the opening is still the one this page shows; `done` says the finished model is on its way.
+async function previewModel(seq, live, done = () => false) {
+  while (live() && !done()) {
+    let pv;
+    try { pv = await (await fetch('/api/preview?seq=' + seq)).json(); } catch { return null; }
+    if (!live() || done()) return null;
+    if (!pv.tag) {
+      if (!pv.pending) return null;
+      await new Promise(r => setTimeout(r, 250));
+      continue;
+    }
+    await materialsReady;
+    const group = await new Promise((res, rej) => loader.load('/api/flat.ldr?tag=' + pv.tag, res, undefined, rej)).catch(() => null);
+    if (!group || group.children.length !== pv.parts || !live()) return null;
+    await knowModel(pv.path);
+    if (!live()) return null;
+    const shown = !done();     // once the model is ready, loadModel draws it instead
+    if (shown) {
+      if (stale) { scene.remove(stale); stale = null; }
+      model = group; model.rotation.x = Math.PI;   // LDraw has y pointing down
+      scene.add(model);
+      kids = model.children.slice();
+      model.traverse(o => { if (o.isLineSegments) o.visible = $('edges').checked; });
+      frameModel(true);
+      $('modeltitle').textContent = titleOf(pv.path); $('model').value = encodeURIComponent(pv.path);
+      $('camtools').hidden = false; $('copylink').hidden = true;
+      $('runstate').textContent = 'Working out how it moves';
+      $('msg').classList.remove('dim'); $('msg').classList.add('preview');
+      if ($('previewnote')) $('previewnote').hidden = false;
+    }
+    return { tag: pv.tag, group, shown, path: pv.path };
+  }
+  return null;
+}
+async function loadModel(path, { reuse = false, keep = null, keepError = false } = {}) {
+  const mine = ++loads, before = currentPath, seq = Date.now(), settled = { done: false };
+  opening = mine; myCancel = false;
+  if (!keepError) $('err').textContent = '';
+  $('modelhint').hidden = true;
+  // a picture follow() drew of an opening this page did not start: kept on screen, and used if it is the same drawing
+  const held = reuse && followed && followed.group === model ? followed : null;
+  const name = path ? titleOf(path) : held ? titleOf(held.path) : 'the model';
+  if (path && !reuse) $('model').value = encodeURIComponent(path);
+  clearModel(!!info || !!held);      // a finished model stays drawn behind the card; one only previewed goes at once
+  if (held) $('modeltitle').textContent = name;      // the card follow() put up stays, with its steps and time
+  else showOpening(name);
+  const previewing = reuse ? Promise.resolve(held) : previewModel(seq, () => mine === loads, () => settled.done);
+  try {
+    let next;
+    try { next = reuse ? await api('/api/info') : await api('/api/load', { path, seq }); }
+    finally { settled.done = true; }
+    if (mine !== loads) return;
+    if (!next.parts && next.parts !== 0) throw new Error('No model is open.');
+    await knowModel(next.path);
+    if (mine !== loads) return;
+    renderStage(7, 6, 'Building the 3D view');
+    const drawn = await previewing, same = !!drawn && drawn.tag === next.flatTag;     // the same drawing is not built twice
+    if (mine !== loads) return;
+    if (reuse) $('msgtitle').textContent = `Opening ${titleOf(next.path)}`;      // the model the app holds, whatever was drawn
+    if (drawn && !same && stale === drawn.group) { scene.remove(stale); stale = null; $('modeltitle').textContent = ''; }
+    await materialsReady;
+    const group = same ? drawn.group : await new Promise((res, rej) =>
+      loader.load('/api/flat.ldr?' + (next.flatTag ? 'tag=' + next.flatTag : Date.now()), res, undefined, rej));
+    if (mine !== loads) return;
+    info = next;
+    if (stale && stale !== group) scene.remove(stale);
+    stale = null;
+    if (model && model !== group) scene.remove(model);
+    const view = same && drawn.shown && [camera.position.clone(), controls.target.clone()];    // where the person turned it
+    model = group; model.rotation.x = Math.PI;   // LDraw has y pointing down
+    scene.add(model);
+    const built = model.children.slice();
+    if (built.length !== info.parts) throw new Error(`Expected ${info.parts} parts, the viewer built ${built.length}`);
+    kids = built;
+    const springy = new Set(info.springParts || []);   // squeezed by hand-set matrices even when on the frame
+    // Only parts that move get a hand-set matrix; the rest keep the loader's normal updates.
+    onChain = chainParts();
+    orig = kids.map((k, i) => {
+      const u = info.partUnit[i];
+      k.updateMatrix();   // the loader sets position/rotation; bake them into .matrix before freezing it
+      const m = k.matrix.clone();
+      if ((u >= 0 && (u !== info.anchor || springy.has(i))) || (info.levers || []).some(l => l.part === i) || onChain.has(i)) k.matrixAutoUpdate = false;
+      k.matrixWorldNeedsUpdate = true;
+      return m;
+    });
+    currentPath = info.path;
+    remember(currentPath); suggested = reuse ? null : info.drive;
+    $('modeltitle').textContent = titleOf(currentPath);
+    const copy = isOpened(currentPath);
+    $('reload').textContent = copy ? 'Reload saved copy' : 'Reload file';
+    $('reloadnote').textContent = copy ? 'Reload re-reads the copy Clutchwork saved when you opened this file, not the original on your computer. To pick up changes you made in another program, open the file again.' : '';
+    $('find').value = ''; fillModels();
+    frameModel();
+    if (view) { camera.position.copy(view[0]); controls.target.copy(view[1]); }
+    lastRpm = info.report && info.report.actuator ? 60 : 10;
+    forgetMotion();
+    fillPanel();
+    buildTrails();
+    applyView();
+    await loadDiag();
+    if (mine !== loads) return;
+    hideMessage(); $('camtools').hidden = false; $('copylink').hidden = false;
+    opening = 0; setEnabled(true); syncTools();
+    if (matchMedia('(max-width: 760px)').matches) setSide(false);
+    if (STATIC) last = await api('/api/pose');
+    applyPoses();
+    if (keep) await restore(keep);
+    document.title = 'Clutchwork READY';
+  } catch (e) {
+    if (mine !== loads) return;
+    opening = 0;
+    if (model && !info) clearModel();       // the picture of a model that never opened goes with it
+    if (e.cancelled && !myCancel) { waiting = true; if (last && last.opening !== seq) follow(); return; }   // another page cancelled or replaced it: follow() shows what is left
+    if (e.cancelled) {                             // the person pressed Cancel: back to what was open, if anything
+      myCancel = false;
+      if (!reuse && before) { note(`Cancelled opening ${name}.`); return loadModel(before, { reuse: true, keepError: true }); }
+      clearModel(); $('model').value = ''; note(`Cancelled opening ${name}.`);
+      return welcome();
+    }
+    const said = e.message || String(e), stopped = !$('lost').hidden;
+    if (!reuse && before && !stopped) { $('err').textContent = `Could not open ${name}. ${said}`; return loadModel(before, { reuse: true, keepError: true }); }
+    clearModel();
+    $('err').textContent = '';
+    if (before) $('model').value = encodeURIComponent(before);
+    showMessage(`Could not open ${name}.`, stopped ? '' : `<p>${esc(said)}</p><p>Pick another model on the left.</p>`);
+  }
+}
+
+// --- the camera --------------------------------------------------------------------
+// a part a file places with a broken matrix has no place: it is left out of every measurement
+function boxOf(parts) {
+  const box = new THREE.Box3(), one = new THREE.Box3();
+  model.updateMatrixWorld(true);
+  for (const i of parts) {
+    if (!kids[i]) continue;
+    one.setFromObject(kids[i]);
+    if (Number.isFinite(one.min.x + one.max.x + one.min.y + one.max.y + one.min.z + one.max.z)) box.union(one);
+  }
+  return box;
+}
+let bounds = null;      // the whole model
+function frameModel(whole = false, reset = false) {
+  if (!model) return;
+  const allParts = kids.map((_, i) => i);
+  const onFloor = !!info && last?.serial === info.serial && last.ground?.enabled;
+  bounds = bounds || boxOf(allParts);
+  const wholeBox = () => onFloor && !reset ? boxOf(allParts) : bounds.clone();
+  let box = whole ? wholeBox() : boxOf(allParts.filter(i => { const u = info.partUnit[i]; return (u >= 0 && u !== info.anchor) || onChain.has(i); }));
+  if (box.isEmpty()) box = wholeBox();
+  if (box.isEmpty()) return;
+  box.expandByScalar(40);
+  const c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3()).length();
+  const all = bounds.isEmpty() ? box : bounds, size = all.getSize(new THREE.Vector3()).length();
+  controls.target.copy(c);
+  camera.position.copy(c).add(new THREE.Vector3(0.75, 0.6, 0.95).multiplyScalar(s * 0.9));
+  controls.minDistance = Math.max(30, size * 0.04);
+  controls.maxDistance = Math.max(size * 4, s * 2);
+  builtGridY = all.min.y - 1;
+  grid.position.y = onFloor ? -info.ground.y : builtGridY;
+}
+function focusOn(parts) {      // bring these parts into the middle, without turning the view
+  const box = boxOf(parts);
+  if (box.isEmpty()) return;
+  const c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3()).length();
+  const way = camera.position.clone().sub(controls.target).normalize();
+  controls.target.copy(c);
+  camera.position.copy(c).addScaledVector(way, Math.min(controls.maxDistance, Math.max(s * 2.2, 200)));
+}
+function inSight(parts) {
+  const box = boxOf(parts);
+  if (box.isEmpty()) return true;
+  const p = box.getCenter(new THREE.Vector3()).project(activeCam());
+  return Math.abs(p.x) < 0.85 && Math.abs(p.y) < 0.85 && p.z < 1;
+}
+$('fit').addEventListener('click', () => frameModel(true));
+const ANGLES = { front: [0, 0, 1], back: [0, 0, -1], left: [-1, 0, 0], right: [1, 0, 0], top: [0, 1, 0.0001], bottom: [0, -1, 0.0001], iso: [0.75, 0.6, 0.95] };
+function setAngle(name) {      // look at the same spot from the same distance, from another side
+  if (!model || !ANGLES[name]) return;
+  const d = camera.position.distanceTo(controls.target);
+  camera.position.copy(controls.target).addScaledVector(new THREE.Vector3(...ANGLES[name]).normalize(), d);
+}
+$('camtools').addEventListener('click', e => { const b = e.target.closest('[data-cam]'); if (b) setAngle(b.dataset.cam); });
+$('focussel').addEventListener('click', () => { if (hl.size) focusOn([...hl]); });
+$('ortho').addEventListener('click', () => { flat = !flat; $('ortho').setAttribute('aria-pressed', String(flat)); store.set('flat', flat ? '1' : '0'); });
+$('full').hidden = !document.fullscreenEnabled;
+$('full').addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen(); else $('main').requestFullscreen().catch(fail); });
+document.addEventListener('fullscreenchange', () => { $('full').textContent = document.fullscreenElement ? 'Leave full screen' : 'Full screen'; });
+function syncTools() { $('focussel').disabled = !hl.size; }
+
+// --- the panel ---------------------------------------------------------------------
+const nameOf = k => (info.joints[k] || {}).name || 'Joint ' + k;
+const driveable = k => info.drives.some(d => d.k === k);
+const actuator = () => !!(info.report || {}).actuator;
+function fillPanel() {
+  $('floor').hidden = !info.ground?.available;
+  $('clickhint').hidden = false;
+  setMode(viewMode, false);
+  $('susp').hidden = !info.shocks;
+  suspText(info.liveShocks ? HINT : 'The shock absorbers in this model cannot give: something holds them, or they were built fully compressed.');
+  $('press').disabled = !info.liveShocks;
+  const r = info.report || {}, driven = info.drive != null;
+  if (driven && r.sweep_complete !== false && (r.swept_rad ?? 1) < 0.05) stuckDrives.add(info.drive);
+  else stuckDrives.delete(info.drive);
+  if (driven) {
+    tried = [info.drive, ...tried.filter(k => k !== info.drive)];
+    if ((r.swept_rad ?? 1) >= 0.05) driveInfo.set(info.drive, rangeText(r));
+  }
+  fillDrives();
+  const nothing = !info.drives.length && !(info.air || []).length && !info.liveShocks;
+  $('nothing').hidden = !nothing;
+  $('nothing').textContent = info.joints.length ? 'Nothing in this model can move: every joint is held solid.'
+    : 'Nothing in this model can move. It has no pin or axle joints that turn.';
+  const stuck = driven && (r.swept_rad ?? 1) < 0.05;
+  const reasons = [...new Set([(r.limited_by || {}).up, (r.limited_by || {}).down].filter(Boolean))];
+  $('drivenote').className = stuck ? 'bad' : 'dim';
+  const unchecked = driven && r.sweep_complete === false && r.swept_rad == null;
+  $('drivenote').textContent = info.sweepPending
+    ? unchecked ? 'Checking this drive’s range…' : 'Checking the rest of this drive’s range…'
+    : unchecked ? 'Could not check this drive’s range.'
+    : stuck && r.sweep_complete !== false ? `This one cannot move: ${reasons.join('; ') || 'it is held solid'}. Pick another.`
+    : !driven && info.drives.length ? 'Pick a drive to move something.' : firstHitText(r);
+  ['play', 'speed', 'angle', 'anglenum', 'dirrev', 'dirfwd'].forEach(id => { $(id).disabled = !driven || stuck; });
+  // an actuator takes many turns end to end: the hand slider covers the whole range and the motor may run faster
+  const most = actuator() ? 300 : 60;
+  $('speed').min = 0; $('speed').max = most;
+  $('presets').innerHTML = [1, 5, 10, 30, 60].filter(v => v <= most).map(v => `<button type="button" data-rpm="${v}" aria-label="${v} turns a minute">${v}</button>`).join('');
+  document.querySelectorAll('#presets button').forEach(b => { b.disabled = !driven || stuck; });
+  $('angle').min = -720; $('angle').max = 720;
+  $('angleunit').textContent = actuator() ? 'turns' : '°';
+  $('anglenum').step = actuator() ? 0.1 : 1;
+  handAsked = null;
+  fillShifts(); fillStats(); fillAir(); fillDiffs(); fillJoints();
+}
+// --- choosing what to drive: a searchable list, grouped, that lights up where each one is without choosing it ------------
+const openGroups = new Set(), expanded = new Set();
+const partsOfJoint = k => { const j = info.joints[k]; return !j ? [] : info.partUnit.map((u, i) => (u === j.a || u === j.b) && u !== info.anchor ? i : -1).filter(i => i >= 0); };
+function rangeText(r) {         // how far a drive went when it was tried, in words
+  if (r.full_turn) return 'turns all the way round';
+  if (!r.range_rad) return '';
+  const span = r.range_rad[1] - r.range_rad[0];
+  if (r.sweep_complete === false) return `${Math.floor(span / DEG)}° checked so far`;
+  return actuator() ? `${Math.floor(span / (2 * Math.PI) * 10) / 10} turns end to end` : `swings ${Math.floor(span / DEG)}°`;
+}
+function driveTag(k) {
+  const bits = [];
+  if (k === info.drive) bits.push(stuckDrives.has(k) ? 'cannot move' : 'in use');
+  else if (stuckDrives.has(k)) bits.push('cannot move');
+  else if (tried.includes(k)) bits.push('tried');
+  if (k === suggested && k !== info.drive) bits.push('suggested');
+  const range = driveInfo.get(k);
+  if (range) bits.push(range);
+  return bits.join(' · ');
+}
+function fillDrives() {
+  const words = $('drivefind').value.toLowerCase().split(/\s+/).filter(Boolean), cur = info.drive;
+  const hit = d => words.every(w => (d.name + ' ' + d.group).toLowerCase().includes(w));
+  $('drivename').textContent = cur == null ? 'Nothing' : nameOf(cur);
+  $('drivelocate').hidden = cur == null;
+  const row = d => `<div class="drow" data-k="${d.k}"><button type="button" class="dopt${d.k === cur ? ' cur' : ''}" role="option" aria-selected="${d.k === cur}" data-k="${d.k}"><span class="dn">${esc(d.name)}</span>${driveTag(d.k) ? `<small>${esc(driveTag(d.k))}</small>` : ''}</button><button type="button" class="dloc" data-loc="${d.k}" aria-label="Show where ${esc(d.name)} is" title="Show where it is">◎</button></div>`;
+  let html = '';
+  if (!words.length) html += `<div class="drow"><button type="button" class="dopt${cur == null ? ' cur' : ''}" role="option" aria-selected="${cur == null}" data-k="-1"><span class="dn">Nothing</span><small>no mechanism driven</small></button></div>`;
+  const byK = new Map(info.drives.map(d => [d.k, d]));
+  const back = tried.filter(k => k !== cur && byK.has(k));
+  if (back.length && !words.length) html += `<details class="dgroup" data-g="Tried" open><summary>Tried already (${back.length})</summary>${back.map(k => row(byK.get(k))).join('')}</details>`;
+  const groups = {};
+  for (const d of info.drives) if (hit(d)) (groups[d.group] ||= []).push(d);
+  for (const [g, list] of Object.entries(groups)) {
+    const open = words.length || openGroups.has(g) || list.some(d => d.k === cur) || (g === 'Main inputs' && !openGroups.has('-' + g));
+    const cap = expanded.has(g) ? 5000 : 40;
+    html += `<details class="dgroup" data-g="${esc(g)}"${open ? ' open' : ''}><summary>${esc(g)} (${list.length})</summary>${list.slice(0, cap).map(row).join('')}` +
+      (list.length > cap ? `<button type="button" class="link more" data-more="${esc(g)}">Show all ${list.length}</button>` : '') + '</details>';
+  }
+  if (!info.drives.length) html += '<div class="none dim">Nothing in this model can be driven.</div>';
+  else if (words.length && !Object.keys(groups).length) html += '<div class="none dim">No mechanism has that in its name.</div>';
+  $('drivelist').innerHTML = html;
+}
+$('drivefind').addEventListener('input', () => { if (info) fillDrives(); });
+$('drivefind').addEventListener('keydown', e => {
+  const first = $('drivelist').querySelector('.dopt');
+  if (e.key === 'Enter' && first && $('drivefind').value.trim()) first.click();
+  if (e.key === 'ArrowDown' && first) { e.preventDefault(); first.focus(); }
+});
+$('drivelist').addEventListener('toggle', e => {
+  const g = e.target.dataset && e.target.dataset.g;
+  if (!g || g === 'Tried') return;
+  if (e.target.open) { openGroups.add(g); openGroups.delete('-' + g); } else { openGroups.delete(g); openGroups.add('-' + g); }
+}, true);
+$('drivelist').addEventListener('click', e => {
+  const loc = e.target.closest('[data-loc]'), more = e.target.closest('[data-more]'), opt = e.target.closest('.dopt');
+  if (more) { expanded.add(more.dataset.more); fillDrives(); return; }
+  if (loc) { mark(partsOfJoint(+loc.dataset.loc), true); return; }
+  if (opt) chooseDrive(+opt.dataset.k);
+});
+$('drivelist').addEventListener('keydown', e => {      // arrows walk the list; going up from the first hands back to the search box
+  if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key) || !e.target.classList.contains('dopt')) return;
+  e.preventDefault();
+  const all = [...$('drivelist').querySelectorAll('.dopt')].filter(b => b.offsetParent), at = all.indexOf(e.target);
+  const to = e.key === 'Home' ? 0 : e.key === 'End' ? all.length - 1 : at + (e.key === 'ArrowDown' ? 1 : -1);
+  if (to < 0) $('drivefind').focus(); else if (all[to]) all[to].focus();
+});
+$('drivelocate').addEventListener('click', () => { if (info && info.drive != null) mark(partsOfJoint(info.drive), true); });
+function fillStats() {
+  const r = info.report || {}, rows = [stat('Parts', info.parts)];
+  if (info.drive != null && (r.swept_rad ?? 0) >= 0.05) {
+    const why = [...new Set([(r.limited_by || {}).up, (r.limited_by || {}).down].filter(Boolean))];
+    if (r.sweep_complete === false) rows.push(stat('This drive', rangeText(r)));
+    else if (r.full_turn) rows.push(stat('This drive', 'turns all the way round'));
+    else if (r.range_rad) rows.push(stat('This drive', rangeText(r)));
+    if (r.sweep_complete !== false && r.range_rad && why.length) rows.push(`<div class="said"><span class="dim">It turns back because</span> ${esc(why.join(' and '))}.</div>`);
+  }
+  const travel = Object.values(r.slider_travel_ldu || {}).filter(v => v >= 2);
+  if (travel.length) rows.push(stat('Sliding pieces that move', `${travel.length}, up to ${(Math.max(...travel) / 20).toFixed(1)} studs`));
+  const err = r.worst_loop_error_ldu;
+  if (err > 2.05) rows.push(`<div class="said bad">Some pins do not quite meet (${(err * 0.4).toFixed(1)} mm).</div>`);
+  const unchecked = info.drive != null && r.sweep_complete === false && r.swept_rad == null;
+  $('stats').innerHTML = rows.join('') + (info.drive == null || unchecked ? '' : touchList(r)) + (unchecked ? '' : chainRows()) +
+    (r.slips ? stat('Slip clutch', 'slips when ' + esc(r.slips)) : '') +
+    (info.info || []).map(n => `<p class="dim">${esc(n)}</p>`).join('') +
+    info.notes.map(n => `<p class="bad">${esc(n)}</p>`).join('');
+  showDiagSummary();
+  $('numbers').innerHTML = stat('Pieces that move as one', info.units) + stat('Joints', info.joints.length) +
+    stat('Gears touching', r.gear_meshes || 0) + stat('Biggest gap at a pin', err == null ? 'n/a' : err * 0.4 < 0.05 ? 'none' : (err * 0.4).toFixed(1) + ' mm');
+}
+function fillJoints() {
+  $('joints').innerHTML = info.joints.map((j, i) => `<div class="stat pick" role="button" tabindex="0" data-joint="${i}" title="${esc(j.label)}"><span>${i}</span><span>${esc(j.name)}</span></div>`).join('');
+}
+$('joints').addEventListener('click', e => {
+  const row = e.target.closest('[data-joint]');
+  if (!row) return;
+  const j = info.joints[+row.dataset.joint];
+  mark(info.partUnit.map((u, i) => u === j.a || u === j.b ? i : -1).filter(i => i >= 0 && info.partUnit[i] !== info.anchor), true);
+});
+let touchAll = false;
+const hitLabel = hit => hit.stops ? 'Would stop the real model' : 'Would not stop the real model';
+const hitColour = hit => hit.stops ? 'bad' : 'hit-calm';
+const hitNames = hit => hit.names.map(esc).join(' <span class="dim">and</span> ');
+function firstHitText(r) {
+  return Object.entries(r.first_hit || {}).map(([side, hit]) => {
+    const degrees = Math.floor(Math.abs(hit.angle_rad / DEG) * 10) / 10;
+    const direction = side === 'up' ? 'forward' : 'backward';
+    return `First hit found near ${degrees}° ${direction}. ${hit.names.join(' and ')}.`;
+  }).join(' ');
+}
+function touchList(r) {
+  const hits = r.touches || [];
+  const stops = hits.filter(hit => hit.stops).length;
+  const counts = stat('Pairs that would stop the real model', stops) +
+    stat('Pairs that would not stop it', hits.length - stops);
+  if (!hits.length) return counts;
+  const ordered = [...hits].sort((a, b) => Number(b.stops) - Number(a.stops));
+  const cards = ordered.slice(0, touchAll ? hits.length : 6).map(hit =>
+    `<div class="said pick" role="button" tabindex="0" data-touch="${hit.parts}" title="Show the parts in the view">
+      <b class="${hitColour(hit)}">${hitLabel(hit)}</b><span class="hit-names">${hitNames(hit)}</span>
+      <span class="hit-reason dim">${esc(hit.reason)}</span></div>`);
+  const jumps = Object.entries(r.first_hit || {}).map(([side, hit]) =>
+    `<button type="button" data-first-hit="${side}">Show first ${side === 'up' ? 'forward' : 'backward'} hit (${Number((Math.abs(hit.angle_rad) / DEG).toFixed(1))}°)</button>`);
+  return counts + '<p class="dim">The drive keeps turning through these hits.</p>' + jumps.join(' ') + cards.join('') +
+    (hits.length > 6 ? `<button class="link" data-touchall="1">${touchAll ? 'Show fewer' : `Show all ${hits.length} pair reports`}</button>` : '');
+}
+function fillAir() {
+  const air = info.air || [];
+  $('airbox').hidden = !air.length;
+  $('air').innerHTML = air.map((c, n) => `<div class="air" data-n="${n}"><button class="name" data-show="${n}" title="Show it in the view">${esc(c.name)}</button>
+    <div class="row"><button data-air="${n}" data-out="0">In</button><button data-air="${n}" data-out="1">Out</button></div>
+    ${c.notes.map(t => `<div class="hint">${esc(t)}</div>`).join('')}</div>`).join('');
+}
+// Pointing at (or tabbing to) a row lights up its parts for as long as you stay there. It is kept apart from the parts you
+// picked, so looking around the panel never wipes out what you were inspecting.
+let viewQueued = false;
+const queueView = () => { if (!viewQueued) { viewQueued = true; requestAnimationFrame(() => { viewQueued = false; applyView(); }); } };
+function setHover(parts) { hover.clear(); parts.forEach(i => hover.add(i)); queueView(); }
+function clearHover() { if (hover.size) { hover.clear(); queueView(); } }
+function hoverRows(box, sel, parts) {
+  const on = e => { const row = e.target.closest(sel); if (row && info) setHover(parts(row)); };
+  const off = e => { const row = e.target.closest(sel); if (row && !row.contains(e.relatedTarget)) clearHover(); };
+  box.addEventListener('mouseover', on); box.addEventListener('focusin', on);
+  box.addEventListener('mouseout', off); box.addEventListener('focusout', off);
+}
+hoverRows($('air'), '[data-n]', row => info.air[+row.dataset.n].parts);
+hoverRows($('drivelist'), '.drow', row => partsOfJoint(+row.dataset.k));
+$('air').addEventListener('click', e => {
+  const t = e.target;
+  if (t.dataset.air !== undefined) send({ air: { id: +t.dataset.air, out: t.dataset.out === '1' } });
+  if (t.dataset.show !== undefined) mark(info.air[+t.dataset.show].parts, true);
+});
+
+// --- differentials: three speeds, side by side, and a way to hold a side --------------------
+const SIDES = ['Housing', 'Left', 'Right'];
+let history = [];
+function fillDiffs() {
+  const list = info.diffs || [];
+  history = [];
+  $('diffbox').hidden = !list.length;
+  $('diffs').innerHTML = list.map((d, x) => `<div class="piece">
+    <b>${list.length > 1 ? 'Differential ' + (x + 1) : 'Speeds'}</b>
+    ${[1, 0, 2].map(s => d.turns[s] ? `<div class="stat side" role="button" tabindex="0" title="Show it in the view" data-x="${x}" data-s="${s}"><span>${SIDES[s]}</span><span id="dv${x}_${s}">-</span></div>` : '').join('')}
+    ${d.turns[1] && d.turns[2] ? `<div class="hint" id="ds${x}"></div>` : '<div class="hint">The file has nothing on one side of this one.</div>'}
+    <div class="row">
+      ${d.turns[1] ? `<button data-hold="${x},1">Hold left</button>` : ''}
+      ${d.joint == null ? '' : `<button data-turn="${d.joint}">Drive it</button>`}
+      ${d.turns[2] ? `<button data-hold="${x},2">Hold right</button>` : ''}
+    </div>
+    <div class="bad" id="de${x}" style="font-size:12.5px"></div></div>`).join('') +
+    (list.length ? '<small>Point at Left, Housing or Right to light it up.</small>' : '');
+}
+function updateDiffs() {
+  if (!last.diffs || !info.diffs) return;
+  history.push(last);
+  while (history.length > 2 && last.t - history[0].t > 0.5) history.shift();
+  const from = history[0], span = last.t - from.t;
+  const held = new Set((last.held || []).map(String));
+  const deg = v => (v * 180 / Math.PI).toFixed(0) + '°';
+  last.diffs.forEach((now, x) => {
+    const rpm = now.map((v, s) => v == null || span <= 0 || !from.diffs[x] ? 0 : (v - from.diffs[x][s]) / span * 30 / Math.PI);
+    const show = v => (Math.abs(v) < 0.05 ? 0 : v).toFixed(1);
+    now.forEach((v, s) => { const el = $(`dv${x}_${s}`); if (el) el.innerHTML = `<b>${show(rpm[s])} rpm</b> <small>${deg(v)}</small>`; });
+    const sum = $('ds' + x);
+    if (sum && now[1] != null && now[2] != null) sum.innerHTML =
+      `Left + Right = ${show(rpm[1] + rpm[2])} rpm &nbsp; 2 × Housing = ${show(2 * rpm[0])} rpm<br>` +
+      `Turned: ${deg(now[1] + now[2])} against ${deg(2 * now[0])}`;
+  });
+  document.querySelectorAll('[data-hold]').forEach(b => {
+    const on = held.has(b.dataset.hold), name = SIDES[+b.dataset.hold.split(',')[1]].toLowerCase();
+    b.classList.toggle('primary', on);
+    const text = on ? 'Let go' : 'Hold ' + name;
+    if (b.textContent !== text) b.textContent = text;
+  });
+}
+$('diffs').addEventListener('click', async e => {
+  const t = e.target.closest('button');
+  const side = e.target.closest('.side');
+  if (side && !t) return mark(info.diffs[+side.dataset.x].parts[+side.dataset.s], true);
+  if (!t) return;
+  if (t.dataset.hold) {
+    const [x, side] = t.dataset.hold.split(',').map(Number);
+    try {
+      const r = await api('/api/control', { hold: [x, side, !t.classList.contains('primary')] });
+      $('de' + x).textContent = r.ok ? '' : 'It cannot be held: that would stop the drive.';
+    } catch (err) { fail(err); }
+    history = [];
+  }
+  if (t.dataset.turn) {
+    await chooseDrive(+t.dataset.turn);
+    send({ speed: dir * 10 * RPM });
+  }
+});
+hoverRows($('diffs'), '.side', row => info.diffs[+row.dataset.x].parts[+row.dataset.s]);
+
+// --- chains and treads: each link rides its loop's path ---------------------------
+let onChain = new Map();   // part index -> the running loop it rides and where its two joints sit on the path
+function chainParts() {
+  const m = new Map();
+  (info.chains || []).forEach((c, n) => (c.move || []).forEach(([i, a, b]) => m.set(i, { c, n, a, b })));
+  return m;
+}
+// loops that share a size and a fate are listed once, so a model strung with short chains stays readable
+let chainGroups = [];
+function chainRows() {
+  const rows = new Map();
+  (info.chains || []).forEach(c => {
+    const w = c.stillWheels;
+    const why = c.running ? '<span class="good">crawls</span>' + (w ? `, but ${w} of its wheels cannot turn with it` : '') : `still: ${esc(c.reason)}`;
+    const name = !c.closed && c.links < 6 ? 'Loose chain links' : `Chain of ${c.links} links`;
+    const key = name + '|' + (name === 'Loose chain links' ? 'still: not joined into a loop' : why);
+    const row = rows.get(key) || { name, why: key.slice(name.length + 1), count: 0, parts: [], run: null };
+    row.count++; row.parts.push(...c.parts);
+    const run = c.drives.find(k => driveable(k) && k !== info.drive);
+    if (!c.running && run != null && row.run == null) row.run = run;
+    rows.set(key, row);
+  });
+  chainGroups = [...rows.values()];
+  return chainGroups.map((r, k) => `<div class="stat pick" role="button" tabindex="0" data-chain="${k}" title="Show in the view"><span style="white-space:nowrap">${r.name}${r.count > 1 ? ' ×' + r.count : ''}</span><span>${r.why}${r.run == null ? '' : ` <button data-run="${r.run}">Run it</button>`}</span></div>`).join('');
+}
+$('stats').addEventListener('click', async e => {
+  const jump = e.target.closest('[data-first-hit]');
+  if (jump) {
+    const contact = info?.report?.first_hit?.[jump.dataset.firstHit];
+    if (contact) {
+      turnTo(contact.angle_rad / DEG);
+      mark(contact.parts, true);
+    }
+    return;
+  }
+  const hit = e.target.closest('[data-touch]');
+  if (hit) return mark(hit.dataset.touch.split(',').map(Number).filter(i => kids[i]), true);
+  if (e.target.closest('[data-touchall]')) { touchAll = !touchAll; return fillStats(); }
+  const run = e.target.closest('[data-run]');
+  if (run) { await chooseDrive(+run.dataset.run); send({ speed: lastRpm * RPM }); return; }
+  const row = e.target.closest('[data-chain]');
+  if (row) mark(chainGroups[+row.dataset.chain].parts, true);
+});
+const along = new THREE.Vector3(), chainAxis = new THREE.Vector3();
+function pointAt(c, s, out) {
+  const total = c.along[c.along.length - 1];
+  s = ((s % total) + total) % total;
+  let lo = 0, hi = c.path.length - 1;
+  while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (c.along[mid] <= s) lo = mid; else hi = mid - 1; }
+  const p = c.path[lo], q = c.path[(lo + 1) % c.path.length], step = c.along[lo + 1] - c.along[lo];
+  const t = step > 1e-9 ? (s - c.along[lo]) / step : 0;
+  return out.set(p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, p[2] + (q[2] - p[2]) * t);
+}
+const p0 = new THREE.Vector3(), p1 = new THREE.Vector3(), q0 = new THREE.Vector3(), q1 = new THREE.Vector3();
+const turn = new THREE.Matrix4(), move = new THREE.Matrix4(), back = new THREE.Matrix4();
+// the motion of one link once its loop has advanced: the same sum as Loop.link_motion on the server
+function linkMotion(l, advance) {
+  const c = l.c;
+  pointAt(c, l.a, p0); pointAt(c, l.b, p1); pointAt(c, l.a + advance, q0); pointAt(c, l.b + advance, q1);
+  const ux = p1.x - p0.x, uy = p1.y - p0.y, uz = p1.z - p0.z, vx = q1.x - q0.x, vy = q1.y - q0.y, vz = q1.z - q0.z;
+  chainAxis.fromArray(c.axis);
+  along.set(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx);
+  turn.makeRotationAxis(chainAxis, Math.atan2(chainAxis.dot(along), ux * vx + uy * vy + uz * vz));
+  // both joints stay on the path: the link takes up the small change in the straight line between them
+  const was = Math.hypot(ux, uy, uz), k = Math.hypot(vx, vy, vz) / was - 1, ex = ux / was, ey = uy / was, ez = uz / was;
+  turn.multiply(back.set(1 + k * ex * ex, k * ex * ey, k * ex * ez, 0, k * ey * ex, 1 + k * ey * ey, k * ey * ez, 0,
+    k * ez * ex, k * ez * ey, 1 + k * ez * ez, 0, 0, 0, 0, 1));
+  p0.add(p1).multiplyScalar(0.5); q0.add(q1).multiplyScalar(0.5);
+  back.makeTranslation(-p0.x, -p0.y, -p0.z);
+  return move.makeTranslation(q0.x, q0.y, q0.z).multiply(turn).multiply(back);
+}
+
+// A rubber tread flexes: each of its corners keeps its place along, above and beside the path, so a
+// piece that was drawn curved lies flat on a straight run and a straight one wraps round a wheel.
+const bent = new Map();    // part index -> what is needed to reshape its meshes and edge lines
+const here = new THREE.Vector3(), ahead = new THREE.Vector3();
+const STEP = 0.5;          // LDU between the entries of a loop's table of places and headings
+function frameTable(c) {
+  const total = c.along[c.along.length - 1], count = Math.ceil(total / STEP), step = total / count;
+  const data = new Float32Array(6 * count), at = new THREE.Vector3(), t = new THREE.Vector3(), from = new THREE.Vector3();
+  for (let k = 0; k < count; k++) {
+    pointAt(c, k * step, at);
+    pointAt(c, k * step + 3, t).sub(pointAt(c, k * step - 3, from)).normalize();
+    data.set([at.x, at.y, at.z, t.x, t.y, t.z], 6 * k);
+  }
+  return c.table = { data, count, step };
+}
+// the place on the path this far along, which way it runs there, and the direction square to it
+function frameAt(c, s, at, t, n) {
+  const { data, count, step } = c.table || frameTable(c);
+  const x = s / step, k = Math.floor(x), f = x - k, i = 6 * (((k % count) + count) % count), j = 6 * ((((k + 1) % count) + count) % count);
+  at.set(data[i] + (data[j] - data[i]) * f, data[i + 1] + (data[j + 1] - data[i + 1]) * f, data[i + 2] + (data[j + 2] - data[i + 2]) * f);
+  t.set(data[i + 3] + (data[j + 3] - data[i + 3]) * f, data[i + 4] + (data[j + 4] - data[i + 4]) * f, data[i + 5] + (data[j + 5] - data[i + 5]) * f).normalize();
+  n.fromArray(c.axis).cross(t);
+}
+function bendSetup(i, link) {
+  const c = link.c, part = kids[i], axis = new THREE.Vector3().fromArray(c.axis), total = c.along[c.along.length - 1];
+  const at = new THREE.Vector3(), t = new THREE.Vector3(), n = new THREE.Vector3(), p = new THREE.Vector3();
+  const meshes = [];
+  const walk = (o, rest) => {
+    if (o.geometry) {
+      o.geometry = o.geometry.clone();     // the loader shares one shape between equal parts
+      o.frustumCulled = false;
+      const points = [], turns = [];
+      for (const [name, attr] of Object.entries(o.geometry.attributes)) {
+        const isPoint = ['position', 'control0', 'control1'].includes(name);
+        if (!isPoint && !['normal', 'direction'].includes(name)) continue;
+        const start = attr.array.slice(), where = new Float32Array(attr.count * 4);
+        for (let v = 0; v < attr.count; v++) {
+          p.fromBufferAttribute(isPoint ? attr : o.geometry.attributes.position, v).applyMatrix4(rest);
+          // nearest place on the path, looking only near this link so the far run is never picked
+          let s = link.a, best = Infinity;
+          for (let q = link.a - 30; q <= link.b + 30; q += 2) { const d = pointAt(c, q, at).distanceToSquared(p); if (d < best) { best = d; s = q; } }
+          for (let k = 0; k < 4; k++) { frameAt(c, s, at, t, n); s += here.copy(p).sub(at).dot(t); }
+          frameAt(c, s, at, t, n); here.copy(p).sub(at);
+          where.set([((s % total) + total) % total, here.dot(t), here.dot(n), here.dot(axis)], v * 4);
+        }
+        (isPoint ? points : turns).push({ attr, start, where });
+      }
+      meshes.push({ points, turns, rest: rest.clone(), inverse: rest.clone().invert() });
+    }
+    for (const kid of o.children) { kid.updateMatrix(); walk(kid, rest.clone().multiply(kid.matrix)); }
+  };
+  walk(part, orig[i].clone());
+  const entry = { c, meshes, axis, advance: 0 };
+  bent.set(i, entry);
+  return entry;
+}
+const t0 = new THREE.Vector3(), t1 = new THREE.Vector3(), n0 = new THREE.Vector3(), n1 = new THREE.Vector3(), v3 = new THREE.Vector3();
+const spin = new THREE.Matrix4(), local = new THREE.Matrix4();
+function bend(i, link, advance) {
+  const e = bent.get(i) || bendSetup(i, link);
+  if (e.advance === advance) return;
+  e.advance = advance;
+  for (const m of e.meshes) {
+    for (const { attr, where } of m.points) {
+      for (let v = 0; v < attr.count; v++) {
+        frameAt(e.c, where[v * 4] + advance, v3, t1, n1);
+        v3.addScaledVector(t1, where[v * 4 + 1]).addScaledVector(n1, where[v * 4 + 2]).addScaledVector(e.axis, where[v * 4 + 3]).applyMatrix4(m.inverse);
+        attr.setXYZ(v, v3.x, v3.y, v3.z);
+      }
+      attr.needsUpdate = true;
+    }
+    for (const { attr, start, where } of m.turns) {
+      for (let v = 0; v < attr.count; v++) {
+        frameAt(e.c, where[v * 4], ahead, t0, n0); frameAt(e.c, where[v * 4] + advance, ahead, t1, n1);
+        spin.makeRotationAxis(e.axis, Math.atan2(t1.dot(n0), t1.dot(t0)));
+        local.copy(m.inverse).multiply(spin).multiply(m.rest);
+        v3.fromArray(start, v * 3);
+        const size = v3.length();
+        v3.transformDirection(local).multiplyScalar(size);
+        attr.setXYZ(v, v3.x, v3.y, v3.z);
+      }
+      attr.needsUpdate = true;
+    }
+  }
+}
+
+// --- gear shifting: one row of positions for each driving ring ----------------------------
+let shiftShown = '';
+function fillShifts() {
+  const list = info.shifts || [];
+  shiftShown = String(list.map(s => s.pos));
+  $('shifts').innerHTML = !list.length ? '' : '<h2>Gear shift</h2>' + list.map((s, i) =>
+    `<div class="gearbox" data-box="${i}" tabindex="0" aria-label="Gearbox ${i + 1}">${list.length > 1 ? `<div class="sub">Gearbox ${i + 1}</div>` : ''}<div class="row">${s.options.map(o =>
+      `<button data-shift="${i}" data-pos="${o.pos}"${o.pos === s.pos ? ' class="primary" aria-pressed="true"' : ''}>${o.pos === s.pos ? '✓ ' : ''}${o.label}</button>`).join('')}</div></div>`).join('') +
+    '<small>A gear in neutral drives nothing. Point at a gearbox to light up its gears.</small> <button class="link" data-showbox="0">Show the gears</button>';
+}
+hoverRows($('shifts'), '[data-box]', row => info.shifts[+row.dataset.box].parts);
+// which parts move, and how far the drive can go, depend on where the rings are
+async function refreshShifts() {
+  const mine = loads, prior = info, next = await api('/api/info');
+  if (mine !== loads || info !== prior || next.serial !== prior?.serial) return;
+  info = next;
+  fillPanel(); applyView();
+}
+$('shifts').addEventListener('click', e => {
+  const b = e.target.dataset;
+  if (b.showbox !== undefined) return mark([...new Set(info.shifts.flatMap(x => x.parts))], true);
+  if (b.shift === undefined) return;
+  work('Shifting: working out what the drive can do now...', async () => {
+    await api('/api/control', { shift: [+b.shift, +b.pos] });
+    stuckDrives.clear();        // another gear may free them
+    await refreshShifts();
+    if (STATIC) { last = await api('/api/pose'); applyPoses(); }
+  });
+});
+
+// --- trails: where the slider joints and the crank pin travel ---------------------
+let trails = [];
+function buildTrails() {
+  trails.forEach(t => t.line.parent && t.line.parent.remove(t.line));
+  trails = [];
+  const specs = [];
+  info.joints.forEach((j, i) => { if (j.slides && !j.spring) specs.push({ j, unit: j.b === info.anchor ? j.a : j.b, slides: true }); });
+  const dj = info.joints[info.drive];
+  if (dj) {
+    // the crank pin: a joint on the driven unit that sits off the crank's own axis
+    const cu = dj.b === info.anchor ? dj.a : dj.b;
+    const c = new THREE.Vector3(...dj.pivot);
+    const hit = info.joints.find((q, k) => k !== info.drive && (q.a === cu || q.b === cu) && new THREE.Vector3(...q.pivot).distanceTo(c) > 5);
+    if (hit) specs.push({ j: hit, unit: cu, slides: false });
+  }
+  specs.forEach(({ j, unit, slides }) => {
+    const geom = new THREE.BufferGeometry();
+    geom.setAttribute('position', new THREE.BufferAttribute(new Float32Array(3 * 360), 3));
+    geom.setDrawRange(0, 0);
+    const line = new THREE.Line(geom, new THREE.LineBasicMaterial({ color: slides ? 0x52d273 : 0xffb000, depthTest: false, transparent: true }));
+    line.renderOrder = 10; line.frustumCulled = false;
+    model.add(line);
+    trails.push({ line, unit, pivot: new THREE.Vector3(...j.pivot), n: 0 });
+  });
+}
+const pv = new THREE.Vector3();
+function updateTrails(deltas) {
+  const on = $('trails').checked;
+  for (const t of trails) {
+    t.line.visible = on;
+    pv.copy(t.pivot).applyMatrix4(deltas[t.unit]);
+    const a = t.line.geometry.attributes.position;
+    if (t.n < 360) { a.setXYZ(t.n, pv.x, pv.y, pv.z); t.n++; }
+    else { a.array.copyWithin(0, 3); a.setXYZ(359, pv.x, pv.y, pv.z); }
+    a.needsUpdate = true; t.line.geometry.setDrawRange(0, t.n);
+  }
+}
+
+// --- parts passing through each other, held briefly so a quick contact can be seen
+const boxes = [], recent = new Map();
+const pickBox = new THREE.Box3Helper(new THREE.Box3(), 0x33e0ff);
+pickBox.material.depthTest = false; pickBox.material.transparent = true; pickBox.renderOrder = 21; pickBox.visible = false;
+scene.add(pickBox);
+let picked = null;
+function showTouches() {
+  if (!$('hits').checked) {
+    recent.clear();
+    boxes.forEach(b => { b.visible = false; });
+    return '';
+  }
+  const now = performance.now();
+  for (const hit of last.touch || []) recent.set(hit.parts.join(','), { hit, until: now + 700 });
+  for (const [key, entry] of recent) if (entry.until < now) recent.delete(key);
+  const list = [...recent.values()].map(entry => entry.hit);
+  const shown = list.slice(-3);
+  for (const stops of [true, false]) {
+    const example = list.find(hit => hit.stops === stops);
+    if (example && !shown.some(hit => hit.stops === stops)) shown.unshift(example);
+  }
+  const outlined = new Map();
+  for (const hit of shown) for (const i of hit.parts) {
+    if (kids[i] && (!outlined.has(i) || hit.stops)) outlined.set(i, hit.stops);
+  }
+  const ids = [...outlined];
+  while (boxes.length < ids.length) {
+    const b = new THREE.Box3Helper(new THREE.Box3(), 0xffffff);
+    b.material.depthTest = false; b.material.transparent = true; b.renderOrder = 20;
+    scene.add(b); boxes.push(b);
+  }
+  boxes.forEach((b, n) => {
+    b.visible = n < ids.length;
+    if (!b.visible) return;
+    const [i, stops] = ids[n];
+    b.material.color.setHex(stops ? 0xff3b30 : 0xa8c4e6);
+    kids[i].updateWorldMatrix(true, true);
+    b.box.setFromObject(kids[i]);
+  });
+  if (!shown.length) return '';
+  return shown.map(hit => `<div class="pair">
+      <b class="${hitColour(hit)}">${hitLabel(hit)}</b>
+      <span class="hit-names">${hitNames(hit)}</span>
+      <span class="hit-reason dim">${esc(hit.reason)}</span>
+    </div>`).join('') + (list.length > shown.length ? `<div class="pair dim">and ${list.length - shown.length} more</div>` : '');
+}
+
+// --- live poses ------------------------------------------------------------
+const tmp = new THREE.Matrix4(), delta = new THREE.Matrix4();
+let es = null, last = null, waiting = false, refreshingSweep = false;
+let redrawPose = () => {}, showDriveAfterSweep = null;
+function connect() {
+  let pending = null, clock = null, frame = null, redraw = false, disconnected = false;
+  const draw = () => {
+    frame = null;
+    if (pending !== null) {
+      const before = last;
+      last = JSON.parse(pending); pending = null;
+      if (disconnected && before && last.session !== before.session && !opening) {
+        waiting = false; clearModel(); currentPath = null; $('model').value = '';
+        if (!last.serial && !last.loading) welcome();
+      }
+      disconnected = false;
+      lost(false);
+      if (last.loading && last.stage) renderStage(last.stageN, last.stageOf, last.stage);
+      follow();
+      redraw = true;
+    }
+    if (clock !== null) lost(false);
+    if (last && $('lost').hidden) {
+      refreshSweep();
+      if (redraw) applyPoses();
+      else if (clock !== null && last.poses) {
+        // Readouts still settle while the mechanism is still, without reapplying its matrices.
+        last = { ...last, t: clock };
+        applyPoses(false);
+      }
+    }
+    redraw = false; clock = null;
+  };
+  const nextFrame = () => { if (frame === null) frame = requestAnimationFrame(draw); };
+  redrawPose = () => { redraw = true; nextFrame(); };
+  es = new EventSource('/api/stream');
+  es.onmessage = ev => { pending = ev.data; nextFrame(); };
+  es.addEventListener('heartbeat', ev => { clock = Number(ev.data); nextFrame(); });
+  es.onerror = () => { pending = null; clock = null; disconnected = true; lost(true); };
+}
+async function refreshSweep() {
+  if (refreshingSweep || opening || working || !info || last.loading || last.serial !== info.serial ||
+      last.sweepRevision === info.sweepRevision) return;
+  const prior = info;
+  refreshingSweep = true;
+  try {
+    const next = await api('/api/info');
+    if (info !== prior || opening || working || next.serial !== prior.serial) return;
+    info = next;
+    updateChains(); fillPanel(); buildTrails(); applyView(); refreshCard(); redrawPose();
+    if (prior.report.swept_rad == null && next.report.swept_rad != null) {
+      capDriveSpeed();
+      if (showDriveAfterSweep?.load === loads && showDriveAfterSweep.drive === next.drive) showDriveMotion();
+      showDriveAfterSweep = null;
+    }
+  } catch (e) {
+    lost(true);
+  } finally {
+    refreshingSweep = false;
+  }
+}
+// the page shows whatever model the app holds, also after a reload in the middle of an opening
+// While another route opens a model (a double-click, --open, another page), draw its picture as loadModel would.
+function follow() {
+  if (opening) return;
+  if (last.loading) {
+    const seq = last.opening || 0;
+    if ((!waiting || seq !== followSeq) && (!info || last.serial >= info.serial)) {
+      waiting = true; clearModel(!!info); showOpening(last.loading);      // a replaced opening's picture and name go here
+      $('model').value = '';
+      followSeq = seq;
+      const serial = last.serial;
+      if (seq) previewModel(seq, () => followSeq === seq && !opening).then(d => {
+        if (d && d.shown && followSeq === seq && !opening && model === d.group) followed = { ...d, seq, serial };
+      });
+      if (last.stage) renderStage(last.stageN, last.stageOf, last.stage);
+    }
+    return;
+  }
+  // an opening that ended without a new model (cancelled, or it could not be read) leaves no picture behind
+  if (followed && last.serial === followed.serial) clearModel();
+  if (last.serial && (waiting || !info || last.serial > info.serial)) {
+    waiting = false;
+    loadModel(null, { reuse: true, keepError: true });
+  } else if (waiting) { waiting = false; clearModel(); welcome(); }
+}
+
+function poseMatrix(p) {
+  return new THREE.Matrix4().set(p[0], p[1], p[2], p[3], p[4], p[5], p[6], p[7], p[8], p[9], p[10], p[11], 0, 0, 0, 1);
+}
+const hoseMeshes = new Map(), replacedHoseParts = new Set();
+function clearHoses() {
+  for (const { mesh } of hoseMeshes.values()) {
+    mesh.removeFromParent();
+    mesh.geometry.dispose();
+    mesh.material.dispose();
+  }
+  hoseMeshes.clear(); replacedHoseParts.clear();
+}
+function applyHoses() {
+  (last.hosePoints || []).forEach((points, n) => {
+    const hose = (info.hoses || [])[n];
+    if (!hose || points.length < 2) return;
+    let drawn = hoseMeshes.get(n);
+    const ends = [points[0], points[points.length - 1]].flat().join(',');
+    if (drawn?.ends === ends) return;
+    const path = new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(...p)));
+    const geometry = new THREE.TubeGeometry(path, Math.min(160, 2 * points.length), hose.radius, 8);
+    if (!drawn) {
+      let material;
+      eachMesh(kids[hose.parts[0]], m => { material ??= Array.isArray(m.material) ? m.material[0] : m.material; });
+      const mesh = new THREE.Mesh(geometry, material ? material.clone() : new THREE.MeshStandardMaterial({ color: 0x222222 }));
+      mesh.visible = !solo || hose.parts.some(i => solo.has(i));
+      model.add(mesh);
+      drawn = { mesh, ends };
+      hoseMeshes.set(n, drawn);
+      for (const i of hose.parts) { replacedHoseParts.add(i); hidden.add(i); kids[i].visible = false; }
+    } else {
+      drawn.mesh.geometry.dispose();
+      drawn.mesh.geometry = geometry;
+      drawn.ends = ends;
+    }
+  });
+}
+function applyPoses(redraw = true) {
+  if (!last?.poses || !info || last.serial !== info.serial || last.drive !== info.drive || !kids.length) return;
+  const P = last.poses, springs = last.springs || {};
+  if (P.length !== info.units || info.parts !== kids.length) return;   // a model is still loading
+  if (!redraw) { updatePoseReadouts(); return; }
+  const floor = last.ground;
+  const onFloor = !!floor?.enabled, [x, z, heading] = onFloor ? floor.transform : [0, 0, 0];
+  // Rotate in LDraw space first, then convert its downwards y to the viewer's upwards y.
+  model.rotation.set(Math.PI, heading, 0);
+  model.position.set(x, 0, -z);
+  grid.position.y = onFloor ? -info.ground.y : builtGridY;
+  $('floor').setAttribute('aria-pressed', String(onFloor));
+  $('floor').classList.toggle('primary', onFloor);
+  const deltas = P.map(poseMatrix);
+  const chainDeltas = Object.fromEntries(Object.entries(last.chainPoses || {}).map(([n, p]) => [n, poseMatrix(p)]));
+  const rings = last.rings || {};
+  applyHoses();
+  for (let i = 0; i < kids.length; i++) {
+    const u = info.partUnit[i], s = springs[i], ring = rings[i];
+    const link = onChain.get(i);
+    const chainPose = link && (chainDeltas[link.n] || deltas[link.c.carrier]);
+    if (!link && (u < 0 || (u === info.anchor && !s && !ring))) continue;
+    if (link && link.c.bends) {
+      bend(i, link, last.chains[link.n]);
+      kids[i].matrix.multiplyMatrices(chainPose, orig[i]);
+    } else if (link) {   // the path moves with the unit that carries it; the link moves along the path
+      kids[i].matrix.multiplyMatrices(chainPose, linkMotion(link, last.chains[link.n])).multiply(orig[i]);
+    } else if (ring) {   // a driving ring turns with its shaft and sits wherever it has been slid along it
+      kids[i].matrixAutoUpdate = false;
+      kids[i].matrix.multiplyMatrices(deltas[u], tmp.makeTranslation(...ring)).multiply(orig[i]);
+    } else {
+      if (s) tmp.set(s[0], s[1], s[2], s[3], s[4], s[5], s[6], s[7], s[8], s[9], s[10], s[11], 0, 0, 0, 1);   // shorter, still seated
+      kids[i].matrix.multiplyMatrices(s ? tmp : deltas[u], orig[i]);
+    }
+    kids[i].matrixWorldNeedsUpdate = true;
+  }
+  for (const l of info.levers || []) {   // a valve lever rocks on its own pin
+    const u = info.partUnit[l.part], p = l.pivot;
+    tmp.makeTranslation(p[0], p[1], p[2])
+      .multiply(delta.makeRotationAxis(new THREE.Vector3(...l.axis).normalize(), (last.levers || {})[l.part] || 0))
+      .multiply(new THREE.Matrix4().makeTranslation(-p[0], -p[1], -p[2]));
+    kids[l.part].matrix.multiplyMatrices(deltas[u], tmp).multiply(orig[l.part]);
+    kids[l.part].matrixWorldNeedsUpdate = true;
+  }
+  document.querySelectorAll('#air button[data-air]').forEach(b => {
+    const s = (last.air || [])[+b.dataset.air];
+    b.classList.toggle('on', !!s && s.out === (b.dataset.out === '1'));
+  });
+  // a ring moved through the model's own lever changes the buttons too
+  if (last.shifts && info.shifts && String(last.shifts) !== shiftShown) { shiftShown = String(last.shifts); refreshShifts().catch(fail); }
+  let sum = 0;
+  for (const p of P) sum += p[0] + p[1] + p[2] + p[3] + p[4] + p[5] + p[6] + p[7] + p[8] + p[9] + p[10] + p[11];
+  if (Math.abs(sum - lastSum) > 1e-5) movedAt = performance.now();
+  lastSum = sum;
+  if (picked != null && kids[picked]) { kids[picked].updateWorldMatrix(true, true); pickBox.box.setFromObject(kids[picked]); }
+  updateTrails(deltas);
+  updatePoseReadouts();
+}
+function updatePoseReadouts() {
+  const going = performance.now() - movedAt < 1500;      // faded while things move, solid again once they rest
+  if (going !== stirred) { stirred = going; applyView(); }
+  updateDiffs();
+  syncControls();
+  if (info.drive != null && info.report.sweep_complete === false && info.report.swept_rad == null) {
+    $('runstate').textContent = info.sweepPending ? 'Checking range' : 'Range unavailable';
+    $('runstate').className = 'dim';
+  }
+  drawHud();
+}
+let movedAt = 0, lastSum = NaN;
+function stir() { movedAt = performance.now(); }
+
+// --- the readout over the view ---------------------------------------------------------
+const sliderStart = new Map(), slid = new Set();   // sliding pieces are listed once they have moved
+function forgetMotion() { sliderStart.clear(); slid.clear(); recent.clear(); handAsked = null; movedAt = 0; lastSum = NaN; }
+// one way of writing the drive's position, used by the readout and the box beside the hand slider
+function position(deg) {
+  if (actuator()) return +(deg / 360).toFixed(1) || 0;
+  const r = info.report || {};
+  return Math.round(r.range_rad ? deg : ((deg % 360) + 360) % 360) || 0;
+}
+let hudShown = '', hudSmall = false;
+$('hud').addEventListener('click', () => { hudSmall = !hudSmall; hudShown = ''; $('hud').setAttribute('aria-expanded', String(!hudSmall)); });
+function drawHud() {
+  const line = (a, b) => `<div class="line"><span>${esc(a)}</span><b>${b}</b></div>`;
+  const rows = [];
+  if (info.drive != null) rows.push(line('Drive', position(last.angle / DEG) + (actuator() ? ' turns' : '°')));
+  const studs = v => ((Math.abs(v) < 0.1 ? 0 : v) / 20).toFixed(2) + ' studs';
+  const cylinders = new Set((info.cylinderSliders || []).map(String)), moved = [];
+  for (const [k, v] of Object.entries(last.sliders || {})) {
+    if (!sliderStart.has(k)) sliderStart.set(k, v);
+    if (Math.abs(v - sliderStart.get(k)) >= 2) slid.add(k);
+    const name = (info.sliderNames || {})[k] || 'Slider';
+    if (cylinders.has(k)) rows.push(line(name, studs(v)));
+    else if (slid.has(k)) moved.push(line(name, studs(v)));
+  }
+  rows.push(...moved.slice(0, 6));
+  if (moved.length > 6) rows.push(`<div class="dim">and ${moved.length - 6} more sliding</div>`);
+  if (info.shocks && (last.squashed || 0) >= 0.2) rows.push(line('Shock squashed', studs(last.squashed)));
+  const touches = showTouches();
+  const floorNote = last.serial === info.serial && last.ground?.blocked ? '<div class="pair">The wheels fight each other.</div>' : '';
+  const html = (hudSmall ? rows[0] || '' : rows.join('') + touches) + floorNote;
+  $('hud').hidden = !html;
+  $('hud').title = hudSmall ? 'Click to show all of it' : 'Click to shrink it';
+  if (html !== hudShown) $('hud').innerHTML = hudShown = html;
+}
+
+// --- view toggles --------------------------------------------------------------
+function eachMesh(obj, fn) { obj.traverse(o => { if (o.isMesh) fn(o); }); }
+// A faded part takes the brighter of itself and what is behind it, so stacks of them never build up into fog.
+function faded(mat, keep = 0.45) {
+  mat.transparent = true; mat.depthWrite = false;
+  mat.blending = THREE.CustomBlending; mat.blendEquation = THREE.MaxEquation;
+  mat.blendSrc = THREE.OneFactor; mat.blendDst = THREE.OneFactor;
+  mat.color.multiplyScalar(keep); mat.metalness = 0; mat.roughness = 1;
+  return mat;
+}
+function applyView() {
+  if (!model || !info) return;      // a model still being worked out is shown as built
+  model.traverse(o => { if (o.isLineSegments) o.visible = $('edges').checked; });
+  const movesAny = (info.moving || []).some(Boolean);
+  const fadeOn = viewMode === 'mechanism' && (stirred || pinned), isolate = viewMode === 'isolate' && movesAny, ids = $('ids').checked;
+  const keep = 1 - fadeStrength / 100;       // how much of its colour a faded part keeps
+  $('fadehint').hidden = !(fadeOn || isolate || solo);
+  $('fadehint').textContent = solo ? 'Showing one part on its own' : isolate ? 'Hidden: parts that do not move (Isolate)' :
+    pinned ? 'Faded: parts that do not move (held on)' : 'Faded: parts that do not move while it runs';
+  hidden.clear();
+  for (const [n, { mesh }] of hoseMeshes) mesh.visible = !solo || info.hoses[n].parts.some(i => solo.has(i));
+  kids.forEach((k, i) => {
+    if (replacedHoseParts.has(i)) { hidden.add(i); return; }
+    const u = info.partUnit[i];
+    const shown = (info.cylinderParts || []).includes(i) || (info.levers || []).some(l => l.part === i);
+    const squeezes = (info.springParts || []).includes(i);     // a spring changes shape even on the still frame
+    // the rings and the gears they lock stay solid, moving or not, so a shift can be seen
+    const still = !shown && !squeezes && !onChain.has(i) && !(info.gearbox || []).includes(i) && (u < 0 || u === info.anchor || (info.moving && info.moving.some(Boolean) ? !info.moving[u] : false));
+    const lit = hl.has(i) ? 'picked' : flashing.has(i) ? 'flash' : hover.has(i) ? 'hover' : '';
+    const gone = !lit && (solo ? !solo.has(i) : isolate && still);
+    const ghost = fadeOn && still && !lit && !gone;
+    if (gone) hidden.add(i);
+    k.visible = !gone;
+    if (ghost) ghosts.add(i); else ghosts.delete(i);
+    eachMesh(k, m => {
+      if (!xrayMats.has(m)) xrayMats.set(m, m.material);
+      const base = xrayMats.get(m);
+      // a printed or multi-colour part carries a list of materials on one mesh
+      const restyle = one => {
+        if (!ids && !lit && !ghost) return one;
+        const mat = one.clone();
+        if (ids) mat.color = new THREE.Color().setHSL(((u * 0.381966) % 1 + 1) % 1, 0.65, 0.55);
+        if (lit) {       // a colour no brick comes in, so it stands out on any model
+          mat.color = new THREE.Color(lit === 'picked' ? 0xff2fd0 : lit === 'hover' ? 0xffe14d : 0x33e0ff);
+          mat.emissive = mat.color.clone(); mat.emissiveIntensity = 0.55;
+          return mat;
+        }
+        return ghost ? faded(mat, keep) : mat;
+      };
+      m.material = Array.isArray(base) ? base.map(restyle) : restyle(base);
+    });
+    // edge lines fade with their part, or the ghosted frame buries the parts that move
+    const faint = one => { const c = one.clone(); c.transparent = true; c.opacity = Math.max(0.03, (1 - fadeStrength / 100) * 0.31); c.depthWrite = false; return c; };
+    k.traverse(o => {
+      if (!o.isLineSegments) return;
+      if (o.isConditionalLine) { o.visible = $('edges').checked && !ghost; return; }
+      if (!xrayMats.has(o)) xrayMats.set(o, o.material);
+      const base = xrayMats.get(o);
+      o.material = !ghost ? base : Array.isArray(base) ? base.map(faint) : faint(base);
+    });
+  });
+}
+// view choices are remembered on this computer
+const KEPT = ['edges', 'trails', 'hits'];
+for (const id of KEPT) {
+  const was = store.get(id, null);
+  if (was !== null) $(id).checked = was === '1';
+  $(id).addEventListener('change', () => store.set(id, $(id).checked ? '1' : '0'));
+}
+const sendHits = () => api('/api/hits', { on: $('hits').checked }).catch(fail);
+$('hits').addEventListener('change', sendHits);
+sendHits();
+['edges', 'ids'].forEach(id => $(id).addEventListener('change', applyView));
+// Normal shows everything; Mechanism fades what stays still while it runs; Isolate takes it away. Held on, the fade stays even at rest.
+const movingParts = () => kids.map((_, i) => i).filter(i => { const u = info.partUnit[i]; return u >= 0 && u !== info.anchor && info.moving[u]; });
+function setMode(mode, remember = true) {
+  viewMode = mode;
+  if (mode !== 'mechanism') pinned = false;
+  document.querySelectorAll('#modes button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+  $('showmech').setAttribute('aria-pressed', String(pinned));
+  $('showmech').textContent = pinned ? 'Showing the active mechanism (press to release)' : 'Show active mechanism';
+  const none = info && !(info.moving || []).some(Boolean);
+  $('modehint').textContent = mode === 'normal' ? 'The whole model in its own colours.' :
+    mode === 'isolate' ? (none ? 'Nothing moves with this drive, so there is nothing to isolate yet.' : 'Only the parts that move. The rest is hidden.') :
+    'Parts that stay still fade while it runs, so the moving ones stand out.';
+  if (remember) store.set('mode', mode);
+  applyView();
+}
+$('modes').addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (b) { solo = null; $('unsolo').hidden = true; setMode(b.dataset.mode); } });
+$('showmech').addEventListener('click', () => {
+  pinned = !pinned;
+  viewMode = 'mechanism';
+  setMode('mechanism', false);
+  if (pinned && info) { const moving = movingParts(); if (moving.length) { if (!inSight(moving)) focusOn(moving); flash(moving); } else note('Nothing moves with this drive yet. Pick a mechanism and start it.'); }
+});
+$('fade').addEventListener('input', () => {
+  fadeStrength = +$('fade').value; $('fadev').textContent = fadeStrength + '%'; store.set('fade', String(fadeStrength));
+  queueView();
+});
+{
+  const was = store.get('mode', null);
+  fadeStrength = Math.min(90, Math.max(0, +store.get('fade', 55) || 0));
+  $('fade').value = fadeStrength; $('fadev').textContent = fadeStrength + '%';
+  viewMode = was || (store.get('xray', '1') === '0' ? 'normal' : 'mechanism');
+}
+$('unsolo').addEventListener('click', () => { solo = null; $('unsolo').hidden = true; if (picked != null) refreshCard(); applyView(); });
+
+window.__lab = { get kids() { return kids; }, get trails() { return trails; }, get model() { return model; }, THREE, get info() { return info; },
+  get camera() { return camera; }, get activeCam() { return activeCam(); }, controls, renderer, scene, applyPoses: () => applyPoses(), get orig() { return orig; }, get last() { return last; }, get onChain() { return onChain; } };
+
+// --- not connected, and the part you click ---------------------------------------------
+let diagData = null, showAllGroups = false;
+const moreChips = new Set();
+async function loadDiag() {
+  diagData = await api('/api/diagnose');
+  renderDiag();
+}
+function renderDiag() {
+  const d = diagData;
+  if (!d) return;
+  const g = d.guessed || [];
+  const rode = !g.length ? '' : `<div class="piece"><b>${g.length} part${g.length > 1 ? 's' : ''} attached by touch</b>
+      <div class="hint">No pin, axle or stud was found for these, so each group rides on what it touches. Treat that as a guess.</div>
+      <button data-guessed="1">Show in the view</button></div>`;
+  const flex = !d.flexible ? '' : `<div class="piece"><b>${d.flexible} hose, cable or loose chain parts</b>
+      <div class="hint">Flexible parts are drawn but not simulated, so they stay still.</div></div>`;
+  const s = n => n === 1 ? '' : 's', loose = d.unconnected_parts, groups = (d.pieces || []).length, cap = showAllGroups ? groups : 10;
+  const list = !groups ? '' : `<details class="loose" open><summary>${loose} part${s(loose)} in ${groups} loose group${s(groups)} stay${loose === 1 ? 's' : ''} still</summary>` +
+    d.pieces.slice(0, cap).map((p, k) => `<div class="piece"><b>${p.parts.length} part${s(p.parts.length)}</b><br>
+      ${chips(p.parts, k)}
+      ${p.hints.map(h => `<div class="hint">${esc(h)}</div>`).join('')}
+      <button data-piece="${k}">Show in the view</button></div>`).join('') +
+    (groups > 10 ? `<button class="link" data-allgroups="1">${showAllGroups ? 'Show fewer groups' : `Show all ${groups} groups`}</button>` : '') + '</details>';
+  $('diagbox').hidden = !(flex || rode || list);
+  $('diag').innerHTML = flex + rode + list;
+  showDiagSummary();
+}
+// the short version, kept on view in the side panel and on the Diagnostics button
+function showDiagSummary() {
+  const bits = [];
+  if (info) {
+    const n = (info.notes || []).length, hits = ((info.report || {}).touches || []).length;
+    if (n) bits.push(`${n} warning${n === 1 ? '' : 's'}`);
+    if (hits) bits.push('parts pass through each other');
+  }
+  if (diagData) {
+    const g = (diagData.pieces || []).length;
+    if (g) bits.push(`${g} loose group${g === 1 ? '' : 's'}`);
+    if ((diagData.guessed || []).length) bits.push('some parts attached by guess');
+  }
+  $('diagside').textContent = !info ? 'Nothing to report' : bits.length ? bits.join(' · ') : 'Nothing to report. See the numbers';
+  $('diagbadge').textContent = bits.length ? String(bits.length) : '';
+}
+function setDrawer(open) {
+  $('drawer').hidden = !open;
+  for (const id of ['diagtoggle', 'diagside']) $(id).setAttribute('aria-expanded', String(open));
+  if (open) $('drawerclose').focus();
+}
+for (const id of ['diagtoggle', 'diagside']) $(id).addEventListener('click', () => setDrawer($('drawer').hidden));
+$('drawerclose').addEventListener('click', () => { setDrawer(false); $('diagtoggle').focus(); });
+function chips(parts, group) {      // the parts of a loose group by name, each name once
+  const by = new Map();
+  for (const x of parts) {
+    const name = (x.description || short(x.name)).replace(/^[~_= |]+/, '').replace(/^Technic /, '').replace(/\s+/g, ' ');
+    const got = by.get(name) || { i: x.i, n: 0 };
+    got.n++; by.set(name, got);
+  }
+  const list = [...by], all = moreChips.has(group), cap = all ? list.length : 6;
+  return list.slice(0, cap).map(([name, v]) => `<button class="chip" data-i="${v.i}" title="${esc(name)}">${esc(brief(name))}${v.n > 1 ? ' ×' + v.n : ''}</button>`).join('') +
+    (list.length > 6 ? `<button class="link" data-chips="${group}">${all ? 'Show fewer' : `Show all ${list.length} kinds`}</button>` : '');
+}
+$('diag').addEventListener('click', e => {
+  const t = e.target.closest('button');
+  if (!t) return;
+  if (t.dataset.allgroups) { showAllGroups = !showAllGroups; return renderDiag(); }
+  if (t.dataset.chips !== undefined) { const k = +t.dataset.chips; if (!moreChips.delete(k)) moreChips.add(k); return renderDiag(); }
+  if (t.dataset.i) inspect(+t.dataset.i, true);
+  if (t.dataset.piece !== undefined) mark(diagData.pieces[+t.dataset.piece].parts.map(x => x.i), true);
+  if (t.dataset.guessed) mark(diagData.guessed.map(x => x.i), true);
+});
+function mark(parts, look = false) {       // light parts up; with `look`, bring them into view
+  unmark();
+  parts.forEach(i => hl.add(i));
+  applyView();
+  $('unmark').hidden = !hl.size; syncTools();
+  if (look) focusOn(parts);
+}
+function unmark() {
+  hl.clear(); picked = null; pickBox.visible = false; $('card').hidden = true; $('unmark').hidden = true;
+  syncTools(); applyView();
+}
+$('unmark').addEventListener('click', unmark);
+async function inspect(i, look = false) {
+  const mine = loads;
+  let c;
+  try { c = await api('/api/part?i=' + i); } catch (e) { return fail(e); }
+  if (mine !== loads) return;
+  mark([i], look);
+  picked = i; pickBox.visible = true; kids[i].updateWorldMatrix(true, true); pickBox.box.setFromObject(kids[i]);
+  renderCard(c);
+}
+// the card beside the view stays true when the drive changes under it
+async function refreshCard() {
+  const i = picked, mine = loads;
+  if (i == null || !info) return;
+  let c;
+  try { c = await api('/api/part?i=' + i); } catch { return; }
+  if (mine !== loads || picked !== i) return;
+  renderCard(c);
+}
+function renderCard(c) {
+  const what = c.role.startsWith('connector') ? 'A pin or axle.' : c.holes ? `Has ${c.holes}.` : '';
+  const tries = c.drives.filter(k => driveable(k) && k !== info.drive && !stuckDrives.has(k));
+  const stuck = stuckDrives.has(info.drive);
+  const says = c.moves ? `Moving with ${info.drive != null ? esc(nameOf(info.drive)) : 'the drive'}.` : stuck ? 'The drive you picked cannot move at all.' : esc(c.why);
+  $('card').innerHTML = `<button id="close" aria-label="Close">×</button><h3>${esc(c.plain)}</h3><small>part ${esc(short(c.name))}</small>
+    <div class="sub">Motion</div><p>${says}</p>
+    ${what ? `<p class="dim">${esc(what)}</p>` : ''}
+    ${c.notes.map(n => `<p class="bad">${esc(n[0].toUpperCase() + n.slice(1))}.</p>`).join('')}
+    ${tries.length ? '<div class="sub">Related mechanisms: drive one to move this part</div>' + tries.map(k => `<button data-drive="${k}">${esc(nameOf(k))}</button>`).join('') : ''}
+    <div class="sub">This part</div>
+    <button data-act="locate">Locate part</button>
+    <button data-act="connections">Show what it connects to</button>
+    <button data-act="isolate">${solo ? 'Show all parts again' : 'Show this part alone'}</button>
+    <p id="cardnote" class="dim" role="status"></p>`;
+  $('card').hidden = false;
+}
+$('card').addEventListener('click', async e => {
+  const t = e.target.closest('button');
+  if (!t) return;
+  if (t.id === 'close') return unmark();
+  const part = picked;
+  if (t.dataset.act === 'locate' && part != null) return focusOn([part]);
+  if (t.dataset.act === 'isolate' && part != null) {
+    solo = solo ? null : new Set([part]);
+    $('unsolo').hidden = !solo; applyView(); return refreshCard();
+  }
+  if (t.dataset.act === 'connections' && part != null) {
+    const u = info.partUnit[part], units = new Set();
+    for (const j of info.joints) { if (j.a === u) units.add(j.b); else if (j.b === u) units.add(j.a); }
+    const near = info.partUnit.map((x, i) => i !== part && x >= 0 && (units.has(x) || (x === u && u !== info.anchor)) ? i : -1).filter(i => i >= 0);
+    if (!near.length) { $('cardnote').textContent = 'No pin or axle joins this part to another piece.'; return; }
+    if (!inSight(near)) focusOn([part, ...near]);
+    flash(near); $('cardnote').textContent = `${near.length} part${near.length === 1 ? '' : 's'} lit up for a moment.`;
+    return;
+  }
+  if (t.dataset.drive === undefined) return;
+  await chooseDrive(+t.dataset.drive, false);
+  send({ speed: lastRpm * RPM });
+});
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+let down = null;
+// --- pushing the suspension --------------------------------------------------------
+let grab = null;
+function suspText(t) { $('susptext').textContent = t; }
+const HINT = 'Or drag a sprung wheel or arm to push it. Let go and it springs back.';
+function takeHold(push) {                   // a very big model needs a moment to work the stroke out
+  const slow = setTimeout(() => suspText('Working out how far it can go...'), 300);
+  return api('/api/control', { push }).then(r => {
+    suspText(r.ok ? HINT : `Cannot push that: ${r.why}.`);
+    if (r.ok) stir();
+    return r;
+  }).finally(() => clearTimeout(slow));
+}
+function partAt(e, solidOnly) {
+  const r = canvas.getBoundingClientRect();
+  ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ndc, activeCam());
+  for (const hit of ray.intersectObjects(kids, true)) {
+    if (!hit.object.isMesh || !hit.object.visible) continue;
+    let o = hit.object;
+    while (o && !kids.includes(o)) o = o.parent;
+    const i = kids.indexOf(o);
+    if (i < 0 || hidden.has(i) || (solidOnly && ghosts.has(i))) continue;     // you can reach through the faded frame
+    return { i, point: hit.point };
+  }
+  return null;
+}
+function onScreen(v) {
+  const r = canvas.getBoundingClientRect(), p = v.clone().project(activeCam());
+  return [p.x * r.width / 2, -p.y * r.height / 2];
+}
+function squashTo(g) {                      // the drag, measured along the way the grabbed spot will travel
+  const dx = g.x - g.x0, dy = g.y - g.y0;
+  let a = Math.abs(dy) / 150;               // seen end on, or a push on the frame: up or down will do
+  if (g.along) {
+    const [ax, ay] = g.along, len = ax * ax + ay * ay;
+    if (len > 15 * 15) a = (dx * ax + dy * ay) / len;
+  }
+  g.want = Math.min(1, Math.max(0, a));
+  if (g.busy) return;
+  g.busy = true;
+  queue.then(() => { g.busy = false; if (grab === g && g.ready) send({ squash: g.want }); });
+}
+canvas.addEventListener('pointerdown', e => {
+  if (e.button !== 0 || !info || !info.sprung || !info.sprung.length || !model) return;
+  const hit = partAt(e, true);
+  if (!hit || !info.sprung.includes(info.partUnit[hit.i])) return;
+  controls.enabled = false;                 // this drag pushes the part instead of turning the view
+  canvas.setPointerCapture(e.pointerId);
+  model.updateMatrixWorld(true);
+  grab = { part: hit.i, spot: model.worldToLocal(hit.point.clone()), x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY };
+}, { capture: true });
+canvas.addEventListener('pointermove', e => {
+  const g = grab;
+  if (!g) return;
+  g.x = e.clientX; g.y = e.clientY;
+  if (!g.started) {
+    if (Math.hypot(g.x - g.x0, g.y - g.y0) <= 4) return;
+    g.started = true;
+    queue = queue.then(() => takeHold({ part: g.part, point: g.spot.toArray() })).then(r => {
+      if (!r.ok) return;
+      if (r.move) {
+        const from = onScreen(model.localToWorld(g.spot.clone()));
+        const to = onScreen(model.localToWorld(g.spot.clone().add(new THREE.Vector3(...r.move))));
+        g.along = [to[0] - from[0], to[1] - from[1]];
+      }
+      g.ready = true;
+      squashTo(g);
+    }).catch(fail);
+  }
+  if (g.ready) squashTo(g);
+});
+function letGo() {
+  if (!grab) return;
+  if (grab.started) send({ release: true });
+  grab = null;
+  controls.enabled = true;
+}
+canvas.addEventListener('pointerup', letGo);
+canvas.addEventListener('pointercancel', letGo);
+// --- grabbing a part: the hand turns whichever joint moves that spot the way it is dragged ----------------
+let hand = null;
+function screenRate(at, rate) {             // how the spot moves on screen, in pixels per radian
+  const p = new THREE.Vector3(...at), from = onScreen(model.localToWorld(p.clone()));
+  const to = onScreen(model.localToWorld(p.add(new THREE.Vector3(...rate).multiplyScalar(0.01))));
+  return [(to[0] - from[0]) / 0.01, (to[1] - from[1]) / 0.01];
+}
+function pointerFrom(h) {                   // the pointer, measured from the middle of the view like onScreen
+  const r = canvas.getBoundingClientRect();
+  return [h.x - r.left - r.width / 2, h.y - r.top - r.height / 2];
+}
+async function takeHand(h) {
+  let r;
+  try { r = await api('/api/control', { grab: { part: h.part, point: h.point } }); } catch (e) { return fail(e); }
+  if (hand !== h) return;
+  if (!r.ok) { $('drivenote').className = 'dim'; $('drivenote').textContent = `That part does not move from here: ${r.why}.`; return; }
+  const d = [h.x - h.x0, h.y - h.y0], dl = Math.hypot(...d) || 1;
+  let best = null, score = -1;
+  for (const o of r.options) {              // the joint that carries the spot most nearly the way the drag went
+    const J = screenRate(h.point, o.rate), jl = Math.hypot(...J);
+    if (jl < 20) continue;                  // it hardly moves on screen from this side: seen end on
+    const s = Math.abs(J[0] * d[0] + J[1] * d[1]) / (jl * dl) + (o.between ? 0.15 : 0);
+    if (s > score) { score = s; best = o; }
+  }
+  if (!best) { $('drivenote').className = 'dim'; $('drivenote').textContent = 'Seen from this side that part only moves toward you or away. Turn the view and try again.'; return; }
+  const mine = loads;
+  if (best.joint !== info.drive) await chooseDrive(best.joint, false, true);
+  const stillHeld = () => hand === h && loads === mine && info?.drive === best.joint;
+  // A released hand must not leave a target to be applied after the range check.
+  while (stillHeld() && info.sweepPending && info.report.swept_rad == null) {
+    await new Promise(resolve => setTimeout(resolve, 80));
+  }
+  if (!stillHeld() || info.report.swept_rad == null) return;
+  const now = await api('/api/pose');      // the angle the new drive stands at (the stream may still show the old one)
+  if (!stillHeld()) return;
+  Object.assign(h, { unit: r.unit, spot: r.spot, rate: best.rate, at: h.point, angle: now.angle || 0, ready: true });
+  $('drivenote').className = 'dim';
+  $('drivenote').textContent = `Turning ${best.name} by hand. Let go and it stays where you left it.`;
+  followHand(h);
+}
+function followHand(h) {
+  if (!h.ready || h.busy || hand !== h) return;
+  const from = onScreen(model.localToWorld(new THREE.Vector3(...h.at))), to = pointerFrom(h);
+  const e = [to[0] - from[0], to[1] - from[1]], J = screenRate(h.at, h.rate), JJ = J[0] * J[0] + J[1] * J[1];
+  if (JJ < 400 || Math.hypot(...e) < 3) return;
+  const turn = Math.max(-0.5, Math.min(0.5, (J[0] * e[0] + J[1] * e[1]) / JJ));
+  h.busy = true;
+  queue = queue.then(() => api('/api/control', { dragTo: { angle: h.angle + turn, unit: h.unit, spot: h.spot } })).then(r => {
+    h.busy = false;
+    const still = Math.abs(r.angle - h.angle) < 1e-4;
+    h.angle = r.angle; h.at = r.at;
+    if (r.rate) h.rate = r.rate;
+    stir();
+    if (!still || !h.still) requestAnimationFrame(() => followHand(h));    // keep up until it stops (a stop, or the hand)
+    h.still = still;
+  }).catch(err => { h.busy = false; fail(err); });
+}
+canvas.addEventListener('pointerdown', e => {
+  if (e.button !== 0 || !info || !model || grab || STATIC) return;
+  const hit = partAt(e, true);
+  if (!hit) return;
+  const u = info.partUnit[hit.i];
+  if (u < 0 || u === info.anchor || (info.sprung || []).includes(u)) return;     // the frame turns the view
+  controls.enabled = false;                 // this drag moves the part instead of turning the view
+  canvas.setPointerCapture(e.pointerId);
+  model.updateMatrixWorld(true);
+  hand = { part: hit.i, point: model.worldToLocal(hit.point.clone()).toArray(), x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY };
+}, { capture: true });
+canvas.addEventListener('pointermove', e => {
+  const h = hand;
+  if (!h) return;
+  h.x = e.clientX; h.y = e.clientY; h.still = false;
+  if (!h.started) {
+    if (Math.hypot(h.x - h.x0, h.y - h.y0) <= 4) return;
+    h.started = true;
+    takeHand(h);
+  }
+  followHand(h);
+});
+function letHandGo() {
+  if (!hand) return;
+  hand = null;
+  if (!grab) controls.enabled = true;
+}
+canvas.addEventListener('pointerup', letHandGo);
+canvas.addEventListener('pointercancel', letHandGo);
+addEventListener('blur', letHandGo);
+let pressing = false;
+function press() {
+  pressing = true;
+  queue = queue.then(() => takeHold({})).then(r => { if (r.ok && pressing) return api('/api/control', { squash: 1 }); })
+    .catch(fail);
+}
+$('press').addEventListener('pointerdown', e => {
+  if (e.button !== 0) return;
+  $('press').setPointerCapture(e.pointerId);
+  press();
+});
+const unpress = () => { if (pressing) { pressing = false; send({ release: true }); } };
+$('press').addEventListener('pointerup', unpress);
+$('press').addEventListener('pointercancel', unpress);
+$('press').addEventListener('keydown', e => { if (e.key === 'Enter' || e.code === 'Space') { e.preventDefault(); e.stopPropagation(); if (!e.repeat) press(); } });
+$('press').addEventListener('keyup', e => { if (e.key === 'Enter' || e.code === 'Space') { e.preventDefault(); unpress(); } });
+addEventListener('blur', () => { unpress(); letGo(); });
+canvas.addEventListener('pointerdown', e => { down = e.button === 0 ? [e.clientX, e.clientY] : null; });
+canvas.addEventListener('pointerup', e => {
+  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 4 || !model || !info) return;
+  const hit = partAt(e, true) || partAt(e, false);     // a solid part wins over a faded one in front of it
+  if (hit) inspect(hit.i); else unmark();
+});
+canvas.addEventListener('dblclick', e => { if (model && !partAt(e, false)) frameModel(true); });
+
+// --- controls -------------------------------------------------------------------------
+// The sliders show what the mechanism is really doing, except while a person has hold of one.
+let lastRpm = 10, handAsked = null;
+const holding = new Set(), touched = {};
+for (const id of ['speed', 'angle']) $(id).addEventListener('pointerdown', () => holding.add(id));
+addEventListener('pointerup', () => holding.clear());
+addEventListener('pointercancel', () => holding.clear());
+const busyWith = id => holding.has(id) || performance.now() - (touched[id] || 0) < 600;
+const running = () => !!info && info.drive != null && !!last && !last.paused && !last.hand && Math.abs(last.speed || 0) > 1e-6;
+let dir = 1;                  // which way a speed turns: 1 forward, -1 reverse
+const spd = [];               // where the drive was lately, to tell how fast it really turns
+function showDir() {
+  $('dirfwd').setAttribute('aria-pressed', String(dir > 0)); $('dirrev').setAttribute('aria-pressed', String(dir < 0));
+}
+function observed(on) {       // what the mechanism is really doing, which a heavy model may not keep up with
+  if (!on || !last || last.t == null) { spd.length = 0; $('obs').textContent = ''; return; }
+  if (!spd.length || spd[spd.length - 1].t !== last.t) spd.push({ t: last.t, a: last.angle, v: last.speed });
+  while (spd.length > 2 && last.t - spd[0].t > 1.5) spd.shift();
+  const span = last.t - spd[0].t;
+  if (spd[0].v !== last.speed) { spd.splice(0, spd.length - 1); return; }     // the speed was just changed: wait for a clean stretch
+  if (span < 0.9) return;
+  let path = 0;
+  for (let k = 1; k < spd.length; k++) path += Math.abs(spd[k].a - spd[k - 1].a);
+  const real = path / span / RPM, asked = Math.abs(last.speed) / RPM;
+  $('obs').textContent = real < asked * 0.75 ? (real < 0.3 ? 'Far slower than asked: a very big model, or something is holding it' :
+    `Turning at about ${real < 10 ? real.toFixed(1) : Math.round(real)} rpm: slower than you asked for`) : '';
+}
+function syncControls() {
+  const on = running();
+  $('play').textContent = on ? 'Stop' : 'Start';
+  $('play').classList.toggle('primary', !on);
+  const driven = info.drive != null, stuck = driven && stuckDrives.has(info.drive);
+  $('runstate').textContent = !driven ? 'No mechanism chosen' : stuck ? 'This one cannot move' : on ? 'Running' : last.hand ? 'Turned by hand' : last.paused || !last.speed ? 'Stopped' : 'Stopped';
+  $('runstate').className = stuck ? 'bad' : on ? 'on' : '';
+  observed(on && !stuck);
+  if (!driven) return;
+  if (!busyWith('speed')) {
+    const rpm = Math.round(last.paused || last.hand ? 0 : (last.speed || 0) / RPM);
+    if (rpm) { dir = Math.sign(rpm); lastRpm = rpm; showDir(); }
+    $('speed').value = Math.abs(rpm); $('speedv').textContent = Math.abs(rpm) + ' rpm';
+  }
+  if (busyWith('angle') || document.activeElement === $('anglenum')) return;
+  if (!last.hand) handAsked = null;
+  const deg = handAsked ?? last.angle / DEG, r = (info.report || {}).range_rad, slider = $('angle');
+  if (r) {     // the hand cannot ask for more than the drive can do
+    slider.min = Math.floor(Math.min(r[0] / DEG, deg)); slider.max = Math.ceil(Math.max(r[1] / DEG, deg));
+  } else if (deg < +slider.min || deg > +slider.max) {
+    const mid = Math.round(deg / 360) * 360;
+    slider.min = mid - 720; slider.max = mid + 720;
+  }
+  slider.value = Math.round(deg);
+  $('anglenum').value = position(deg);
+}
+$('play').addEventListener('click', () => { handAsked = null; send({ speed: running() ? 0 : lastRpm * RPM }); });
+function askSpeed(mag) {       // a speed from the slider or a preset: it starts the mechanism, in the direction chosen
+  touched.speed = performance.now(); handAsked = null;
+  $('speed').value = mag; $('speedv').textContent = mag + ' rpm';
+  if (mag) lastRpm = dir * mag;
+  send({ speed: dir * mag * RPM });
+}
+$('speed').addEventListener('input', e => askSpeed(+e.target.value));
+$('presets').addEventListener('click', e => { const b = e.target.closest('[data-rpm]'); if (b) askSpeed(+b.dataset.rpm); });
+function setDir(d) {
+  dir = d; showDir();
+  lastRpm = d * (Math.abs(lastRpm) || 10);
+  if (running()) { handAsked = null; send({ speed: lastRpm * RPM }); }
+}
+$('dirfwd').addEventListener('click', () => setDir(1));
+$('dirrev').addEventListener('click', () => setDir(-1));
+function turnTo(deg) { handAsked = deg; stir(); send({ angle: deg * DEG }); }
+$('angle').addEventListener('input', e => {
+  touched.angle = performance.now();
+  $('anglenum').value = position(+e.target.value);
+  turnTo(+e.target.value);
+});
+$('anglenum').addEventListener('change', e => {
+  if (e.target.value === '') return;
+  let deg = +e.target.value * (actuator() ? 360 : 1);
+  const r = (info.report || {}).range_rad;
+  if (r) deg = Math.min(r[1] / DEG, Math.max(r[0] / DEG, deg));
+  else if (!actuator()) deg += Math.round((last.angle / DEG - deg) / 360) * 360;   // the nearest turn to where it is
+  $('angle').min = Math.min(+$('angle').min, Math.floor(deg)); $('angle').max = Math.max(+$('angle').max, Math.ceil(deg));
+  $('angle').value = deg; $('anglenum').value = position(deg);
+  turnTo(deg);
+});
+$('anglenum').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
+
+let flashEnd = 0;
+function flash(parts) {         // show for a moment what a newly picked drive moves
+  flashing.clear(); parts.forEach(i => flashing.add(i)); applyView();
+  clearTimeout(flashEnd);
+  flashEnd = setTimeout(() => { flashing.clear(); applyView(); }, 1600);
+}
+function updateChains() {
+  const before = onChain;
+  onChain = chainParts();
+  for (const i of before.keys()) {     // a loop the new drive leaves alone goes back to where the file put it
+    if (onChain.has(i)) continue;
+    if (bent.has(i)) { bend(i, before.get(i), 0); bent.delete(i); }
+    kids[i].matrix.copy(orig[i]); kids[i].matrixWorldNeedsUpdate = true;
+  }
+  for (const i of onChain.keys()) kids[i].matrixAutoUpdate = false;
+}
+function showDriveMotion() {
+  const moving = kids.map((_, i) => i).filter(i => { const u = info.partUnit[i]; return u >= 0 && u !== info.anchor && info.moving[u]; });
+  if (!moving.length) return;
+  if (!inSight(moving)) focusOn(moving);
+  flash(moving);
+}
+function capDriveSpeed() {
+  const most = (actuator() ? 300 : 60) * RPM;
+  if (info.report.swept_rad != null && last?.serial === info.serial && Math.abs(last.speed || 0) > most) {
+    send({ speed: Math.sign(last.speed) * most, serial: info.serial });
+  }
+}
+function chooseDrive(k, show = true, byHand = false) {
+  if (!info || working) return Promise.resolve();      // one change at a time
+  return work('Changing drive...', async () => {
+    const mine = loads, before = info, drive = k < 0 ? null : k;
+    showDriveAfterSweep = null;
+    if (!byHand || drive !== before.drive) {
+      driveInfo.delete(drive);
+      info = { ...before, drive, sweepPending: drive != null, report: { sweep_complete: false }, moving: [], chains: [] };
+      fillPanel();
+    }
+    try {
+      await queue;
+      if (mine !== loads) return;
+      const result = await api('/api/control', byHand ? { takeDrive: k, serial: before.serial } : { drive, serial: before.serial });
+      if (mine !== loads) return;
+      const next = result.ok ? await api('/api/info') : before;
+      if (mine !== loads || next.serial !== before.serial) return;
+      info = next;
+    } catch (e) {
+      if (mine === loads) { info = before; fillPanel(); throw e; }
+      return;
+    }
+    updateChains();
+    forgetMotion(); fillPanel(); buildTrails(); applyView(); refreshCard(); redrawPose();
+    capDriveSpeed();
+    if (show && info.drive != null) {
+      if (info.report.swept_rad != null) showDriveMotion();
+      else if (info.sweepPending) showDriveAfterSweep = { load: mine, drive: info.drive };
+    }
+    if (STATIC) {
+      const read = async () => {
+        if (mine !== loads || info?.drive !== drive) return;
+        const pose = await api('/api/pose');
+        if (mine !== loads || info?.drive !== drive) return;
+        last = pose;
+        await refreshSweep();
+        applyPoses();
+        if (info?.sweepPending) setTimeout(() => read().catch(fail), 500);
+      };
+      await read();
+    }
+  });
+}
+$('floor').addEventListener('click', async () => {
+  if (!info?.ground?.available) return;
+  const mine = loads;
+  await send({ ground: $('floor').getAttribute('aria-pressed') !== 'true' });
+  if (STATIC && mine === loads) { last = await api('/api/pose'); applyPoses(); }
+});
+$('reset').addEventListener('click', () => work('Resetting the mechanism...', async () => {
+  const mine = loads;
+  await queue;
+  await api('/api/control', { reset: true });
+  const next = await api('/api/info');
+  if (mine !== loads) return;
+  info = next;
+  stirred = false; forgetMotion(); unmark(); fillPanel(); buildTrails(); applyView(); frameModel(true, true);
+  if (STATIC) { last = await api('/api/pose'); applyPoses(); }
+}));
+// reading the file again keeps the view and the drive
+$('reload').addEventListener('click', () => currentPath && loadModel(currentPath, {
+  keep: { eye: camera.position.clone(), at: controls.target.clone(), k: info.drive, name: info.drive == null ? '' : nameOf(info.drive) },
+}));
+async function restore(keep) {
+  if (keep.k != null && keep.k !== info.drive && driveable(keep.k) && nameOf(keep.k) === keep.name) await chooseDrive(keep.k, false);
+  else if (keep.k != null && keep.k !== info.drive) $('err').textContent = 'The drive in that link is not in this model any more, so it opened on its usual drive.';
+  camera.position.copy(keep.eye); controls.target.copy(keep.at);
+  if (info.drive !== keep.k || keep.k == null) return;
+  if (keep.angle != null) { await api('/api/control', { angle: keep.angle * DEG }); handAsked = keep.angle; }
+  if (keep.rpm) { lastRpm = keep.rpm; dir = Math.sign(keep.rpm); showDir(); await api('/api/control', { speed: keep.rpm * RPM }); }
+}
+// --- a link to this model as it stands, for this computer: the file, the drive, its speed or position, the view ---
+function linkNow() {
+  const q = new URLSearchParams({ model: currentPath });
+  const r = (v, n = 1) => v.toArray().map(x => x.toFixed(n)).join(',');
+  q.set('eye', r(camera.position)); q.set('at', r(controls.target));
+  if (info.drive != null) {
+    q.set('drive', info.drive); q.set('name', nameOf(info.drive));
+    if (running()) q.set('rpm', Math.round(last.speed / RPM * 10) / 10);
+    else q.set('angle', (last.angle / DEG).toFixed(1));
+  }
+  return `${location.origin}/#${q}`;
+}
+function fromLink() {
+  const q = new URLSearchParams(location.hash.slice(1));
+  if (!q.get('model')) return null;
+  const v = s => s && s.split(',').length === 3 ? new THREE.Vector3(...s.split(',').map(Number)) : null;
+  const eye = v(q.get('eye')), at = v(q.get('at'));
+  return { path: q.get('model'), keep: eye && at ? { eye, at, k: q.has('drive') ? +q.get('drive') : null, name: q.get('name') || '',
+    angle: q.has('angle') ? +q.get('angle') : null, rpm: q.has('rpm') ? +q.get('rpm') : 0 } : null };
+}
+$('copylink').addEventListener('click', async () => {
+  if (!info) return;
+  const url = linkNow(), b = $('copylink');
+  window.history.replaceState(null, '', url);       // the address bar holds it too, for a bookmark
+  try { await navigator.clipboard.writeText(url); b.textContent = 'Link copied'; }
+  catch { b.textContent = 'In the address bar'; }
+  setTimeout(() => { b.textContent = 'Copy link'; }, 2500);
+});
+addEventListener('hashchange', () => {
+  const l = fromLink();
+  if (l && l.path) loadModel(l.path, { keep: l.keep });
+});
+function orbit(turn, tilt, zoom) {      // turn, tilt and zoom the view from the keyboard
+  const off = camera.position.clone().sub(controls.target), at = new THREE.Spherical().setFromVector3(off);
+  at.theta += turn; at.phi = Math.min(Math.PI - 0.05, Math.max(0.05, at.phi + tilt));
+  at.radius = Math.min(controls.maxDistance, Math.max(controls.minDistance, at.radius * zoom));
+  camera.position.copy(controls.target).add(off.setFromSpherical(at));
+}
+addEventListener('keydown', e => {
+  // a row that acts like a button works with Enter and Space too
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[role=button]:not(button)')) { e.preventDefault(); e.target.click(); return; }
+  if (e.key === 'Escape') { if (!$('drawer').hidden && !hl.size) { setDrawer(false); return $('diagtoggle').focus(); } return unmark(); }
+  if (model && (e.target === canvas || e.target === document.body) && !e.ctrlKey && !e.altKey) {
+    const angle = 'front back left right top bottom iso'.split(' ')[+e.key - 1];
+    if (angle) { e.preventDefault(); return setAngle(angle); }
+    if (e.key === 'f' || e.key === 'F') { e.preventDefault(); return frameModel(true); }
+    const turn = { ArrowLeft: -0.12, ArrowRight: 0.12 }[e.key] || 0, tilt = { ArrowUp: -0.1, ArrowDown: 0.1 }[e.key] || 0;
+    const zoom = e.key === '+' || e.key === '=' ? 0.9 : e.key === '-' || e.key === '_' ? 1.1 : 1;
+    if (turn || tilt || zoom !== 1) { e.preventDefault(); return orbit(turn, tilt, zoom); }
+  }
+  // Space starts and stops, unless a control has the focus: then it does what that control does
+  if (e.code !== 'Space' || e.repeat || e.target.closest('button, input, select, textarea, summary, a, [role=button]')) return;
+  e.preventDefault(); $('play').click();
+});
+
+// --- the first start on a new computer: the parts library, fetched only when the person says yes --------------
+async function firstRun() {
+  let s = await api('/api/setup');
+  if (!s.needed) return;
+  const mb = n => Math.round(n / 1e6);
+  await new Promise(done => {
+    const ask = why => {
+      showMessage('One thing first: the LEGO parts shapes', `<p>Clutchwork draws and works out every model from the LDraw parts library,
+        the shapes of LEGO parts made and shared by the LDraw community. It is not on this computer yet.</p>
+        <p>It is about ${mb(137100624)} MB, downloaded once from <b>library.ldraw.org</b> into your own folder. Nothing about you or
+        your models is sent: your models stay on this computer.</p>
+        <p class="dim">${esc(s.credit)}</p>${why ? `<p class="bad">The download did not finish: ${esc(why)}</p>` : ''}
+        <p><button id="getlib" class="primary">Download the parts library</button></p>`);
+      $('getlib').addEventListener('click', go, { once: true });
+    };
+    const go = async () => {
+      s = await api('/api/setup/library', {});
+      const poll = setInterval(async () => {
+        s = await api('/api/setup');
+        if (s.state === 'done' || !s.needed) { clearInterval(poll); hideMessage(); done(); return; }
+        if (s.state === 'failed') { clearInterval(poll); ask(s.why); return; }
+        showMessage('Getting the LEGO parts shapes', s.state === 'unpacking' ? '<p>Unpacking...</p>'
+          : `<p>${mb(s.got)} of ${mb(s.total) || 'about 137'} MB downloaded.</p><progress max="${s.total || 137100624}" value="${s.got}"></progress>`, true);
+      }, 500);
+    };
+    ask('');
+  });
+}
+
+(async () => {
+  flat = store.get('flat', '0') === '1'; $('ortho').setAttribute('aria-pressed', String(flat));
+  setMode(viewMode, false);
+  (function tick() { requestAnimationFrame(tick); controls.update(); if (flat) syncFlat(); renderer.render(scene, activeCam()); })();
+  try {
+    await firstRun();
+    await listModels();
+    const info0 = await api('/api/info');
+    if (info0.loading) { waiting = true; showOpening(info0.loading); }
+    if (!STATIC) connect();
+    const link = fromLink();
+    if (link && !info0.loading) loadModel(link.path, { keep: link.keep, reuse: info0.path === link.path && !!info0.name });
+    else if (info0.name && !info0.loading) loadModel(info0.path, { reuse: true });
+    else if (!info0.loading) welcome();
+  } catch (e) { fail(e); showMessage('Clutchwork is not answering.', `<p>${esc(e.message)}</p>`); }
+})();
+</script>
+</body>
+</html>

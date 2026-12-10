@@ -1,0 +1,149 @@
+{
+  "set": "8259-1_Excavator",
+  "model": "models/omr/8259-1_Excavator.mpd",
+  "title": "Mini Bulldozer, Excavator B-model",
+  "books": {
+    "4547089": "Excavator, B-model book for 8259"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "8259-1_Excavator/01",
+      "what": "Turning the yellow knob on the back of the excavator raises and lowers the digging arm through a worm gear",
+      "kind": "gear train",
+      "where": {
+        "book": "4547089",
+        "page": 12,
+        "step": 5
+      },
+      "action": "turn",
+      "control": {
+        "part": "59443.dat",
+        "index": 91,
+        "at": [
+          40.0,
+          -80.0,
+          120.0
+        ],
+        "name": "yellow knob at the end of the worm axle"
+      },
+      "must_move": [
+        {
+          "part": "32524.dat",
+          "index": 99,
+          "at": [
+            40.0,
+            -115.6,
+            -155.3
+          ],
+          "name": "digging arm beam 7"
+        },
+        {
+          "part": "32524.dat",
+          "index": 108,
+          "at": [
+            20.0,
+            -84.5,
+            -100.2
+          ],
+          "name": "digging arm beam 7, rear"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32316.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "track frame beam"
+        },
+        {
+          "part": "32316.dat",
+          "index": 5,
+          "at": [
+            40.0,
+            0.0,
+            0.0
+          ],
+          "name": "track frame beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-V",
+      "confirmed_by": "checker-V",
+      "notes": "Page 12 step 5 builds the yellow-tipped axle with the worm gear; pages 13 and 14 steps 6 to 8 mount it. No demo picture. Traced: yellow axle joiner (index 91) joins the 7-long axle (index 89) carrying the worm (index 92); the worm drives the 8 tooth gear (index 83) on the axle that pivots the arm. Not run in the engine. checker-V: Page 12 seen: step 5 builds the yellow-tipped axle with the worm. Geometry: yellow joiner index 91 at the back end (z 120) of the axle that carries the worm (index 92); worm meets the 8 tooth gear index 83. Beams 99 and 108 are the arm beams in front (z -100 to -155, raised). I replaced the cab beam in must_stay because I could not show it is not on the arm."
+    },
+    {
+      "id": "8259-1_Excavator/02",
+      "what": "Pushing the excavator along turns the track sprockets, so both tracks run round",
+      "kind": "chain or track",
+      "where": {
+        "book": "4547089",
+        "page": 7,
+        "step": 11
+      },
+      "action": "turn",
+      "control": {
+        "part": "4019.dat",
+        "index": 16,
+        "at": [
+          -20.0,
+          0.0,
+          60.0
+        ],
+        "name": "left rear track sprocket gear, 16 tooth"
+      },
+      "must_move": [
+        {
+          "part": "3873.dat",
+          "index": 48,
+          "at": [
+            -20.0,
+            -19.6,
+            28.1
+          ],
+          "name": "left track link"
+        },
+        {
+          "part": "3873.dat",
+          "index": 51,
+          "at": [
+            -20.0,
+            -19.3,
+            -19.9
+          ],
+          "name": "left track link"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32316.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "track frame beam"
+        },
+        {
+          "part": "32316.dat",
+          "index": 5,
+          "at": [
+            40.0,
+            0.0,
+            0.0
+          ],
+          "name": "track frame beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-V",
+      "confirmed_by": "checker-V",
+      "notes": "Page 7 step 11 fits the two tracks. No demo arrow. The left tread loop lies at x -20 around the 16 tooth gears at z 60 (index 16) and z -60 (index 13). checker-V: Page 7 step 11 seen: tracks go on. Gears at x -20, z 60 and z -60 carry the left tread. must_stay changed to two frame beams."
+    }
+  ]
+}

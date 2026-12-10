@@ -1,0 +1,228 @@
+{
+  "set": "42125-1",
+  "model": "models/omr/42125-1.mpd",
+  "title": "Ferrari 488 GTE AF Corse #51",
+  "books": {
+    "6355017": "The only book (328 pages)"
+  },
+  "not_in_file": "Nothing known to be missing.",
+  "functions": [
+    {
+      "id": "42125-1/01",
+      "what": "Turning the steering wheel in the cockpit steers the front wheels",
+      "kind": "steering",
+      "where": {
+        "book": "6355017",
+        "page": 171,
+        "step": 261
+      },
+      "action": "turn",
+      "control": {
+        "part": "2741.dat",
+        "index": 679,
+        "at": [
+          100.0,
+          -169.7,
+          -39.7
+        ],
+        "name": "steering wheel"
+      },
+      "must_move": [
+        {
+          "part": "87761.dat",
+          "index": 445,
+          "at": [
+            0.0,
+            -85.2,
+            -199.4
+          ],
+          "name": "steering rack at the front"
+        },
+        {
+          "part": "44771.dat",
+          "index": 6145,
+          "at": [
+            208.5,
+            -86.2,
+            -259.5
+          ],
+          "name": "front tyre"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "39794.dat",
+          "index": 481,
+          "at": [
+            0.0,
+            -48.6,
+            -78.3
+          ],
+          "name": "main frame beam under the cabin"
+        },
+        {
+          "part": "44771.dat",
+          "index": 6143,
+          "at": [
+            204.6,
+            -86.3,
+            401.0
+          ],
+          "name": "rear tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-R",
+      "confirmed_by": "reader-W1-07",
+      "notes": "The book has no function demo pages or arrows for this model; page 171 step 261 shows the finished cockpit with the wheel on its column. Trace from the parts: the wheel (x 100) feeds a universal joint (indices 675 to 677) near the pedal box, a second universal joint (469 to 471) at x 0 in the chassisfront sub-model, then 16 tooth gears (466, 468) and a 12 tooth double bevel (464) beside the rack. I did not follow each axle between those joints, so the link is likely but not fully traced. checker-Z left this draft: page 171 step 261 does show the wheel on its column, but I could not follow the shaft from the universal joints to the rack gear, so control stays unconfirmed. reader-W1-07 traced the whole chain in the parts listing: wheel 679 on axle 674, universal joint 675-677 at (100,-168,-102), 6L axle 678 angled between the two joints, universal joint 469-471 at (0,-165,-202), 5L axle 467 with 16 tooth gear 468, which meshes 466 (40 LDU apart), axle 454 to 8 tooth 455, which meshes 8 tooth 463 (20 apart), axle 462 with 12 tooth double bevel 464 sitting 20 LDU above rack 445, which pushes the steering links 452/453. Page 171 step 261 shows the wheel, its red shaft and universal joint."
+    },
+    {
+      "id": "42125-1/02",
+      "what": "Rolling the car on its rear wheels runs the V8 engine, so the eight pistons move",
+      "kind": "piston engine",
+      "where": {
+        "book": "6355017",
+        "page": 55,
+        "step": 72
+      },
+      "action": "turn",
+      "control": {
+        "part": "44771.dat",
+        "index": 6143,
+        "at": [
+          204.6,
+          -86.3,
+          401.0
+        ],
+        "name": "rear tyre"
+      },
+      "must_move": [
+        {
+          "part": "2851.dat",
+          "index": 185,
+          "at": [
+            -38.0,
+            -184.6,
+            188.1
+          ],
+          "name": "piston, first of the eight"
+        },
+        {
+          "part": "2851.dat",
+          "index": 186,
+          "at": [
+            25.2,
+            -175.0,
+            188.4
+          ],
+          "name": "piston, other bank, first row"
+        },
+        {
+          "part": "2851.dat",
+          "index": 187,
+          "at": [
+            -25.2,
+            -176.2,
+            228.4
+          ],
+          "name": "piston, second row"
+        },
+        {
+          "part": "2851.dat",
+          "index": 188,
+          "at": [
+            38.0,
+            -185.8,
+            228.1
+          ],
+          "name": "piston, other bank, second row"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "39794.dat",
+          "index": 481,
+          "at": [
+            0.0,
+            -48.6,
+            -78.3
+          ],
+          "name": "main frame beam under the cabin"
+        },
+        {
+          "part": "44771.dat",
+          "index": 6145,
+          "at": [
+            208.5,
+            -86.2,
+            -259.5
+          ],
+          "name": "front tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-R",
+      "confirmed_by": "reader-W1-07",
+      "notes": "The book has no function demo pages or arrows for this model; page 55 step 72 shows the finished engine fitted in the rear chassis; the photos on pages 322 and 323 show it too. The engine sub-model has eight round pistons on connecting rods and a crankshaft along the car. A 12 tooth double bevel (index 194) at the engine's rear end sits in front of the rear differential (index 15) with its 28 tooth bevel, so the rear tyres turn the engine. Not traced axle by axle. checker-Z left this draft: page 55 step 72 does show the V8 fitted in the rear chassis. I could not prove the link to the rear differential: the engine's 12 tooth double bevel 194 sits at (0, -161, 359) while the differential 15 is at (0, -122, 400), 39 LDU lower, and I could not tell from the listing how they mesh. reader-W1-07 traced the chain in the parts listing: the rear wheels (bearings 43 and 49 at x +/-175) are driven through spindle drivers 31/32 and CV joints 13/14 from differential 15 at z 400 (I did not follow each shaft from spindle to tyre hub); its 28 tooth bevel ring is met by 20 tooth double bevel 18575 (index 2, at z 360, 40 LDU away, the same pair 42079 uses between its differential and drive shaft) on axle 99008; 20 tooth 18575 meshes 12 tooth double bevel 194 (40 LDU apart, a 12/20 pair) which sits on the crankshaft end 2853 (index 182, its axle end reaches z about 364) turning the connecting rods 171-184 and the eight pistons 185-192. Page 55 step 72 shows the V8 fitted. Note the page has no demo arrow."
+    },
+    {
+      "id": "42125-1/03",
+      "what": "Each front wheel can swing up and down on its own spring and shock absorber",
+      "kind": "shock absorber",
+      "where": {
+        "book": "6355017",
+        "page": 74,
+        "step": 98
+      },
+      "action": "press",
+      "control": {
+        "part": "39794.dat",
+        "index": 481,
+        "at": [
+          0.0,
+          -48.6,
+          -78.3
+        ],
+        "name": "main frame beam under the cabin, the body pushed"
+      },
+      "must_move": [
+        {
+          "part": "4255.dat",
+          "index": 418,
+          "at": [
+            100.0,
+            -163.5,
+            -262.7
+          ],
+          "name": "front shock cylinder, body end, x +100"
+        },
+        {
+          "part": "4255.dat",
+          "index": 429,
+          "at": [
+            -100.0,
+            -163.5,
+            -262.7
+          ],
+          "name": "front shock cylinder, body end, x -100"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "44771.dat",
+          "index": 6145,
+          "at": [
+            208.5,
+            -86.2,
+            -259.5
+          ],
+          "name": "front tyre, x +208"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "confirmer-01",
+      "confirmed_by": "final-01",
+      "notes": "confirmer-01 (fixed, needs a second reader): removed control part 481 from must_move (a control may not also be a must_move part). Shock cylinders 418/429 are on axles 441/444 held by the frame towers and rods on the suspension side; page 74 step 98 fits the shock. | Earlier notes: The book has no function demo pages or arrows for this model; page 62 step 82 shows the front suspension arms with a yellow swing arrow, and the springs show in the finished car. Control is null because no single part is the pushed one (the body is pressed down). Rear shocks are indices 54 to 61. checker-Z left this draft: page 62 step 82 shows the swing arms with a yellow arrow but not the shocks themselves; not checked further. reader-W1-07: UNTRACEABLE: the cited page 62 (steps 82-83) builds the front wishbones with a yellow swing arrow but has no shock absorber on it. The front shock parts are in chassisfront (cylinders 418 and 429 high at y -163, piston rods 417 and 428 low at y -76, springs 419 and 430) but I did not find the page that fits them or follow what the rods pin to, so no control was written. Page needs fixing by whoever traces it. This is a real function (suspension is visible on the car), so keep the row. | tracer-01: Page 74 step 98 and page 76 step 102 fit the two yellow front shocks (page corrected from 62). Cylinders 418 and 429 are held high on the frame side (axle 441/444 between liftarms of chassisfront), piston rods 417 and 428 sit low by the suspension arms, springs 419 and 430. Press row convention: the frame is the control, the body end of each shock must move, a front tyre stays. The old must_move rod 417 was the wheel end. Attachment of the rod ends was judged from nearby parts. | final-01 (2026-12-04): confirmed. p.74 step 98 and shock end positions checked."
+    }
+  ]
+}

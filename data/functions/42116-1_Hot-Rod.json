@@ -1,0 +1,90 @@
+{
+  "set": "42116-1",
+  "model": "models/omr/42116-1_Hot-Rod.mpd",
+  "title": "Hot Rod (B-model of 42116)",
+  "books": {
+    "42116_01_Build_Alt": "The Hot Rod book"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "42116-1_Hot-Rod/01",
+      "what": "Turning the gear at the back steers the front wheels left and right",
+      "kind": "steering",
+      "where": {
+        "book": "42116_01_Build_Alt",
+        "page": 54,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 61,
+        "at": [
+          0.0,
+          -100.0,
+          20.0
+        ],
+        "name": "top gear with yellow cross axle"
+      },
+      "must_move": [
+        {
+          "part": "3706.dat",
+          "index": 29,
+          "at": [
+            -19.8,
+            -60.0,
+            -92.9
+          ],
+          "name": "steering rod to the front"
+        },
+        {
+          "part": "92402.dat",
+          "index": 93,
+          "at": [
+            70.0,
+            -20.0,
+            -180.0
+          ],
+          "name": "front right tyre"
+        },
+        {
+          "part": "92402.dat",
+          "index": 99,
+          "at": [
+            -70.0,
+            -20.0,
+            -180.0
+          ],
+          "name": "front left tyre"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 9,
+          "at": [
+            20.0,
+            0.0,
+            -20.0
+          ],
+          "name": "chassis beam 13"
+        },
+        {
+          "part": "92402.dat",
+          "index": 96,
+          "at": [
+            90.0,
+            -20.0,
+            40.0
+          ],
+          "name": "rear right tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-Q",
+      "confirmed_by": "checker-Q",
+      "notes": "Page 54 inset shows the front wheels swinging with a circular arrow round the gear. Traced: top 12 tooth gear 61 on axle 60, joiner 17, axle 15 and 12 tooth gear 16, which meshes the tan 20 tooth gear 19 on axle 18; its crank (beam 20) pushes the long axle 29 forward to the front wheel mount (page 19 top view shows the gear, crank and rod). The last link from rod 29 to the two wheel mounts was not followed part by part. checker-Q: Page 54 inset shows the gear ring and the front wheels swinging. Page 17 (step 17) shows the 12 tooth gear driving the 20 tooth gear, its crank and the red 6L rod (3706, index 29) pushing the front wheel mount, matching the parts listing. Gear 61 is the top gear; front tyres 93 and 99 and rear tyre 96 positions checked. (id was 42116-1/01 until 2026-12-03)"
+    }
+  ]
+}

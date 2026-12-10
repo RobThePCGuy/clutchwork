@@ -1,0 +1,279 @@
+{
+  "set": "8081-1_Hot-Rod",
+  "model": "models/omr/8081-1_Hot-Rod.mpd",
+  "title": "Hot Rod (B model of 8081)",
+  "books": {
+    "8081_X_8081 Hot Rod 1 of 3": "Book 1 of 3",
+    "8081_X_8081 Hot Rod 2 of 3": "Book 2 of 3",
+    "8081_X_8081 Hot Rod 3 of 3": "Book 3 of 3"
+  },
+  "not_in_file": "No motor in the model. Cab doors, if any, are not pointed out by an arrow in the pages seen.",
+  "functions": [
+    {
+      "id": "8081-1_Hot-Rod/01",
+      "what": "Pushing the car along turns the wheels, which spin the V8 engine so its pistons pump",
+      "kind": "piston engine",
+      "where": {
+        "book": "8081_X_8081 Hot Rod 2 of 3",
+        "page": 28,
+        "step": 3
+      },
+      "action": "turn",
+      "control": {
+        "part": "56908.dat",
+        "index": 473,
+        "at": [
+          150.0,
+          -29.6,
+          420.6
+        ],
+        "name": "rear right wheel rim"
+      },
+      "must_move": [
+        {
+          "part": "2851.dat",
+          "index": 281,
+          "at": [
+            38.0,
+            -118.3,
+            2.1
+          ],
+          "name": "engine piston"
+        },
+        {
+          "part": "2851.dat",
+          "index": 282,
+          "at": [
+            25.2,
+            -105.3,
+            -36.8
+          ],
+          "name": "engine piston, other bank"
+        },
+        {
+          "part": "2853.dat",
+          "index": 274,
+          "at": [
+            0.0,
+            -86.4,
+            -35.0
+          ],
+          "name": "engine crankshaft"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -9.6,
+            2.4
+          ],
+          "name": "main frame beam"
+        },
+        {
+          "part": "2850a.dat",
+          "index": 268,
+          "at": [
+            52.8,
+            -125.9,
+            -38.8
+          ],
+          "name": "engine cylinder head"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-Z",
+      "confirmed_by": "checker-Z",
+      "notes": "No demo page. Book 2 page 28 (printed 64) step 3 shows the crankshaft and pistons going together; page 33 step 47 sets the engine in the frame. Traced the same way as the Extreme Cruiser (same chassis): rear wheels, differential 80 with bevels 83 to 85, double bevel 75, universal joint 73/124/125, driveshaft, then 16 tooth gear 8 meshes clutch gear 53 meshes engine gear 304 (40 LDU apart each). Unsure whether the clutch gear 53 spins free of the steering shaft axle running through it. Checked by checker-Z: book 2 page 28 (printed 64) step 3 shows crank and pistons going together, printed pages 69 to 70 (PDF 32 to 33) fit the engine in the frame. Chain read from the file: differential 80, pinion 75 (20 tooth double bevel), axle 72, universal joint 73/124/125 with angle connector 28 and axle 31, joiner 11, axle 10, joiner 9, axle 7 and gear 8 (fixed), gear 53 (6542a, round hole, so it spins free on the steering shaft axle 54) and gear 304 on the crank axle; each pair 40 LDU apart."
+    },
+    {
+      "id": "8081-1_Hot-Rod/02",
+      "what": "Turning the gear on the roof steers the front wheels",
+      "kind": "steering",
+      "where": {
+        "book": "8081_X_8081 Hot Rod 2 of 3",
+        "page": 14,
+        "step": 36
+      },
+      "action": "turn",
+      "control": {
+        "part": "32269.dat",
+        "index": 203,
+        "at": [
+          0.0,
+          -218.9,
+          304.2
+        ],
+        "name": "roof gear"
+      },
+      "must_move": [
+        {
+          "part": "6574.dat",
+          "index": 354,
+          "at": [
+            0.0,
+            -24.2,
+            -119.6
+          ],
+          "name": "steering rack"
+        },
+        {
+          "part": "56908.dat",
+          "index": 469,
+          "at": [
+            159.4,
+            -29.7,
+            -100.0
+          ],
+          "name": "front right wheel rim"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64179.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -9.6,
+            2.4
+          ],
+          "name": "main frame beam"
+        },
+        {
+          "part": "56908.dat",
+          "index": 473,
+          "at": [
+            150.0,
+            -29.6,
+            420.6
+          ],
+          "name": "rear right wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-Z",
+      "confirmed_by": "checker-Z",
+      "notes": "No demo page. Book 2 page 14 (printed 50) step 36 puts the gear on its axle on top of the car. Underneath, knob gears 42 and 45 (sub-model hot rod 011) carry the turn down to a long shaft to the 8 tooth gear 357 that drives rack 354 (book 3 pages 8 to 9, steps 50 and 51, fit the front axle and its gear). Same layout as the Extreme Cruiser; the shaft was followed by position, not read gear by gear from every picture. Checked by checker-Z: book 2 page 14 (printed 50) step 36 puts the gear on the roof axle. Chain read from the file: roof gear 203, axle 204, angle connector 41, axle 40, knob gears 42 and 45 (28 LDU apart), axle 44, joiner 46, axle 47, joiner 50, axle 51, joiner 52, axle 54 (through free gear 53), joiner 55, axle 66 (axle 9) to the 8 tooth gear 357 on rack 354. Rims 469 (front) and 473 (rear) match their names."
+    },
+    {
+      "id": "8081-1_Hot-Rod/04",
+      "what": "Pushing down on the car body compresses the rear shock absorbers",
+      "kind": "shock absorber",
+      "where": {
+        "book": "8081_X_8081 Hot Rod 1 of 3",
+        "page": 29,
+        "step": 11
+      },
+      "action": "press",
+      "control": {
+        "part": "64179.dat",
+        "index": 0,
+        "at": [
+          0.0,
+          -9.6,
+          2.4
+        ],
+        "name": "main frame beam"
+      },
+      "must_move": [
+        {
+          "part": "4255.dat",
+          "index": 119,
+          "at": [
+            -80.0,
+            -134.3,
+            472.9
+          ],
+          "name": "rear shock cylinder, left"
+        },
+        {
+          "part": "4255.dat",
+          "index": 122,
+          "at": [
+            80.0,
+            -134.3,
+            472.9
+          ],
+          "name": "rear shock cylinder, right"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "56908.dat",
+          "index": 473,
+          "at": [
+            150.0,
+            -29.6,
+            420.6
+          ],
+          "name": "rear right wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W3-05",
+      "confirmed_by": "reader-W4-01",
+      "notes": "No demo page; finished car on book 3 page 35 (step 62). Rod ends are low (y -26.7, near wheel height y -29.6), cylinders high (y -134), so the cylinders ride with the body and the rods stay with the axle. checker-Z left this draft: I did not open page 35 to see whether the shocks are visible; left draft. reader-W1-01 checked: page 35 step 62 shows the finished car with wheels going on and no suspension demo, and I did not find the page that builds the rear shocks (sub-model hot rod 018, indexes 118 to 123) in the contact sheets I opened (book 1 pages 1 to 36, book 2 pages 10 to 18), so the page evidence is missing. Parts match the listing: cylinders 119 and 122 high (y -134), rods 118 and 121 low (y -27). Left draft. reader-W2-10 changed: press row: must_stay reordered so the rear wheel rim (473, ground side) comes first, then the right piston rod. Page evidence still missing: I looked at book 3 pages 1-35 and book 2 pages 1-36 (contact sheets) and found no step that builds the rear shocks (sub-model hot rod 018, parts 118-123) and no demo, so I cannot name the page; page 35 (step 62) shows only the finished car. Left draft. Lead 2026-12-03: shock halves removed from must_stay (they tilt on their pins as the suspension works; FORMAT.md press rule). | reader-W3-05 (2026-12-04): fixed, left draft. Found the missing page: book 1 page 29 step 11 builds the two shocks onto the rear axle (no demo). Listing: rod pins 115/117 in cross blocks 114/116 on the axle, cylinder pins 148/153 in frame beams 147/152. | reader-W4-01 (2026-12-04): confirmed. Page 29 step 11 viewed (rear shocks built; no demo). Rod pins in cross blocks on the rear axle supports, cylinder pins in frame beams 147/152."
+    },
+    {
+      "id": "8081-1_Hot-Rod/05",
+      "what": "Pushing down on the car body compresses the front spring",
+      "kind": "shock absorber",
+      "where": {
+        "book": "8081_X_8081 Hot Rod 3 of 3",
+        "page": 35,
+        "step": 62
+      },
+      "action": "press",
+      "control": {
+        "part": "64179.dat",
+        "index": 0,
+        "at": [
+          0.0,
+          -9.6,
+          2.4
+        ],
+        "name": "main frame beam"
+      },
+      "must_move": [
+        {
+          "part": "32525.dat",
+          "index": 359,
+          "at": [
+            0.0,
+            -120.4,
+            112.5
+          ],
+          "name": "body beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "61480.dat",
+          "index": 471,
+          "at": [
+            159.4,
+            -29.7,
+            -100.0
+          ],
+          "name": "front right tyre"
+        },
+        {
+          "part": "61480.dat",
+          "index": 472,
+          "at": [
+            -159.4,
+            -29.7,
+            -100.0
+          ],
+          "name": "front left tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-02",
+      "confirmed_by": "confirmer-01",
+      "notes": "confirmer-01: checked the geometry: shock pins 341/342 ride on the upper suspension arms through cross blocks 329/330; wheels rising relative to the body move both pins inward and shorten the shock. Page 35 shows the finished chassis; no demo arrow. | tracer-02: traced by geometry, not trace_drive. Each side has arms (318/325 and 319/326) pivoting at x +-80; the upper arm's axle carries cross block, axle 3 and liftarms (339/346, 340/347) up to the pins 341/342 at x +-55 that hold the shock 343/344. Pushing the body down swings the wheels up, which turns both rockers inward and shortens the shock. Neither shock half rides with the body, so must_move names a body beam instead. No demo page. Earlier notes: UNTRACEABLE: Front suspension is one shock absorber (343, 344, 345 in sub-model hot rod 050) spread across x -55 and +55; which end rides on the body was not settled. checker-Z left this draft: same single sideways front shock as the Extreme Cruiser; no control named. reader-W1-01: looked again. Cylinder 344 at x -55 and rod 343 at x +55 are pinned (pins 341, 342) to the two rocker pairs of Beam 2 liftarms (339, 340, 346, 347 at x +-75), which swing with the suspension arms (6572) on each wheel, so both ends of the shock move with the wheels, not the body. Which end compresses when the body is pressed was not worked out, and no page shows it, so no control or parts are given."
+    }
+  ]
+}

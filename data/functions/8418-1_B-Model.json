@@ -1,0 +1,81 @@
+{
+  "set": "8418",
+  "model": "models/omr/8418-1_B-Model.mpd",
+  "title": "Mini Loader (8418 model B)",
+  "books": {
+    "4505206": "B-model book (cover shows the wheel loader)",
+    "4505204": "Mini Loader book (main model, own file)"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "8418-1_B-Model/01",
+      "what": "Turning the gear knob on top raises and lowers the loader arm and bucket",
+      "kind": "linear actuator",
+      "where": {
+        "book": "4505206",
+        "page": 21,
+        "step": 18
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 31,
+        "at": [
+          20.0,
+          -80.0,
+          60.0
+        ],
+        "name": "12 tooth double bevel gear knob on top"
+      },
+      "must_move": [
+        {
+          "part": "30394.dat",
+          "index": 48,
+          "at": [
+            20.0,
+            20.0,
+            -80.0
+          ],
+          "name": "bucket"
+        },
+        {
+          "part": "47973.dat",
+          "index": 47,
+          "at": [
+            20.0,
+            -10.0,
+            -80.0
+          ],
+          "name": "click hinge bucket mount"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32009.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -19.8,
+            5.3
+          ],
+          "name": "rear body beam"
+        },
+        {
+          "part": "30648.dat",
+          "index": 51,
+          "at": [
+            -30.0,
+            49.7,
+            -34.4
+          ],
+          "name": "tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-X",
+      "confirmed_by": "checker-X",
+      "notes": "Page 21 step 18 shows the finished loader with a ring arrow round the top gear and arrows up and down at the bucket. Traced by position: knob 31 sits on the vertical Axle 7 (30) with worm gear 32, which meshes the 8 tooth gear 22 (20 LDU away) on Axle 6 (10); the cams 16 and 17 and the arm sub-model 09 carry it on to the bucket mount. The cam to arm link was followed by position only. checker-X: page 21 step 18 shows the ring arrow round the top gear and the bucket arrows; knob 31 is the 12T bevel on top. Cam to arm link by position only. (id was 8418/01 until 2026-12-03)"
+    }
+  ]
+}

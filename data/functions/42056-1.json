@@ -1,0 +1,256 @@
+{
+  "set": "42056-1",
+  "model": "models/omr/42056-1.mpd",
+  "title": "Porsche 911 GT3 RS",
+  "books": {
+    "6207110": "Porsche 911 GT3 RS, the only book (one PDF covering build boxes 1 to 4)"
+  },
+  "not_in_file": "The paddle shifters could not be matched to parts with confidence, so they have a row with no control. The book has no demo pictures with arrows at all; every row cites a build step.",
+  "functions": [
+    {
+      "id": "42056-1/01",
+      "what": "Turning the steering wheel steers the front wheels through a rack at the front axle",
+      "kind": "steering",
+      "where": {
+        "book": "6207110",
+        "page": 149,
+        "step": 207
+      },
+      "action": "turn",
+      "control": {
+        "part": "2741.dat",
+        "index": 469,
+        "at": [
+          139.4,
+          -160.0,
+          -158.6
+        ],
+        "name": "steering wheel"
+      },
+      "must_move": [
+        {
+          "part": "64781.dat",
+          "index": 578,
+          "at": [
+            -0.6,
+            -60.0,
+            -540.6
+          ],
+          "name": "steering rack at the front axle"
+        },
+        {
+          "part": "2739a.dat",
+          "index": 587,
+          "at": [
+            119.4,
+            -80.0,
+            -540.6
+          ],
+          "name": "steering link, right front"
+        },
+        {
+          "part": "2739a.dat",
+          "index": 588,
+          "at": [
+            -120.6,
+            -80.0,
+            -540.6
+          ],
+          "name": "steering link, left front"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 1291,
+          "at": [
+            219.4,
+            0.0,
+            -200.6
+          ],
+          "name": "15 long beam of the chassis frame"
+        },
+        {
+          "part": "23799.dat",
+          "index": 3064,
+          "at": [
+            258.9,
+            -69.6,
+            279.4
+          ],
+          "name": "rear tyre (rear wheels do not steer)"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-F",
+      "confirmed_by": "checker-F",
+      "notes": "Checked by checker-F: page 149 step 207 shows the 13 tooth rack with a steering link on each end, and step 208 fits it on the front axle with the gear on the rack. The file's rack (idx 578) sits 20 LDU from the 12 tooth bevel (idx 569) on the front axle, and the two links (idx 587, 588) are at the axle ends. The steering wheel (idx 469, Steering Wheel Large) is the only steering wheel in the file. Rear hubs carry no rack, so the rear tyre stays. Drafter's note: page 149 (steps 207 and 208) fits the rack and its steering links; the wheel is built on page 128 (step 170). The steering column route from the wheel to the rack (bevel gears around step 200) was read from part positions, not traced step by step. The front axle in the file sits at about z=-500 to -540."
+    },
+    {
+      "id": "42056-1/02",
+      "what": "Rolling the car (turning a rear wheel by hand) turns the six-cylinder engine so the pistons pump",
+      "kind": "piston engine",
+      "where": {
+        "book": "6207110",
+        "page": 107,
+        "step": 118
+      },
+      "action": "turn",
+      "control": {
+        "part": "23799.dat",
+        "index": 3064,
+        "at": [
+          258.9,
+          -69.6,
+          279.4
+        ],
+        "name": "rear tyre"
+      },
+      "must_move": [
+        {
+          "part": "2851.dat",
+          "index": 925,
+          "at": [
+            29.4,
+            -80.0,
+            429.4
+          ],
+          "name": "engine piston, middle cylinder"
+        },
+        {
+          "part": "2851.dat",
+          "index": 929,
+          "at": [
+            -30.6,
+            -80.0,
+            469.4
+          ],
+          "name": "engine piston, rear cylinder"
+        },
+        {
+          "part": "2853.dat",
+          "index": 918,
+          "at": [
+            -0.6,
+            -80.0,
+            469.4
+          ],
+          "name": "engine crankshaft end"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 1291,
+          "at": [
+            219.4,
+            0.0,
+            -200.6
+          ],
+          "name": "15 long beam of the chassis frame"
+        },
+        {
+          "part": "2741.dat",
+          "index": 469,
+          "at": [
+            139.4,
+            -160.0,
+            -158.6
+          ],
+          "name": "steering wheel"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "drafter-F",
+      "confirmed_by": "",
+      "notes": "confirmer-04 (2026-12-04): stays draft. Missing: the drive from rear tyre 3064 through the portal hub, differential and gearbox to crankshafts 918/922. trace_drive stops at the rim and at the crank centres, and no page showing the pistons driven by the wheels has been identified. | Earlier notes: checker-F left this draft: I looked at pages 91 to 117 (steps 83 to 140) and did not find a step that fits the pistons or the crankshaft, and the route from the rear wheel through the gearbox to the engine is not shown on any page I read. Parts and positions in the file match the names (six pistons, idx 925 to 935; crankshafts idx 918, 922). Drafter's note: Unsure of the page: step 118 (page 107) fits the black engine shells but I did not find the step that fits the pistons themselves, and the book has no demo. The box 1 opening page says the box builds a dual clutch gearbox, suspension and the flat-six engine. The wheel to engine route goes through the gearbox, so which gear is selected may change how far the pistons move; the checker tries every position. [reader-W1-03] Not confirmed. Parts exist as named (pistons 925 to 935, crankshafts 918 and 922, rear tyre 3064) but I found no page that shows the engine turning or the wheel-to-engine route, so left draft."
+    },
+    {
+      "id": "42056-1/03",
+      "what": "Pulling the paddle shifters behind the steering wheel changes gear in the dual clutch gearbox",
+      "kind": "gear shift",
+      "where": {
+        "book": "6207110",
+        "page": 129,
+        "step": 171
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-F",
+      "confirmed_by": "",
+      "notes": "UNTRACEABLE: tracer-03: the two paddles could not be identified among the gearshift parts, so there is no start point; the shift end has changeover catches 416/417 and knob gears 411/412, but no chain from a paddle to them was shown. Earlier notes: UNTRACEABLE: the paddles could not be matched to parts (page 129 steps 171 and 172 add one beam on an axle beside the steering column; the gearshift sub-model has several knob gears and beams). checker-F left this draft with control null: page 129 step 171 adds an 11 long beam on an axle at the side of the steering column and step 172 adds four rubber bands, which could be a paddle but the book gives no arrow or caption naming it, and it is a single beam, not a pair. Drafter's note: The steering column unit (listed as gearshift in the file) holds two sets of beams with knob gears that could be the paddles, but I could not tell which two parts are the paddles a hand pulls, so control is null. Steps 171 and 172 (page 129) fit the paddle beams. The gearbox is in boxes 1 steps 1 to 100."
+    },
+    {
+      "id": "42056-1/04",
+      "what": "Pushing the body down compresses the front springs of the independent suspension",
+      "kind": "shock absorber",
+      "where": {
+        "book": "6207110",
+        "page": 145,
+        "step": 199
+      },
+      "action": "press",
+      "control": {
+        "part": "32525.dat",
+        "index": 1671,
+        "at": [
+          139.4,
+          -100.0,
+          79.4
+        ],
+        "name": "11 long beam of the body frame"
+      },
+      "must_move": [
+        {
+          "part": "4255.dat",
+          "index": 541,
+          "at": [
+            -121.2,
+            -126.9,
+            -500.6
+          ],
+          "name": "front left shock cylinder"
+        },
+        {
+          "part": "4255.dat",
+          "index": 549,
+          "at": [
+            120.0,
+            -126.9,
+            -500.6
+          ],
+          "name": "front right shock cylinder"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "23799.dat",
+          "index": 3070,
+          "at": [
+            -239.7,
+            -69.6,
+            -500.6
+          ],
+          "name": "front left tyre"
+        },
+        {
+          "part": "23799.dat",
+          "index": 3064,
+          "at": [
+            258.9,
+            -69.6,
+            279.4
+          ],
+          "name": "rear right tyre"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W2-08",
+      "confirmed_by": "reader-W3-02",
+      "notes": "checker-F left this draft: page 145 step 199 does show the red front shock absorbers between the axle arms and the frame, so the function is real. But the control beam (idx 1671) and the chassis beam used as must_stay in row 1 (idx 1291) are both in the bodyframe sub-model, and I cannot show from the pages which frame sinks on the springs and which stays with the wheels. Also the pressed beam and must_move are both body beams, so the row says little. Drafter's note: Page 145 (step 199) shows the red front shock absorbers; the four rear shocks are fitted in the rear axle build, whose page I did not locate. No demo picture. The body beams chosen for must_move are my best reading of 'part of the body that sinks'; the shocks are pairs of 6.5L cylinders and piston rods (front idx 541-551, rear idx 819-838). [reader-W1-03] first drafted by drafter-F, changed by reader-W1-03: swapped must_move to the shock cylinders (frame side, y -127 to -150) and must_stay to the tyres and a piston rod (wheel side, y -53), the convention the confirmed press rows use; the old must_move was a second body beam that moves with the control and proved nothing. Page 145 step 199 shows the front shocks; the control beam is still a body-frame beam picked by position, so left draft. reader-W2-08 changed it: swapped must_move rear right cylinder 819 for front right cylinder 549 and narrowed what to the front springs, because I could not find the book page that builds the rear shocks (I looked at pages 46 to 63, 82 to 99 and 109 to 162, which show the frame, gearbox, steering and front axle only), so the rear claim could not be shown. Front chain: page 145 step 199 (and steps 192, 194 on page 141 to 142) shows the red cylinder fixed to the axle frame at the top and the rod on the lower arm; step 214 (page 154) joins that axle to the long chassis frame, and bodyframe (index 1671, z -760 to 539) is that chassis, with cylinders 541/549 at y -127 (frame side) and rods at y -53 (arm side). Press order is right (tyre first). Still draft because I changed it. Lead 2026-12-03: shock halves removed from must_stay (they tilt on their pins as the suspension works; FORMAT.md press rule). | reader-W3-02 (2026-12-04): confirmed. Page 145 step 199 viewed: each red shock hangs from the inner end of the upper arm, which rocks on a pivot in the front frame (axle 545 at x 159), so pushing the frame down drives the cylinder end down and shortens the shock. Frame beam 1671's chassis is rigid with the front axle frame."
+    }
+  ]
+}

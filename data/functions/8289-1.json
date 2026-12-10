@@ -1,0 +1,222 @@
+{
+  "set": "8289-1",
+  "model": "models/omr/8289-1.mpd",
+  "title": "Fire Truck",
+  "books": {
+    "4503234": "Book 1 of 3 (cover 8289-1, 1/3)",
+    "4503237": "Book 2 of 3",
+    "4503238": "Book 3 of 3",
+    "4503243": "8289-2 Tow Truck B-model book 1 of 2 (own file)",
+    "4503246": "8289-2 Tow Truck B-model book 2 of 2 (own file)"
+  },
+  "not_in_file": "The book shows blue lights and printed fire-and-rescue panels; nothing about them is a mechanism.",
+  "functions": [
+    {
+      "id": "8289-1/01",
+      "what": "Turning the gear at the back of the truck steers the front wheels",
+      "kind": "steering",
+      "where": {
+        "book": "4503238",
+        "page": 39,
+        "step": 106
+      },
+      "action": "turn",
+      "control": {
+        "part": "32269.dat",
+        "index": 675,
+        "at": [
+          0.0,
+          20.0,
+          760.0
+        ],
+        "name": "20 tooth gear at the rear end of the steering shaft"
+      },
+      "must_move": [
+        {
+          "part": "3743.dat",
+          "index": 24,
+          "at": [
+            0.0,
+            34.0,
+            100.0
+          ],
+          "name": "front steering rack"
+        },
+        {
+          "part": "55976.dat",
+          "index": 534,
+          "at": [
+            110.0,
+            80.0,
+            60.0
+          ],
+          "name": "front tyre"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "55976.dat",
+          "index": 536,
+          "at": [
+            -110.0,
+            80.0,
+            600.0
+          ],
+          "name": "rear tyre"
+        },
+        {
+          "part": "41239.dat",
+          "index": 169,
+          "at": [
+            60.0,
+            40.0,
+            380.0
+          ],
+          "name": "chassis beam 13"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W3-02",
+      "confirmed_by": "reader-W4-01",
+      "notes": "The Fire Truck books have no function demo page (pages 2 and 3 of book 1 are adverts). The wheel sits in the finished cab (page 47, step 109, cab at the left) and the steering rack 24 with its 8 tooth gears 42 and 43 is at z 100. The shaft between the wheel and the 8 tooth gear (axles 325, 299, joiner 41) was followed by position only, not step by step. checker-X: left draft. The Fire Truck books have no demo page and step 109 on page 47 adds a beam, not the cab wheel, so the cited page does not show the function. The chain from wheel 366 (pin 365, angle connector 359, axles 325, 299, joiner 41) to the 8-tooth gears 42/43 on rack 24 was not followed step by step. reader-W1-07 left this draft: I viewed the book 3 contact sheet for pages 46 to 54; none of the three books has a demo page, and page 47 step 109 shows the cab from outside with the wheel only just visible, so the page is weak evidence. Chain check: wheel 366 sits on axle pin 365 into angle connector 359, but a pin end does not carry turning, so I could not show the wheel drives axle 325 (axle 5 across the cab at y -88) and I did not find how 325 reaches axle 299 and the 8 tooth gears 42/43 on rack 24 at z 100. [reader-W2-03] Left draft, not confirmed. Pin 365 (Axle Pin with Friction) joins the wheel 366 to angle connector 359 at the end of axle 325; the pin end is round, so unless the wheel is on the axle end it spins loose, and I could not show the wheel is fixed to the shaft. Also not traced: axle 325 to axle 299 and the 8 tooth gears 42 and 43 on rack 24. No page has a demo arrow. | reader-W3-02 (2026-12-04): fixed. The cab steering wheel 366 turns on a pin in a round hole and drives nothing. The rack gears 42/43 are on one continuous shaft running back (axle 40, joiners and axles 41, 50, 51, 96, 97, 150, 111, 109, 110, 116, 117, 118) to 20 tooth gear 675 at the rear, so 675 is the control. The cited page does not clearly show this gear; a second reader should find the page. | reader-W4-01 (2026-12-04): confirmed. Axle line from gear 675 to rack gears 42/43 is keyed all the way. Page changed from 47 step 109 to book 4503238 page 39 step 106, where the gear is clearly visible on the rear bumper. No demo picture."
+    },
+    {
+      "id": "8289-1/02",
+      "what": "Turning a side knob raises and lowers the ladder",
+      "kind": "linear actuator",
+      "where": {
+        "book": "4503238",
+        "page": 54,
+        "step": 112
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 794,
+        "at": [
+          100.0,
+          -40.0,
+          420.0
+        ],
+        "name": "12 tooth bevel gear knob on the right side of the truck"
+      },
+      "must_move": [
+        {
+          "part": "32278.dat",
+          "index": 939,
+          "at": [
+            20.0,
+            -340.0,
+            300.0
+          ],
+          "name": "ladder beam 15"
+        },
+        {
+          "part": "32524.dat",
+          "index": 923,
+          "at": [
+            0.0,
+            -340.0,
+            140.0
+          ],
+          "name": "ladder beam 7"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "48452.dat",
+          "index": 774,
+          "at": [
+            0.0,
+            -140.0,
+            420.0
+          ],
+          "name": "turntable base"
+        },
+        {
+          "part": "41239.dat",
+          "index": 169,
+          "at": [
+            60.0,
+            40.0,
+            380.0
+          ],
+          "name": "chassis beam 13"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-X",
+      "confirmed_by": "reader-W1-07",
+      "notes": "No demo page; page 54 step 112 shows the finished ladder. Traced by position: the right bevel 794 (x 100) and the left bevel 797 (x -100) sit on one cross axle (729, joiner 730, 731) at y -40, z 420. Knob wheel 732 on that axle meshes knob wheel 703 on the vertical shaft through the turntable centre, which ends in worm gear 757 driving the 24 tooth gear 753 (Axle 5, z 380) that moves the ladder. Which ladder step the book builds the knob in was not located. The vertical shaft turns inside the turntable, so the turntable base stays. checker-X: left draft. Page 54 shows only the finished ladder; the knob to ladder chain through the turntable shaft was not checked against the steps, and no page marks which knob does what. reader-W1-07 checked the drafter's chain against the parts listing and completed it: cross axle y -40, z 420 (axle 729 at x 60, joiner 730, axle 731 at x -50) carries bevels 794 and 797 at its ends and knob gear 732, which meshes knob gear 703 on the vertical shaft (axle 700, joiner 701, axle 702, joiner 754, axle 755) up through the turntable centre to worm 757 (y -210), which meshes 24 tooth gear 753 on axle 752 (z 380, 40 LDU from the worm); the ladder's two boss beams 948 and 954 sit either side of that gear on the same axle, so turning it lifts the ladder. Limits: no page in the books shows this function or marks a hand control (page 54 shows only the finished truck), and the bevels 794 and 797 sit behind the side doors at x 120, so which part a hand really turns is my reading of the file, not shown in the book."
+    },
+    {
+      "id": "8289-1/03",
+      "what": "Turning the ladder round on the turntable",
+      "kind": "turntable",
+      "where": {
+        "book": "4503238",
+        "page": 54,
+        "step": 112
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 725,
+        "at": [
+          90.0,
+          -40.0,
+          340.0
+        ],
+        "name": "12 tooth double bevel at the right end of the turntable drive axle"
+      },
+      "must_move": [
+        {
+          "part": "48168.dat",
+          "index": 773,
+          "at": [
+            0.0,
+            -140.0,
+            420.0
+          ],
+          "name": "turntable top"
+        },
+        {
+          "part": "32278.dat",
+          "index": 939,
+          "at": [
+            20.0,
+            -340.0,
+            300.0
+          ],
+          "name": "ladder beam 15"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "48452.dat",
+          "index": 774,
+          "at": [
+            0.0,
+            -140.0,
+            420.0
+          ],
+          "name": "turntable base"
+        },
+        {
+          "part": "41239.dat",
+          "index": 169,
+          "at": [
+            60.0,
+            40.0,
+            380.0
+          ],
+          "name": "chassis beam 13"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W1-07",
+      "confirmed_by": "reader-W3-02",
+      "notes": "No demo page; page 54 step 112 shows the finished ladder on the turntable. Traced by position: worm 711 (on axle 10, x axis, z 340) meshes 8 tooth gear 707, whose vertical shaft ends in 24 tooth gear 739 meshing the turntable (100 LDU away, right for a 24 tooth gear on a 56 tooth turntable). The worm shaft ends in bevels 725 and 726 at x +90 and -90. What a hand turns to drive them (possibly the knob wheels 280 to 283 at z 160 to 180) could not be traced, so control is null. checker-X: left null and draft, nothing added. No book page marks a turn-the-ladder function either; the books for this model have no function demo at all, so every row here rests on the finished-model picture. first drafted by drafter-X, traced by reader-W1-07: the second cross axle (axle 709, 10 long, at y -40, z 340) has bevels 725 and 726 at its ends (x +/-90) and worm 711 in the middle, which meshes 8 tooth gear 707 (z 320, 20 LDU); vertical shaft axle 704, joiner 705, axle 738 carries 24 tooth gear 739 (0,-160,320), which sits 100 LDU from the turntable centre at z 420. Same limits as the ladder row: no page marks this control and the bevels are behind the side doors. I did not check which turntable half carries the teeth, so which half turns is the drafter's reading. [reader-W2-03] Left draft, not confirmed. No book page marks the ladder turning (page 54 step 112 shows the finished truck only). Control 725 is a bare bevel at x 90, 30 LDU inside the door frames at x 120 (door upper and lower sub-models), so I found nothing the book shows a hand turning; which turntable half has the teeth (48168 top or 48452 base) was also not settled from the part files. | reader-W3-02 (2026-12-04): confirmed, with no demo page (page 54 step 112 shows the finished ladder). Chain: bevel 725 on axle 709, worm 711, 8 tooth 707, axles 704 and 738, 24 tooth 739 at 100 LDU from the turntable centre. Gear 739 sits level with the outer teeth of the top half 48168 (y -170 to -155), so the top turns."
+    }
+  ]
+}

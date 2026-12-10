@@ -1,0 +1,847 @@
+{
+  "set": "42043-1",
+  "model": "models/omr/42043-1.mpd",
+  "title": "Mercedes-Benz Arocs 3245",
+  "books": {
+    "6208382": "the only book for this model (the two 42043_X Articulated Construction Truck books are the B model; 42043_X_Measurements is a size sheet)"
+  },
+  "not_in_file": "The Power Functions motor, battery box, switch slider and lights (the motor pages 472 to 474) are not in the file in a way the engine can drive; only the motor gear train is. The model's PF cables are not in the file.",
+  "functions": [
+    {
+      "id": "42043-1/01",
+      "what": "The motor tips the dump bed up and back down (motor slider moved to position A)",
+      "kind": "gear shift",
+      "where": {
+        "book": "6208382",
+        "page": 473,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "3707.dat",
+        "index": 1708,
+        "at": [
+          0.0,
+          -200.0,
+          210.0
+        ],
+        "name": "Axle 8 on the large motor hub, the first axle the motor turns"
+      },
+      "must_move": [
+        {
+          "part": "64782.dat",
+          "index": 7083,
+          "at": [
+            0.0,
+            -260.0,
+            760.0
+          ],
+          "name": "dump bed panel"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 2183,
+          "at": [
+            160.0,
+            -80.0,
+            260.0
+          ],
+          "name": "chassis beam"
+        },
+        {
+          "part": "86652.dat",
+          "index": 2228,
+          "at": [
+            150.0,
+            -80.6,
+            17.6
+          ],
+          "name": "second front axle wheel rim, x +150"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-01",
+      "confirmed_by": "confirmer-01",
+      "notes": "confirmer-01: checked pages 472 and 473 and re-ran the trace: 1708, 16T pairs, ring 1728 at clutch gear 1715, bevels into actuator input 1903. | UNTRACEABLE: the motor and gearbox are in the file but the path from the motor to the dump bed was not traced to one hand-turnable or first-driven part. No hand control: the Power Functions motor (not in the file) is switched by the slider on page 472. Picture A on page 473 shows the bed tipping; page 472 shows the lever with positions A, B and C. The motor and its gear train were not traced to a single first gear, so control is null. checker-Z: motor hub (large motor 169/170, axis along x at y -200, z 150) and the gear after it were not resolved from the listing, so control stays null. reader-W1-01 looked at the motor again: the large motor hub (index 170) sits at [0,-200,150] and the Axle 8 (index 1708, sub-model frontoutrigger4) is in line with it at [0,-200,210], so it is the likely first axle, but the gearbox that turns it into the dump bed, outrigger, crane turn and pump (selector slider, 8, 12 and 16 tooth gears across x -80..80 at z 180..260) was not followed gear by gear. Left null rather than guess. | tracer-01: Traced with trace_drive.py from motor hub 170 (the hub to Axle 8 1708 fit is POSSIBLE: coaxial, 17.5 LDU overlap, crosses 15 degrees apart). 1708 turns 16T 1709, 16T clutch gears 1697 and 1707, 16T 1706, axle 1705 and ridged joiner 1717 with driving ring 1728. Selector position A: ring 1728 to clutch gear 1715, then 16T 1716, axle 1704, 1733, 1735, axle 1734, 1745, 2021, axle 1875, bevels 1880, 1908, 1910, axle 1909 into the input bush 1903 of the linear actuator (1902 to 1907, sub-model dumplift) that lifts the bed. Engagement of a driving ring is POSSIBLE only in the tool; the matching of ring side to function rests on where each branch ends and on pages 472 to 474."
+    },
+    {
+      "id": "42043-1/02",
+      "what": "The motor slides the front outrigger arms out sideways (position B)",
+      "kind": "rack",
+      "where": {
+        "book": "6208382",
+        "page": 473,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "3707.dat",
+        "index": 1708,
+        "at": [
+          0.0,
+          -200.0,
+          210.0
+        ],
+        "name": "Axle 8 on the large motor hub, the first axle the motor turns"
+      },
+      "must_move": [
+        {
+          "part": "18942.dat",
+          "index": 1524,
+          "at": [
+            40.0,
+            -120.0,
+            260.0
+          ],
+          "name": "one outrigger sliding rack"
+        },
+        {
+          "part": "18942.dat",
+          "index": 1559,
+          "at": [
+            -40.0,
+            -120.0,
+            220.0
+          ],
+          "name": "other outrigger sliding rack"
+        },
+        {
+          "part": "32524.dat",
+          "index": 1538,
+          "at": [
+            198.3,
+            -108.3,
+            260.0
+          ],
+          "name": "leg beam at x +198"
+        },
+        {
+          "part": "32524.dat",
+          "index": 1577,
+          "at": [
+            -198.3,
+            -108.3,
+            220.0
+          ],
+          "name": "leg beam at x -198"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 2183,
+          "at": [
+            160.0,
+            -80.0,
+            260.0
+          ],
+          "name": "chassis beam"
+        },
+        {
+          "part": "86652.dat",
+          "index": 2228,
+          "at": [
+            150.0,
+            -80.6,
+            17.6
+          ],
+          "name": "second front axle wheel rim, x +150"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-01",
+      "confirmed_by": "confirmer-01",
+      "notes": "confirmer-01: checked page 473 picture B and the trace: slip clutch, ring 1729 at clutch gear 1731, gears to racks 1524 and 1559, which turn opposite ways. | UNTRACEABLE: the motor and gearbox are in the file but the path from the motor to the outrigger arms was not traced to one hand-turnable or first-driven part. No hand control: the Power Functions motor (not in the file) is switched by the slider on page 472. Picture B page 473. Racks 1523/1524 and 1558/1559 (sub-model frontoutrigger) are the sliding arms. Motor chain not traced. checker-Z: motor hub (large motor 169/170, axis along x at y -200, z 150) and the gear after it were not resolved from the listing, so control stays null. reader-W1-01 looked at the motor again: the large motor hub (index 170) sits at [0,-200,150] and the Axle 8 (index 1708, sub-model frontoutrigger4) is in line with it at [0,-200,210], so it is the likely first axle, but the gearbox that turns it into the dump bed, outrigger, crane turn and pump (selector slider, 8, 12 and 16 tooth gears across x -80..80 at z 180..260) was not followed gear by gear. Left null rather than guess. | tracer-01: Traced with trace_drive.py from motor hub 170 (the hub to Axle 8 1708 fit is POSSIBLE: coaxial, 17.5 LDU overlap, crosses 15 degrees apart). 1708 turns 8T 1720, 24T clutch housing 1721 and centre 1722 (slip clutch), 20T 1725, 12T 1724, 12T 1701, 20T 1702, axle 1700 and joiner 1718 with driving ring 1729. Selector position B: ring 1729 to clutch gear 1731, 20T 1621, axle 1618, 1667, 1666, axle 1622; 12T 1623 reaches rack 1524, and through joiner 1624, gears 1634, 1636, 1652, 1633, 12T 1617 reaches rack 1559. must_move changed from the rack housings 1523 and 1558, which are the fixed guides, to the racks 1524 and 1559. Engagement of a driving ring is POSSIBLE only in the tool; the matching of ring side to function rests on where each branch ends and on pages 472 to 474."
+    },
+    {
+      "id": "42043-1/03",
+      "what": "The motor turns the whole crane round on its base, up to 180 degrees (position C)",
+      "kind": "turntable",
+      "where": {
+        "book": "6208382",
+        "page": 473,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "3707.dat",
+        "index": 1708,
+        "at": [
+          0.0,
+          -200.0,
+          210.0
+        ],
+        "name": "Axle 8 on the large motor hub, the first axle the motor turns"
+      },
+      "must_move": [
+        {
+          "part": "32278.dat",
+          "index": 2637,
+          "at": [
+            -40.0,
+            -509.1,
+            -34.2
+          ],
+          "name": "red crane arm beam above the turntable"
+        },
+        {
+          "part": "32278.dat",
+          "index": 4149,
+          "at": [
+            -20.0,
+            -830.8,
+            98.9
+          ],
+          "name": "red beam of the second crane section"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 2183,
+          "at": [
+            160.0,
+            -80.0,
+            260.0
+          ],
+          "name": "chassis beam"
+        },
+        {
+          "part": "86652.dat",
+          "index": 2228,
+          "at": [
+            150.0,
+            -80.6,
+            17.6
+          ],
+          "name": "second front axle wheel rim, x +150"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-01",
+      "confirmed_by": "confirmer-01",
+      "notes": "confirmer-01: checked page 473 picture C and the trace to 12T 2390; its mesh with the turntable top 2385 checked from both part shapes. | UNTRACEABLE: the motor and gearbox are in the file but the path from the motor to the crane turn was not traced to one hand-turnable or first-driven part. No hand control: the Power Functions motor (not in the file) is switched by the slider on page 472. Picture C page 473, big arrow round the crane base. The crane base turntable ring was not found by name in the listing; the arm sub-model is armbase. Motor chain not traced. checker-Z: motor hub (large motor 169/170, axis along x at y -200, z 150) and the gear after it were not resolved from the listing, so control stays null. reader-W1-01 looked at the motor again: the large motor hub (index 170) sits at [0,-200,150] and the Axle 8 (index 1708, sub-model frontoutrigger4) is in line with it at [0,-200,210], so it is the likely first axle, but the gearbox that turns it into the dump bed, outrigger, crane turn and pump (selector slider, 8, 12 and 16 tooth gears across x -80..80 at z 180..260) was not followed gear by gear. Left null rather than guess. | tracer-01: Traced with trace_drive.py from motor hub 170 (the hub to Axle 8 1708 fit is POSSIBLE: coaxial, 17.5 LDU overlap, crosses 15 degrees apart). 1708 turns 8T 1720, 24T clutch housing 1721 and centre 1722 (slip clutch), 20T 1725, 12T 1724, 12T 1701, 20T 1702, axle 1700 and joiner 1718 with driving ring 1729. Selector position C: ring 1729 to clutch gear 1711, idlers 1712, 1713, 1714, 16T 1748, then joiners and axles 1749, 961, 936, 935, 934, 931, gears 933, 940, axle 939, 943, 2605, axle 2389, 12T 2390 at [0,-320,40] beside the 60 tooth turntable 2384/2385. The last step, 2390 meshing the turntable, is not reported by trace_drive.py and was judged from position. Engagement of a driving ring is POSSIBLE only in the tool; the matching of ring side to function rests on where each branch ends and on pages 472 to 474."
+    },
+    {
+      "id": "42043-1/04",
+      "what": "Moving the motor slider to the pump position switches the air pump on and off",
+      "kind": "pneumatics",
+      "where": {
+        "book": "6208382",
+        "page": 474,
+        "step": null
+      },
+      "action": "air",
+      "control": {
+        "part": "3707.dat",
+        "index": 1708,
+        "at": [
+          0.0,
+          -200.0,
+          210.0
+        ],
+        "name": "Axle 8 on the large motor hub, the first axle the motor turns"
+      },
+      "must_move": [
+        {
+          "part": "2944.dat",
+          "index": 1672,
+          "at": [
+            -90.0,
+            -177.3,
+            330.0
+          ],
+          "name": "small pump piston rod"
+        },
+        {
+          "part": "41677.dat",
+          "index": 1674,
+          "at": [
+            -100.0,
+            -160.0,
+            315.0
+          ],
+          "name": "pump crank liftarm"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 2183,
+          "at": [
+            160.0,
+            -80.0,
+            260.0
+          ],
+          "name": "chassis beam"
+        },
+        {
+          "part": "86652.dat",
+          "index": 2228,
+          "at": [
+            150.0,
+            -80.6,
+            17.6
+          ],
+          "name": "second front axle wheel rim, x +150"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-01",
+      "confirmed_by": "confirmer-01",
+      "notes": "confirmer-01: checked page 474 picture D and the trace: ring 1728 at clutch gear 1730, 20T 1668, crank 1674; piston rod 1672 eye sits on crank pin 1675. | UNTRACEABLE: the motor and gearbox are in the file but the path from the motor to the air pump was not traced to one hand-turnable or first-driven part. No hand control: the Power Functions motor (not in the file) is switched by the slider on page 472. Picture D page 474 (pneumatic pump on/off). The pump is the small pump near the front outrigger (parts 1669 to 1672). Nothing to score without the motor. checker-Z: motor hub (large motor 169/170, axis along x at y -200, z 150) and the gear after it were not resolved from the listing, so control stays null. reader-W1-01 looked at the motor again: the large motor hub (index 170) sits at [0,-200,150] and the Axle 8 (index 1708, sub-model frontoutrigger4) is in line with it at [0,-200,210], so it is the likely first axle, but the gearbox that turns it into the dump bed, outrigger, crane turn and pump (selector slider, 8, 12 and 16 tooth gears across x -80..80 at z 180..260) was not followed gear by gear. Left null rather than guess. | tracer-01: Traced with trace_drive.py from motor hub 170 (the hub to Axle 8 1708 fit is POSSIBLE: coaxial, 17.5 LDU overlap, crosses 15 degrees apart). 1708 turns 16T 1709, 16T clutch gears 1697 and 1707, 16T 1706, axle 1705 and ridged joiner 1717 with driving ring 1728. Selector position D: ring 1728 to clutch gear 1730, 20T 1668, axle 1628, crank liftarm 1674 beside the small pump 1669 to 1672 (crank to piston rod through notched axle 1675 and liftarm 1676 judged from position). Engagement of a driving ring is POSSIBLE only in the tool; the matching of ring side to function rests on where each branch ends and on pages 472 to 474."
+    },
+    {
+      "id": "42043-1/05",
+      "what": "Pushing valve lever E makes the air cylinder at the end of the crane push the bucket in and out",
+      "kind": "pneumatics",
+      "where": {
+        "book": "6208382",
+        "page": 475,
+        "step": null
+      },
+      "action": "air",
+      "control": {
+        "part": "4695.dat",
+        "index": 2408,
+        "at": [
+          -143.2,
+          -327.4,
+          40.0
+        ],
+        "name": "valve lever E, rear lever at x -143"
+      },
+      "must_move": [
+        {
+          "part": "42043 - u9112.dat",
+          "index": 5232,
+          "at": [
+            0.0,
+            -656.6,
+            570.5
+          ],
+          "name": "1 x 11 cylinder piston rod, third section"
+        },
+        {
+          "part": "2947.dat",
+          "index": 6198,
+          "at": [
+            -51.7,
+            -454.8,
+            610.8
+          ],
+          "name": "bucket cylinder, carried on the sliding tip"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 2183,
+          "at": [
+            160.0,
+            -80.0,
+            260.0
+          ],
+          "name": "chassis beam"
+        },
+        {
+          "part": "86652.dat",
+          "index": 2228,
+          "at": [
+            150.0,
+            -80.6,
+            17.6
+          ],
+          "name": "second front axle wheel rim, x +150"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-01",
+      "confirmed_by": "confirmer-01",
+      "notes": "confirmer-01: checked pages 474 and 475 picture E; followed hose end positions myself: valve of lever 2408, hoses 17, 18, 21, 22, 23 to the 1 x 11 cylinder. Cab is toward -z, so E is the rear lever on the x -143 side. | UNTRACEABLE: first drafted by drafter-Z (control lever 2408, third-section 1 x 11 cylinder), re-read by reader-W1-01 who no longer agrees. Page 474 shows the four lever letters in two photos: E and F in one housing, G and H in the other, and the H icon is the claw. Lever 2405 is the claw lever (hoses 15 and 16 run through hose 21 and hose 25 to the 1 x 5 cylinder in the bucket, checked from the hose end positions). Lever 2408 sits in the same row of the valve block as 2405 (both z 40), so it is most likely G, not E (see row 07). E and F are then the two levers of the other row, 2383 (base arm 2 x 11 cylinder) and 2380 (second section 2 x 11 cylinder), and which is E cannot be shown from the file or the page. Pictures E on page 475 and the lever panel on page 474. Four valve levers sit at the crane base (parts 2380, 2383, 2405, 2408). Which lever goes to which cylinder depends on the hoses (sub-models pneumatichose-1 to 25), which were not followed, so no lever is named as the control. The cylinder nearest the bucket is the 1 x 5 in sub-model bucket2 (index 6198 to 6200). checker-Z traced the hoses from the file (hose end positions, 165.dat ends): valve 2406 (lever 2408, at x -112, z 40) feeds hoses 17 and 18, which end at connectors 3018 and 3019; hoses 22 and 23 run on from the second-section connectors 4163 and 4164 to the 1 x 11 cylinder of the third section (body 5229, cap 5230). Which lever on the panel is letter E is not provable from the file (the page 474 photo shows four levers in a row, the file has them in a 2 x 2 block). E is matched to this cylinder because it is the only one that pushes the tip in and out along the arm. Left draft: lever letter unproven, motor/pump needed to see it work. | tracer-01: page 474 shows two lever panels, one each side. G (lever 2380) and H (lever 2405) are the confirmed x +143 pair, so E and F are the x -143 pair. Seen from that side the cab is on the right, so the left lever in the photo, E, is the rear one (z +40) and F the front one (z -60). The panel icons agree: E is the sliding tip, F the swinging arm. Hose routes are checker-Z's file trace, not repeated by me. Lever 2408 is on valve 2406, hoses 17, 18, 22, 23 to the 1 x 11 cylinder (5229 to 5232)."
+    },
+    {
+      "id": "42043-1/06",
+      "what": "Pushing valve lever F makes the middle crane section swing out and in",
+      "kind": "pneumatics",
+      "where": {
+        "book": "6208382",
+        "page": 475,
+        "step": null
+      },
+      "action": "air",
+      "control": {
+        "part": "4695.dat",
+        "index": 2383,
+        "at": [
+          -143.2,
+          -327.4,
+          -60.0
+        ],
+        "name": "valve lever F, front lever at x -143"
+      },
+      "must_move": [
+        {
+          "part": "42043 - u9113.dat",
+          "index": 2646,
+          "at": [
+            0.0,
+            -664.4,
+            5.9
+          ],
+          "name": "base arm 2 x 11 cylinder piston rod"
+        },
+        {
+          "part": "32278.dat",
+          "index": 4149,
+          "at": [
+            -20.0,
+            -830.8,
+            98.9
+          ],
+          "name": "red beam of the second crane section"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 2183,
+          "at": [
+            160.0,
+            -80.0,
+            260.0
+          ],
+          "name": "chassis beam"
+        },
+        {
+          "part": "86652.dat",
+          "index": 2228,
+          "at": [
+            150.0,
+            -80.6,
+            17.6
+          ],
+          "name": "second front axle wheel rim, x +150"
+        },
+        {
+          "part": "32278.dat",
+          "index": 2637,
+          "at": [
+            -40.0,
+            -509.1,
+            -34.2
+          ],
+          "name": "red mast beam below the knuckle"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "confirmer-01",
+      "confirmed_by": "final-02",
+      "notes": "confirmer-01 (fixed, needs a second reader): lever 2383 and hoses 9 and 10 to cylinder 2643-2646 check out (page 475 picture F). But beam 2637 was in must_move and is part of the mast below the knuckle that this cylinder works across; the rod acts on the second section through links 4139 and 4548/4552. must_move now rod and second-section beam 4149; 2637 moved to must_stay. | Earlier notes: UNTRACEABLE: lever F is one of the two levers 2383 or 2380 (base arm or second section 2 x 11 cylinder); the page does not say which is F. Picture F page 475. Same limit as lever E: lever to cylinder map not traced. The 1 x 11 cylinder in arm3rdsection (indexes 5229 to 5232) is the likely one. checker-Z traced the other two valves: valve 2381 (lever 2383, x -112, z -60) goes by hoses 9 and 10 straight to the base arm 2 x 11 cylinder (2643 to 2646); valve 2378 (lever 2380, x 112, z -60) goes by hoses 13 and 14, connectors 2635/2636 and hoses 19 and 20 to the second-section 2 x 11 cylinder (4542 to 4545). Rows 06 and 07 are those two cylinders, but pictures F and G cannot tell me which is which, so both stay null. | tracer-01: page 474 shows two lever panels, one each side. G (lever 2380) and H (lever 2405) are the confirmed x +143 pair, so E and F are the x -143 pair. Seen from that side the cab is on the right, so the left lever in the photo, E, is the rear one (z +40) and F the front one (z -60). The panel icons agree: E is the sliding tip, F the swinging arm. Hose routes are checker-Z's file trace, not repeated by me. Lever 2383 is on valve 2381, hoses 9 and 10 to the base arm 2 x 11 cylinder (2643 to 2646). The earlier guess that F is the 1 x 11 cylinder is replaced. | final-02 confirmed: Page 474/475 F viewed; F is the front lever on the x -143 side. Hose 9 and 10 end positions run from valve 2381 (lever 2383) to the top and bottom of cylinder 2643; rod axle 4549 works links 4139/4548 to the second section."
+    },
+    {
+      "id": "42043-1/07",
+      "what": "Pushing valve lever G makes the outer crane arm and bucket swing up and down",
+      "kind": "pneumatics",
+      "where": {
+        "book": "6208382",
+        "page": 475,
+        "step": null
+      },
+      "action": "air",
+      "control": {
+        "part": "4695.dat",
+        "index": 2380,
+        "at": [
+          143.2,
+          -327.4,
+          -60.0
+        ],
+        "name": "valve lever G, the front lever of the pair beside lever H (x +143)"
+      },
+      "must_move": [
+        {
+          "part": "42043 - u9113.dat",
+          "index": 4545,
+          "at": [
+            0.0,
+            -783.8,
+            260.1
+          ],
+          "name": "second section cylinder piston rod"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 2183,
+          "at": [
+            160.0,
+            -80.0,
+            260.0
+          ],
+          "name": "chassis beam"
+        },
+        {
+          "part": "86652.dat",
+          "index": 2228,
+          "at": [
+            150.0,
+            -80.6,
+            17.6
+          ],
+          "name": "front right wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W3-05",
+      "confirmed_by": "reader-W4-03",
+      "notes": "reader-W4-03 (2026-12-04): confirmed. Page 474 puts G and H on the same side as H lever 2405, with G toward the front (z -60, lever 2380); page 475 G shows the outer arm swinging. Hose ends: valve 2378, hoses 13/14, connectors 2636/2635, hoses 19/20, cylinder 4542 and its cap 4543. | first drafted by drafter-Z, traced by reader-W1-01. Traced, not proven: the claw lever H is certain (claw icon on page 474, hoses from valve 2403 and lever 2405 reach the 1 x 5 cylinder in the bucket). G sits in the same housing as H, and the valve block has the same pairing in the file (levers 2405 and 2408, both z 40), so G is taken to be lever 2408. Hoses 17 and 18 from its valve 2406 run through hose 21 and hoses 22 and 23 to the 1 x 11 cylinder in arm3rdsection (body 5229, rod 5232), the cylinder that tilts the bucket on the arm end. Left draft for a second reader. | reader-W2-09 (2026-12-03): Second look, left draft: lever letter G versus the other lever of its housing still rests on the valve block layout only, not on anything the page or the hoses prove. | reader-W3-05 (2026-12-04): fixed, left draft. The earlier drafts paired the levers by z. Page 474 shows two red lever panels, one on each side of the crane: G and H are the near panel of the side view (truck facing left, so the truck's left, x +143 with the front at -z), the same side as confirmed H lever 2405. So G is lever 2380 (valve 2378), not 2408. Hose end positions: valve 2378, hoses 13 and 14, connectors 2636/2635, hoses 19 and 20, to the 2 x 11 cylinder 4542 of arm2ndsection. Page 475 G shows the arm beyond that joint swinging. This also means E and F are levers 2408 and 2383 (E, the sliding tip, fits 2408; F fits 2383); rows 05 and 06 were not in my batch."
+    },
+    {
+      "id": "42043-1/08",
+      "what": "Pushing valve lever H opens and closes the bucket jaws",
+      "kind": "pneumatics",
+      "where": {
+        "book": "6208382",
+        "page": 475,
+        "step": null
+      },
+      "action": "air",
+      "control": {
+        "part": "4695.dat",
+        "index": 2405,
+        "at": [
+          143.2,
+          -327.4,
+          40.0
+        ],
+        "name": "valve lever, right rear valve"
+      },
+      "must_move": [
+        {
+          "part": "2944.dat",
+          "index": 6200,
+          "at": [
+            54.3,
+            -455.8,
+            610.8
+          ],
+          "name": "jaw cylinder piston rod"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 2183,
+          "at": [
+            160.0,
+            -80.0,
+            260.0
+          ],
+          "name": "chassis beam"
+        },
+        {
+          "part": "86652.dat",
+          "index": 2228,
+          "at": [
+            150.0,
+            -80.6,
+            17.6
+          ],
+          "name": "front right wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-Z",
+      "confirmed_by": "reader-W1-01",
+      "notes": "Picture H page 475 shows the jaws opening. The model's own cylinders are four (2 x 11 in armpiston1 and arm2ndsection, 1 x 11 in arm3rdsection, 1 x 5 in the bucket); which one opens the jaws was not traced, so this is only a candidate. checker-Z traced the hoses: valve 2403 (lever 2405, x 112, z 40) feeds hoses 15 and 16 to connectors 3016/3017, hose 21 to connectors 4158/4159, hose 25 to connectors 5242/5243 and hoses 7 and 8 to the 1 x 5 cylinder 6198 in the bucket sub-model (the jaws). Lever letter H unproven on the panel (see row 05); H matched by function (only the jaw cylinder). Left draft. reader-W1-01 confirmed: page 474 right-hand lever of the G and H photo carries the claw icon and the letter H, page 475 H shows the jaws opening; from the hose end positions, hoses 15 and 16 leave valve 2403 (lever 2405) and run through hose 21 and hose 25 to hoses 7 and 8, which end on the 1 x 5 cylinder 6198 in the bucket sub-model. Lever letter and cylinder now agree."
+    },
+    {
+      "id": "42043-1/09",
+      "what": "Turning the knob on top of the right front outrigger leg lowers the leg to the ground",
+      "kind": "linear actuator",
+      "where": {
+        "book": "6208382",
+        "page": 477,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 1542,
+        "at": [
+          190.0,
+          -180.0,
+          300.0
+        ],
+        "name": "12 tooth bevel gear on top of the right outrigger leg"
+      },
+      "must_move": [
+        {
+          "part": "32524.dat",
+          "index": 1538,
+          "at": [
+            198.3,
+            -108.3,
+            260.0
+          ],
+          "name": "right outrigger leg beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 2183,
+          "at": [
+            160.0,
+            -80.0,
+            260.0
+          ],
+          "name": "chassis beam"
+        },
+        {
+          "part": "86652.dat",
+          "index": 2228,
+          "at": [
+            150.0,
+            -80.6,
+            17.6
+          ],
+          "name": "front right wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-Z",
+      "confirmed_by": "reader-W3-05",
+      "notes": "Picture L on page 477 (black gear turned, leg goes down). The gear 1542 at [190,-180,300] sits straight above worm gear 1541 at [190,-130,300] on the same vertical shaft in sub-model frontoutrigger; the leg beam 1538 (beam 7 at x 198, with axle 3 at its foot) was picked by position. Not traced gear by gear through the worm. checker-Z left this draft: not checked this pass (control picked by position by the drafter). reader-W1-01 checked the page (L shows a black gear turned and the red leg going down) and found the parts where the row says, but could not follow the drive from the worm gear (index 1541) to the leg beam (1538, a vertical red Beam 7) and left it unconfirmed. Also: the truck faces -z, so the side the row calls right (x +190) may be the truck left; the row means the leg at x +190. | reader-W2-09 (2026-12-03): Second look, left draft. Page 477 picture L checked: black gear on top of a worm on a vertical shaft, red leg goes down. In the listing (sub-model frontoutrigger) worm 4716 and gear 12 tooth 32270 share Axle 5 (15462); the worm sits next to 8 tooth gear 10928 on a 45 degree axle, with crank 33299b and a 45 degree link 32523 to the leg beam 32524 (vertical, foot cross blocks). Whether the leg slides or swings, and the whole worm to leg link, were not traced, so not confirmed. | reader-W3-05 (2026-12-04): traced the whole drive: the knob gear shares its axle with worm 1541, the worm turns 8 tooth gear 1535 on axle 1533, which carries crank 1534; the crank's built-in pin enters the top used hole of leg beam 1538, and link 1532 (pivot fixed on the outrigger frame) holds the second hole, a parallelogram that swings the leg down. Page 477 picture L matches. Side names follow this key's habit (x + is called right), although the truck faces -z."
+    },
+    {
+      "id": "42043-1/10",
+      "what": "Turning the knob on top of the left front outrigger leg lowers the leg to the ground",
+      "kind": "linear actuator",
+      "where": {
+        "book": "6208382",
+        "page": 477,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 1581,
+        "at": [
+          -190.0,
+          -180.0,
+          180.0
+        ],
+        "name": "12 tooth bevel gear on top of the left outrigger leg"
+      },
+      "must_move": [
+        {
+          "part": "32524.dat",
+          "index": 1577,
+          "at": [
+            -198.3,
+            -108.3,
+            220.0
+          ],
+          "name": "left outrigger leg beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 2183,
+          "at": [
+            160.0,
+            -80.0,
+            260.0
+          ],
+          "name": "chassis beam"
+        },
+        {
+          "part": "86652.dat",
+          "index": 2228,
+          "at": [
+            150.0,
+            -80.6,
+            17.6
+          ],
+          "name": "front right wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-Z",
+      "confirmed_by": "reader-W3-05",
+      "notes": "Mirror of the right leg (picture L). Gear 1581 over worm 1580 in sub-model frontoutrigger2; leg beam 1577 by position. Same limit as the right leg. checker-Z left this draft: not checked this pass (control picked by position by the drafter). reader-W1-01: same as row 09, unconfirmed; this is the leg at x -190. | reader-W2-09 (2026-12-03): Second look, left draft. Page 477 picture L checked: black gear on top of a worm on a vertical shaft, red leg goes down. In the listing (sub-model frontoutrigger) worm 4716 and gear 12 tooth 32270 share Axle 5 (15462); the worm sits next to 8 tooth gear 10928 on a 45 degree axle, with crank 33299b and a 45 degree link 32523 to the leg beam 32524 (vertical, foot cross blocks). Whether the leg slides or swings, and the whole worm to leg link, were not traced, so not confirmed. | reader-W3-05 (2026-12-04): traced the whole drive: the knob gear shares its axle with worm 1580, the worm turns 8 tooth gear 1574 on axle 1572, which carries crank 1573; the crank's built-in pin enters the top used hole of leg beam 1577, and link 1571 (pivot fixed on the outrigger frame) holds the second hole, a parallelogram that swings the leg down. Page 477 picture L matches. Side names follow this key's habit (x + is called right), although the truck faces -z."
+    },
+    {
+      "id": "42043-1/11",
+      "what": "Lifting the cab tips it forward to show the engine",
+      "kind": "other",
+      "where": {
+        "book": "6208382",
+        "page": 477,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32525.dat",
+        "index": 6990,
+        "at": [
+          0.0,
+          -520.0,
+          -280.0
+        ],
+        "name": "cab roof beam"
+      },
+      "must_move": [
+        {
+          "part": "15458.dat",
+          "index": 6780,
+          "at": [
+            0.0,
+            -340.0,
+            -440.0
+          ],
+          "name": "cab front panel"
+        },
+        {
+          "part": "32316.dat",
+          "index": 6693,
+          "at": [
+            100.0,
+            -378.1,
+            -259.9
+          ],
+          "name": "driver seat beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 2183,
+          "at": [
+            160.0,
+            -80.0,
+            260.0
+          ],
+          "name": "chassis beam"
+        },
+        {
+          "part": "86652.dat",
+          "index": 2224,
+          "at": [
+            -150.0,
+            -80.6,
+            -242.4
+          ],
+          "name": "front left wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-Z",
+      "confirmed_by": "reader-W1-01",
+      "notes": "Picture M page 477. The cab is one sub-model (cabin) with its roof (cabinroof), front (cabinfront) and seat inside, so the roof beam, front panel and seat move together; the chassis and wheels stay. Hand-tilted, no turning knob, counted because the page points it out with an arrow. checker-Z left this draft: not checked this pass (control picked by position by the drafter). reader-W1-01 confirmed against page 477 picture M (the whole cab tips forward on the arrow) and the listing: roof beam 6990, front panel 6780 and seat 6693 are all inside the cabin sub-model, the chassis beam and front left wheel are not."
+    },
+    {
+      "id": "42043-1/12",
+      "what": "Turning the orange beacon on the cab roof steers the front two axles",
+      "kind": "steering",
+      "where": {
+        "book": "6208382",
+        "page": 477,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "6143.dat",
+        "index": 1281,
+        "at": [
+          120.0,
+          -542.0,
+          -140.0
+        ],
+        "name": "orange beacon brick at x +120"
+      },
+      "must_move": [
+        {
+          "part": "32005.dat",
+          "index": 1126,
+          "at": [
+            20.0,
+            -120.6,
+            -242.4
+          ],
+          "name": "front steering link"
+        },
+        {
+          "part": "86652.dat",
+          "index": 2224,
+          "at": [
+            -150.0,
+            -80.6,
+            -242.4
+          ],
+          "name": "first front axle wheel rim, x -150"
+        },
+        {
+          "part": "86652.dat",
+          "index": 2228,
+          "at": [
+            150.0,
+            -80.6,
+            17.6
+          ],
+          "name": "second front axle wheel rim, x +150"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 2183,
+          "at": [
+            160.0,
+            -80.0,
+            260.0
+          ],
+          "name": "chassis beam"
+        },
+        {
+          "part": "86652.dat",
+          "index": 2232,
+          "at": [
+            -125.0,
+            -80.0,
+            500.0
+          ],
+          "name": "rear wheel rim"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "confirmer-01",
+      "confirmed_by": "final-02",
+      "notes": "confirmer-01 (fixed, needs a second reader): page 477 picture K shows only the beacon turned. The sentence also said the steering wheel steers, but wheel 6939 sits on pin 6938 alone and drives nothing, so that was removed. Chain 1281 to towball 902 and link 1126 checks out; link 9L 1027 carries it to the second axle. | Earlier notes: UNTRACEABLE: no single hand control proven. Picture K page 477 shows the beacon turning and the front two axles steering by 19 and 28 degrees. In the file there is a large steering wheel in the cab (part 6939) and a steering-gear sub-model (steeringgear1) with a vertical shaft up through the cab; which of them is the real hand control, and how the chain reaches the steering links (32005 at the front axle), was not traced. checker-Z left this draft: nothing new traced. reader-W1-01 partial trace: the steering-gear end is steeringgear1: a vertical shaft at x 80 with a 12 tooth bevel (index 898) driving a 20 tooth bevel (900) on Axle 10 (899) that ends in a towball (902) which pushes the front axle steering link 32005 (1126). Up the shaft it reaches the double bevel gear 1192 at [80,-360,-140] under the cab; the join to the beacon and to the wheel (6939, which sits at z -373, far from the shaft) was not followed. | tracer-01: Picture K page 477. trace_drive.py backwards from Axle 10 899 (carries cross block 901 with towball 902, which sits by steering link 1126): bevels 900 and 898, axle 896, joiners up to axle 982 and 20T 1192, 12T 1283, Axle 12 1278 which carries the orange beacon brick 1281. The bevel meshes are POSSIBLE in the tool; towball to link judged from position. No selector. The cab steering wheel 6939 sits on a pin only (6938) and drives nothing, so the beacon is the control. | final-02 confirmed: Page 477 K viewed; trace_drive from beacon 1281 to axle 899 (meshes checked at pitch), towball 902 to link 1126 to front towball 1125, second towball on 899 to link 9L 1027."
+    },
+    {
+      "id": "42043-1/13",
+      "what": "Opening the cab door by hand (picture J) and unlocking the dump bed gate (picture i)",
+      "kind": "other",
+      "where": {
+        "book": "6208382",
+        "page": 477,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-Z",
+      "confirmed_by": "",
+      "notes": "UNTRACEABLE: tracer-01: this row joins two separate hand functions (door J on page 477, gate lock i on page 476), so no single control can stand for it. It needs splitting into two rows; I did not add rows. | UNTRACEABLE: two functions in one row (door J and gate i), and neither door nor gate was matched to parts. Should be split into two rows by whoever matches them. Picture J page 477 (cab door swings open) and picture i page 476 (gate lock at the back of the bed). Doors and gate parts were not matched to the listing with confidence, so no control is given. checker-Z left this draft: nothing new traced."
+    }
+  ]
+}

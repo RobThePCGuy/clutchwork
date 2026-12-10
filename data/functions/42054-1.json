@@ -1,0 +1,348 @@
+{
+  "set": "42054-1",
+  "model": "models/omr/42054-1.mpd",
+  "title": "CLAAS XERION 5000 TRAC VC",
+  "books": {
+    "6202123": "CLAAS XERION 5000 TRAC VC, the main book (the extra Silage plow PDF is another model)"
+  },
+  "not_in_file": "The Power Functions motors and battery box that power the crane are not all in the file (only one medium motor, idx 549 at the front, and a battery box switch). Every crane function is motor driven, so no hand-turned control could be named for rows 5 to 9.",
+  "functions": [
+    {
+      "id": "42054-1/01",
+      "what": "Turning the steering wheel in the cab steers the tractor; a three position selector picks four wheel steering, front axle steering only, or crab steering (all wheels turn the same way)",
+      "kind": "steering",
+      "where": {
+        "book": "6202123",
+        "page": 334,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [
+        {
+          "part": "92909.dat",
+          "index": 488,
+          "at": [
+            150.0,
+            -140.0,
+            -240.0
+          ],
+          "name": "front right wheel hub"
+        },
+        {
+          "part": "92909.dat",
+          "index": 492,
+          "at": [
+            -150.0,
+            -140.0,
+            -240.0
+          ],
+          "name": "front left wheel hub"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 659,
+          "at": [
+            -60.0,
+            -280.0,
+            -80.0
+          ],
+          "name": "11 long beam of the chassis"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "reader-W2-09",
+      "confirmed_by": "",
+      "notes": "checker-F left this draft: page 334 does show the three way selector (pictures G, H, i, icons for four wheel, front only and crab steering) and the front hubs (idx 488, 492, Steering Wheel Hub for Portal Axle at z=-240) are real, but no page I read shows the cab wheel turning them and I did not trace the route from the wheel (idx 1444, Steering Wheel Small) to the hubs. Drafter's note: Page 334 (left half of the spread, pictures G, H, I) shows the three modes with a selector. The checker should try each selector position; in front axle mode the rear hubs (idx 163 and 164) must not move, so they are not listed as must_stay. Which part is the selector I did not pin down. reader-W1-02: confirm wave: reread pages 332 to 334. Page 334 shows only the three position selector (pictures G, H, i). No page shows the cab wheel turning the front hubs, and I did not trace wheel idx 1444 to the hubs through this 1993 part file. Left draft. | reader-W2-09 (2026-12-03): Control removed (set to null), left draft. The cab steering wheel sub-model (steeringwheel, parts 1424 to 1449) is a bent beam, pins and a wheel on a Pin 1/2: no axle or gear leaves it, so it drives nothing and cannot be the control. Page 334 only shows the three position selector (G, H, i); no page shows what a hand turns to steer. The real steering control is not found yet."
+    },
+    {
+      "id": "42054-1/02",
+      "what": "The stabiliser legs at the back are swung down by hand and lock in place",
+      "kind": "other",
+      "where": {
+        "book": "6202123",
+        "page": 332,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32524.dat",
+        "index": 1779,
+        "at": [
+          -169.0,
+          -121.0,
+          460.0
+        ],
+        "name": "stabiliser leg beam, one side"
+      },
+      "must_move": [
+        {
+          "part": "32524.dat",
+          "index": 1781,
+          "at": [
+            -169.0,
+            -121.0,
+            500.0
+          ],
+          "name": "same leg, second beam"
+        },
+        {
+          "part": "32524.dat",
+          "index": 1777,
+          "at": [
+            -138.5,
+            -66.5,
+            480.0
+          ],
+          "name": "same leg, lower brace"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64178.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -140.0,
+            0.0
+          ],
+          "name": "main chassis frame"
+        },
+        {
+          "part": "32524.dat",
+          "index": 1742,
+          "at": [
+            -100.0,
+            -200.0,
+            500.0
+          ],
+          "name": "crane base beam"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "tracer-04",
+      "confirmed_by": "",
+      "notes": "HAND MOVED: confirmer-07 (2026-12-04): page 332 picture 1 only shows the stabiliser legs swung down by hand. | TRACED (tracer-04): page 332 picture 1. Hand-swung: the legs are the mirrored beam groups 1777-1784 (x negative) and 1788-1794 (x positive): two 7L beams from the pivot axle 1795/1796 at (+-120,-200) down to the foot, plus a lower brace. Only one leg is named (the other is 1790/1792/1788). Identified by shape and position against the picture. | Earlier notes: UNTRACEABLE: the parts exist but I could not tell which are the legs. Page 332 picture 1 shows two red legs swinging down at the rear. The rear crane sub-model has symmetric beam groups at x +-100 to 197, y -53 to -200, z 400 to 500 (idx 1737 to 1794) that could be the leg linkage, but position alone does not separate a leg from the frame it hangs on. Read by reader-W1-02, not traced. Earlier notes: Page 332, picture 1 (arrow down, then a padlock). The legs are red beams on the crane base at the rear of the file (z around 400 to 600), but I could not tell the two legs apart from the other red beams, so the control is null."
+    },
+    {
+      "id": "42054-1/03",
+      "what": "Flipping the lower lever on the grey rear panel sets which way the cab swings (picture A)",
+      "kind": "other",
+      "where": {
+        "book": "6202123",
+        "page": 332,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "41669.dat",
+        "index": 832,
+        "at": [
+          -200.0,
+          -180.0,
+          -20.0
+        ],
+        "name": "lower grey lever on the side panel"
+      },
+      "must_move": [
+        {
+          "part": "6641.dat",
+          "index": 306,
+          "at": [
+            40.0,
+            -200.0,
+            40.0
+          ],
+          "name": "changeover catch for the cab swing"
+        },
+        {
+          "part": "18947.dat",
+          "index": 304,
+          "at": [
+            40.0,
+            -202.0,
+            -20.0
+          ],
+          "name": "driving ring for the cab swing"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41669.dat",
+          "index": 831,
+          "at": [
+            -200.0,
+            -220.0,
+            -20.0
+          ],
+          "name": "upper grey lever"
+        },
+        {
+          "part": "64178.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -140.0,
+            0.0
+          ],
+          "name": "main chassis frame"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "confirmer-07",
+      "confirmed_by": "final-01",
+      "notes": "TRACED (tracer-04): pictures 2 and A show two stacked pointers; they are 831 (upper) and 832 (lower) at x=-200. Lever 832, axle 773, 16 tooth 774, 20 tooth 775, axle chain 310-305, changeover catch 306, driving ring 304. This is lever A, the cab swing direction (row 04). Picture 2's upper lever 831 (axle 765 and on) looks like the power switch and is not covered here. | Earlier notes: UNTRACEABLE: the book gives no words for the lever on the grey panel and does not say what it releases (page 332 pictures 2 and A, page 333 picture A). No part picked. Read by reader-W1-02. Earlier notes: Page 332, picture 2 and picture A show a lever flipping up and down on a grey panel between the rear wheels. The book gives no words, and picture A on page 333 shows the rear section swinging round, but I cannot say what the lever releases. Row kept so it is counted; control null. | confirmer-07 (2026-12-04): Sentence fixed: picture 2 flips the upper lever (831), which this row does not cover; picture A flips the lower lever (832). Chain checked: 832, axle 773, gears 774 and 775, axles 310 to 305, catch 306, driving ring 304, which picks clutch gear 301 or 649 for the cab swing. | final-01 (2026-12-04): confirmed. pp.332-333; lever 832 to driving ring 304 and both clutch gears checked."
+    },
+    {
+      "id": "42054-1/04",
+      "what": "The whole rear section swings round (top view, picture A)",
+      "kind": "other",
+      "where": {
+        "book": "6202123",
+        "page": 333,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "10928.dat",
+        "index": 557,
+        "at": [
+          0.0,
+          -200.0,
+          -260.0
+        ],
+        "name": "8 tooth gear on the motor output"
+      },
+      "must_move": [
+        {
+          "part": "32525.dat",
+          "index": 1206,
+          "at": [
+            0.0,
+            -540.0,
+            60.0
+          ],
+          "name": "cab roof beam"
+        },
+        {
+          "part": "32525.dat",
+          "index": 1316,
+          "at": [
+            -60.0,
+            -320.0,
+            40.0
+          ],
+          "name": "cab frame beam"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64178.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            -140.0,
+            0.0
+          ],
+          "name": "main chassis frame"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-04",
+      "confirmed_by": "confirmer-07",
+      "notes": "TRACED (tracer-04): page 333 picture A is the cab swinging, motor driven. Motor 549, axle 554, 8 tooth 557, 24 tooth 463, axle 370, 8 tooth 371, clutch gear 377/378, axle 375, 12 tooth 376, 20 tooth 355, axle 351, 12 tooth 352, 20 tooth 360, axle 359, bevels 361/365/366, 16 tooth 368/367, clutch gears 301/649, driving ring 304 (selector: lever A, row 03; either side, one per direction), axle 303, 12 tooth 705, turntable 698/699 (60 tooth). The 376-355 and 352-360 meshes are not reported by trace_drive (embedded 18575 has no description); measured 40 LDU apart. The step 463-370 is POSSIBLE in trace_drive (cross read from the gear drawing). | Earlier notes: UNTRACEABLE: page 333 picture A shows the rear section swinging round, but the book does not say what part or lever does it and I could not find a matching hinge in the file by position. Read by reader-W1-02. Earlier notes: Page 333, picture A: a top view with a curved arrow around the rear. Likely linked to the lever on page 332 but the book does not say. No control picked. | confirmer-07 (2026-12-04): Page 333 picture A. Followed motor gear 557 through to ring 304, axle 303, gear 705 and the 60 tooth turntable with trace_drive and positions (376-355 and 352-360 are 40 LDU apart; 705 sits at pitch distance from the turntable)."
+    },
+    {
+      "id": "42054-1/05",
+      "what": "The crane boom raises and lowers (picture B)",
+      "kind": "linear actuator",
+      "where": {
+        "book": "6202123",
+        "page": 333,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-F",
+      "confirmed_by": "",
+      "notes": "MOTOR ONLY: pages 332 and 333 (Power Functions logo, selector sliders B and C) show the crane worked by the motor through a selector gearbox; no hand-turnable part is shown. The motor-to-gearbox route was not proved by anyone, so the motor's first gear is not named as control either. Read by reader-W1-02. Earlier notes: checker-F: control left null. The file has one Power Functions medium motor (idx 549, at the front, z=-290) with an 8 tooth gear (idx 557) on its output axle (idx 554), but the file's driveline from there is full of steering actuators, a clutch gear and a driving ring, and no page I read shows the long route to the crane gearbox (input near idx 1608 to 1613, z=370 to 400, shifters idx 1634 and 1641). Which motor feeds the crane is therefore not proved, so I did not put idx 557 in as control for rows 5 to 9 (picture B to F, the same gearbox, selectors on page 332). Drafter's note: Page 333, picture B, double arrow on the boom. Driven by the Power Functions motor and the gear selector sliders shown on page 332 (pictures B and C); no hand control is shown, so control is null. The boom actuator in the file is the linear actuator parts near idx 1832 to 1835 (crane arm) but I did not match it to this picture."
+    },
+    {
+      "id": "42054-1/06",
+      "what": "The crane swings left and right on its turntable (picture C)",
+      "kind": "turntable",
+      "where": {
+        "book": "6202123",
+        "page": 333,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-F",
+      "confirmed_by": "",
+      "notes": "MOTOR ONLY: pages 332 and 333 (Power Functions logo, selector sliders B and C) show the crane worked by the motor through a selector gearbox; no hand-turnable part is shown. The motor-to-gearbox route was not proved by anyone, so the motor's first gear is not named as control either. Read by reader-W1-02. Earlier notes: Page 333, picture C, arrows left and right at the crane base. The turntable is the 60 tooth turntable at idx 1673 and 1674 (z about 440), but no hand control is shown (motor and selector driven), so control is null."
+    },
+    {
+      "id": "42054-1/07",
+      "what": "The crane arm slides out and in on a rack (picture D)",
+      "kind": "rack",
+      "where": {
+        "book": "6202123",
+        "page": 333,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-F",
+      "confirmed_by": "",
+      "notes": "MOTOR ONLY: pages 332 and 333 (Power Functions logo, selector sliders B and C) show the crane worked by the motor through a selector gearbox; no hand-turnable part is shown. The motor-to-gearbox route was not proved by anyone, so the motor's first gear is not named as control either. Read by reader-W1-02. Earlier notes: Page 333, picture D, arrows along a red rack with a gear on it. Motor driven; no hand control, so control is null."
+    },
+    {
+      "id": "42054-1/08",
+      "what": "The grapple jaws open and close (picture E)",
+      "kind": "other",
+      "where": {
+        "book": "6202123",
+        "page": 333,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-F",
+      "confirmed_by": "",
+      "notes": "MOTOR ONLY: pages 332 and 333 (Power Functions logo, selector sliders B and C) show the crane worked by the motor through a selector gearbox; no hand-turnable part is shown. The motor-to-gearbox route was not proved by anyone, so the motor's first gear is not named as control either. Read by reader-W1-02. Earlier notes: Page 333, picture E, two curved arrows on the jaws. Motor driven; no hand control, so control is null. The jaws and their gears are in the cranegripper sub-model."
+    },
+    {
+      "id": "42054-1/09",
+      "what": "The crane column lifts up and down (picture F)",
+      "kind": "linear actuator",
+      "where": {
+        "book": "6202123",
+        "page": 333,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-F",
+      "confirmed_by": "",
+      "notes": "MOTOR ONLY: pages 332 and 333 (Power Functions logo, selector sliders B and C) show the crane worked by the motor through a selector gearbox; no hand-turnable part is shown. The motor-to-gearbox route was not proved by anyone, so the motor's first gear is not named as control either. Read by reader-W1-02. Earlier notes: Page 333, picture F, vertical double arrow on the column. Motor driven; no hand control, so control is null."
+    }
+  ]
+}

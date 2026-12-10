@@ -1,0 +1,160 @@
+{
+  "set": "8259-1",
+  "model": "models/omr/8259-1.mpd",
+  "title": "Mini Bulldozer",
+  "books": {
+    "4547073": "Mini Bulldozer, Book 1 of 2",
+    "4547087": "Mini Bulldozer, Book 2 of 2 (4547089 is the Excavator B-model book)"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "8259-1/01",
+      "what": "Pushing the bulldozer along turns the track sprockets, so both tracks run round",
+      "kind": "chain or track",
+      "where": {
+        "book": "4547087",
+        "page": 10,
+        "step": 30
+      },
+      "action": "turn",
+      "control": {
+        "part": "4019.dat",
+        "index": 75,
+        "at": [
+          -20.0,
+          0.0,
+          20.0
+        ],
+        "name": "left track sprocket gear, 16 tooth, front"
+      },
+      "must_move": [
+        {
+          "part": "3873.dat",
+          "index": 91,
+          "at": [
+            -20.0,
+            21.7,
+            6.8
+          ],
+          "name": "left track link"
+        },
+        {
+          "part": "3873.dat",
+          "index": 97,
+          "at": [
+            -20.0,
+            21.7,
+            -89.2
+          ],
+          "name": "left track link, rear"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32523.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "frame beam"
+        },
+        {
+          "part": "3832.dat",
+          "index": 157,
+          "at": [
+            40.0,
+            10.0,
+            -198.0
+          ],
+          "name": "blade plate 2 x 10"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-V",
+      "confirmed_by": "checker-V",
+      "notes": "Page 10 step 30 puts on the two tracks. No demo arrow. The 17-link tread loop on the left lies at x -20 around the 16 tooth gears at z 20 (index 75) and z -120 (index 46); the right track is the same on gears 74 and 55. checker-V: Page 10 step 30 seen: both tracks go on. Gears index 75 and 46 sit at x -20 under the left tread loop (links at z -141 to 41)."
+    },
+    {
+      "id": "8259-1/02",
+      "what": "The worm gear drive raises and lowers the dozer blade",
+      "kind": "gear train",
+      "where": {
+        "book": "4547087",
+        "page": 2,
+        "step": 22
+      },
+      "action": "turn",
+      "control": {
+        "part": "3713.dat",
+        "index": 16,
+        "at": [
+          40.0,
+          -40.0,
+          60.0
+        ],
+        "name": "knob at the rear end of the worm shaft"
+      },
+      "must_move": [
+        {
+          "part": "2825.dat",
+          "index": 57,
+          "at": [
+            0.0,
+            -60.0,
+            -80.0
+          ],
+          "name": "blade arm, left side of file"
+        },
+        {
+          "part": "2825.dat",
+          "index": 58,
+          "at": [
+            80.0,
+            -60.0,
+            -80.0
+          ],
+          "name": "blade arm, other side"
+        },
+        {
+          "part": "3832.dat",
+          "index": 157,
+          "at": [
+            40.0,
+            10.0,
+            -198.0
+          ],
+          "name": "blade plate"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32523.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "frame beam"
+        },
+        {
+          "part": "32524.dat",
+          "index": 31,
+          "at": [
+            20.0,
+            -60.0,
+            -20.0
+          ],
+          "name": "frame beam 7"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W3-02",
+      "confirmed_by": "reader-W4-03",
+      "notes": "reader-W4-03 (2026-12-04): confirmed. Page 2 step 22 builds the worm drive (book pages show no demo). Bush 16, axle 14, joiner 15, axle 19, worm 56, 8 tooth 39 on axle 38, arms 57/58 pinned to the blade. | Page 2 step 22 fits the worm gear. Inferred from a worm gear (index 56) driving an 8 tooth gear on a cross axle that ends in two lift arms, with a short axle with a bush pair above (index 68 and 35). No demo picture or arrow in either book. I could not trace which part the hand turns, so no control. checker-V: Control and parts filled by me, status stays draft. Worm (index 56, z -90) sits on this axle, meshes the 8 tooth gear index 39 on the cross axle that ends at the 3x5 bent beams. Book 2 page 4 step 24 shows a curved arrow on the arm assembly (the closest to a demo). Not confirmed: I did not trace from the bent beams to the blade plate. reader-W1-04: left draft. Book 2 page 4 (viewed) step 24 shows only a red arrow swinging the arm sub-assembly up as an assembly step, not a function demo, and the book shows no hand-turned crank on the worm axle. The control 19 (axle 5 carrying the worm) is a guess at the part a hand would turn; not confirmed. reader-W2-02 (left draft): viewed contact sheets of book 1 pages 19 to 24 and book 2 pages 1 to 9 and 19 to 24 (not book 2 pages 10 to 18). Book 2 page 4 step 24 is a red arrow swinging a part of the build into place, which is an assembly arrow. In the pages I saw there is no function demo page and no picture of a hand turning anything, so I found nothing in the book pointing this function out. The lead should consider deleting the row (same test as the NOT A FUNCTION rows). | reader-W3-02 (2026-12-04): fixed. Old must_move beams 45 and 52 are frame beams (they carry the front sprocket axles). The arms that move are the thin beams 57 and 58, axle-held on axle 38 with 8 tooth gear 39, holding the blade pins 60/61. Control moved to the rear bush 16, the exposed end of the shaft (bush 16, axle 14, joiner 15, axle 19 with worm 56). Book 2 page 2 step 22 fits the worm and arms; there is no demo arrow."
+    }
+  ]
+}

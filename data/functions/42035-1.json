@@ -1,0 +1,208 @@
+{
+  "set": "42035-1",
+  "model": "models/omr/42035-1.mpd",
+  "title": "Mining Truck",
+  "books": {
+    "6125482": "Mining Truck, the model's book (the other book for this set, 6113938, is the B-model Mining Bulldozer and is not covered)"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "42035-1/01",
+      "what": "Turning the knob on the side of the truck tips the dump bed up and down",
+      "kind": "linkage",
+      "where": {
+        "book": "6125482",
+        "page": 58,
+        "step": 31
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 335,
+        "at": [
+          140.0,
+          -40.0,
+          60.0
+        ],
+        "name": "black knob gear on the side of the truck, end of the long axle"
+      },
+      "must_move": [
+        {
+          "part": "32525.dat",
+          "index": 242,
+          "at": [
+            62.0,
+            -82.8,
+            175.4
+          ],
+          "name": "11 long beam of the dump bed"
+        },
+        {
+          "part": "64782.dat",
+          "index": 227,
+          "at": [
+            22.0,
+            -109.0,
+            186.0
+          ],
+          "name": "5 x 11 panel of the dump bed"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "11 long beam of the chassis"
+        },
+        {
+          "part": "32525.dat",
+          "index": 3,
+          "at": [
+            40.0,
+            0.0,
+            0.0
+          ],
+          "name": "11 long beam of the chassis, other side"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W3-05",
+      "confirmed_by": "reader-W4-02",
+      "notes": "Page 56 step 29 shows the bed tipped up with a finger pushing the end of the toothed rod (the gear rack); that is the book's evidence, not an arrow. I matched the rack to the 87761 rack and the column to the vertical axle stack at x=20, z=20 by position (the 4-tooth knob gear at [20,-20,20] sits at the rack's height); the book does not label the cab knob as a control, so the knob link is my reading of the parts. Page 36 step 26 also shows a finger pushing a bent rod at the rear; I could not tell what that rod is. The rack may be pushed by hand directly instead of through the cab knob. Checker-C left this draft: page 56 step 29 is right (bed tipped, finger on the rod end), but two things do not hold up. The listing shows the rack's teeth spaced along x (across the truck) while the bed pivots at the rear along z, so the rack's travel does not obviously raise the bed; and the path from the cab bevel gear down the vertical column to the rack was not traced to a meshing gear (the 4 tooth knob gears at [20,-20,20] and [20,-40,0] are 28 LDU apart, not a clear mesh). The finger on page 56 pushes a rod directly, so a hand-turned knob may not be the control. reader-W1-04: left draft. Page 56 step 29 viewed: the bed is tipped and a finger pushes the end of a toothed rod at the rear; no knob or arrow is shown, so the cab knob control is still the drafter's reading. Earlier checker's two objections stand. reader-W2-02 (left draft): page 56 viewed. The finger pushes the end of a long grey rod at the back of the truck and the bed is tipped up; the black gear on the yellow column near the cab is drawn but has no arrow or finger. A push on a rod is not a turn action, and the rod is not shown being driven by the cab knob, so the control cannot be confirmed from this page. | reader-W3-05 (2026-12-04): fixed, left draft. The old row was wrong: the cab knob and the rack 87761 are the steering (see row 03). Page 58 step 31 adds the side knob to axle 332 (8 long, put in at step 30); that axle carries cranks 262/263, which through axle 261, link beam 250 and axle 247 push the dump bed, hinged on axle 221. The finger on page 56 holds the lever up before the axle goes in. No gears. | reader-W4-02 (2026-12-04): confirmed. Page 58 step 31 adds the side knob to axle 332; cranks 262/263 are keyed to it, link beam 250 joins them to axle 247, held in cross block 246 pinned to dump bed beam 242. Page 56 shows the bed tipped. The knob is added with no demo arrow."
+    },
+    {
+      "id": "42035-1/02",
+      "what": "The engine's piston moves up and down when the truck is rolled along",
+      "kind": "piston engine",
+      "where": {
+        "book": "6125482",
+        "page": 18,
+        "step": 4
+      },
+      "action": "turn",
+      "control": {
+        "part": "15413.dat",
+        "index": 354,
+        "at": [
+          -92.0,
+          0.0,
+          180.0
+        ],
+        "name": "rear tyre on the geared axle"
+      },
+      "must_move": [
+        {
+          "part": "2851.dat",
+          "index": 105,
+          "at": [
+            0.0,
+            -130.0,
+            -70.0
+          ],
+          "name": "engine piston"
+        },
+        {
+          "part": "2853.dat",
+          "index": 107,
+          "at": [
+            0.0,
+            -80.0,
+            -70.0
+          ],
+          "name": "engine crankshaft"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "11 long beam of the chassis"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "confirmer-01",
+      "confirmed_by": "final-03",
+      "notes": "final-03 (2026-12-04): confirmed. Tyre 354, rim 353, axle 56, bevels 57/49, axles to 16 tooth 130, chain, 16 tooth 122, axle 104, crankshaft 107; one piston. Page 18 step 4 builds the engine; there is no demo arrow. | Earlier notes: confirmer-01 (fixed, needs a second reader): the file has one piston (105), and page 18 step 4 uses one piston, so 'two-cylinder' was wrong. Drive 354, rim, axle 56, bevels 57/49, axles to 16T 130, chain, 16T 122, axle 104 into crankshaft 107 checks out. No demo arrow. | Earlier notes: tracer-07 (2026-12-04): traced: tyre 354, rim 353, axle 56, bevel 57, 12 tooth 49, axles 45 to 38, 16 tooth 130, closed chain, 16 tooth 122, axle 104 into crankshaft 107 (overlap checked from the part shape; trace_drive stops at 104). No selector. No demo arrow in the book. Earlier notes (before tracing): the engine is built on pages 17 and 18 and the chain from the front gears on pages 22 to 24, but no page shows what drives the engine and I did not find a wheel axle that connects to it. Checked again by reader-W1-04 without new evidence. The book builds the engine (pages 17 to 18) and a chain from the front gears (pages 22 to 24) but has no demo page or arrow saying what drives it, and the chain gears sit near the front bumper, not on a wheel axle I could identify. Control left null rather than guess a wheel. Checker-C left this draft: control still null, drive from wheels not traced."
+    },
+    {
+      "id": "42035-1/03",
+      "what": "Turning the knob on top of the cab steers the front wheels",
+      "kind": "steering",
+      "where": {
+        "book": "6125482",
+        "page": 60,
+        "step": 33
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 81,
+        "at": [
+          20.0,
+          -200.0,
+          20.0
+        ],
+        "name": "black knob gear on top of the cab column"
+      },
+      "must_move": [
+        {
+          "part": "56145.dat",
+          "index": 349,
+          "at": [
+            130.0,
+            0.0,
+            -40.0
+          ],
+          "name": "front wheel rim, right"
+        },
+        {
+          "part": "56145.dat",
+          "index": 355,
+          "at": [
+            -90.0,
+            0.0,
+            -40.0
+          ],
+          "name": "front wheel rim, left"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "name": "11 long beam of the chassis"
+        },
+        {
+          "part": "56145.dat",
+          "index": 351,
+          "at": [
+            132.0,
+            0.0,
+            180.0
+          ],
+          "name": "rear wheel rim, right"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W3-05",
+      "confirmed_by": "reader-W4-02",
+      "notes": "Added by reader-W3-05 (2026-12-04), needs a second reader. No demo page. Traced in the listing: knob 81, vertical column, 4 knob gears 68 and 35, axle 33, 12 tooth gear 37, rack 28, pinned to knuckle blocks 22/23 that carry the front wheel axles. | reader-W4-02 (2026-12-04): confirmed. Page 60 shows the knob on the cab. Traced: 81, column, knob gears 68/35, axle 33, 12 tooth 37, rack 28, whose end holes take pins of knuckle blocks 22 and 23 carrying the front wheels."
+    }
+  ]
+}

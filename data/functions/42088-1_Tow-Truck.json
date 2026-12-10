@@ -1,0 +1,60 @@
+{
+  "set": "42088-1",
+  "model": "models/omr/42088-1_Tow-Truck.mpd",
+  "title": "Tow Truck (alternate model of 42088)",
+  "books": {
+    "42088_X_Tow Truck": "Tow Truck, the B-model book"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "42088-1_Tow-Truck/01",
+      "what": "Turning the black gear on top of the upright axle raises and lowers the tow boom",
+      "kind": "linear actuator",
+      "where": {
+        "book": "42088_X_Tow Truck",
+        "page": 26,
+        "step": 43
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 89,
+        "at": [20.0, -151.0, -39.0],
+        "name": "12 tooth gear on top of the upright worm axle"
+      },
+      "must_move": [
+        {
+          "part": "32065.dat",
+          "index": 93,
+          "at": [5.0, -149.9, 98.3],
+          "name": "boom beam"
+        },
+        {
+          "part": "32065.dat",
+          "index": 98,
+          "at": [35.0, -149.9, 98.3],
+          "name": "boom beam, other side"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "40490.dat",
+          "index": 0,
+          "at": [0.0, 0.0, 0.0],
+          "name": "chassis beam 9"
+        },
+        {
+          "part": "41239.dat",
+          "index": 7,
+          "at": [0.0, -20.0, -20.0],
+          "name": "chassis beam 13"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-K",
+      "confirmed_by": "checker-KN",
+      "notes": "No demo page. Traced: page 13 step 21 builds the worm on a tall upright axle; page 24 step 39 builds the 24 tooth gear on the boom pivot axle; page 26 step 43 puts the 12 tooth gear on the top of the upright axle. The worm (50) sits 39 LDU from the 24 tooth gear (85, winch sub-model), right for meshing. The boom beams (93, 98, boom sub-model) are built onto that pivot on page 30 step 51. The model has no winch rope or hook in the file. checker-KN: Page 26 step 43 puts the 12 tooth double bevel gear on top of the upright axle (confirmed by picture); page 30 step 51 fits the white boom onto the pivot (confirmed). Listing check: axle 48 (8 long, vertical at x 20, z -39) carries the worm 50 and the gear 89 on top (y -151); the 24 tooth gear 85 at z 0 is 39 LDU from the worm; boom beams 93 and 98 (beam 7 x 0.5) are in the boom sub-model on the same pivot. Chassis beams 0 and 7 are frame."
+    }
+  ]
+}

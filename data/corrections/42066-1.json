@@ -1,0 +1,343 @@
+{
+ "model": "models/omr/42066-1.mpd",
+ "corrections": [
+  {
+   "what": "Electric Power Functions Medium Motor sits 3.1 LDU off the line of Technic Pin with Friction with Perpendicular Pin Hole Type 1, which real parts cannot do, so the two do not join",
+   "parts": [
+    {
+     "part": "58120.dat",
+     "index": 22,
+     "at": [
+      0.0,
+      -201.6,
+      317.5
+     ]
+    }
+   ],
+   "move": [
+    0.0,
+    3.07,
+    0.04
+   ],
+   "joins": {
+    "part": "15100.dat",
+    "index": 121,
+    "at": [
+     20.0,
+     -198.4,
+     308.0
+    ]
+   },
+   "found_by": "tools/find_corrections.py",
+   "status": "confirmed",
+   "confirmed_by": "checker-corrections",
+   "where": {
+    "book": "6196569",
+    "page": 9,
+    "step": 10
+   },
+   "notes": "Page 9 (step 10, sub-steps 3 and 4) shows the gray pin-with-side-hole piece (15100) pushed into the motor's front hole with the long axle through it, so they join. The motor has no exact join to anything; its three neighbours (15100, pin idx 123, axle idx 21) all sit 3.08 off the same way, while 15100, both pins and the cross block share one line. So the motor is the part out of place. Move is across the hole axis (z)."
+  },
+  {
+   "what": "Technic Beam 15 sits 3.1 LDU off the line of Technic Pin with Friction and Slots, which real parts cannot do, so the two do not join",
+   "parts": [
+    {
+     "part": "32278.dat",
+     "index": 166,
+     "at": [
+      -40.0,
+      -182.0,
+      347.7
+     ]
+    }
+   ],
+   "move": [
+    0.0,
+    3.07,
+    0.59
+   ],
+   "joins": {
+    "part": "2780.dat",
+    "index": 165,
+    "at": [
+     -30.0,
+     -178.4,
+     308.3
+    ]
+   },
+   "found_by": "tools/find_corrections.py",
+   "status": "proposed",
+   "confirmed_by": "",
+   "where": null,
+   "notes": "Left proposed. Page 18 step 22 shows beam 15 pinned to the gearbox, but the beam has exact joins of its own (axle idx 167 and axle 60485 sit 0.0 off its holes at z 447.7 and 487.7); moving it 3.1 would break them. The pins on its holes (164, 165, 184, 185, 187, 188) are the group that sits off, as one frame."
+  },
+  {
+   "what": "Technic Pin sits 3.1 LDU off the line of Technic Beam 3 x 3 x 0.5 Liftarm Bent 90, which real parts cannot do, so the two do not join",
+   "parts": [
+    {
+     "part": "3673.dat",
+     "index": 183,
+     "at": [
+      -30.0,
+      -220.3,
+      467.8
+     ]
+    }
+   ],
+   "move": [
+    -0.0,
+    -3.07,
+    -0.59
+   ],
+   "joins": {
+    "part": "32056.dat",
+    "index": 178,
+    "at": [
+     -25.0,
+     -223.6,
+     487.2
+    ]
+   },
+   "found_by": "tools/find_corrections.py",
+   "status": "proposed",
+   "confirmed_by": "",
+   "where": null,
+   "notes": "Left proposed. Page 21 step 26 (sub-step 4) shows the pin through both stacked bent beams, so they do join. But the pin also joins beam 11 (idx 174) exactly (0.05 off) and the bent beams are held exactly by the yellow axle (60485), so moving the pin would break its join with beam 11. Both sides are anchored; the fix is not a one-part move."
+  },
+  {
+   "what": "Technic Beam 15 sits 3.1 LDU off the line of Technic Pin with Friction and Slots, which real parts cannot do, so the two do not join",
+   "parts": [
+    {
+     "part": "32278.dat",
+     "index": 217,
+     "at": [
+      40.0,
+      -182.0,
+      347.7
+     ]
+    }
+   ],
+   "move": [
+    0.0,
+    3.07,
+    0.59
+   ],
+   "joins": {
+    "part": "2780.dat",
+    "index": 215,
+    "at": [
+     30.0,
+     -178.4,
+     308.3
+    ]
+   },
+   "found_by": "tools/find_corrections.py",
+   "status": "proposed",
+   "confirmed_by": "",
+   "where": null,
+   "notes": "Left proposed. Beam 15 (right side) is built in book step 34, page 26, with its four pins. Same problem as index 1: the beam has an exact join with axle 60485 (0.0 off) that a 3.1 move would break; the pins sit off as a frame."
+  },
+  {
+   "what": "Technic Beam 3 x 3 T-shaped sits 3.1 LDU off the line of Technic Pin with Friction and Slots, which real parts cannot do, so the two do not join",
+   "parts": [
+    {
+     "part": "60484.dat",
+     "index": 220,
+     "at": [
+      60.0,
+      -222.0,
+      347.2
+     ]
+    }
+   ],
+   "move": [
+    0.0,
+    3.07,
+    0.59
+   ],
+   "joins": {
+    "part": "2780.dat",
+    "index": 222,
+    "at": [
+     70.0,
+     -178.9,
+     348.3
+    ]
+   },
+   "found_by": "tools/find_corrections.py",
+   "status": "confirmed",
+   "confirmed_by": "checker-corrections",
+   "where": {
+    "book": "6196569",
+    "page": 26,
+    "step": 35
+   },
+   "notes": "Page 26 step 35 inset shows a pin pushed into the T-beam's hole, then the T-beam placed on the pins of the beam 15 and beam 5 assembly, so they join. The T-beam has no exact join to anything (only three near misses with pins 218, 219, 222). The move puts it at y -218.9, z 347.8, exactly where its left-side twin (idx 191) sits mirrored. Move is across the pin axis (x)."
+  },
+  {
+   "what": "Technic Pin with Friction and Slots sits 3.1 LDU off the line of Technic Beam 7, which real parts cannot do, so the two do not join",
+   "parts": [
+    {
+     "part": "2780.dat",
+     "index": 423,
+     "at": [
+      -110.0,
+      -180.3,
+      468.3
+     ]
+    }
+   ],
+   "move": [
+    -0.0,
+    -3.07,
+    -0.59
+   ],
+   "joins": {
+    "part": "32524.dat",
+    "index": 320,
+    "at": [
+     -100.0,
+     -182.9,
+     427.7
+    ]
+   },
+   "found_by": "tools/find_corrections.py",
+   "status": "proposed",
+   "confirmed_by": "",
+   "where": null,
+   "notes": "Left proposed. Could not find the book step for this pin. It also has an exact join with part idx 425 (0.0 off) at x=-120 that moving it would break, while beam 7 (idx 320) is held exactly by axle pin 319 and axle 167."
+  },
+  {
+   "what": "Technic Gear 20 Tooth Double Bevel sits 3.1 LDU off the line of Technic Axle 5, which real parts cannot do, so the two do not join",
+   "parts": [
+    {
+     "part": "32269.dat",
+     "index": 316,
+     "at": [
+      60.0,
+      -183.2,
+      447.7
+     ]
+    }
+   ],
+   "move": [
+    0.0,
+    3.07,
+    0.59
+   ],
+   "joins": {
+    "part": "32073.dat",
+    "index": 170,
+    "at": [
+     60.0,
+     -180.1,
+     448.3
+    ]
+   },
+   "found_by": "tools/find_corrections.py",
+   "status": "proposed",
+   "confirmed_by": "",
+   "where": null,
+   "notes": "Left proposed. Gear idx 316 sits on the same line as beam 15, the left-side axle 167 and its 12-tooth bevel partner (idx 317, y -183.6, 40 LDU away); moving it 3.1 would likely break that mesh. The odd one out is axle idx 170 (y -180.1), which is on the pin line instead. Not a gear move."
+  },
+  {
+   "what": "33299a sits 3.1 LDU off the line of Technic Axle 5, which real parts cannot do, so the two do not join",
+   "parts": [
+    {
+     "part": "42066 - 33299a.dat",
+     "index": 364,
+     "at": [
+      80.0,
+      -183.2,
+      447.7
+     ]
+    }
+   ],
+   "move": [
+    0.0,
+    3.07,
+    0.59
+   ],
+   "joins": {
+    "part": "32073.dat",
+    "index": 170,
+    "at": [
+     60.0,
+     -180.1,
+     448.3
+    ]
+   },
+   "found_by": "tools/find_corrections.py",
+   "status": "proposed",
+   "confirmed_by": "",
+   "where": null,
+   "notes": "Left proposed. Same as index 6: gear 33299a sits on the beam/gear line (y -183.2) like the left-side parts; the axle idx 170 is the part off that line. Moving the gear is the wrong part."
+  },
+  {
+   "what": "Technic Pin 1/2 sits 3.2 LDU off the line of Technic Beam 2 x 4 Liftarm Bent 90, which real parts cannot do, so the two do not join",
+   "parts": [
+    {
+     "part": "4274.dat",
+     "index": 303,
+     "at": [
+      -90.0,
+      -216.4,
+      500.1
+     ]
+    }
+   ],
+   "move": [
+    -0.0,
+    -3.1,
+    -0.54
+   ],
+   "joins": {
+    "part": "32140.dat",
+    "index": 301,
+    "at": [
+     -80.0,
+     -183.2,
+     447.7
+    ]
+   },
+   "found_by": "tools/find_corrections.py",
+   "status": "proposed",
+   "confirmed_by": "",
+   "where": null,
+   "notes": "Left proposed. Could not locate the book step (jet-file step 26 does not map to a page I could identify within budget). Only near-miss join is to beam idx 301; sibling long pin idx 302 is off the same beam by the same 3.1 (but exact with beam 300), so the fix may be a sub-assembly move rather than this pin."
+  },
+  {
+   "what": "Technic Axle Pin sits 5.0 LDU off the line of Technic Beam 2 x 4 Liftarm Bent 90, which real parts cannot do, so the two do not join",
+   "parts": [
+    {
+     "part": "3749.dat",
+     "index": 623,
+     "at": [
+      10.0,
+      -159.6,
+      -343.8
+     ]
+    }
+   ],
+   "move": [
+    -0.0,
+    -2.0,
+    -4.58
+   ],
+   "joins": {
+    "part": "32140.dat",
+    "index": 508,
+    "at": [
+     0.0,
+     -150.7,
+     -331.5
+    ]
+   },
+   "found_by": "tools/find_corrections.py",
+   "status": "proposed",
+   "confirmed_by": "",
+   "where": null,
+   "notes": "Left proposed. Cabin sub-model; not located in the book. The pin sits midway (5.0 LDU) between two holes of the bent beam (4.99 and 5.16 off), so it is not a near miss of one hole and the target hole is ambiguous."
+  }
+ ]
+}

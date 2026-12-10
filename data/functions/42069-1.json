@@ -1,0 +1,272 @@
+{
+  "set": "42069-1",
+  "model": "models/omr/42069-1.mpd",
+  "title": "Extreme Adventure Vehicle",
+  "books": {
+    "6208467": "Extreme Adventure Vehicle, the only model book in the folder"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "42069-1/01",
+      "what": "Turning the black gear on the roof steers the front track units",
+      "kind": "steering",
+      "where": {
+        "book": "6208467",
+        "page": 388,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "18575.dat",
+        "index": 645,
+        "at": [
+          0.0,
+          -490.0,
+          20.0
+        ],
+        "name": "black 20 tooth gear on the roof"
+      },
+      "must_move": [
+        {
+          "part": "64781.dat",
+          "index": 1889,
+          "at": [
+            0.0,
+            -150.0,
+            -320.0
+          ],
+          "name": "front steering rack"
+        },
+        {
+          "part": "57519.dat",
+          "index": 1881,
+          "at": [
+            260.0,
+            -130.0,
+            -380.0
+          ],
+          "name": "front track sprocket wheel, x +260"
+        },
+        {
+          "part": "57519.dat",
+          "index": 1882,
+          "at": [
+            -260.0,
+            -130.0,
+            -380.0
+          ],
+          "name": "front track sprocket wheel, x -260"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 53,
+          "at": [
+            -60.0,
+            -170.0,
+            -60.0
+          ],
+          "name": "chassis beam"
+        },
+        {
+          "part": "57519.dat",
+          "index": 1498,
+          "at": [
+            260.0,
+            -130.0,
+            280.0
+          ],
+          "name": "rear track sprocket wheel, x +260"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "confirmer-01",
+      "confirmed_by": "final-02",
+      "notes": "confirmer-01 (fixed, needs a second reader): page 388/389 and the roof gear drive to rack 1889 check out; rack links 1893-1902 reach the knuckles (cross blocks 1800/1835) that carry the sprockets. The rims 2071/2084 named as track wheels are at y -240, x +-140, up by the shock absorbers, not on the tracks; replaced, and the rear stay part likewise. | Earlier notes: Traced by tracer-06: roof gear 645, axle 602, universal joints and axles down to bevels 4 and 10, axle 8, more joints, gear 12 tooth 1904 on rack 1889 (trace_drive, gear and joint links POSSIBLE). So this is front track STEERING: the arrows in the page 388 top inset are the front track unit turning, and the earlier wording (front forward and up, rear back) was wrong. The step from the rack to the track wheel rims was not followed joint by joint. Changed what (was: \"Turning the black gear on the roof makes the track units move: front track forward and up, rear track back\"). Changed kind (was: \"other\"). Earlier notes: UNTRACEABLE: re-read by reader-W1-09. Page 388 top inset (the track units move) is tied by its line to the turn arrow on the roof gear at the top left of page 389, so the hand control is the roof gear, most likely the 20 tooth bevel 645 at [0,-490,20] (hog sub-model, the only gear at roof height). I could not follow its drive down through the hog shaft (universal joints 605 to 608) and the 750 parts of the front and rear axle sub-models to the track units, so no moving part is named. Left null rather than guess which track parts the picture moves. (Earlier notes: Control left null. Page 388 top left picture, with a line to the roof gear on page 389 (probably the black 20 tooth bevel at roof level, index 645), but I could not tell which track parts the picture moves. Checker-H: page 389 top-left shows the roof gear with a turn arrow, tied by the line from page 388 top picture. Index 645 (hog sub-model, black 20 tooth, the only gear at roof level) is the likely control, but which track frames move was not traced, so control stays null.) | final-02 confirmed: Pages 388/389 viewed; trace_drive from roof gear 645 to rack 1889; rack links and cross blocks 1800/1835 turn the knuckles on vertical kingpins carrying sprockets 1881/1882."
+    },
+    {
+      "id": "42069-1/02",
+      "what": "Turning a gear opens the bonnet upward and drops the front bumper down",
+      "kind": "other",
+      "where": {
+        "book": "6208467",
+        "page": 388,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-H",
+      "confirmed_by": "",
+      "notes": "UNTRACEABLE: tracer-06. Page 388 middle inset (bonnet up, bumper down) has no turn arrow; its line ends in a plain location circle on the side decal. The three hand gears found are spoken for (645 steering, 987 winch, 1104 roof rack), so this looks moved by hand with no control part I can name. Earlier notes: UNTRACEABLE: re-read by reader-W1-09. Page 388 middle inset (bonnet up, bumper down) is tied by its line to a small circle on the side of the body by the door, near the top of the purple wing; no gear there was matched to a part and the mechanism behind it was not followed. (Earlier notes: Control left null. Page 388 middle picture. The line goes to a gear near the door, not matched to a part.)"
+    },
+    {
+      "id": "42069-1/03",
+      "what": "Turning the knob on the side of the body at the front winds the winch in and out",
+      "kind": "winch",
+      "where": {
+        "book": "6208467",
+        "page": 388,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "55013.dat",
+        "index": 547,
+        "at": [
+          -130.0,
+          -330.0,
+          80.0
+        ],
+        "name": "side knob axle (turn this to wind the winch)"
+      },
+      "must_move": [
+        {
+          "part": "32012.dat",
+          "index": 316,
+          "at": [
+            -10.0,
+            -210.0,
+            -540.0
+          ],
+          "name": "winch reel"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "64178.dat",
+          "index": 46,
+          "at": [
+            0.0,
+            -170.0,
+            100.0
+          ],
+          "name": "chassis beam 11x5"
+        },
+        {
+          "part": "32278.dat",
+          "index": 53,
+          "at": [
+            -60.0,
+            -170.0,
+            -60.0
+          ],
+          "name": "chassis beam 15"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W2-10",
+      "confirmed_by": "reader-W3-02",
+      "notes": "Page 388 bottom left picture: cable pulled out, small picture with a turn arrow on a side gear. The gear that sits in the winch sub-model is my best guess; the side knob in the picture may be a different gear on a longer drive shaft. Checker-H: not confirmed. The page 388 inset shows the turn arrow on a side gear by the door, not on the winch sub-model gear; that gear and its shaft to index 299 were not matched. reader-W1-09: left draft. Page 388 bottom left inset has the cable pulled out and a small inset with a turn arrow on a side gear by the door at the front of the body. The winch sub-model does hold gear 299 on a short shaft (axle 298, joiner 300) that carries on back as axle 12 (361), and it feeds bevel 314 on the reel axle (313, reel 316). But gear 299 sits at the nose end of that shaft, while the book arrow is on a gear at the side, further back along the same shaft, so 299 is not shown to be what the hand turns. Not confirmed. reader-W2-10 changed: control moved from the nose gear 299 to the side knob axle 547. Page 388 (checked): bottom-left picture shows the cable pulled out and a small inset with a turn arrow on a gear at the side of the body. Traced in the listing (all in sub-model chassis6 and the loose parts): axle 547 (axle 8 with stop, outer end at x -130..-140 with bush 549) carries bevel 548, which meshes with double bevel 536 on the vertical axle 535; double bevel 537 below it meshes with bevel 539 on axle 538 (along z); that goes through universal joint 553-555 (-100,-210,0), axle 9 (556), universal joint 550-552 (-60,-210,-200), axle 12 (361), joiner 300, axle 298 to gear 299, which meshes bevel 314 on the reel axle 313 and reel 316. Gear meshes and the axle through each joint were read from positions only, no build step shown for chassis6 and the book picture was not matched to this knob position (the book knob looks lower on the body than y -330). Left draft for a second reader to check against the build step that adds chassis6. | reader-W3-02 (2026-12-04): confirmed. Page 388 inset enlarged: the windscreen slope puts the front at its right, so it shows the vehicle's right (-x) side, the side of this axle. Gear and joint chain checked in the listing from axle 547 to reel 316. The outer gear on this axle is index 987."
+    },
+    {
+      "id": "42069-1/04",
+      "what": "Turning the gear on the side of the body tilts the roof rack up",
+      "kind": "other",
+      "where": {
+        "book": "6208467",
+        "page": 389,
+        "step": null
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 1104,
+        "at": [
+          180.0,
+          -330.0,
+          80.0
+        ],
+        "name": "gear on the left side of the body"
+      },
+      "must_move": [
+        {
+          "part": "41239.dat",
+          "index": 2299,
+          "at": [
+            0.0,
+            -490.0,
+            420.0
+          ],
+          "name": "roof rack beam"
+        },
+        {
+          "part": "32278.dat",
+          "index": 1261,
+          "at": [
+            120.0,
+            -470.0,
+            280.0
+          ],
+          "name": "roof side beam of the tilting top"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32278.dat",
+          "index": 53,
+          "at": [
+            -60.0,
+            -170.0,
+            -60.0
+          ],
+          "name": "chassis beam"
+        },
+        {
+          "part": "55981.dat",
+          "index": 1653,
+          "at": [
+            -140.0,
+            -240.0,
+            250.0
+          ],
+          "name": "rear wheel rim used up by the rear shock absorbers"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "tracer-06",
+      "confirmed_by": "confirmer-01",
+      "notes": "confirmer-01: checked page 389 inset and line; gear 1104 to actuator input 573, piston 572 raises liftarms 684/687 whose axle 685 sits just under the roof (a push, not a pinned joint). Corrected the name of stay part 1653, which is not a track wheel. | Traced by tracer-06: page 389 top right inset is tied by its line to the side gear low on the visible (left) side. Gear 1104, axle 578, 20 tooth 582 to 12 tooth 585, axle 568, 20 tooth bevel 574 (an embedded copy of 32198 that trace_drive does not see as a gear; checked by position, 23.7 LDU from the axis) to bevel 573 on linear actuator 571, piston 572. The link from piston 572 to the roof parts named was not followed. The function is the roof rack tilting, so the wording was changed from cargo bed. Changed what (was: \"Turning the gear on the side of the body lifts the rear cargo bed\"). Earlier notes: UNTRACEABLE: re-read by reader-W1-09. Page 389 top right inset shows the roof rack with the jerry cans tilting up (arrow at its rear edge), not the cargo bed, so the row text is probably wrong: the line from that inset runs left and down to the large turn arrow on a side gear low on the left of page 389. That gear was not matched to a part. Fix the wording (roof rack tilts) before anyone confirms it. (Earlier notes: Control left null. Page 389 top right picture, with a line to a gear on the side. Not matched to a part. Checker-H: re-reading page 389, the top-right picture shows the roof rack with the jerry cans tilting up (arrow at its rear edge), and the line from it runs to the side gear low on the left of the page. So this function may be the roof rack tilting, not the cargo bed. Not resolved; left null.)"
+    },
+    {
+      "id": "42069-1/05",
+      "what": "Turning the black knob on the tailgate swings the rear roof rack open",
+      "kind": "other",
+      "where": {
+        "book": "6208467",
+        "page": 389,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-H",
+      "confirmed_by": "",
+      "notes": "UNTRACEABLE: tracer-06. Page 389 middle right inset shows the rear door swung open by hand and a tray sliding; the circle marks the big round part on the door (sprocket 1312 on axle 1311), which drives nothing and has no turn arrow. The wording 'roof rack' and 'knob' looks wrong. Earlier notes: UNTRACEABLE: re-read by reader-W1-09. Page 389 middle right inset shows a rear frame swinging out and a tray sliding, tied to the big black knob on the back of the vehicle. The only big sprocket in the rear door sub-model is 1312 (57519.dat at [80,-330,478]) but nothing shows it is that knob or what it drives, so no part is named. (Earlier notes: Control left null. Page 389 middle right picture; knob is the large black gear on the back. Not matched to a part. Checker-H: page 389 middle picture shows a rear frame swinging out and a tray sliding, tied to the large black knob on the back. The only big sprocket in the rear door sub-model is index 1312 (57519.dat, [80,-330,478]) but the description (roof rack) does not match the picture; left null.)"
+    },
+    {
+      "id": "42069-1/06",
+      "what": "Lifting the side hatch by hand shows the first aid kit and fire extinguisher",
+      "kind": "other",
+      "where": {
+        "book": "6208467",
+        "page": 389,
+        "step": null
+      },
+      "action": "turn",
+      "control": null,
+      "must_move": [],
+      "must_stay": [],
+      "status": "draft",
+      "drafted_by": "drafter-H",
+      "confirmed_by": "",
+      "notes": "(earlier tag NOT A FUNCTION removed by reader-W2-10: page 389 bottom-right inset shows the side hatch lifted with a curved arrow and the first aid kit and extinguisher behind it, so the book does point it out; per FORMAT.md a hatch counts when an arrow or demo shows it. Control stays null: no hand-turned part.) Earlier note by reader-W1-09: Page 389 bottom right inset shows a hatch lifted by hand with an arrow (first aid kit and extinguisher behind it). Nothing is turned, pumped or pressed, so the checker has no control to work; the row can be deleted from the scored key (it is only a note that the model has a hand-lifted hatch). (Earlier notes: Control left null. Page 389 bottom right picture: a hand lifted panel with an arrow.)"
+    }
+  ]
+}

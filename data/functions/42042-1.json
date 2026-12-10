@@ -1,0 +1,111 @@
+{
+  "set": "42042-1",
+  "model": "models/omr/42042-1.mpd",
+  "title": "Crawler Crane",
+  "books": {"6151636": "Crawler Crane, the only book for the main model (42042_X_Mobile Tower Crane is the B-model book)"},
+  "not_in_file": "The Power Functions battery box and wiring are not in the file; only the large motor is.",
+  "functions": [
+    {
+      "id": "42042-1/01",
+      "what": "With the left lever in position A, the motor raises and lowers the boom",
+      "kind": "linear actuator",
+      "where": {"book": "6151636", "page": 234, "step": null},
+      "action": "turn",
+      "control": {"part": "10095.dat", "index": 678, "at": [80.0, -250.0, 210.0], "name": "large motor output hub"},
+      "must_move": [
+        {"part": "32278.dat", "index": 2556, "at": [60.0, -674.1, -648.0], "name": "boom beam"},
+        {"part": "32278.dat", "index": 2597, "at": [-60.0, -760.9, -565.2], "name": "boom beam, other side"}
+      ],
+      "must_stay": [
+        {"part": "64178.dat", "index": 0, "at": [0.0, -110.0, 0.0], "name": "main frame beam"},
+        {"part": "57518.dat", "index": 374, "at": [210.0, -70.0, -310.0], "name": "track link"}
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-D",
+      "confirmed_by": "checker-D",
+      "notes": "Page 234 is the Power Functions demo page: picture A shows the boom swinging down and up. The lever panel icons on that page read: left lever A boom, B driving; right lever C turning, D hoist (checker-D, zoomed on the icons). Parts checked against the listing: 2556 and 2597 sit in the boom sub-model. Two levers give four gear positions A, B, C, D; the checker tries every position. The model has no hand knob; the motor hub is the only drive input, so this needs the motor turned."
+    },
+    {
+      "id": "42042-1/02",
+      "what": "With the right lever in position C, the motor turns the whole upper part of the crane (cab, boom, winch) round on the tracks",
+      "kind": "turntable",
+      "where": {"book": "6151636", "page": 234, "step": null},
+      "action": "turn",
+      "control": {"part": "10095.dat", "index": 678, "at": [80.0, -250.0, 210.0], "name": "large motor output hub"},
+      "must_move": [
+        {"part": "32278.dat", "index": 2330, "at": [0.0, -190.0, -100.0], "name": "front platform beam on the turntable"},
+        {"part": "32278.dat", "index": 2556, "at": [60.0, -674.1, -648.0], "name": "boom beam"}
+      ],
+      "must_stay": [
+        {"part": "64178.dat", "index": 0, "at": [0.0, -110.0, 0.0], "name": "main frame beam"},
+        {"part": "57518.dat", "index": 374, "at": [210.0, -70.0, -310.0], "name": "track link"}
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-D",
+      "confirmed_by": "checker-D",
+      "notes": "Page 234 picture C shows the upper body turning with a big arrow, and the right lever's left icon (C) shows the turning arc. Front platform beam sits in the platformfront sub-model at turntable height (y -190); main frame beam 0 is the lower carriage under the turntable."
+    },
+    {
+      "id": "42042-1/03",
+      "what": "With the left lever in position B, the motor drives both tracks so the whole crane drives along",
+      "kind": "chain or track",
+      "where": {"book": "6151636", "page": 234, "step": null},
+      "action": "turn",
+      "control": {"part": "10095.dat", "index": 678, "at": [80.0, -250.0, 210.0], "name": "large motor output hub"},
+      "must_move": [
+        {"part": "57518.dat", "index": 374, "at": [210.0, -70.0, -310.0], "name": "track link"},
+        {"part": "57518.dat", "index": 375, "at": [210.0, -98.6, -301.0], "name": "track link"},
+        {"part": "57519.dat", "index": 142, "at": [210.0, -70.0, 260.0], "name": "track drive sprocket at the rear"}
+      ],
+      "must_stay": [
+        {"part": "64178.dat", "index": 0, "at": [0.0, -110.0, 0.0], "name": "main frame beam"},
+        {"part": "32278.dat", "index": 2556, "at": [60.0, -674.1, -648.0], "name": "boom beam"}
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-D",
+      "confirmed_by": "checker-D",
+      "notes": "No demo picture for driving, but the lever panel on page 234 has an icon for it (crane on the ground with motion blur, left lever B). Checker-D changed the sprocket from index 141 (front idler end) to 142: the rear sprocket sits on the same axle as the 24 tooth drive gear (index 147), so it is the driven one."
+    },
+    {
+      "id": "42042-1/04",
+      "what": "With the right lever in position D, the motor winds the winch so the grabber on the rope goes up and down",
+      "kind": "winch",
+      "where": {"book": "6151636", "page": 234, "step": null},
+      "action": "turn",
+      "control": {"part": "10095.dat", "index": 678, "at": [80.0, -250.0, 210.0], "name": "large motor output hub"},
+      "must_move": [
+        {"part": "11953.dat", "index": 2744, "at": [7.0, -689.2, -1197.8], "name": "grabber claw"},
+        {"part": "41678.dat", "index": 2737, "at": [27.0, -680.0, -1160.0], "name": "cross block on the grabber"}
+      ],
+      "must_stay": [
+        {"part": "64178.dat", "index": 0, "at": [0.0, -110.0, 0.0], "name": "main frame beam"},
+        {"part": "32278.dat", "index": 2556, "at": [60.0, -674.1, -648.0], "name": "boom beam"}
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-D",
+      "confirmed_by": "checker-D",
+      "notes": "Right lever D icon on page 234 shows the hoist (rope with the grabber). The rope is a flexible part the key cannot score, so the parts moved are the grabber hanging on it."
+    },
+    {
+      "id": "42042-1/05",
+      "what": "The grabber opens and closes its claws",
+      "kind": "linear actuator",
+      "where": {"book": "6151636", "page": 220, "step": 15},
+      "action": "turn",
+      "control": {"part": "32270.dat", "index": 2808, "at": [7.0, -830.0, -1240.0], "name": "12 tooth gear on the grabber's side axle"},
+      "must_move": [
+        {"part": "11953.dat", "index": 2744, "at": [7.0, -689.2, -1197.8], "name": "grabber claw"},
+        {"part": "11953.dat", "index": 2761, "at": [7.0, -689.2, -1082.2], "name": "grabber claw, opposite"},
+        {"part": "92696.dat", "index": 2751, "at": [7.0, -670.0, -1140.0], "name": "grabber actuator piston"}
+      ],
+      "must_stay": [
+        {"part": "64178.dat", "index": 0, "at": [0.0, -110.0, 0.0], "name": "main frame beam"},
+        {"part": "32278.dat", "index": 2556, "at": [60.0, -674.1, -648.0], "name": "boom beam"}
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-D",
+      "confirmed_by": "reader-W1-05",
+      "notes": "Checker-D filled in the control but leaves the row draft for another reader. It is a hand turn: the same grabber in the Tower Crane book (page 264 left picture) shows a turning arrow on this gear with arrows on the claws, and no motor path reaches it. In the file the gear (2808) sits on an 8 long axle that carries the 20 tooth bevel (2805), which meshes the 12 tooth bevel (2752) on the actuator axle. Page 220 step 15 shows the claws swinging; page 222 step 19 fits the gear. reader-W1-05 confirm: page 220 step 15 shows the claws swinging with arrows; page 222 step 18 pushes the 8 long axle through the tan 20 tooth bevel and step 19 puts the black 12 tooth gear on its outer end, which is 2808 at z -1240 on axle 2798 (it spans z -1250 to -1090 and carries 2805 at z -1157). Listing: 2805 meshes 12 tooth bevel 2752 [7,-803,-1140] on the actuator cap (each is 17 and 27 from the crossing of the axes on the same line), the actuator piston 2751 moves, and claws 2744 and 2761 are the grabber claws. The grabber hangs on the rope, so only a hand reaches that gear. must_stay parts are the main frame and the boom, which the grabber gear does not touch."
+    }
+  ]
+}

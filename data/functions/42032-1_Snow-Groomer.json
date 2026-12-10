@@ -1,0 +1,150 @@
+{
+  "set": "42032-1",
+  "model": "models/omr/42032-1_Snow-Groomer.mpd",
+  "title": "Snow Groomer (B-model of 42032)",
+  "books": {
+    "6106800": "Snow Groomer, the only book for this model (48 pages)",
+    "6112177": "Compact Tracked Loader book (not this file)"
+  },
+  "not_in_file": "The book has no demo page with arrows. Step 30 (page 36) adds a spring part that I could not find by description in the file's parts list, so any spring or shock action it gives is not covered.",
+  "functions": [
+    {
+      "id": "42032-1_Snow-Groomer/01",
+      "what": "Turning the black rod that stands up from the roof raises and lowers the front blade through a worm gear",
+      "kind": "linkage",
+      "where": {
+        "book": "6106800",
+        "page": 20,
+        "step": 19
+      },
+      "action": "turn",
+      "control": {
+        "part": "59443.dat",
+        "index": 142,
+        "at": [
+          0.0,
+          -190.0,
+          0.0
+        ],
+        "name": "top black axle joiner of the black rod (joiners 140 and 142 with a red axle between) on the vertical worm axle"
+      },
+      "must_move": [
+        {
+          "part": "32278.dat",
+          "index": 229,
+          "at": [
+            0.0,
+            0.0,
+            -140.0
+          ],
+          "name": "plow blade beam"
+        },
+        {
+          "part": "11478.dat",
+          "index": 22,
+          "at": [
+            15.0,
+            -40.0,
+            -80.0
+          ],
+          "name": "blade arm"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 47,
+          "at": [
+            0.0,
+            0.0,
+            40.0
+          ],
+          "name": "chassis beam between the tracks"
+        },
+        {
+          "part": "3873.dat",
+          "index": 70,
+          "at": [
+            80.0,
+            -40.8,
+            -18.6
+          ],
+          "name": "track link, right track"
+        },
+        {
+          "part": "3873.dat",
+          "index": 102,
+          "at": [
+            -80.0,
+            -40.8,
+            -18.6
+          ],
+          "name": "track link, left track"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "reader-W3-04",
+      "confirmed_by": "reader-W4-01",
+      "notes": "reader-W3-04 (2026-12-04): fixed, needs a second reader. The rod does not drive the tracks. Worm 13 turns 24 tooth gear 24 on axle 23; liftarms 22 and 25 are keyed on that axle and carry axle 21 and cross block 20, to which the front blade (beam 229) is pinned. So the knob raises and lowers the blade. No demo arrow; step 19 builds the rod and the blade goes on at step 32. | Earlier notes: checker-B corrected the control, left draft. Page 20 step 19 (book 6106800) pushes a rod made of two black axle joiners with a red 2 long axle between onto the vertical axle that carries the worm gear. In the file that rod is indexes 140, 141, 142 at x=0, z=0 on axle 11 (worm 13 at y=-40). The drafter's index 195 is a different grey axle 8 at (-10,-120,-20) beside the orange arm linkage and is not the rod. Worm 13 meshes 24 tooth gear 24 (z=-40). I did NOT trace the gears from gear 24 out to the sprockets, so whether both tracks move, and which way, is unverified; a third reader must confirm before this row counts. Track links 70 and 102, chassis beam 47 and plow beam 229 exist in the listing. [reader-W1-03] Not confirmed. Rod parts 140 to 142 on the worm axle and worm 13 meshing 24 tooth gear 24 (z -40) re-read in the listing; the route from gear 24 to the track sprockets (bevel pairs in sg11 and sg12 at x +-70 and +-90) was not traced, so whether both tracks turn is unproven. reader-W2-01: left draft. Re-read the listing: worm 13 meshes 24 tooth gear 24 (axle 23 runs along x at y -40, z -40), but the 24 tooth gear's axle ends at x +-40 and the bevel stacks in sg11 and sg12 sit at y -23, z -75.4, 40 LDU away from it; I could not show the link from gear 24 to the sprocket axles without the step pictures for sg09 to sg12. Still unproven. (id was 42032-1/01 until 2026-12-03) | reader-W4-01 (2026-12-04): confirmed. Pages 20 and 37 to 44 viewed. Rod, worm 13, gear 24, axle 23, arms 22/25 to cross block 20 where the blade pins on. No demo arrow."
+    },
+    {
+      "id": "42032-1_Snow-Groomer/02",
+      "what": "Turning the black gear at the back of the roof works an arm linkage built in step 31 (the book does not show what the linkage moves)",
+      "kind": "linkage",
+      "where": {
+        "book": "6106800",
+        "page": 42,
+        "step": 31
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 214,
+        "at": [
+          40.0,
+          -140.0,
+          200.0
+        ],
+        "name": "black 12 tooth gear at the back of the roof"
+      },
+      "must_move": [
+        {
+          "part": "32525.dat",
+          "index": 207,
+          "at": [
+            0.0,
+            -180.0,
+            120.0
+          ],
+          "name": "long roof arm beam"
+        },
+        {
+          "part": "32523.dat",
+          "index": 215,
+          "at": [
+            20.0,
+            -160.0,
+            160.0
+          ],
+          "name": "crank link"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "32525.dat",
+          "index": 47,
+          "at": [
+            0.0,
+            0.0,
+            40.0
+          ],
+          "name": "chassis beam between the tracks"
+        }
+      ],
+      "status": "draft",
+      "drafted_by": "tracer-03",
+      "confirmed_by": "",
+      "notes": "tracer-03: gear 214, axle 211, crank 212, its boss pin carries link 215, pinned by 208 to the long beam 207. Page 42 step 31 shows the turn symbol. Link joints matched by hole positions. Earlier notes: UNTRACEABLE: step 31 circles one black gear (bevel 214 at (40,-140,200)) but nothing from it to a moving part was traced and the book does not say what the linkage moves. Step 31 on page 42 circles a black gear next to a blue beam at the rear. The file has one 12 tooth bevel gear there (index 214, at [40, -140, 200]) but I could not tell from the pictures what its arm moves or whether it is meant to be turned by hand, so control is null and nothing is scored. checker-B: not resolved. I did not trace the linkage from index 214 (the only 12 tooth bevel, at the rear) to anything, so control stays null and the row stays draft. (id was 42032-1/02 until 2026-12-03) | confirmer-07 (2026-12-04): Not confirmed. The icon on page 42 is the turn-the-model-round symbol (also used in sub-step 9), not a function arrow, and the red circle marks a join; the book shows no demonstration. Crank 212, link 215, beam 207 is plausible by position, but it was not established that beam 207 and what hangs from it are free to move, or what they move."
+    }
+  ]
+}

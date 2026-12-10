@@ -1,0 +1,81 @@
+{
+  "set": "42031-1",
+  "model": "models/omr/42031-1.mpd",
+  "title": "Cherry Picker",
+  "books": {
+    "6112210": "Cherry Picker, book 1 of 2 (the only book that builds this model)",
+    "6112234": "Tow Truck B-model book (not this file)"
+  },
+  "not_in_file": "",
+  "functions": [
+    {
+      "id": "42031-1/01",
+      "what": "Turning the black gear at the back of the boom base drives a worm gear that raises and lowers the boom",
+      "kind": "gear train",
+      "where": {
+        "book": "6112210",
+        "page": 32,
+        "step": 37
+      },
+      "action": "turn",
+      "control": {
+        "part": "32270.dat",
+        "index": 139,
+        "at": [
+          -40.0,
+          -79.0,
+          126.0
+        ],
+        "name": "black 12 tooth bevel gear at the rear of the boom base"
+      },
+      "must_move": [
+        {
+          "part": "32065.dat",
+          "index": 124,
+          "at": [
+            -45.0,
+            -119.0,
+            -64.0
+          ],
+          "name": "boom beam, middle"
+        },
+        {
+          "part": "11478.dat",
+          "index": 127,
+          "at": [
+            -55.0,
+            -119.0,
+            -144.0
+          ],
+          "name": "boom beam, far end"
+        }
+      ],
+      "must_stay": [
+        {
+          "part": "41239.dat",
+          "index": 9,
+          "at": [
+            -60.0,
+            -20.0,
+            -4.0
+          ],
+          "name": "chassis beam"
+        },
+        {
+          "part": "74695.dat",
+          "index": 83,
+          "at": [
+            -40.0,
+            -100.0,
+            -84.0
+          ],
+          "name": "cab roof beam"
+        }
+      ],
+      "status": "confirmed",
+      "drafted_by": "drafter-B",
+      "confirmed_by": "checker-B",
+      "notes": "No demo picture with arrows in this book (the circular-arrow icons are the 'turn the model' icon, not a function). Evidence is step 37 on page 32, where the black gear is added to the end of the worm axle, plus the worm and 24 tooth gear built in steps 30 to 35 (pages 25 to 30). The worm gear and the boom gear are matched by shape and position, not checked step by step. Checked by checker-B: page 32 step 37 puts the black gear on the free end of the worm axle (z=126) behind the boom base; the cover (page 1) shows the same black gear at the rear of the boom base and the boom running forward over the cab. Worm 120 sits under the 24 tooth gear 133 at the boom pivot (same x, 40 apart). I removed 133 from must_move because it sits on the pivot axis and only spins; the two boom beams (124 at z=-64, 127 at z=-144) are the parts that visibly swing up. Cab roof beam 83 and chassis beam 9 stay."
+    }
+  ]
+}
