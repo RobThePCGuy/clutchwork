@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   check:
-    name: Code and answer key
+    name: Code compiles
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -26,9 +26,6 @@ jobs:
 
       - name: Code compiles
         run: python -m compileall -q clutchwork tools packaging
-
-      - name: Answer key is well formed and points at real parts
-        run: python -m clutchwork.functions validate
 
   sets:
     name: Sets load and move (${{ matrix.shard }} of 4)
@@ -65,6 +62,10 @@ jobs:
           mkdir -p ~/LDraw
           curl -fsSL -o /tmp/complete.zip https://library.ldraw.org/library/updates/complete.zip
           unzip -q /tmp/complete.zip -d ~/LDraw
+
+      - name: Answer key is well formed and points at real parts
+        if: matrix.shard == 1
+        run: python -m clutchwork.functions validate
 
       - name: This quarter of the sets
         run: |
