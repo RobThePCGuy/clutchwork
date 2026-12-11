@@ -23,7 +23,7 @@ from . import cancel
 from .assemble import build
 from .corrections import apply as apply_corrections
 from .first_pick import first_pick
-from .first_run import Fetch, moved_from, own_library
+from .first_run import Fetch, own_library
 from .functions import rows_for
 from .ldraw import Library, damaged_lines, flat_ldr, flatten_model, read_studio_io
 from .diagnose import diagnose, part_card
@@ -32,7 +32,7 @@ from .physics import Sim
 from .pneumatics import tube_poses, visual_hoses
 
 WEB = Path(__file__).resolve().parent.parent / "web"
-OPENED = moved_from(Path.home() / ".technic-lab", Path.home() / ".clutchwork") / "opened"        # copies of the files a person opens from the page
+OPENED = Path.home() / ".clutchwork" / "opened"        # copies of the files a person opens from the page
 _NO_SHAPE = re.compile(r"part (.+) has no geometry in the library")
 
 

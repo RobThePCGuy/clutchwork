@@ -20,20 +20,10 @@ CREDIT = ("LEGO parts shapes: the LDraw parts library, by the LDraw community, s
           "LEGO is a trademark of the LEGO Group, which does not sponsor or endorse this app.")
 
 
-def moved_from(old: Path, new: Path) -> Path:
-    """`new`, after moving the folder an older version kept under its earlier name (Technic Lab) into place."""
-    if old.is_dir() and not new.exists():
-        try:
-            old.rename(new)
-        except OSError:
-            return old          # in use or not ours to move: keep using it where it is
-    return new
-
-
 def data_dir() -> Path:
     """Where Clutchwork keeps what it downloads, per person: %LOCALAPPDATA%\\Clutchwork on Windows."""
     base = Path(os.environ.get("LOCALAPPDATA") or str(Path.home() / ".local" / "share"))
-    return moved_from(base / "TechnicLab", base / "Clutchwork")
+    return base / "Clutchwork"
 
 
 def own_library() -> Path:
