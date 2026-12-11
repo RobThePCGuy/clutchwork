@@ -1,2 +1,2 @@
-mujoco>=4.0
-numpy>=2.5
+mujoco>=4.1.0
+numpy>=2.5.5

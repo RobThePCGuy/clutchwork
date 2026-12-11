@@ -1,5 +1,5 @@
 -r requirements.txt
 # Windows installer (tools/build_app.py; also needs Inno Setup 6)
-pyinstaller>=6.20
+pyinstaller>=6.22.3
 # answer-key drafting only (tools/instruction_pages.py). PyMuPDF is AGPL; it is never shipped in the app.
-pymupdf>=1.24
+pymupdf>=2.2
