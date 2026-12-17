@@ -23,8 +23,12 @@ Source: "..\dist\Clutchwork\*"; DestDir: "{app}"; Flags: recursesubdirs ignoreve
 Source: "..\models\omr\*"; DestDir: "{app}\models"; Flags: ignoreversion
 Source: "CREDITS.txt"; DestDir: "{app}"; Flags: ignoreversion
 
+[Tasks]
+Name: "desktopicon"; Description: "Put Clutchwork on the desktop"
+
 [Icons]
 Name: "{userprograms}\Clutchwork"; Filename: "{app}\Clutchwork.exe"
+Name: "{userdesktop}\Clutchwork"; Filename: "{app}\Clutchwork.exe"; Tasks: desktopicon
 Name: "{userprograms}\Clutchwork credits"; Filename: "{app}\CREDITS.txt"
 
 [Registry]

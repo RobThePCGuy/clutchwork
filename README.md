@@ -13,7 +13,7 @@ and there is no account.
 ## Install (Windows)
 
 Download `Clutchwork-Setup.exe` from the Releases page and run it (no administrator needed). It adds Clutchwork to
-the Start menu and opens .ldr, .mpd and Studio .io files on a double-click. The first time it starts without an
+the Start menu and the desktop, and opens .ldr, .mpd and Studio .io files on a double-click. The first time it starts without an
 LDraw parts library it says what that is and asks before downloading it once (about 137 MB, from library.ldraw.org,
 shared by the LDraw community under CC BY 4.0). It closes itself ten minutes after the last Clutchwork page is
 closed. The sets that come with it are from the LDraw Official Model Repository, each keeping its author's credit
