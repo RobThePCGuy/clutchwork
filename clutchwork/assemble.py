@@ -945,6 +945,13 @@ def build(parts: list[PartInst], lib: Library) -> Assembly:
         if not merged:
             break
 
+    other_links = {attach.get(x, x) for a_, b_, _ in ball_links for x in (a_, b_)}   # a ball on a pin: the pin's part
+    other_links |= {x for w in wheel_joints for x in (w.cup, w.driver, w.bearing) if x is not None}
+    other_links |= {x for s in shocks for x in s.body + s.piston}
+    other_links |= {x for s in screws for x in (s.body[0], s.piston[0], s.screw)}
+    other_links |= {x for c in cylinders for x in c.body + c.rod}
+    _seat_bearing_bricks(uf, structural, descs, gears, revolute, shafts, other_links)
+
     # hoses and chain tracks are not simulated: any not fixed to something solid stays still with the frame.
     # This waits until the locked joints have merged, so the frame is the real one and not a small piece of it.
     flexible = sorted(soft)
@@ -1137,6 +1144,60 @@ def build(parts: list[PartInst], lib: Library) -> Assembly:
     return Assembly(parts, units, part_unit, joints, anchor, drive, notes, gears, meshes, wverts, guessed, flexible,
                     racks, _surfaces(lib, parts), swings, diffs, snug, cylinders, controls, hoses, sprung, loops, shifts, slips,
                     actuators, lambda i: descs[i].lower(), hub_joints, intended_contacts)
+
+
+# --- loose bearing bricks ------------------------------------------------------------------
+_STUDDED_RE = re.compile(r"^[~=_ ]*(?:technic )?(?:brick|plate|tile|bracket)\b", re.I)
+_BEARING_BRICK_RE = re.compile(r"^[~=_ ]*technic brick\b.*\b(?:holes?|open cent(?:er|re))\b", re.I)
+
+
+def _seat_bearing_bricks(uf, structural, descs, gears, revolute, shaft_lines, other_links):
+    """A Technic brick that a gear shaft runs through is there to hold that shaft. A file often leaves out what
+    ties such bricks together (the body over a chassis), and left alone each would swing round with the shaft.
+    Bricks with nothing but bearings on gear shafts are made one with the other bearings of the same shaft.
+    Beams are left alone: one pivoting on a shaft may well be a lever or a boom."""
+    members: dict[int, list[int]] = {}
+    root_of = [-1] * len(descs)
+    for i in structural:
+        root_of[i] = uf.find(i)
+        members.setdefault(root_of[i], []).append(i)
+    turning: dict[int, list] = {}       # a shaft, and the gears it turns about
+    for pair in _find_meshes(gears, root_of):
+        for g in pair:
+            turning.setdefault(root_of[gears[g].part], []).append(gears[g])
+    shafts = set(turning)
+    joined: dict[int, set[int]] = {r: set() for r in members}
+    taken = {uf.find(x) for x in other_links}
+    for a_, b_, ci in revolute:
+        ra, rb = uf.find(a_), uf.find(b_)
+        if ra != rb and ra in joined and rb in joined:
+            joined[ra].add(rb)
+            joined[rb].add(ra)
+            a, d, _ = shaft_lines[ci]
+            for r in (ra, rb):          # a hole off the gear's own line is a crank pin, not a bearing
+                if r in turning and not any(abs(g.axis @ d) > 0.98 and np.linalg.norm(np.cross(g.center - a, d)) < 3.0
+                                            for g in turning[r]):
+                    taken.add(rb if r == ra else ra)
+    bricks = {r for r, ids in members.items() if any(_BEARING_BRICK_RE.search(descs[i]) for i in ids)}
+    loose = {r for r in bricks - shafts - taken if joined[r] and joined[r] <= shafts
+             and all(_STUDDED_RE.search(descs[i]) for i in members[r])}
+    # loose bricks that share shafts are one frame, but only if at most one fixed brick bears all those shafts:
+    # between two that may move against each other, a brick is a link
+    left = set(loose)
+    while left:
+        group, edge = set(), {min(left)}
+        while edge:
+            r = edge.pop()
+            group.add(r)
+            edge |= {o for s in joined[r] for o in joined[s] & loose} - group
+        left -= group
+        borne = set().union(*(joined[r] for r in group))
+        firm = set().union(*(joined[s] for s in borne)) & bricks - loose - shafts
+        if len(firm) > 1 or len(group) + len(firm) < 2:
+            continue
+        hold = min(firm) if firm else min(group)
+        for r in sorted(group):
+            uf.union(hold, r)
 
 
 # --- gear shifting -------------------------------------------------------------------------

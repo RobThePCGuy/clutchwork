@@ -69,7 +69,8 @@ Cancel button. If a heavy model turns slower than the speed you asked for, the b
   hose ends, are named in the code). Rules: a pin always turns (friction
   only resists), an axle grips cross holes and turns in round holes, several pins through one mount lock it, a part
   with no recognised link is fixed to whatever it touches. A whole group cut off from the frame rides on what it
-  touches most, and the app lists it as a guess.
+  touches most, and the app lists it as a guess. Technic bricks with nothing but a gear shaft through them are one
+  with the other bearings of that shaft, since a file often leaves out what ties a chassis together.
 - Also recognised: ball joints, universal joints, turntables, steering sockets, pins moulded into a part, engine
   pistons sliding in cylinders with their connecting rods on the crankshaft, worm gears, custom parts a model file carries
   inside itself, and pre-assembled library shortcuts (split into their separate pieces).
