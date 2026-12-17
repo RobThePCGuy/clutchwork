@@ -108,6 +108,13 @@ class Sim:
         self._live: dict | None = None
         self.racks = list(asm.racks)
         self._marking = None            # the collision model kept for marking hits on screen
+        self.stop_at_blocks = False     # the viewer switches this on; sweeps and checks run through hits
+        self.blocked: dict | None = None    # the hit that halted the mechanism, until it has backed away
+        self._guard: SurfaceHits | None = None
+        self._guard_known: tuple[bytes, set] | None = None   # a pose, and the pairs already crossing hard in it
+        self._guard_from: tuple | None = None      # the last pose looked at and found clear: where a block returns to
+        self._guard_left: tuple = ()               # the drive and pose the last guarded step ended on
+        self._guard_calm: set = set()       # pairs that can never stop anything, not looked at again
         self.slack: set[tuple[int, int]] = set()    # crown meshes let go because they led into something locked
         self.rings = list(asm.rings)
         self.held: dict[tuple[int, int], float] = {}    # (differential, 1 left or 2 right) -> angle it is held at
@@ -1160,6 +1167,7 @@ class Sim:
 
     def reset(self, *, ground: bool = True):
         self.push, self._pushed = None, []
+        self.blocked = None
         self.target = None
         self.theta = 0.0
         self._dir = 1.0
@@ -1338,6 +1346,7 @@ class Sim:
                 for sh, pos in zip(self.asm.shifts, self.shift_pos) for p in sh.parts}
 
     def set_drive(self, k: int | None):
+        self.blocked = None
         self.drive = k if (k in self.dofs) else None
         # whatever is being driven cannot also be held
         self.held = {(x, side): v for (x, side), v in self.held.items()
@@ -2011,10 +2020,103 @@ class Sim:
     def step(self, seconds: float):
         if self.ground is not None and self.ground.enabled:
             before = self.ground.sample()
-            self._step(seconds)
+            self._guarded(seconds, self._step)
             self.ground.advance(before)
         else:
-            self._step(seconds)
+            self._guarded(seconds, self._step)
+
+    def air_step(self, seconds: float):
+        """Work the air controls alone, while the drive has no measured bounds yet."""
+        before = self.ground.sample() if self.ground is not None and self.ground.enabled else None
+        self._guarded(seconds, self._air_advance)
+        if before is not None:
+            self.ground.advance(before)
+
+    # -- stopping where parts would block the real model ------------------------
+    def _hard_hits(self) -> set:
+        """Part pairs crossing deeply enough to stop the real model, at the pose in self.data."""
+        if self._guard is None:
+            self._guard = SurfaceHits(self.asm)
+        hard = set()
+        for hit in self._guard.at(self.data.xmat[self._body_ids], self.data.xpos[self._body_ids] / M_PER_LDU,
+                                  self._guard_calm):
+            if hit["stops"]:
+                hard.add(hit["parts"])
+            elif hit["can_only_be_calm"]:
+                self._guard_calm.add(hit["parts"])
+        return hard
+
+    def _turn_ahead(self, seconds: float) -> float:
+        if self.drive is None:
+            return 0.0
+        if self.target is None:
+            return abs(self.speed) * seconds
+        tgt = self.target if self.range is None else float(np.clip(self.target, *self.range))
+        pace = 8.0 if self.range is None else max(8.0, (self.range[1] - self.range[0]) / 8.0)
+        return min(abs(tgt - self.theta), pace * seconds)
+
+    def _guarded(self, seconds: float, move):
+        """Run `move`, but end on the last clear pose if it would push one rigid part through another.
+        Pairs that already cross where the move starts are not news, so the mechanism can always back out."""
+        if not self.stop_at_blocks or self.push or (self.drive is None and not self.air_goal):
+            move(seconds)
+            return
+        d = self.data
+        if self._guard_from is None or (self.drive, d.qpos.tobytes()) != self._guard_left:
+            self._guard_from = self._snapshot()         # something else posed the model since the last step
+        # looking costs far more than turning, so it happens every few degrees, and closely beside a block
+        stride = 0.01 if self.blocked else 0.06
+        slices = int(np.clip(np.ceil(self._turn_ahead(seconds) / stride), 1, 6))
+        dt = seconds / slices
+        for _ in range(slices):
+            before = d.qpos.copy()
+            move(dt)
+            was = self._guard_from
+            if np.abs(d.qpos - was[0]).max(initial=0.0) < 1e-9:
+                continue
+            still = np.abs(d.qpos - before).max(initial=0.0) < 1e-9
+            if not still and not self.air_goal and abs(self.theta - was[1]) < stride:
+                continue
+            key = was[0].tobytes()
+            if self._guard_known is None or self._guard_known[0] != key:
+                moved_to = d.qpos.copy()
+                self._pose(was[0])
+                self._guard_known = key, self._hard_hits()
+                self._pose(moved_to)
+            known = self._guard_known[1]
+            now = self._hard_hits()
+            if now - known and self.asm.slips and self.drive is not None:
+                # a slip clutch gives before anything is called blocked
+                self._undo(was)
+                self._release_slips(True)
+                move(dt)
+                self._release_slips(False)
+                now = self._hard_hits()
+            new = now - known
+            if new:
+                self._undo(was)
+                self.speed, self.target = 0.0, None
+                self.air_goal.clear()
+                self.blocked = {"parts": min(new), "theta": self.theta}
+                break
+            self._guard_known = d.qpos.tobytes(), now
+            self._guard_from = self._snapshot()
+            if self.blocked and (abs(self.theta - self.blocked["theta"]) > 0.02 or self.air_goal):
+                self.blocked = None
+        self._guard_left = self.drive, d.qpos.tobytes()
+
+    def _snapshot(self) -> tuple:
+        return (self.data.qpos.copy(), self.theta, self._dir, self._rest.copy(), list(self.shift_pos),
+                list(self._levers))
+
+    def _undo(self, was):
+        qpos, self.theta, self._dir, rest, shifts, levers = was     # the pose only: speed and target are the person's
+        self._rest[:] = rest
+        self._levers = list(levers)
+        if shifts != list(self.shift_pos):
+            self.shift_pos[:] = shifts
+            self._apply_clutches()
+        self._pose(qpos)
 
     def _step(self, seconds: float):
         if self.push:                 # a hand on the suspension holds the drive still

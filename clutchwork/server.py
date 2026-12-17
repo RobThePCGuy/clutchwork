@@ -78,6 +78,7 @@ class State:
         self.groups: list = []
         self.touch: list = []       # part pairs passing through each other now (drives run through hits)
         self.watch_hits = True      # the person can switch the live hit check off (it costs up to half the CPU)
+        self.stop_at_blocks = True  # the drive halts where one rigid part would run into another
         self.sprung: list = []
         self.drawn_hoses: list = []
 
@@ -445,7 +446,7 @@ class State:
         held = sorted(s.held)
         key = (head, s.data.qpos.tobytes(), s.data.xpos.tobytes(), s.data.xmat.tobytes(),
                s.drive, s.speed, s.target is not None, self.paused, shifts, held,
-               dict(s.air_state), ground, dict(s.ground.free_spin), self.touch)
+               dict(s.air_state), ground, dict(s.ground.free_spin), self.touch, s.blocked, self.stop_at_blocks)
         if key == self._pose_key:
             return
         self._pose_key = key
@@ -462,6 +463,8 @@ class State:
             **head,
             "drive": s.drive,
             "touch": [self._named(hit) for hit in self.touch],
+            "stopAtBlocks": self.stop_at_blocks,
+            "blocked": self._named({"parts": s.blocked["parts"]}) if s.blocked else None,
             "poses": poses,
             "ground": ground,
             "angle": s.hinge_angle(s.drive) if s.drive is not None else 0.0,
@@ -499,6 +502,9 @@ class State:
             with self.lock:
                 if self.sim and not self.loading:     # the old model rests while the next one is built
                     s = self.sim
+                    s.stop_at_blocks = self.stop_at_blocks
+                    if not s.stop_at_blocks:
+                        s.blocked = None
                     if s.push or (not self.paused and not self._drive_range_unchecked()):
                         shifts = tuple(s.shift_pos)
                         s.step(dt)
@@ -507,10 +513,7 @@ class State:
                             self._finish_sweep_in_background()
                     elif not self.paused and s.air_goal:
                         # While the drive has no measured bounds, the air controls still work.
-                        before = s.ground.sample() if s.ground.enabled else None
-                        s._air_advance(dt)
-                        if before is not None:
-                            s.ground.advance(before)
+                        s.air_step(dt)
                     self._publish()
             time.sleep(max(0.0, nxt - time.perf_counter()))
             if time.perf_counter() - nxt > 0.5:
@@ -718,6 +721,11 @@ def make_handler(st: State):
                     if not st.watch_hits:
                         st.touch = []
                 return self._json({"on": st.watch_hits})
+            if p == "/api/blocks":          # switch halting where parts would run into each other
+                with st.lock:
+                    st.stop_at_blocks = bool(body.get("on", True))
+                    st._publish()
+                return self._json({"on": st.stop_at_blocks})
             if p == "/api/setup/library":   # the person said yes: fetch the parts library once
                 def ready(root: Path):
                     st.lib = Library(root)

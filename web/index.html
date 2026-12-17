@@ -246,6 +246,7 @@
     <button id="showmech" style="margin-top:8px" aria-pressed="false">Show active mechanism</button>
     <label class="chk"><input id="edges" type="checkbox" checked> Edge lines</label>
     <label class="chk"><input id="trails" type="checkbox" checked> Show motion trails</label>
+    <label class="chk" title="Halts the mechanism where one solid part would run into another. Turn the other way to back out."><input id="blocks" type="checkbox" checked> Stop at blocks</label>
     <label class="chk" title="Boxes parts that pass through each other while it runs. Off also stops the check, so big models run lighter."><input id="hits" type="checkbox" checked> Show parts hitting each other</label>
 
     <h2>Diagnostics</h2>
@@ -950,7 +951,7 @@ function touchList(r) {
       <span class="hit-reason dim">${esc(hit.reason)}</span></div>`);
   const jumps = Object.entries(r.first_hit || {}).map(([side, hit]) =>
     `<button type="button" data-first-hit="${side}">Show first ${side === 'up' ? 'forward' : 'backward'} hit (${Number((Math.abs(hit.angle_rad) / DEG).toFixed(1))}°)</button>`);
-  return counts + '<p class="dim">The drive keeps turning through these hits.</p>' + jumps.join(' ') + cards.join('') +
+  return counts + `<p class="dim">${$('blocks').checked ? 'With Stop at blocks on, the drive halts at hits that would stop the real model.' : 'The drive keeps turning through these hits.'}</p>` + jumps.join(' ') + cards.join('') +
     (hits.length > 6 ? `<button class="link" data-touchall="1">${touchAll ? 'Show fewer' : `Show all ${hits.length} pair reports`}</button>` : '');
 }
 function fillAir() {
@@ -1275,13 +1276,14 @@ pickBox.material.depthTest = false; pickBox.material.transparent = true; pickBox
 scene.add(pickBox);
 let picked = null;
 function showTouches() {
-  if (!$('hits').checked) {
-    recent.clear();
+  const block = $('blocks').checked && last.serial === info.serial ? last.blocked : null;
+  if (!$('hits').checked) recent.clear();
+  if (!$('hits').checked && !block) {
     boxes.forEach(b => { b.visible = false; });
     return '';
   }
   const now = performance.now();
-  for (const hit of last.touch || []) recent.set(hit.parts.join(','), { hit, until: now + 700 });
+  if ($('hits').checked) for (const hit of last.touch || []) recent.set(hit.parts.join(','), { hit, until: now + 700 });
   for (const [key, entry] of recent) if (entry.until < now) recent.delete(key);
   const list = [...recent.values()].map(entry => entry.hit);
   const shown = list.slice(-3);
@@ -1289,7 +1291,7 @@ function showTouches() {
     const example = list.find(hit => hit.stops === stops);
     if (example && !shown.some(hit => hit.stops === stops)) shown.unshift(example);
   }
-  const outlined = new Map();
+  const outlined = new Map((block?.parts || []).filter(i => kids[i]).map(i => [i, true]));
   for (const hit of shown) for (const i of hit.parts) {
     if (kids[i] && (!outlined.has(i) || hit.stops)) outlined.set(i, hit.stops);
   }
@@ -1307,8 +1309,13 @@ function showTouches() {
     kids[i].updateWorldMatrix(true, true);
     b.box.setFromObject(kids[i]);
   });
-  if (!shown.length) return '';
-  return shown.map(hit => `<div class="pair">
+  const halted = block ? `<div class="pair">
+      <b class="bad">Blocked</b>
+      <span class="hit-names">${hitNames(block)}</span>
+      <span class="hit-reason dim">These two would run into each other. Turn the other way to back out, or switch off Stop at blocks.</span>
+    </div>` : '';
+  if (!shown.length) return halted;
+  return halted + shown.map(hit => `<div class="pair">
       <b class="${hitColour(hit)}">${hitLabel(hit)}</b>
       <span class="hit-names">${hitNames(hit)}</span>
       <span class="hit-reason dim">${esc(hit.reason)}</span>
@@ -1540,7 +1547,7 @@ function drawHud() {
   if (info.shocks && (last.squashed || 0) >= 0.2) rows.push(line('Shock squashed', studs(last.squashed)));
   const touches = showTouches();
   const floorNote = last.serial === info.serial && last.ground?.blocked ? '<div class="pair">The wheels fight each other.</div>' : '';
-  const html = (hudSmall ? rows[0] || '' : rows.join('') + touches) + floorNote;
+  const html = (hudSmall && !last.blocked ? rows[0] || '' : rows.join('') + touches) + floorNote;
   $('hud').hidden = !html;
   $('hud').title = hudSmall ? 'Click to show all of it' : 'Click to shrink it';
   if (html !== hudShown) $('hud').innerHTML = hudShown = html;
@@ -1609,7 +1616,7 @@ function applyView() {
   });
 }
 // view choices are remembered on this computer
-const KEPT = ['edges', 'trails', 'hits'];
+const KEPT = ['edges', 'trails', 'hits', 'blocks'];
 for (const id of KEPT) {
   const was = store.get(id, null);
   if (was !== null) $(id).checked = was === '1';
@@ -1618,6 +1625,10 @@ for (const id of KEPT) {
 const sendHits = () => api('/api/hits', { on: $('hits').checked }).catch(fail);
 $('hits').addEventListener('change', sendHits);
 sendHits();
+let blocksAsked = 0;            // the switch belongs to the app, so every open page shows the same answer
+const sendBlocks = () => { blocksAsked = performance.now(); return api('/api/blocks', { on: $('blocks').checked }).catch(fail); };
+$('blocks').addEventListener('change', () => { sendBlocks(); if (info?.report) fillStats(); });
+sendBlocks();
 ['edges', 'ids'].forEach(id => $(id).addEventListener('change', applyView));
 // Normal shows everything; Mechanism fades what stays still while it runs; Isolate takes it away. Held on, the fade stays even at rest.
 const movingParts = () => kids.map((_, i) => i).filter(i => { const u = info.partUnit[i]; return u >= 0 && u !== info.anchor && info.moving[u]; });
@@ -2017,12 +2028,13 @@ function observed(on) {       // what the mechanism is really doing, which a hea
     `Turning at about ${real < 10 ? real.toFixed(1) : Math.round(real)} rpm: slower than you asked for`) : '';
 }
 function syncControls() {
+  if (last.stopAtBlocks != null && performance.now() - blocksAsked > 1500) $('blocks').checked = last.stopAtBlocks;
   const on = running();
   $('play').textContent = on ? 'Stop' : 'Start';
   $('play').classList.toggle('primary', !on);
   const driven = info.drive != null, stuck = driven && stuckDrives.has(info.drive);
-  $('runstate').textContent = !driven ? 'No mechanism chosen' : stuck ? 'This one cannot move' : on ? 'Running' : last.hand ? 'Turned by hand' : last.paused || !last.speed ? 'Stopped' : 'Stopped';
-  $('runstate').className = stuck ? 'bad' : on ? 'on' : '';
+  $('runstate').textContent = !driven ? 'No mechanism chosen' : stuck ? 'This one cannot move' : on ? 'Running' : last.blocked && $('blocks').checked ? 'Blocked' : last.hand ? 'Turned by hand' : last.paused || !last.speed ? 'Stopped' : 'Stopped';
+  $('runstate').className = stuck || (!on && last.blocked && $('blocks').checked) ? 'bad' : on ? 'on' : '';
   observed(on && !stuck);
   if (!driven) return;
   if (!busyWith('speed')) {

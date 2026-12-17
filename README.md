@@ -49,7 +49,8 @@ rolls it, steered wheels turn it, and the page says when the wheels fight each o
 The view bar has camera angles (keys 1 to 7), Fit all, Focus (the lit-up part), a flat view with no perspective,
 and full screen. **Diagnostics** opens a side drawer with the numbers, loose parts, parts passing through each
 other and joints. Under View: Normal, Mechanism (fades what stays still while it runs) or Isolate (hides what stays
-still). **Show parts hitting each other** boxes parts that pass through each other while it runs;
+still). **Stop at blocks** halts the mechanism where one solid part would run into another; turn the other way to
+back out, or switch it off to drive through. **Show parts hitting each other** boxes parts that pass through each other while it runs;
 switch it off to hide the boxes and skip that check, which makes big models run lighter. A model is drawn as soon as its parts are read, and can be turned and zoomed while the app works out how it
 moves; Start switches on when that is done. While a model opens the page names the step the app is on and has a
 Cancel button. If a heavy model turns slower than the speed you asked for, the bar says so.
@@ -93,7 +94,9 @@ Cancel button. If a heavy model turns slower than the speed you asked for, the b
 - Wheel joints: a ball with driving pins (axle driver, constant velocity joint) passes its spin into the slotted
   joint half or wheel hub it sits in, at an angle, as two square hinges, and a driven hub turns in its bearing.
   Hubs a model file draws as its own unnamed part are not recognised.
-- No drive stops for parts running into each other: it carries on, and the view boxes in
+- With Stop at blocks on, a drive or air cylinder halts where two rigid parts would cross deeper than the play
+  measured in built models, and names them. Flexible parts and parts that already overlap as built never stop it.
+  With it off, a drive carries on. Either way the view boxes in
   red every pair of parts passing through each other, naming them. Hoses and tracks, parts that only spin in place,
   gear teeth in mesh and the pieces of a universal joint are never boxed. A linkage that cannot close still stops a
   drive. When a model opens, a drive that moves without hitting anything is still preferred. After a sweep uses
@@ -105,7 +108,8 @@ Cancel button. If a heavy model turns slower than the speed you asked for, the b
   line that reaches another valve or a pump brings air in, any other line goes out, so a valve controls the cylinders
   its outgoing lines reach. A cylinder no hose joins to a valve gets its own In and Out buttons, and the panel says so.
   A pump turned by the mechanism slides with it; a hand pump stays solid. There is no air pressure: a cylinder moves
-  until its end stop or until the linkage cannot follow (parts in the way do not stop it), then holds its place.
+  until its end stop, until the linkage cannot follow or, with Stop at blocks on, until parts are in the way, then holds
+  its place.
 - Hoses are drawn but stay still and block nothing. Air lines and hose segments join nothing either.
 - Shock absorbers and springs (`shocks.py`): each shock is two halves that slide on each other and rest where they
   were built, with travel read from the library's own extended and compressed drawings. Drag a sprung wheel or arm,
@@ -208,8 +212,8 @@ against the instructions, and only those are applied, never to the file, with a 
       .venv\Scripts\python -m clutchwork.diagnose models "C:\path\to\other\models"
 
 Not yet: some stalled racks, and following chain paths when the sprocket spacing changes or more than two sprockets
-carry the loop. Because drives carry on through hits, some parts swing right through each other and get boxed in
-red.
+carry the loop. A part drawn slightly wrong in a model file can block a mechanism that works on the real set;
+switch off Stop at blocks to drive past it.
 
 ## Contributing
 
