@@ -1,2 +1,2 @@
-mujoco>=4.1.0
-numpy>=2.5.5
+mujoco>=4.2.0
+numpy>=2.6.0
